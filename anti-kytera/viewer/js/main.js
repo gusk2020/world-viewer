@@ -8,7 +8,7 @@ import { initGlobe3D } from "./globe3d.js";
 import { initMap2D } from "./map2d.js";
 import { loadStages } from "./stages.js";
 import { ramp } from "./stage-draw.js";
-import { gapShort, gapNote, centreText } from "./stage-panel.js";
+import { gapShort, gapNote, centreText, obsText } from "./stage-panel.js";
 import { BASE_MEAN_C } from "./stage-respond.js";
 
 const WORLD_INDEX_URL = "./worlds/index.json";
@@ -223,7 +223,8 @@ async function main() {
     let html;
     if (!c) html = "中央: 地球の外";
     else if (!inStage()) {
-      html = `${centreText(c.lng, c.lat)}　<span class="k">${surface === "elevation" ? "標高色" : "標準画像"}</span><br><b class="m">地表</b> 標高 ${globe3d.sampleElevation(c.lng, c.lat).toFixed(0)} m　<b class="t">教師</b> なし`;
+      html = `${centreText(c.lng, c.lat)}　<span class="k">${surface === "elevation" ? "標高色" : "標準画像"}</span><br><b class="m">地表</b> 標高 ${globe3d.sampleElevation(c.lng, c.lat).toFixed(0)} m　<b class="t">教師</b> なし` +
+        (stages?.observedAt ? obsText(stages.observedAt(c.lng, c.lat), world?.config.terrain.processing) : "");
     } else html = stages.readout(c.lng, c.lat);
     if (html !== lastReadout) { $("ak-readout").innerHTML = html; lastReadout = html; }
   }

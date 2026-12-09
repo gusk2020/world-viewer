@@ -12,7 +12,7 @@ import { ramp, seaColour, AGREE, SIMPLE_VEG, simpleVeg, SNOW, SEA_ICE } from "./
 // 標準 and 標高色, so the record and the screen cannot disagree.
 export function gapShort(p) {
   if (p?.observedAreaShare != null && p.missingAreaShare > 1e-4)
-    return `地形の観測${(100 * p.observedAreaShare).toFixed(0)}%・残りは仮置き（斜線）`;
+    return `地形の観測${(100 * p.observedAreaShare).toFixed(0)}%・残りは${String(p.missingPolicy).startsWith("published") ? "研究者の補間" : "仮置き"}（斜線）`;
   return p?.missingCellsAfterResampling ? `地形の欠損${(100 * p.missingFractionAfterResampling).toFixed(2)}%を補完` : "";
 }
 export function gapNote(p) {
@@ -27,10 +27,11 @@ export function gapNote(p) {
     : "";
 }
 // "観測" / "仮置き" for the centre readout, from the obs share field (bodies with one)
-export function obsText(share) {
+export function obsText(share, processing) {
   if (share == null) return "";
+  const what = String(processing?.missingPolicy).startsWith("published") ? "研究者が公表した補間の面" : "仮置きの面";
   return share >= 0.5 ? `<br><span class="k">地形</span> 観測データ（このセルの${Math.round(100 * share)}%が観測）`
-    : `<br><span class="w">地形 未観測：仮置きの面（このセルの観測${Math.round(100 * share)}%）。ここの地形・海陸・気候は観測事実ではない</span>`;
+    : `<br><span class="w">地形 未観測：${what}（このセルの観測${Math.round(100 * share)}%）。ここの地形・海陸・気候は観測事実ではない</span>`;
 }
 
 // "中央 12.3°N 45.6°E": the head of every centre readout (main.js uses it for 標準/標高色)
@@ -117,7 +118,7 @@ export function createStagePanel(ctx) {
     const pos = centreText(lng, lat);
     const polar = Math.abs(lat) >= POLAR_AVERAGE_LAT ? "（この緯度の画面の色は東西平均）" : "";
     const head = `${pos}　<span class="k">${moved() ? "条件変更後のモデル値" : "元データ値"}</span>${polar}` +
-      (ctx.F.obs ? obsText(cell("obs", lng, lat)) : "");
+      (ctx.F.obs ? obsText(cell("obs", lng, lat), ctx.processing) : "");
     const z = cell("bed", lng, lat);
     const tag = `モデル（${FIT_JA}）`;
     // Other bodies always, and Earth away from the base: model value only.

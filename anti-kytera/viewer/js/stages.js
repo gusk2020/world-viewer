@@ -61,6 +61,8 @@ export async function loadStages(base, planetary = false, { bedRange = [BED_LO, 
     renderMercator: draw.renderMercator,
     legend: panel.legend,
     readout: panel.readout,
+    // share of the cell backed by observed DEM pixels (bodies with an obs field), else null
+    observedAt: data.F.obs ? (lng, lat) => data.cell("obs", lng, lat) : null,
     bedMetresAt: (lng, lat) => data.bilinear("bed", lng, lat),   // the stage mesh's shape (drawing copy)
   };
 }
