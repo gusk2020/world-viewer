@@ -1,0 +1,47 @@
+# probe round 2 2026-12-09T21:34Z
+## CKAN q=Io
+jq: parse error: Invalid numeric literal at line 1, column 10
+jq: parse error: Invalid numeric literal at line 1, column 10
+## CKAN q=Europa
+jq: parse error: Invalid numeric literal at line 1, column 10
+jq: parse error: Invalid numeric literal at line 1, column 10
+## CKAN q=Ganymede
+jq: parse error: Invalid numeric literal at line 1, column 10
+jq: parse error: Invalid numeric literal at line 1, column 10
+## CKAN q=Callisto
+jq: parse error: Invalid numeric literal at line 1, column 10
+jq: parse error: Invalid numeric literal at line 1, column 10
+## CKAN q=Titan
+jq: parse error: Invalid numeric literal at line 1, column 10
+jq: parse error: Invalid numeric literal at line 1, column 10
+## CKAN q=Enceladus
+jq: parse error: Invalid numeric literal at line 1, column 10
+jq: parse error: Invalid numeric literal at line 1, column 10
+## CKAN q=Dione
+jq: parse error: Invalid numeric literal at line 1, column 10
+jq: parse error: Invalid numeric literal at line 1, column 10
+## CKAN q=Rhea
+jq: parse error: Invalid numeric literal at line 1, column 10
+jq: parse error: Invalid numeric literal at line 1, column 10
+## CKAN q=Tethys
+jq: parse error: Invalid numeric literal at line 1, column 10
+jq: parse error: Invalid numeric literal at line 1, column 10
+## CKAN q=Mimas
+jq: parse error: Invalid numeric literal at line 1, column 10
+jq: parse error: Invalid numeric literal at line 1, column 10
+## CKAN q=Iapetus
+jq: parse error: Invalid numeric literal at line 1, column 10
+jq: parse error: Invalid numeric literal at line 1, column 10
+## CKAN q=Ceres
+jq: parse error: Invalid numeric literal at line 1, column 10
+jq: parse error: Invalid numeric literal at line 1, column 10
+## CKAN q=Pluto
+jq: parse error: Invalid numeric literal at line 1, column 10
+jq: parse error: Invalid numeric literal at line 1, column 10
+## CKAN q=Charon
+jq: parse error: Invalid numeric literal at line 1, column 10
+jq: parse error: Invalid numeric literal at line 1, column 10
+## CKAN q=Triton
+jq: parse error: Invalid numeric literal at line 1, column 10
+jq: parse error: Invalid numeric literal at line 1, column 10
+## gdalinfo of every catalogued global .tif
