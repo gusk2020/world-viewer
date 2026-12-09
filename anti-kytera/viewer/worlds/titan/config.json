@@ -61,7 +61,46 @@
         "width": 2048,
         "height": 1024
       }
-    ]
+    ],
+    "processing": {
+      "sourceDimensions": [
+        2048,
+        1024
+      ],
+      "sourceFirstColumnWestEdgeEastLongitude": -180.0,
+      "sourceCentralMeridianDegrees": 0.0,
+      "sourcePixelDegrees": [
+        0.17578125,
+        0.17578125
+      ],
+      "sourceValueScale": 1.0,
+      "sourceValueOffsetMetres": 0.0,
+      "sourceValueMeaning": "height",
+      "sourceReferenceRadiusMetres": 2575000,
+      "displayReferenceRadiusMetres": 2575000,
+      "datumShiftMetres": 0,
+      "referenceEllipsoidMetres": null,
+      "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means",
+      "outputMinMaxMetres": [
+        -1734.3900146484375,
+        743.8927001953125
+      ],
+      "observedMinMaxMetres": [
+        -1734.3900146484375,
+        743.8927001953125
+      ],
+      "observedAreaShare": 0.13710582010066438,
+      "missingCellsAfterResampling": 1771672,
+      "missingFractionAfterResampling": 0.8447990417480469,
+      "missingAreaShare": 0.8628941798993356,
+      "missingLatitudeBoundsDegrees": [
+        -89.91,
+        89.91
+      ],
+      "missingPolicy": "published: Corlies et al. (2017) topo_4PPD_interp, the authors' global interpolation between observed altimetry/SARtopo/stereo data; resampled bilinearly to 2048x1024; hatched as 補完 in the viewer",
+      "resamplingEdgeCellsFilled": 3071,
+      "observedField": "obs: share of valid source pixels per cell (0..1), shipped in stages/fields.bin"
+    }
   },
   "globeTexture": "./worlds/titan/photo.jpg",
   "image": {
@@ -69,6 +108,15 @@
     "credit": "NASA/JPL/Space Science Institute（Cassini ISS）、USGS Astrogeology、パブリックドメイン",
     "kind": "Cassini ISS near-infrared global mosaic through the haze (grayscale, 4 km/px); bright/dark is surface albedo, not height",
     "referenceRadiusMetres": 2575000,
-    "warning": "Near-infrared albedo seen through haze; seams between observations remain."
+    "warning": "Near-infrared albedo seen through haze; seams between observations remain.",
+    "processing": {
+      "firstColumnEastLongitude": -6.281197784119286e-12,
+      "longitudeRollColumns": 1024,
+      "stretch": "1-99.5 percentile of observed pixels to 25-250; unobserved pixels black",
+      "size": [
+        2048,
+        1024
+      ]
+    }
   }
 }

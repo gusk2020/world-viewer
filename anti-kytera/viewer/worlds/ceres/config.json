@@ -98,6 +98,7 @@
       "missingAreaShare": 2.139177468496456e-07,
       "missingLatitudeBoundsDegrees": null,
       "missingPolicy": "placeholder: harmonic (Laplace) surface continuing the observed edge heights; no invented craters, ridges or basins; hatched as 補完 in the viewer",
+      "resamplingEdgeCellsFilled": 0,
       "observedField": "obs: share of valid source pixels per cell (0..1), shipped in stages/fields.bin"
     }
   },
