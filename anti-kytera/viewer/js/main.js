@@ -54,7 +54,10 @@ async function main() {
   const isEarth = () => world?.entry.id === "kasoku-sekai";
   const hasStages = () => Boolean(world && globe3d && globe3d.supportsStages && stages);
   const inStage = () => surface !== "standard" && surface !== "elevation";
-  for (const [name, entries] of [["惑星", index.worlds.filter(e => e.id !== "moon")], ["衛星", index.worlds.filter(e => e.id === "moon")]]) {
+  // Grouped by each entry's "group" (惑星 / 衛星 / 準惑星), in index.json order.
+  const groupOf = (e) => e.group || (e.id === "moon" ? "衛星" : "惑星");
+  const groupNames = [...new Set(index.worlds.map(groupOf))];
+  for (const [name, entries] of groupNames.map((g) => [g, index.worlds.filter((e) => groupOf(e) === g)])) {
     const group = document.createElement("optgroup"); group.label = name;
     for (const entry of entries) { const option = document.createElement("option"); option.value = entry.id; option.textContent = entry.label; group.appendChild(option); }
     worldSelect.appendChild(group);
@@ -177,6 +180,8 @@ async function main() {
       const gap = gapShort(world?.config.terrain.processing);
       $("ak-score").textContent = (surface === "elevation" ? "標高色：地表の高さだけ（推定値ではない）" : "標準：探査画像・地球写真（推定値ではない）") + (gap ? `・${gap}` : "");
       if (surface === "elevation") $("ak-note").textContent = `標高色は地表の標高を着色（地球は現在の氷表面を含むGEBCO、他の天体は探査機の地形）。色の両端は ${stages.bedRange[0]}〜${stages.bedRange[1]} m。海面を変えても高さ自体は変わらない。` + (gap ? " " + gapNote(world.config.terrain.processing) : "");
+      else if (world?.config.image && !/solarsystemscope/.test(world.config.image.source)) $("ak-note").textContent = (gap ? gapNote(world.config.terrain.processing) + " " : "") +
+        `画像：${world.config.image.credit}。白黒の探査画像を2048×1024に縮小・明るさを調整（色は付けていない）。写っていない所は黒。画像の明暗は地表の明るさで、高さではない。`;
       else if (world?.config.image) $("ak-note").innerHTML = (gap ? gapNote(world.config.terrain.processing) + '<br>' : '') + '画像：<a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope / INOVE</a>、<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。2048×1024以下に縮小' + (world.config.image.orientation === 'rotate180' ? '、地形図の向きに合わせて180°回転' : '') + '。探査画像に基づく合成・彩色で未観測域の創作的補完あり。金星はレーダー由来。';
       else $("ak-note").textContent = "標準：地球の衛星画像。";
       return;
@@ -313,6 +318,8 @@ async function main() {
             obliquity: config.body.axialTiltDegrees })
         : null;
       next = await initGlobe3D("app", config, onFrame);
+      // Bodies with unobserved terrain: hatch it on the 標準 photo mesh too.
+      if (nextStages?.markPhotoMaterial) next.markStandardMaterial(nextStages.markPhotoMaterial);
     } catch (err) {
       if (next) next.dispose();
       console.error("Failed to switch world:", err);

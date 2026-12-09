@@ -477,6 +477,8 @@ export async function initGlobe3D(containerId, worldConfig, onFrame = null) {
     supportsStages,
     setStage,
     setElevationMode,
+    // stage-draw.js's hatching of unobserved terrain, for the 標準 material
+    markStandardMaterial: (mark) => mark(standardMaterial),
     setGraticule,
     setGraticuleColor,
     getMetresPerPixel,

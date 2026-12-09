@@ -31,7 +31,17 @@ LANDMARKS = {
     "mars": [("max", 18.65, -133.8, 10, 2.0, "Olympus Mons"),
              ("min", -32.8, 62.1, 15, 3.0, "deepest point, NW Hellas (lowest point)")],
     "moon": [("max", 5.4, -158.6, 12, 3.0, "lunar high point (far side)")],
+    # outer bodies (tools/prepare_outer_dem.py): a peak and a crater floor on
+    # Ceres, the Sputnik Planitia basin on Pluto (a broad basin, so only a
+    # loose position check). Titan has no landmark sharp enough at 11 km.
+    "ceres": [("max", -10.48, -43.8, 4, 1.5, "Ahuna Mons"),
+              ("min", 19.82, -120.67, 4, 3.0, "Occator crater floor")],
+    "pluto": [("min", 20.0, 178.0, 20, 15.0, "Sputnik Planitia basin")],
+    "titan": [],
 }
+# Bodies whose viewing image is albedo that tells nothing about relief at
+# this scale (Titan: near-infrared through haze) skip the edge test.
+NO_IMAGE_TEST = {"titan": "near-infrared albedo through haze; not comparable with 11 km topography"}
 
 
 def terrain(body):
@@ -91,6 +101,9 @@ def main():
                       f"expected {lat},{lon} -> {'OK' if ok else 'FAIL'} ({dist:.1f} deg)")
                 if not ok:
                     failed.append(f"{body} {label} {name}")
+        if body in NO_IMAGE_TEST:
+            print(f"{body:8s} image     skipped: {NO_IMAGE_TEST[body]}")
+            continue
         a = image_alignment(body, z)
         best, shift, at0 = a["placed"]
         others = max(v[0] for k, v in a.items() if k != "placed")
