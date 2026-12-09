@@ -32,11 +32,13 @@ LANDMARKS = {
              ("min", -32.8, 62.1, 15, 3.0, "deepest point, NW Hellas (lowest point)")],
     "moon": [("max", 5.4, -158.6, 12, 3.0, "lunar high point (far side)")],
     # outer bodies (tools/prepare_outer_dem.py): a peak and a crater floor on
-    # Ceres, the Sputnik Planitia basin on Pluto (a broad basin, so only a
-    # loose position check). Titan has no landmark sharp enough at 11 km.
+    # Ceres, the Sputnik Planitia basin on Pluto. Titan has no landmark sharp enough at 11 km.
     "ceres": [("max", -10.48, -43.8, 4, 1.5, "Ahuna Mons"),
               ("min", 19.82, -120.67, 4, 3.0, "Occator crater floor")],
-    "pluto": [("min", 20.0, 178.0, 20, 15.0, "Sputnik Planitia basin")],
+    # Sputnik Planitia is ~1000 km (about 48 degrees) wide, so its position is
+    # checked as a basin: the mean over 10-40N 160E-160W must lie at least
+    # 1000 m below the same latitudes 30 degrees to the east and to the west.
+    "pluto": [("basin", 25.0, 180.0, 15, 1000.0, "Sputnik Planitia basin")],
     "titan": [],
 }
 # Bodies whose viewing image is albedo that tells nothing about relief at
@@ -73,6 +75,16 @@ def extreme(z, kind, lat, lon, r):
     return lats[y], lons[x], z[y, x], z.flat[g]
 
 
+def box_mean(z, lat, lon, r):
+    """Mean over lat +-r, lon +-r (degrees of longitude, wrapping)."""
+    h, w = z.shape
+    lats = 90 - (np.arange(h) + .5) * 180 / h
+    lons = -180 + (np.arange(w) + .5) * 360 / w
+    rows = np.abs(lats - lat) <= r
+    cols = np.abs((lons - lon + 180) % 360 - 180) <= r
+    return float(z[np.ix_(rows, cols)].mean())
+
+
 def image_alignment(body, z):
     L = np.asarray(Image.open(V / body / "photo.jpg").convert("L").resize((1024, 512), Image.BILINEAR), float)
     zz = np.asarray(Image.fromarray(z.astype(np.float32)).resize((1024, 512), Image.BILINEAR), float)
@@ -94,6 +106,14 @@ def main():
         z, b = terrain(body), stage_bed(body)
         for kind, lat, lon, r, tol, name in LANDMARKS[body]:
             for label, grid in (("terrain", z), ("stage bed", b)):
+                if kind == "basin":
+                    inside, east, west = (box_mean(grid, lat, lon + d, r) for d in (0, 2 * r, -2 * r))
+                    ok = inside <= min(east, west) - tol
+                    print(f"{body:8s} {label:9s} {name}: mean {inside:.0f} m, east {east:.0f} m, west {west:.0f} m "
+                          f"-> {'OK' if ok else 'FAIL'}")
+                    if not ok:
+                        failed.append(f"{body} {label} {name}")
+                    continue
                 la, lo, v, g = extreme(grid, kind, lat, lon, r)
                 dist = np.hypot(la - lat, ((lo - lon + 180) % 360 - 180) * np.cos(np.radians(lat)))
                 ok = dist <= tol and ("point)" not in name or abs(v - g) < 1)
