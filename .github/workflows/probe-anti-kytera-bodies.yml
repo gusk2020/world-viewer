@@ -28,24 +28,38 @@ jobs:
           set +e
           mkdir -p anti-kytera/viewer/worlds/_research
           out=anti-kytera/viewer/worlds/_research/probe-catalogue.txt
-          api='https://astrogeology.usgs.gov/ckan/api/3/action/package_search'
           : > urls.txt
           {
-            echo "# probe round 2 $(date -u +%Y-%m-%dT%H:%MZ)"
-            for q in Io Europa Ganymede Callisto Titan Enceladus Dione Rhea Tethys Mimas Iapetus Ceres Pluto Charon Triton; do
-              echo "## CKAN q=$q"
-              curl -sL -m 60 "$api?q=$q&rows=60" > ck.json
-              jq -r '.result.results[]? | "- " + .title + " | " + ([.resources[]?.url | select(test("\\.(tif|TIF|cub|img|IMG)$"))] | join(" "))' ck.json
-              jq -r '.result.results[]?.resources[]?.url | select(test("\\.(tif|TIF)$"))' ck.json >> urls.txt
+            echo "# probe round 3 $(date -u +%Y-%m-%dT%H:%MZ)"
+            echo "## CKAN raw head"; curl -sL -m 60 'https://astrogeology.usgs.gov/ckan/api/3/action/package_search?q=Pluto&rows=5' | head -c 600; echo
+            echo "## mosaic dir head"; curl -sL -m 60 -w '\nHTTP %{http_code} %{url_effective}\n' https://planetarymaps.usgs.gov/mosaic/ | head -c 800; echo
+            echo "## STAC collections"
+            curl -sL -m 60 'https://stac.astrogeology.usgs.gov/api/collections' | jq -r '.collections[]? | .id + " | " + .title' | grep -iE 'io |europa|ganymede|callisto|titan|enceladus|dione|rhea|tethys|mimas|iapetus|ceres|pluto|charon|triton|vesta' 
+            for page in ceres_dawn_fc2_hamo_global_dtm_137m ceres_dawn_fc_global_mosaic_140m ceres_dawn_fc_global_mosaic_400m \
+                pluto_new_horizons_lorri_mvic_global_dem_300m pluto_new_horizons_lorri_mvic_global_mosaic_300m \
+                charon_new_horizons_lorri_mvic_global_dem_300m charon_new_horizons_lorri_mvic_global_mosaic_300m \
+                titan_cassini_iss_global_mosaic_4005m titan_cassini_iss_near_global_mosaic_450m \
+                enceladus_cassini_global_mosaic_110m callisto_galileo_voyager_global_mosaic_1km \
+                europa_voyager_galileo_ssi_global_mosaic_500m io_galileo_ssi_grayscale_global_mosaic_1km \
+                ganymede_voyager_galileo_ssi_global_mosaic_1km ganymede_voyager_galileo_ssi_global_clrmosaic_1435m \
+                io_galileo_ssi_voyager_global_mosaic_clrmerge_1km io_voyager_galileo_ssi_global_mosaic_1km \
+                dione_cassini_iss_global_mosaic_154m rhea_cassini_iss_global_mosaic_417m tethys_cassini_iss_global_mosaic_293m \
+                mimas_cassini_iss_global_mosaic_208m iapetus_cassini_iss_global_mosaic_783m \
+                titan_cassini_radar_global_topography titan_global_topography ; do
+              echo "## page $page"
+              curl -sL -m 60 "https://astrogeology.usgs.gov/search/map/$page" > pg.html
+              echo "bytes $(wc -c < pg.html)"
+              grep -oE 'https?://[^"'"'"' <>]+\.(tif|TIF|cub|lbl|zip)' pg.html | sort -u | tee -a urls.txt
+              grep -oiE '(license|public domain|cite)[^<]{0,160}' pg.html | head -3
+              grep -oiE '(radius|datum)[^<]{0,120}' pg.html | head -4
             done
           } > "$out" 2>&1
-          sort -u urls.txt > u2.txt
-          echo "## gdalinfo of every catalogued global .tif" >> "$out"
+          sort -u urls.txt | grep -iE '\.tif$' > u2.txt
+          echo "## gdalinfo" >> "$out"
           while read -r u; do
-            case "$u" in *[Gg]lobal*|*[Mm]osaic*|*DEM*|*DTM*|*dem*|*dtm*) ;; *) continue;; esac
             echo "======== $u" >> "$out"
             curl -sIL -m 30 "$u" | grep -iE '^(HTTP|content-length)' | tail -2 >> "$out"
-            timeout 90 gdalinfo -nomd -norat "/vsicurl/$u" 2>&1 | grep -E 'Size is|Origin|Pixel Size|Type=|NoData|Offset|Scale|PROJCRS|GEOGCRS|central_meridian|Longitude of natural|ELLIPSOID|Upper Left|Lower Right|ERROR|AXIS' | head -20 >> "$out"
+            timeout 90 gdalinfo -nomd -norat "/vsicurl/$u" 2>&1 | grep -E 'Size is|Origin|Pixel Size|Type=|NoData|Offset|Scale|central_meridian|Longitude of natural|ELLIPSOID|Upper Left|Lower Right|ERROR' | head -16 >> "$out"
           done < u2.txt
           wc -l "$out"
       - name: Commit record
