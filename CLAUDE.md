@@ -296,6 +296,16 @@ fields are no longer turned into drawing copies or textures, the fixed
 still clicked the removed `#world-cycle` button were deleted with their
 workflows. `tools/smoke_expanded.mjs` is the phone smoke test.
 
+**Outer bodies (branch `claude/sleepy-goldberg-vasrdf`, Draft PR on top of #22).**
+Titan, Ceres and Pluto added to `anti-kytera/viewer/`; read
+`anti-kytera/viewer/worlds/OUTER_BODIES.md` first. Built on a runner by
+`.github/workflows/build-anti-kytera-outer.yml` -> `tools/build_outer_body.sh`
+-> `tools/prepare_outer_dem.py` -> `predict_planet.py --obs`. Unobserved
+terrain (Pluto 55%: a harmonic placeholder made here; Titan 86%: Corlies et
+al.'s published interpolation) is carried as the `obs` field and hatched in
+every view. Galilean moons and Enceladus were not added: images only, no
+global DEM. Great Journey / two-population PRs and ship-designer untouched.
+
 ## Architecture (Three.js for 3D, OpenLayers for 2D, one page, toggle button)
 
 **Three.js** for the 3D globe, **OpenLayers** for the 2D map, both mounted
