@@ -61,8 +61,10 @@ def packed(output, arrays, source):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--body", choices=["mercury", "venus", "moon", "mars"], required=True)
+    p.add_argument("--body", choices=["mercury", "venus", "moon", "mars", "ceres", "pluto", "titan"], required=True)
     p.add_argument("--bed", type=Path, help="2048x1024 south-first float32 metres, lon -180..180")
+    p.add_argument("--obs", type=Path, help="2048x1024 south-first float32 observed share 0..1 "
+                   "(bodies whose DEM has unobserved, placeholder-filled areas)")
     p.add_argument("--radius", type=float, required=True)
     p.add_argument("--obliquity", type=float, required=True)
     p.add_argument("--rotation", type=int, choices=[-1, 1], required=True)
@@ -136,6 +138,13 @@ def main():
     edges_x = np.linspace(-180, 180, 2049)
     bed = regrid_conservative(planet, edges_y, edges_x, np.linspace(-90, 90, 721), np.linspace(-180, 180, 1441))
     stage = {"bed": np.rint(bed).astype(np.int16)}
+    if args.obs:
+        # Share of each drawing cell backed by an observed DEM pixel. The
+        # viewer hatches the rest as placeholder terrain; the climate rules
+        # never read it (no per-body correction).
+        obs = np.fromfile(args.obs, dtype="<f4").reshape(1024, 2048).astype(float)
+        stage["obs"] = np.clip(regrid_conservative(obs, edges_y, edges_x, np.linspace(-90, 90, 361),
+                                                   np.linspace(-180, 180, 721)), 0, 1).astype(np.float32)
     for key, arr, shape in (("T", T, (90, 180)), ("E", E, (90, 180)),
                              ("P", P, (90, 180)), ("H", H, (360, 720))):
         stage[key + "_fit"] = arr.reshape(shape)

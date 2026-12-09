@@ -1,31 +1,54 @@
 {
-  "_note": "Earth -> Moon -> Mars -> Mercury -> Venus",
+  "_note": "Earth -> Moon -> Mars -> Mercury -> Venus -> Titan -> Ceres -> Pluto; the picker groups them by group (惑星 / 衛星 / 準惑星) in first-appearance order",
   "default": "kasoku-sekai",
   "worlds": [
     {
       "id": "kasoku-sekai",
       "label": "地球",
-      "config": "./worlds/kasoku-sekai/config.json"
+      "config": "./worlds/kasoku-sekai/config.json",
+      "group": "惑星"
     },
     {
       "id": "moon",
       "label": "月",
-      "config": "./worlds/moon/config.json"
+      "config": "./worlds/moon/config.json",
+      "group": "衛星"
     },
     {
       "id": "mars",
       "label": "火星",
-      "config": "./worlds/mars/config.json"
+      "config": "./worlds/mars/config.json",
+      "group": "惑星"
     },
     {
       "id": "mercury",
       "label": "水星",
-      "config": "./worlds/mercury/config.json"
+      "config": "./worlds/mercury/config.json",
+      "group": "惑星"
     },
     {
       "id": "venus",
       "label": "金星",
-      "config": "./worlds/venus/config.json"
+      "config": "./worlds/venus/config.json",
+      "group": "惑星"
+    },
+    {
+      "id": "titan",
+      "label": "タイタン",
+      "group": "衛星",
+      "config": "./worlds/titan/config.json"
+    },
+    {
+      "id": "ceres",
+      "label": "ケレス",
+      "group": "準惑星",
+      "config": "./worlds/ceres/config.json"
+    },
+    {
+      "id": "pluto",
+      "label": "冥王星",
+      "group": "準惑星",
+      "config": "./worlds/pluto/config.json"
     }
   ]
 }

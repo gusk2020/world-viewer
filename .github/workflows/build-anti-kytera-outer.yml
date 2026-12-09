@@ -1,0 +1,62 @@
+name: Build Anti-KyTerra outer bodies
+
+# Ceres, Pluto and Titan: download each body's public DEM and image mosaic on
+# the runner (the sandbox cannot reach these hosts), make the phone-sized
+# terrain, the observed-coverage field and a grayscale photo, apply the
+# Earth-trained stage rules (anti-kytera/stat/predict_planet.py), and commit
+# only the small results. Sources, licences and datums are in each body's
+# config.json and in anti-kytera/viewer/worlds/OUTER_BODIES.md.
+on:
+  workflow_dispatch:
+    inputs:
+      bodies:
+        description: 'space-separated body ids'
+        default: 'ceres pluto titan'
+  push:
+    branches: [claude/sleepy-goldberg-vasrdf]
+    paths:
+      - '.github/workflows/build-anti-kytera-outer.yml'
+      - 'tools/build_outer_body.sh'
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: GDAL and model dependencies
+        run: |
+          sudo apt-get update -qq || sudo apt-get update -qq
+          sudo apt-get install -y -qq gdal-bin aria2 >/dev/null || { sleep 30; sudo apt-get update -qq; sudo apt-get install -y -qq gdal-bin aria2 >/dev/null; }
+          python3 -m pip install --quiet --break-system-packages numpy scipy scikit-learn pillow
+      - name: Build
+        env:
+          BODIES: ${{ github.event.inputs.bodies }}
+        run: |
+          # Each body in its own shell, so one body's failure (for example too
+          # little observed terrain) is recorded and does not stop the others.
+          mkdir -p anti-kytera/viewer/worlds/_research
+          log=anti-kytera/viewer/worlds/_research/build-outer-log.txt
+          echo "# build $(date -u +%Y-%m-%dT%H:%MZ)" > $log
+          for body in ${BODIES:-ceres pluto titan}; do
+            if bash -euo pipefail tools/build_outer_body.sh $body > >(tee work-$body.log) 2>&1; then
+              echo "## $body OK" >> $log
+            else
+              echo "## $body FAILED" >> $log
+            fi
+            tail -n 25 work-$body.log | cut -c1-600 >> $log
+            rm -f work-$body.log
+          done
+          cat $log
+      - name: Commit only phone-sized assets and metadata
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add anti-kytera/viewer/worlds/_research anti-kytera/viewer/worlds/ceres anti-kytera/viewer/worlds/pluto anti-kytera/viewer/worlds/titan
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Generate Ceres, Pluto and Titan terrain, coverage and Earth-rule colouring [skip ci]'
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin HEAD:"${{ github.ref_name }}"

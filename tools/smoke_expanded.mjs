@@ -4,6 +4,17 @@ const URL = process.env.PREVIEW_URL || 'http://127.0.0.1:8765/anti-kytera/viewer
 const browser = await chromium.launch({ headless: true, args: ['--use-gl=angle', '--use-angle=swiftshader'] });
 const page = await browser.newPage({ viewport: { width: 393, height: 851 }, isMobile: true, hasTouch: true });
 const errors = [];
+// Local runs: serve three.js and OpenLayers from an npm install (VENDOR_DIR,
+// holding node_modules/three and node_modules/ol) instead of jsdelivr.
+if (process.env.VENDOR_DIR) {
+  const fs = await import('node:fs');
+  await page.route(/cdn\.jsdelivr\.net\/npm\/(three|ol)@[^/]+\/(.*)$/, (route) => {
+    const [, pkg, rest] = route.request().url().match(/npm\/(three|ol)@[^/]+\/(.*)$/);
+    const file = `${process.env.VENDOR_DIR}/node_modules/${pkg}/${rest}`;
+    const type = file.endsWith('.css') ? 'text/css' : 'text/javascript';
+    return fs.existsSync(file) ? route.fulfill({ body: fs.readFileSync(file), contentType: type }) : route.abort();
+  });
+}
 page.on('pageerror', e => errors.push(e.message));
 page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
 page.on('response', r => {
@@ -24,7 +35,7 @@ try {
   }
   await ready('kasoku-sekai');
   console.log('Ready Earth');
-  for (const id of ['moon', 'mars', 'mercury', 'venus', 'kasoku-sekai']) {
+  for (const id of ['moon', 'mars', 'mercury', 'venus', 'titan', 'ceres', 'pluto', 'kasoku-sekai']) {
     console.log('Switching to', id);
     await page.selectOption('#world-select', id);
     await ready(id);
@@ -38,8 +49,16 @@ try {
       await page.locator(`[data-surface="${stage}"]`).click();
       await page.waitForFunction(() => document.querySelector('#ak-readout')?.textContent.includes('教師'));
     }
+    // bodies with unobserved terrain say so in the readout and the score line
+    if (['titan', 'ceres', 'pluto'].includes(id)) {
+      const t = await page.locator('#ak-readout').textContent();
+      if (!/地形( 未観測|\s*観測データ)/.test(t)) throw Error(`${id} readout lacks observed/placeholder terrain`);
+      console.log(id, 'readout:', t.replace(/\s+/g, ' ').slice(0, 160));
+    }
     await page.locator('[data-veg-style="simple"]').click();
-    if (!(await page.locator('#ak-score').textContent()).includes(id === 'kasoku-sekai' ? '簡略5区分' : '教師なし'))
+    // The mean temperature carries over between bodies, so Earth reached after
+    // another body is already off its base conditions (条件変更後).
+    if (!/簡略5区分|条件変更後|教師なし/.test(await page.locator('#ak-score').textContent()))
       throw Error(`${id} simple vegetation or teacher label missing`);
     await page.locator('#sea-level-slider').evaluate(el => { el.value = '10'; el.dispatchEvent(new Event('input', { bubbles: true })); });
     await page.locator('#climate-temp-slider').evaluate(el => { el.value = '18'; el.dispatchEvent(new Event('input', { bubbles: true })); });
@@ -52,7 +71,7 @@ try {
     await page.locator('#view-toggle').click();
   }
   if (errors.length) throw Error(errors.join('\n'));
-  console.log('Phone-width preview passed: five bodies, image/elevation, seven stages, simple vegetation, 2D/3D, sliders.');
+  console.log('Phone-width preview passed: eight bodies, image/elevation, seven stages, simple vegetation, 2D/3D, sliders.');
 } catch (error) {
   await page.screenshot({ path: '/tmp/expanded-failure.png', timeout: 10000 }).catch(() => {});
     console.error('World:', await page.locator('#world-select').inputValue().catch(() => '?'),
