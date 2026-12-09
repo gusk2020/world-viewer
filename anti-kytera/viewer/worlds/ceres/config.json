@@ -61,7 +61,45 @@
         "width": 2048,
         "height": 1024
       }
-    ]
+    ],
+    "processing": {
+      "sourceDimensions": [
+        21600,
+        10800
+      ],
+      "sourceFirstColumnWestEdgeEastLongitude": -3.569371642697661e-08,
+      "sourceCentralMeridianDegrees": 180.0,
+      "sourcePixelDegrees": [
+        0.01666666666997164,
+        0.01666666666997164
+      ],
+      "sourceValueScale": 1.0,
+      "sourceValueOffsetMetres": 470000.0,
+      "sourceValueMeaning": "radius",
+      "sourceReferenceRadiusMetres": 470000,
+      "displayReferenceRadiusMetres": 470000,
+      "datumShiftMetres": null,
+      "referenceEllipsoidMetres": [
+        482000,
+        446000
+      ],
+      "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means",
+      "outputMinMaxMetres": [
+        -7240.799424335128,
+        9435.556595411093
+      ],
+      "observedMinMaxMetres": [
+        -7240.799424335128,
+        9435.556595411093
+      ],
+      "observedAreaShare": 0.9999997860822532,
+      "missingCellsAfterResampling": 0,
+      "missingFractionAfterResampling": 0.0,
+      "missingAreaShare": 2.139177468496456e-07,
+      "missingLatitudeBoundsDegrees": null,
+      "missingPolicy": "placeholder: harmonic (Laplace) surface continuing the observed edge heights; no invented craters, ridges or basins; hatched as 補完 in the viewer",
+      "observedField": "obs: share of valid source pixels per cell (0..1), shipped in stages/fields.bin"
+    }
   },
   "globeTexture": "./worlds/ceres/photo.jpg",
   "image": {
@@ -69,6 +107,15 @@
     "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA（Dawn FC）、USGS Astrogeology、パブリックドメイン",
     "kind": "Dawn Framing Camera clear-filter global mosaic (grayscale, 400 m/px)",
     "referenceRadiusMetres": 470000,
-    "warning": "Grayscale mosaic; uncoloured. Black where the camera saw nothing."
+    "warning": "Grayscale mosaic; uncoloured. Black where the camera saw nothing.",
+    "processing": {
+      "firstColumnEastLongitude": -0.006272402164597679,
+      "longitudeRollColumns": 1024,
+      "stretch": "1-99.5 percentile of observed pixels to 25-250; unobserved pixels black",
+      "size": [
+        2048,
+        1024
+      ]
+    }
   }
 }
