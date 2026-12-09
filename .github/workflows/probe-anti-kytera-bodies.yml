@@ -1,0 +1,72 @@
+name: Probe Anti-KyTerra outer-body data
+
+# Throwaway research probe: lists what USGS / other archives actually serve
+# for the candidate moons and dwarf planets, and reads each candidate's
+# georeferencing with gdalinfo (no full download). Output is committed as a
+# text record. Delete once the build workflow exists.
+on:
+  push:
+    branches: [claude/sleepy-goldberg-vasrdf]
+    paths:
+      - '.github/workflows/probe-anti-kytera-bodies.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gdal-bin >/dev/null
+      - name: Probe
+        run: |
+          set +e
+          out=anti-kytera/viewer/worlds/_research/probe-listing.txt
+          pat='Io_|Europa|Ganymede|Callisto|Titan|Enceladus|Ceres|Pluto|Charon|Dione|Rhea|Tethys|Mimas|Iapetus|Vesta|Triton|Eris|Makemake|Haumea'
+          {
+            echo "# probe run $(date -u +%Y-%m-%dT%H:%MZ)"
+            echo "## planetarymaps.usgs.gov/mosaic/ (filtered)"
+            curl -sL -m 60 https://planetarymaps.usgs.gov/mosaic/ | grep -oE 'href="[^"]+"' | sed 's/href=//; s/"//g' | grep -E "$pat"
+            for sub in $(curl -sL -m 60 https://planetarymaps.usgs.gov/mosaic/ | grep -oE 'href="[^"?]+/"' | sed 's/href=//; s/"//g' | grep -E "$pat|[Jj]upiter|[Ss]aturn|[Dd]warf|[Pp]luto|[Cc]eres"); do
+              echo "### subdir $sub"
+              curl -sL -m 60 "https://planetarymaps.usgs.gov/mosaic/$sub" | grep -oE 'href="[^"?]+"' | sed 's/href=//; s/"//g' | head -60
+            done
+            echo "## other listings"
+            for u in https://planetarymaps.usgs.gov/mosaic/outer_solar_system/ https://planetarymaps.usgs.gov/mosaic/dwarf_planets/ ; do
+              echo "### $u $(curl -s -o /dev/null -w '%{http_code}' -m 30 "$u")"
+            done
+          } > "$out" 2>&1
+          # gdalinfo for every DEM/DTM/topo-looking tif found
+          for f in $(grep -E '\.tif$' "$out" | grep -iE 'dem|dtm|topo|elev|shape|height' | sort -u); do
+            case "$f" in http*) u="$f";; /*) u="https://planetarymaps.usgs.gov$f";; *) u="https://planetarymaps.usgs.gov/mosaic/$f";; esac
+            echo "======== $u" >> "$out"
+            curl -sI -m 30 "$u" | grep -iE '^(HTTP|content-length)' >> "$out"
+            timeout 120 gdalinfo -nomd "/vsicurl/$u" 2>&1 | head -60 >> "$out"
+          done
+          # Image mosaics: size only
+          for f in $(grep -E '\.tif$' "$out" | grep -viE 'dem|dtm|topo|elev|shape|height' | sort -u | head -80); do
+            case "$f" in http*) u="$f";; /*) u="https://planetarymaps.usgs.gov$f";; *) u="https://planetarymaps.usgs.gov/mosaic/$f";; esac
+            echo "======== IMG $u" >> "$out"
+            curl -sI -m 30 "$u" | grep -iE '^(HTTP|content-length)' >> "$out"
+            timeout 60 gdalinfo -nomd -norat "/vsicurl/$u" 2>&1 | grep -E 'Size is|Origin|Pixel Size|Band 1|NoData|PROJCRS|GEOGCRS|central_meridian|Longitude of natural|ELLIPSOID|Upper Left|Lower Right|ERROR' >> "$out"
+          done
+          {
+            echo "## Cornell eCommons Titan topography (Corlies 2017)"
+            curl -sL -m 60 'https://ecommons.cornell.edu/search?query=Titan%20topography%20Corlies' | grep -oE 'href="[^"]*(items|bitstreams|handle)[^"]*"' | sort -u | head -30
+            echo "## ESA PSA DLR Ganymede"
+            curl -sL -m 60 https://archives.esac.esa.int/psa/ftp/Guest-Storage-Facility/DLR_Ganymede_Voyager-Galileo_V1.0/ | grep -oE 'href="[^"?]+"' | head -60
+          } >> "$out" 2>&1
+          wc -l "$out"
+      - name: Commit record
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add anti-kytera/viewer/worlds/_research
+          git commit -m 'Probe record: outer-body data listings [skip ci]' || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
