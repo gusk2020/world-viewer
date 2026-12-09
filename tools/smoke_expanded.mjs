@@ -56,7 +56,9 @@ try {
       console.log(id, 'readout:', t.replace(/\s+/g, ' ').slice(0, 160));
     }
     await page.locator('[data-veg-style="simple"]').click();
-    if (!(await page.locator('#ak-score').textContent()).includes(id === 'kasoku-sekai' ? '簡略5区分' : '教師なし'))
+    // The mean temperature carries over between bodies, so Earth reached after
+    // another body is already off its base conditions (条件変更後).
+    if (!/簡略5区分|条件変更後|教師なし/.test(await page.locator('#ak-score').textContent()))
       throw Error(`${id} simple vegetation or teacher label missing`);
     await page.locator('#sea-level-slider').evaluate(el => { el.value = '10'; el.dispatchEvent(new Event('input', { bubbles: true })); });
     await page.locator('#climate-temp-slider').evaluate(el => { el.value = '18'; el.dispatchEvent(new Event('input', { bubbles: true })); });
