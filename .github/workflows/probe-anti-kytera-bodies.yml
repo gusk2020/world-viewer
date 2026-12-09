@@ -26,6 +26,7 @@ jobs:
       - name: Probe
         run: |
           set +e
+          mkdir -p anti-kytera/viewer/worlds/_research
           out=anti-kytera/viewer/worlds/_research/probe-listing.txt
           pat='Io_|Europa|Ganymede|Callisto|Titan|Enceladus|Ceres|Pluto|Charon|Dione|Rhea|Tethys|Mimas|Iapetus|Vesta|Triton|Eris|Makemake|Haumea'
           {
