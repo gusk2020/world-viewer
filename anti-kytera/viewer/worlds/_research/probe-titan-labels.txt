@@ -1,0 +1,201 @@
+# probe round 4 2026-12-09T21:54Z
+## USGS Titan GTDR page
+http://astropedia.astrogeology.usgs.gov/download/Titan/Cassini/GTDR/gtdr-data.zip
+https://asc-astropedia.s3.us-west-2.amazonaws.com/Titan/Cassini/GTDR/gtdr-data.zip
+https://astrogeology.usgs.gov/search/map/titan_cassini_gtdr_data
+interpolation or by least-squares fitting to RADAR altimetry and SARTopo data
+radius of 2575
+## eCommons 88de3ac0-b77b-46fa-bb30-ba02f17cf12c
+{
+  "id" : "88de3ac0-b77b-46fa-bb30-ba02f17cf12c",
+  "uuid" : "88de3ac0-b77b-46fa-bb30-ba02f17cf12c",
+  "name" : "Cassini Synthetic Aperture RADAR Derived Digital Topographic Models of Saturn's Moon Titan",
+  "handle" : "1813/116154",
+  "metadata" : {
+    "cris.virtual.author" : [ {
+      "value" : 
+topo_4PPD.cub 4213993 https://ecommons.cornell.edu/server/api/core/bitstreams/9da08126-0616-4415-9271-233ef4f9e447/content
+topo_4PPD_interp.cub 4213993 https://ecommons.cornell.edu/server/api/core/bitstreams/bebcb917-2790-4fed-ae3c-c47491d3c5c1/content
+sar_32PPD.cub 265487595 https://ecommons.cornell.edu/server/api/core/bitstreams/2c0793d9-b887-4029-a5b6-d5846574a23e/content
+dtm_32PPD.cub 265487595 https://ecommons.cornell.edu/server/api/core/bitstreams/86027fa6-2366-465c-bd4e-bdf8580b13f0/content
+alt_32PPD.cub 265487595 https://ecommons.cornell.edu/server/api/core/bitstreams/f2c36a6b-ef02-4d83-8f1e-505c4068af23/content
+Cassini_Titan_SAR-Topo_DTM_Readme.txt 2468 https://ecommons.cornell.edu/server/api/core/bitstreams/80a00439-6cce-457e-bd8d-c2dd143121c8/content
+license.txt 2237 https://ecommons.cornell.edu/server/api/core/bitstreams/9312a842-97fe-4afa-ae17-4ad48fe0f2e3/content
+license_rdf 776 https://ecommons.cornell.edu/server/api/core/bitstreams/a0a3b36e-1f53-4e66-a2a2-d0f4002476a2/content
+Cassini_Titan_SAR-Topo_DTM_Readme.txt.txt 2470 https://ecommons.cornell.edu/server/api/core/bitstreams/233b3a38-10af-4bd4-8392-9c25f650c54d/content
+Cassini Synthetic Aperture RADAR Derived Digital Topographic Models of Saturn's Moon Titan
+These are ISIS cube files of topographic models for Titan, reported in P. Corlies et al. "Titan's Topography and Shape at the End of the Cassini Mission." In P. Corlies et al. we found: With the conclusion of the Cassini mission, we present an updated topographic map of Titan, including all the available altimetry, SARtopo, and stereophotogrammetry topographic data sets available from the mission. We use radial basis functions to interpolate the sparse data set, which covers only ∼9% of Titan's global area. The most notable updates to the topography include higher coverage of the poles of Titan, improved fits to the global shape, and a finer resolution of the global interpolation. We also present a statistical analysis of the error in the derived products and perform a global minimization on a profile-by-profile basis to account for observed biases in the input data set. We find a greate
+CC0 1.0 Universal
+## eCommons 13807dda-7f9b-4884-9219-90832bc16896
+{
+  "id" : "13807dda-7f9b-4884-9219-90832bc16896",
+  "uuid" : "13807dda-7f9b-4884-9219-90832bc16896",
+  "name" : "Cassini Synthetic Aperture RADAR Swath Mosaic of Saturn's Moon Titan for the Equatorial Region, Quadrant 1",
+  "handle" : "1813/116150",
+  "metadata" : {
+    "cris.virtual.author" : [ {
+
+license_rdf 776 https://ecommons.cornell.edu/server/api/core/bitstreams/747ef6c2-bc68-4430-8fc1-05a56d505942/content
+license.txt 2237 https://ecommons.cornell.edu/server/api/core/bitstreams/904d4a6b-e26a-4e79-ac56-908a167850b3/content
+Cassini_Titan_SAR_Mosaic_Equat_1.cub 2988511305 https://ecommons.cornell.edu/server/api/core/bitstreams/303c5720-52af-487b-a651-a9f52c877177/content
+Cassini_Titan_SAR_Mosaic_Equat_1_Readme.txt 4646 https://ecommons.cornell.edu/server/api/core/bitstreams/bb6b8cd9-0bf4-4d22-9dea-72ae967230c5/content
+Cassini_Titan_SAR_Mosaic_Equat_1_Readme.txt.txt 4647 https://ecommons.cornell.edu/server/api/core/bitstreams/2b0123e0-47c8-46c6-9a21-647a40e3a6da/content
+Cassini Synthetic Aperture RADAR Swath Mosaic of Saturn's Moon Titan for the Equatorial Region, Quadrant 1
+This is an ISIS cube (.cub) file of a mosaic of all SAR swaths of Titan's equatorial region, latitudes 60S to 60N, quadrant 1, longitudes 180W to 85W.
+CC0 1.0 Universal
+## label https://astrogeology.usgs.gov/ckan/dataset/f1332f71-8003-4a75-a330-acce6a3bf09f/resource/70d0d3ac-6ccb-4062-9cc7-25565ef776a4/download/pluto_newhorizons_global_dem_300m_jul2017_16bit.lbl
+Object = IsisCube
+  Object = Core
+    StartByte = 100200
+    Format    = BandSequential
+
+    Group = Dimensions
+      Samples = 24888
+      Lines   = 12444
+      Bands   = 1
+    End_Group
+
+    Group = Pixels
+      Type       = SignedWord
+      ByteOrder  = Lsb
+      Base       = 0.0
+      Multiplier = 1.0
+    End_Group
+    ^Core     = Pluto_NewHorizons_Global_DEM_300m_Jul2017_16bit.tif
+  End_Object
+
+  Group = Instrument
+    SpacecraftName            = "NEW HORIZONS"
+    InstrumentId              = LORRI
+    TargetName                = Pluto
+    SpacecraftClockStartCount = 3/0299167846:45250
+    ExposureDuration          = 0.149999999999999994
+  End_Group
+
+  Group = Archive
+    HighSpeedCompressionMode    = LOSSLESS
+    ObservationCompletionStatus = COMPLETE
+    SequenceDescription         = NONE
+  End_Group
+
+  Group = Mapping
+    TargetName           = Pluto
+    EquatorialRadius     = 1188300.0 <meters>
+    PolarRadius          = 1188300.0 <meters>
+    LatitudeType         = Planetographic
+    LongitudeDirection   = PositiveEast
+    LongitudeDomain      = 180
+    MinimumLatitude      = -90.0
+    MinimumLongitude     = 0.0
+    MaximumLatitude      = 90.0
+    MaximumLongitude     = 360.0
+    ProjectionName       = Equirectangular
+    CenterLongitude      = 180.0
+    CenterLatitude       = 0.0
+    UpperLeftCornerX     = -3733200.0
+    UpperLeftCornerY     = 1866600.0
+    PixelResolution      = 300.0 <meters/pixel>
+    Scale                = 69.132491671495 <pixels/degree>
+  End_Group
+End_Object
+
+Object = Label
+  Bytes = 1576            
+End_Object
+
+End
+## label https://astrogeology.usgs.gov/ckan/dataset/1a165f71-5f31-44b6-b770-63e53b53902e/resource/19c1b5cd-a915-405c-b755-02f88d1f6a8f/download/ceres_dawn_fc_hamo_dtm_dlr_global_60ppd_oct2016.lbl
+Object = IsisCube
+  Object = Core
+    StartByte = 87218
+    Format    = BandSequential
+
+    Group = Dimensions
+      Samples = 21600
+      Lines   = 10800
+      Bands   = 1
+    End_Group
+
+    Group = Pixels
+      Type       = SignedWord
+      ByteOrder  = Lsb
+      Base       = 470000.0
+      Multiplier = 1.0
+    End_Group
+    ^Core     = Ceres_Dawn_FC_HAMO_DTM_DLR_Global_60ppd_Oct2016.tif
+  End_Object
+
+  Group = Archive
+    DataSetId               = CE_HAMO_G_00N_180E_EQU_DTM
+    ProducerInstitutionName = "GERMAN AEROSPACE CENTER (DLR)"
+    ProducerId              = DLR
+    ProducerFullName        = "German Aerospace Center (DLR), Institute of
+                               Planetary Research"
+    ProductId               = CE_HAMO_G_00N_180E_EQU_DTM.IMG
+    ProductVersionId        = 2016-08-19T12:12:17
+    InstrumentHostName      = DAWN
+    InstrumentName          = "Framing Camera 2"
+    InstrumentId            = FC2
+    TargetName              = CERES
+    MissionPhaseName        = "High Altitude Mapping Orbit"
+    REFERENCE_KEY_ID        = PREUSKERETAL2016
+    DESCRIPTION             = "Digital Terrain Model derived from HAMO Clear
+                               Filter images in the IAU-approved Kait longitude
+                               system. See the Ceres Coordinate System Document
+                               in the document directory of this volume for
+                               more information."
+  End_Group
+
+  Group = Mapping
+    ProjectionName     = Equirectangular
+    CenterLongitude    = 180.0
+    TargetName         = CERES
+    EquatorialRadius   = 470000.0 <meters>
+    PolarRadius        = 470000.0 <meters>
+    LatitudeType       = Planetocentric
+    LongitudeDirection = PositiveEast
+    LongitudeDomain    = 360
+    MinimumLatitude    = -90.0
+    MaximumLatitude    = 90.0
+    MinimumLongitude   = 0.0
+    MaximumLongitude   = 360.0
+    UpperLeftCornerX   = -1476548.54747999995 <meters>
+    UpperLeftCornerY   = 738274.273739999975 <meters>
+    PixelResolution    = 136.717457999999993 <meters/pixel>
+    Scale              = 60.0 <pixel/degree>
+    CenterLatitude     = 0.0
+  End_Group
+End_Object
+
+Object = Label
+  Bytes = 2377             
+End_Object
+
+Object = History
+  Name      = IsisCube
+  StartByte = 1
+  Bytes     = 927
+  ^History  = Ceres_Dawn_FC_HAMO_DTM_DLR_Global_60ppd_Oct2016.History.IsisCube
+End_Object
+End
+## pages: pluto dem text
+resolution images obtained by the Long-Range Reconnaissance Imager (LORRI) and the Multispectral Visible Imaging Camera (MVIC) on New Horizons
+elevation model (DEM) or topography data of the hemisphere visible to New Horizons during the spacecrafts closest approach
+relative positions" of features on the surface obtained at different viewing angles during the encounter
+Elevation Model, Global Mosaic, Raster Data, Remote-sensing Data, Topographic Map
+elevation model used kilometers for the heights
+elevation in meters and truncated to 16bit signed values
+Radius A 
+Radius C 
+Resolution (meters/pixel) 
+Resolution&gt;300&lt;/Resolution&gt;&lt;BitType&gt;16&lt;/BitType&gt;&lt;Bands&gt;&lt;Band&gt;
+Elevation&lt;/Title&gt;
+## pages: ceres dtm text
+shadowed areas near the poles required interpolation)
+accuracy of about 10 m
+RADIUS in meters is:
+RADIUS = pixel_DN + 470000
+shadowed areas near the poles required interpolation
+Accuracy Report 
+Radius A 
+Radius C 
