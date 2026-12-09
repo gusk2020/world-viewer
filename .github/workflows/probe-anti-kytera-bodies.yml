@@ -27,40 +27,30 @@ jobs:
         run: |
           set +e
           mkdir -p anti-kytera/viewer/worlds/_research
-          out=anti-kytera/viewer/worlds/_research/probe-catalogue.txt
-          : > urls.txt
+          out=anti-kytera/viewer/worlds/_research/probe-titan-labels.txt
           {
-            echo "# probe round 3 $(date -u +%Y-%m-%dT%H:%MZ)"
-            echo "## CKAN raw head"; curl -sL -m 60 'https://astrogeology.usgs.gov/ckan/api/3/action/package_search?q=Pluto&rows=5' | head -c 600; echo
-            echo "## mosaic dir head"; curl -sL -m 60 -w '\nHTTP %{http_code} %{url_effective}\n' https://planetarymaps.usgs.gov/mosaic/ | head -c 800; echo
-            echo "## STAC collections"
-            curl -sL -m 60 'https://stac.astrogeology.usgs.gov/api/collections' | jq -r '.collections[]? | .id + " | " + .title' | grep -iE 'io |europa|ganymede|callisto|titan|enceladus|dione|rhea|tethys|mimas|iapetus|ceres|pluto|charon|triton|vesta' 
-            for page in ceres_dawn_fc2_hamo_global_dtm_137m ceres_dawn_fc_global_mosaic_140m ceres_dawn_fc_global_mosaic_400m \
-                pluto_new_horizons_lorri_mvic_global_dem_300m pluto_new_horizons_lorri_mvic_global_mosaic_300m \
-                charon_new_horizons_lorri_mvic_global_dem_300m charon_new_horizons_lorri_mvic_global_mosaic_300m \
-                titan_cassini_iss_global_mosaic_4005m titan_cassini_iss_near_global_mosaic_450m \
-                enceladus_cassini_global_mosaic_110m callisto_galileo_voyager_global_mosaic_1km \
-                europa_voyager_galileo_ssi_global_mosaic_500m io_galileo_ssi_grayscale_global_mosaic_1km \
-                ganymede_voyager_galileo_ssi_global_mosaic_1km ganymede_voyager_galileo_ssi_global_clrmosaic_1435m \
-                io_galileo_ssi_voyager_global_mosaic_clrmerge_1km io_voyager_galileo_ssi_global_mosaic_1km \
-                dione_cassini_iss_global_mosaic_154m rhea_cassini_iss_global_mosaic_417m tethys_cassini_iss_global_mosaic_293m \
-                mimas_cassini_iss_global_mosaic_208m iapetus_cassini_iss_global_mosaic_783m \
-                titan_cassini_radar_global_topography titan_global_topography ; do
-              echo "## page $page"
-              curl -sL -m 60 "https://astrogeology.usgs.gov/search/map/$page" > pg.html
-              echo "bytes $(wc -c < pg.html)"
-              grep -oE 'https?://[^"'"'"' <>]+\.(tif|TIF|cub|lbl|zip)' pg.html | sort -u | tee -a urls.txt
-              grep -oiE '(license|public domain|cite)[^<]{0,160}' pg.html | head -3
-              grep -oiE '(radius|datum)[^<]{0,120}' pg.html | head -4
+            echo "# probe round 4 $(date -u +%Y-%m-%dT%H:%MZ)"
+            echo "## USGS Titan GTDR page"
+            curl -sL -m 60 https://astrogeology.usgs.gov/search/map/titan_cassini_gtdr_data > pg.html
+            grep -oE 'https?://[^"'"'"' <>]+' pg.html | grep -vE '\.(css|js|png|ico|svg)$' | grep -iE 'gtdr|titan|zip|tif|img|lbl|cub' | sort -u
+            sed -e 's/<[^>]*>/ /g' pg.html | tr -s ' \n' | grep -oiE '(interpol|license|public domain|radius|altimetry|SARTopo)[^.]{0,200}' | head -20
+            for id in 88de3ac0-b77b-46fa-bb30-ba02f17cf12c 13807dda-7f9b-4884-9219-90832bc16896; do
+              echo "## eCommons $id"
+              curl -sL -m 60 "https://ecommons.cornell.edu/server/api/core/items/$id?embed=bundles/bitstreams" > it.json
+              head -c 300 it.json; echo
+              jq -r '.. | objects | select(.name? and .sizeBytes?) | .name + " " + (.sizeBytes|tostring) + " " + (._links.content.href // "")' it.json 2>/dev/null | head -40
+              jq -r '.metadata["dc.title"][0].value, .metadata["dc.description.abstract"][0].value, .metadata["dc.rights"][0].value' it.json 2>/dev/null | cut -c1-900
             done
+            for lbl in https://astrogeology.usgs.gov/ckan/dataset/f1332f71-8003-4a75-a330-acce6a3bf09f/resource/70d0d3ac-6ccb-4062-9cc7-25565ef776a4/download/pluto_newhorizons_global_dem_300m_jul2017_16bit.lbl \
+                       https://astrogeology.usgs.gov/ckan/dataset/1a165f71-5f31-44b6-b770-63e53b53902e/resource/19c1b5cd-a915-405c-b755-02f88d1f6a8f/download/ceres_dawn_fc_hamo_dtm_dlr_global_60ppd_oct2016.lbl ; do
+              echo "## label $lbl"
+              curl -sL -m 60 "$lbl" | head -120
+            done
+            echo "## pages: pluto dem text"
+            curl -sL -m 60 https://astrogeology.usgs.gov/search/map/pluto_new_horizons_lorri_mvic_global_dem_300m | sed -e 's/<[^>]*>/ /g' | tr -s ' \n' | grep -oiE '(datum|radius|relative|elevation|coverage|hemisphere|resolution|accuracy|interpol|No ?Data)[^.]{0,220}' | head -25
+            echo "## pages: ceres dtm text"
+            curl -sL -m 60 https://astrogeology.usgs.gov/search/map/ceres_dawn_fc2_hamo_global_dtm_137m | sed -e 's/<[^>]*>/ /g' | tr -s ' \n' | grep -oiE '(datum|radius|coverage|interpol|shadow|accuracy)[^.]{0,220}' | head -15
           } > "$out" 2>&1
-          sort -u urls.txt | grep -iE '\.tif$' > u2.txt
-          echo "## gdalinfo" >> "$out"
-          while read -r u; do
-            echo "======== $u" >> "$out"
-            curl -sIL -m 30 "$u" | grep -iE '^(HTTP|content-length)' | tail -2 >> "$out"
-            timeout 90 gdalinfo -nomd -norat "/vsicurl/$u" 2>&1 | grep -E 'Size is|Origin|Pixel Size|Type=|NoData|Offset|Scale|central_meridian|Longitude of natural|ELLIPSOID|Upper Left|Lower Right|ERROR' | head -16 >> "$out"
-          done < u2.txt
           wc -l "$out"
       - name: Commit record
         run: |
