@@ -27,29 +27,35 @@ jobs:
         run: |
           set +e
           mkdir -p anti-kytera/viewer/worlds/_research
-          out=anti-kytera/viewer/worlds/_research/probe-titan-labels.txt
+          out=anti-kytera/viewer/worlds/_research/probe-titan-topo.txt
           {
-            echo "# probe round 4 $(date -u +%Y-%m-%dT%H:%MZ)"
-            echo "## USGS Titan GTDR page"
-            curl -sL -m 60 https://astrogeology.usgs.gov/search/map/titan_cassini_gtdr_data > pg.html
-            grep -oE 'https?://[^"'"'"' <>]+' pg.html | grep -vE '\.(css|js|png|ico|svg)$' | grep -iE 'gtdr|titan|zip|tif|img|lbl|cub' | sort -u
-            sed -e 's/<[^>]*>/ /g' pg.html | tr -s ' \n' | grep -oiE '(interpol|license|public domain|radius|altimetry|SARTopo)[^.]{0,200}' | head -20
-            for id in 88de3ac0-b77b-46fa-bb30-ba02f17cf12c 13807dda-7f9b-4884-9219-90832bc16896; do
-              echo "## eCommons $id"
-              curl -sL -m 60 "https://ecommons.cornell.edu/server/api/core/items/$id?embed=bundles/bitstreams" > it.json
-              head -c 300 it.json; echo
-              jq -r '.. | objects | select(.name? and .sizeBytes?) | .name + " " + (.sizeBytes|tostring) + " " + (._links.content.href // "")' it.json 2>/dev/null | head -40
-              jq -r '.metadata["dc.title"][0].value, .metadata["dc.description.abstract"][0].value, .metadata["dc.rights"][0].value' it.json 2>/dev/null | cut -c1-900
+            echo "# probe round 5 $(date -u +%Y-%m-%dT%H:%MZ)"
+            B=https://ecommons.cornell.edu/server/api/core/bitstreams
+            echo "## Corlies readme"; curl -sL -m 60 $B/80a00439-6cce-457e-bd8d-c2dd143121c8/content
+            echo "## Corlies license"; curl -sL -m 60 $B/9312a842-97fe-4afa-ae17-4ad48fe0f2e3/content | head -30
+            curl -sL -m 120 -o topo.cub $B/9da08126-0616-4415-9271-233ef4f9e447/content
+            curl -sL -m 120 -o interp.cub $B/bebcb917-2790-4fed-ae3c-c47491d3c5c1/content
+            for f in topo.cub interp.cub; do
+              echo "## $f label"; strings $f | sed -n '1,/^End$/p' | head -120
+              echo "## $f gdalinfo"; gdalinfo -stats $f | grep -vE '^\s+[0-9.,-]+\s*$' | head -60
+              python3 - "$f" <<'PY'
+          import sys, numpy as np
+          from osgeo import gdal
+          d = gdal.Open(sys.argv[1]); b = d.GetRasterBand(1); a = b.ReadAsArray().astype(float)
+          nd = b.GetNoDataValue(); m = np.isfinite(a) & (a > -1e30) & (a != (nd if nd is not None else np.nan))
+          lat = 90 - (np.arange(a.shape[0]) + .5) * 180 / a.shape[0]
+          w = np.cos(np.radians(lat))[:, None] * np.ones_like(a)
+          print("valid area share", (w * m).sum() / w.sum(), "min/max", a[m].min(), a[m].max(), "mean", a[m].mean())
+          for la in (85, 60, 30, 0, -30, -60, -85):
+              r = np.argmin(abs(lat - la)); print("lat", la, "valid", m[r].mean().round(3), "mean", np.round(a[r][m[r]].mean(), 3) if m[r].any() else None)
+          PY
             done
-            for lbl in https://astrogeology.usgs.gov/ckan/dataset/f1332f71-8003-4a75-a330-acce6a3bf09f/resource/70d0d3ac-6ccb-4062-9cc7-25565ef776a4/download/pluto_newhorizons_global_dem_300m_jul2017_16bit.lbl \
-                       https://astrogeology.usgs.gov/ckan/dataset/1a165f71-5f31-44b6-b770-63e53b53902e/resource/19c1b5cd-a915-405c-b755-02f88d1f6a8f/download/ceres_dawn_fc_hamo_dtm_dlr_global_60ppd_oct2016.lbl ; do
-              echo "## label $lbl"
-              curl -sL -m 60 "$lbl" | head -120
-            done
-            echo "## pages: pluto dem text"
-            curl -sL -m 60 https://astrogeology.usgs.gov/search/map/pluto_new_horizons_lorri_mvic_global_dem_300m | sed -e 's/<[^>]*>/ /g' | tr -s ' \n' | grep -oiE '(datum|radius|relative|elevation|coverage|hemisphere|resolution|accuracy|interpol|No ?Data)[^.]{0,220}' | head -25
-            echo "## pages: ceres dtm text"
-            curl -sL -m 60 https://astrogeology.usgs.gov/search/map/ceres_dawn_fc2_hamo_global_dtm_137m | sed -e 's/<[^>]*>/ /g' | tr -s ' \n' | grep -oiE '(datum|radius|coverage|interpol|shadow|accuracy)[^.]{0,220}' | head -15
+            echo "## GTDR zip"
+            curl -sL -m 300 -o gtdr.zip https://asc-astropedia.s3.us-west-2.amazonaws.com/Titan/Cassini/GTDR/gtdr-data.zip
+            ls -la gtdr.zip; unzip -l gtdr.zip | head -60
+            mkdir g && cd g && unzip -q ../gtdr.zip && for t in $(find . -iname '*.txt' -o -iname '*.lbl' -o -iname '*.LBL' | head -8); do echo "### $t"; head -c 4000 "$t"; echo; done; cd ..
+            echo "## USGS Titan GTDR page text"
+            curl -sL -m 60 https://astrogeology.usgs.gov/search/map/titan_cassini_gtdr_data | sed -e 's/<[^>]*>/ /g' | tr -s ' \n' | head -c 6000
           } > "$out" 2>&1
           wc -l "$out"
       - name: Commit record
