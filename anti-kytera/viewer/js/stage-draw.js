@@ -58,6 +58,69 @@ export function colourScale(S, state) {
   return { ramp: m.ramp, lo: m.lo, hi: m.hi, log: !!m.log };
 }
 
+// ------------------------------------------------ unobserved terrain (補完) hatching
+// Bodies whose DEM covers only part of the surface ship an "obs" field: the
+// share of each cell backed by an observed DEM pixel. Wherever it is low the
+// colour is crossed with screen-space diagonal stripes, in every view (3D
+// stages, 3D 標準/標高色, 2D), so placeholder terrain is never mistaken for
+// observation. Bodies without the field get a 1x1 "all observed" texture and
+// akHatch false: their pixels are untouched.
+const HATCH_PERIOD_PX = 10;
+const GLSL_MARK = /* glsl */`
+uniform sampler2D akObs;
+uniform bool akHatch;
+vec2 akLngLat(vec3 p) {
+  vec3 d = normalize(p);
+  float lat = degrees(asin(clamp(d.y, -1.0, 1.0)));
+  float phi = atan(d.z, -d.x);
+  if (phi < 0.0) phi += 6.283185307179586;
+  return vec2(degrees(phi) - 180.0, lat);
+}
+float akObsAt(vec2 ll) {
+  ivec2 sz = textureSize(akObs, 0);
+  float fx = (ll.x + 180.0) / 360.0 * float(sz.x) - 0.5, fy = (ll.y + 90.0) / 180.0 * float(sz.y) - 0.5;
+  int y0 = clamp(int(floor(fy)), 0, sz.y - 1), y1 = min(y0 + 1, sz.y - 1);
+  float wy = clamp(fy - float(y0), 0.0, 1.0), fx0 = floor(fx), wx = fx - fx0;
+  int x0 = int(mod(fx0, float(sz.x))), x1 = (x0 + 1) % sz.x;
+  return mix(mix(texelFetch(akObs, ivec2(x0, y0), 0).r, texelFetch(akObs, ivec2(x1, y0), 0).r, wx),
+             mix(texelFetch(akObs, ivec2(x0, y1), 0).r, texelFetch(akObs, ivec2(x1, y1), 0).r, wx), wy);
+}
+// multiplier for an sRGB colour: 1 where observed, dark stripes where not
+float akMarkF(vec2 ll) {
+  if (!akHatch) return 1.0;
+  float missing = 1.0 - clamp(akObsAt(ll), 0.0, 1.0);
+  if (missing < 0.05) return 1.0;
+  float stripe = step(0.5, fract((gl_FragCoord.x + gl_FragCoord.y) / ${HATCH_PERIOD_PX.toFixed(1)}));
+  return 1.0 - 0.5 * stripe * smoothstep(0.05, 0.5, missing);
+}
+`;
+let onesTex = null;
+function markUniforms(obsTex) {
+  if (!obsTex && !onesTex) {
+    onesTex = new THREE.DataTexture(new Float32Array([1]), 1, 1, THREE.RedFormat, THREE.FloatType);
+    onesTex.needsUpdate = true;
+  }
+  return { akObs: { value: obsTex || onesTex }, akHatch: { value: Boolean(obsTex) } };
+}
+// The photo (標準) mesh of a body with an obs field: the same stripes on v1s's
+// own Lambert material, applied in linear space after the map is read.
+function markPhotoMaterial(m, obsTex) {
+  if (!obsTex) return m;
+  const U = markUniforms(obsTex);
+  m.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, U);
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vAkPos;")
+      .replace("#include <begin_vertex>", "#include <begin_vertex>\nvAkPos = position;");
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", "#include <common>\nvarying vec3 vAkPos;\n" + GLSL_MARK)
+      .replace("#include <map_fragment>", "#include <map_fragment>\n  diffuseColor.rgb *= pow(akMarkF(akLngLat(vAkPos)), 2.2);");
+  };
+  m.customProgramCacheKey = () => "anti-kytera-photo-marked";
+  m.needsUpdate = true;
+  return m;
+}
+
 export function createStageDraw(ctx) {
   const { S, F, D, vcol, state, isClimate, vm, scale } = ctx;
   // ------------------------------------------------ textures
@@ -124,9 +187,10 @@ export function createStageDraw(ctx) {
     akStage: { value: 0 }, akSrc: { value: 0 }, akRampRow: { value: 0 }, akNRamps: { value: RAMP_ROWS.length },
     akLo: { value: 0 }, akHi: { value: 1 }, akLog: { value: false }, akSeaLevel: { value: 0 }, akVegSimple: { value: false },
     akBedLo: { value: ctx.bedRange[0] }, akBedHi: { value: ctx.bedRange[1] },
+    ...markUniforms(T.obs || null),
   };
 
-  const GLSL = /* glsl */`
+  const GLSL = /* glsl */`${GLSL_MARK}
 uniform sampler2D akBed, akNrm, akFM, akFT, akHM, akHT, akVM, akVT, akRamp, akPal, akSN, akSI;
 uniform int akStage, akSrc, akRampRow, akNRamps;
 uniform float akLo, akHi, akSeaLevel;
@@ -174,13 +238,6 @@ int akVeg(sampler2D h, sampler2D v, vec2 ll, float z) {
 // seasonal snow over land and sea ice over the sea, by their share of the year
 vec3 akSnow(vec3 c, vec2 ll) { return mix(c, vec3(${SNOW.join(",")}), 0.85 * clamp(akBil(akSN, ll), 0.0, 1.0)); }
 vec3 akSeaIce(vec3 c, vec2 ll) { return mix(c, vec3(${SEA_ICE.join(",")}), 0.9 * clamp(akBil(akSI, ll), 0.0, 1.0)); }
-vec2 akLngLat(vec3 p) {
-  vec3 d = normalize(p);
-  float lat = degrees(asin(clamp(d.y, -1.0, 1.0)));
-  float phi = atan(d.z, -d.x);
-  if (phi < 0.0) phi += 6.283185307179586;
-  return vec2(degrees(phi) - 180.0, lat);
-}
 // sRGB 0-255. relief: how strongly relief shading may modulate it on the flat map.
 vec3 akColour(vec2 ll, float z, out float relief) {
   bool sea = z < akSeaLevel;
@@ -244,12 +301,12 @@ float akCoast(float z) {      // the sea-level contour, about one screen pixel w
   }
   const createMaterial = () => lambert("anti-kytera-stage", `vec2 ll = akLngLat(vAkPos);
     float z = akBil(akBed, ll), relief;
-    vec3 c = akColour(ll, z, relief) * akCoast(z) / 255.0;`);
+    vec3 c = akColour(ll, z, relief) * akCoast(z) * akMarkF(ll) / 255.0;`);
   // Earth's input terrain carries today's ice surface. Colour that same
   // geometry solely by its height, with the same rock ramp as the 2D view.
   const createElevationMaterial = (metresToRadius) => lambert("anti-kytera-elevation",
     `float z = (length(vAkPos) - 1.0) / ${metresToRadius.toExponential(12)};
-    vec3 c = akRock(z) / 255.0;`);
+    vec3 c = akRock(z) * akMarkF(akLngLat(vAkPos)) / 255.0;`);
 
   // ------------------------------------------------ 2D: the same colour, per pixel in Web Mercator
   const MERC_R = 6378137;
@@ -282,6 +339,7 @@ void main() {
       c = mix(lin * 12.92, 1.055 * pow(lin, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, lin)) * 255.0;
     }
     if (z < akSeaLevel) c = mix(c, vec3(${WATER.join(",")}), akOpacity);
+    c *= akMarkF(ll);
   } else {
     z = akBil(akBed, ll);
     float relief;
@@ -295,7 +353,7 @@ void main() {
     float sh = clamp(1.0 + (dot(N, L) - dot(d, L)) / 0.707, 0.35, 1.25);
     c *= mix(1.0, sh, relief);
     if (akStage != 0 && z < akSeaLevel) c = mix(c, vec3(${WATER.join(",")}), akOpacity);
-    c *= akCoast(z);
+    c *= akCoast(z) * akMarkF(ll);
   }
   gl_FragColor = vec4(clamp(c, 0.0, 255.0) / 255.0, 1.0);
 }`,
@@ -362,5 +420,6 @@ void main() {
     for (const k of RESPONDING_KEYS) T[k].needsUpdate = true;
   }
 
-  return { createMaterial, createElevationMaterial, renderMercator, apply, refreshFields };
+  return { createMaterial, createElevationMaterial, renderMercator, apply, refreshFields,
+    markPhotoMaterial: (m) => markPhotoMaterial(m, T.obs || null) };
 }

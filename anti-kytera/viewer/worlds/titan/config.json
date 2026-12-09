@@ -1,0 +1,74 @@
+{
+  "id": "titan",
+  "name": "タイタン",
+  "antiKyTerraStages": true,
+  "body": {
+    "radiusMetres": 2575000,
+    "axialTiltDegrees": 26.73,
+    "dayLengthHours": 382.69,
+    "orbitPeriodDays": 10759.22,
+    "rotationDirection": 1,
+    "datum": "Corlies et al. (2017) heights in metres relative to a 2575 km sphere; used as is",
+    "axialTiltNote": "Titan orbits in Saturn's equatorial plane, so its seasons follow Saturn's 26.73 degree obliquity; the day is its synchronous 15.945-day rotation",
+    "assumedGravityMps2": 9.80665,
+    "assumedAtmosphere": "Earth composition",
+    "assumedSolarFlux": "Earth-equivalent at top of atmosphere",
+    "radiation": "ignored"
+  },
+  "display": {
+    "verticalExaggeration": 40,
+    "seaLevel": {
+      "label": "仮想海面",
+      "downToMetres": -2000,
+      "downStepMetres": 20,
+      "upToMetres": 1000,
+      "upStepMetres": 10
+    },
+    "surfaceGamma": 1.0,
+    "reliefColourRangeMetres": [
+      -2000,
+      1000
+    ],
+    "reliefColourRangeNote": "標高色と岩盤の色の両端（m）。この天体の地形の最低〜最高を1000 m単位で外側へ丸めた値（tools/prepare_outer_dem.pyが書く）。"
+  },
+  "terrain": {
+    "source": "https://ecommons.cornell.edu/server/api/core/bitstreams/bebcb917-2790-4fed-ae3c-c47491d3c5c1/content",
+    "observedSource": "https://ecommons.cornell.edu/server/api/core/bitstreams/9da08126-0616-4415-9271-233ef4f9e447/content",
+    "sourceProduct": "Corlies et al. (2017) GRL 44, Titan topography: topo_4PPD_interp.cub (global interpolation) and topo_4PPD.cub (observed cells only), 1440x720, 4 px/deg (~11 km), Float32 metres; Cornell eCommons doi:10.7298/m4dv-gv95",
+    "sourceLicence": "CC0 1.0 Universal (dataset readme)",
+    "sourceReferenceRadiusMetres": 2575000,
+    "sourceValueMeaning": "height",
+    "minimumObservedAreaShare": 0.1,
+    "minimumObservedAreaNote": "Titan's observed tracks cover 13.7% of the area but reach every latitude band (9-23% per band); the global surface between them is the authors' own published interpolation, not one made here. Hatched as 補完.",
+    "publishedFillPolicy": "published: Corlies et al. (2017) topo_4PPD_interp, the authors' global interpolation between observed altimetry/SARtopo/stereo data; resampled bilinearly to 2048x1024; hatched as 補完 in the viewer",
+    "encoding": {
+      "type": "rg16-metres",
+      "offsetMetres": 16000
+    },
+    "levels": [
+      {
+        "url": "./worlds/titan/terrain/titan_512x256.png",
+        "width": 512,
+        "height": 256
+      },
+      {
+        "url": "./worlds/titan/terrain/titan_1024x512.png",
+        "width": 1024,
+        "height": 512
+      },
+      {
+        "url": "./worlds/titan/terrain/titan_2048x1024.png",
+        "width": 2048,
+        "height": 1024
+      }
+    ]
+  },
+  "globeTexture": "./worlds/titan/photo.jpg",
+  "image": {
+    "source": "https://planetarymaps.usgs.gov/mosaic/Titan_ISS_P19658_Mosaic_Global_4km.tif",
+    "credit": "NASA/JPL/Space Science Institute（Cassini ISS）、USGS Astrogeology、パブリックドメイン",
+    "kind": "Cassini ISS near-infrared global mosaic through the haze (grayscale, 4 km/px); bright/dark is surface albedo, not height",
+    "referenceRadiusMetres": 2575000,
+    "warning": "Near-infrared albedo seen through haze; seams between observations remain."
+  }
+}

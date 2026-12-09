@@ -1,0 +1,71 @@
+{
+  "id": "pluto",
+  "name": "冥王星",
+  "antiKyTerraStages": true,
+  "body": {
+    "radiusMetres": 1188300,
+    "axialTiltDegrees": 122.53,
+    "dayLengthHours": 153.2935,
+    "orbitPeriodDays": 90560,
+    "rotationDirection": -1,
+    "datum": "New Horizons DEM heights in metres relative to a 1188.3 km sphere; used as is (display radius 1188.3 km)",
+    "axialTiltNote": "Obliquity 122.53 degrees with retrograde rotation, written the way Venus (177.36, -1) is",
+    "assumedGravityMps2": 9.80665,
+    "assumedAtmosphere": "Earth composition",
+    "assumedSolarFlux": "Earth-equivalent at top of atmosphere",
+    "radiation": "ignored"
+  },
+  "display": {
+    "verticalExaggeration": 10,
+    "seaLevel": {
+      "label": "仮想海面",
+      "downToMetres": -5000,
+      "downStepMetres": 50,
+      "upToMetres": 6000,
+      "upStepMetres": 50
+    },
+    "surfaceGamma": 1.0,
+    "reliefColourRangeMetres": [
+      -5000,
+      6000
+    ],
+    "reliefColourRangeNote": "標高色と岩盤の色の両端（m）。この天体の地形の最低〜最高を1000 m単位で外側へ丸めた値（tools/prepare_outer_dem.pyが書く）。"
+  },
+  "terrain": {
+    "source": "https://planetarymaps.usgs.gov/mosaic//Pluto_NewHorizons_Global_DEM_300m_Jul2017_16bit.tif",
+    "sourceProduct": "Pluto New Horizons LORRI/MVIC Global DEM 300 m (Schenk et al. 2018), 24888x12444, Int16, NoData -32768; covers the encounter hemisphere only",
+    "sourceLicence": "USGS Astrogeology: public domain; cite Schenk et al. (2018) Icarus 314",
+    "sourceReferenceRadiusMetres": 1188300,
+    "sourceValueMeaning": "height",
+    "minimumObservedAreaShare": 0.3,
+    "encoding": {
+      "type": "rg16-metres",
+      "offsetMetres": 16000
+    },
+    "levels": [
+      {
+        "url": "./worlds/pluto/terrain/pluto_512x256.png",
+        "width": 512,
+        "height": 256
+      },
+      {
+        "url": "./worlds/pluto/terrain/pluto_1024x512.png",
+        "width": 1024,
+        "height": 512
+      },
+      {
+        "url": "./worlds/pluto/terrain/pluto_2048x1024.png",
+        "width": 2048,
+        "height": 1024
+      }
+    ]
+  },
+  "globeTexture": "./worlds/pluto/photo.jpg",
+  "image": {
+    "source": "https://planetarymaps.usgs.gov/mosaic/Pluto_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif",
+    "credit": "NASA/JHUAPL/SwRI（New Horizons LORRI/MVIC）、USGS Astrogeology（Schenk et al. 2018）、パブリックドメイン",
+    "kind": "New Horizons LORRI/MVIC global mosaic (grayscale, 300 m/px; far side only at low resolution)",
+    "referenceRadiusMetres": 1188300,
+    "warning": "Grayscale mosaic. The far side was imaged only at low resolution from far away; black where unseen."
+  }
+}
