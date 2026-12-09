@@ -1,47 +1,338 @@
-# probe round 2 2026-12-09T21:34Z
-## CKAN q=Io
-jq: parse error: Invalid numeric literal at line 1, column 10
-jq: parse error: Invalid numeric literal at line 1, column 10
-## CKAN q=Europa
-jq: parse error: Invalid numeric literal at line 1, column 10
-jq: parse error: Invalid numeric literal at line 1, column 10
-## CKAN q=Ganymede
-jq: parse error: Invalid numeric literal at line 1, column 10
-jq: parse error: Invalid numeric literal at line 1, column 10
-## CKAN q=Callisto
-jq: parse error: Invalid numeric literal at line 1, column 10
-jq: parse error: Invalid numeric literal at line 1, column 10
-## CKAN q=Titan
-jq: parse error: Invalid numeric literal at line 1, column 10
-jq: parse error: Invalid numeric literal at line 1, column 10
-## CKAN q=Enceladus
-jq: parse error: Invalid numeric literal at line 1, column 10
-jq: parse error: Invalid numeric literal at line 1, column 10
-## CKAN q=Dione
-jq: parse error: Invalid numeric literal at line 1, column 10
-jq: parse error: Invalid numeric literal at line 1, column 10
-## CKAN q=Rhea
-jq: parse error: Invalid numeric literal at line 1, column 10
-jq: parse error: Invalid numeric literal at line 1, column 10
-## CKAN q=Tethys
-jq: parse error: Invalid numeric literal at line 1, column 10
-jq: parse error: Invalid numeric literal at line 1, column 10
-## CKAN q=Mimas
-jq: parse error: Invalid numeric literal at line 1, column 10
-jq: parse error: Invalid numeric literal at line 1, column 10
-## CKAN q=Iapetus
-jq: parse error: Invalid numeric literal at line 1, column 10
-jq: parse error: Invalid numeric literal at line 1, column 10
-## CKAN q=Ceres
-jq: parse error: Invalid numeric literal at line 1, column 10
-jq: parse error: Invalid numeric literal at line 1, column 10
-## CKAN q=Pluto
-jq: parse error: Invalid numeric literal at line 1, column 10
-jq: parse error: Invalid numeric literal at line 1, column 10
-## CKAN q=Charon
-jq: parse error: Invalid numeric literal at line 1, column 10
-jq: parse error: Invalid numeric literal at line 1, column 10
-## CKAN q=Triton
-jq: parse error: Invalid numeric literal at line 1, column 10
-jq: parse error: Invalid numeric literal at line 1, column 10
-## gdalinfo of every catalogued global .tif
+# probe round 3 2026-12-09T21:35Z
+## CKAN raw head
+<!DOCTYPE html>
+    <html>
+        <head>
+	    
+                <title>Astropedia Lunar and Planetary Catalog</title>
+	     
+	    
+                <meta name="description" content="Astropedia Lunar and Planetary Catalog - NASA / USGS Astrogeology search portal for image mosaics, geologic, topographic maps, and more"/>
+	    
+	        <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                 <link rel="shortcut icon" href="/search/images/astropedia-logo-icon.ico">
+	         <link re
+## mosaic dir head
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>NoSuchKey</Code><Message>The specified key does not exist.</Message><Key>mosaic/</Key><RequestId>JV0E5M9BQ5Z0J241</RequestId><HostId>Je5yoEJuyPOtzl5nMietYUbrLjsU5jflbSLQPitg2P1n5hV+gGySias+7VZQ5dIR6nAcWpsVx3Y8aQR8Nv5B7cEFAPr/lG1D</HostId></Error>
+HTTP 404 https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/
+
+## STAC collections
+## page ceres_dawn_fc2_hamo_global_dtm_137m
+bytes 29128
+https://astrogeology.usgs.gov/ckan/dataset/1a165f71-5f31-44b6-b770-63e53b53902e/resource/18fdb423-a259-4f1e-a968-e2d1016356ae/download/ceres_dawn_fc_hamo_dtm_dlr_global_60ppd_oct2016_pds3.lbl
+https://astrogeology.usgs.gov/ckan/dataset/1a165f71-5f31-44b6-b770-63e53b53902e/resource/19c1b5cd-a915-405c-b755-02f88d1f6a8f/download/ceres_dawn_fc_hamo_dtm_dlr_global_60ppd_oct2016.lbl
+https://planetarymaps.usgs.gov/mosaic/Ceres_Dawn_FC_HAMO_DTM_DLR_Global_60ppd_Oct2016.tif
+cite authors
+RADIUS in meters is:
+RADIUS = pixel_DN + 470000.0m
+Radius A
+Radius C
+## page ceres_dawn_fc_global_mosaic_140m
+bytes 26574
+cite authors
+radius of 470 km. The next step was the mosaicing of all images to one global mosaic of Ceres,  the so called basemap.
+Radius A
+Radius C
+## page ceres_dawn_fc_global_mosaic_400m
+bytes 27163
+https://astrogeology.usgs.gov/ckan/dataset/39338f6b-5fef-4ac4-9310-ce5b1cdd0f69/resource/578d8752-3e6c-420f-aab8-7b0c432d7cba/download/ceres_dawn_fc_dlr_global_20ppd_oct2015_pds3.lbl
+https://astrogeology.usgs.gov/ckan/dataset/39338f6b-5fef-4ac4-9310-ce5b1cdd0f69/resource/b53d2868-044f-4e30-af8b-3d2adcfd3954/download/ceres_dawn_fc_dlr_global_20ppd_oct2015.lbl
+https://planetarymaps.usgs.gov/mosaic/Ceres_Dawn_FC_DLR_global_20ppd_Oct2015.tif
+cite authors
+radius of 470 km. The next step was the mosaicing of all images to one global mosaic of Ceres,  the so called basemap.
+Radius A
+Radius C
+## page pluto_new_horizons_lorri_mvic_global_dem_300m
+bytes 25383
+https://astrogeology.usgs.gov/ckan/dataset/f1332f71-8003-4a75-a330-acce6a3bf09f/resource/70d0d3ac-6ccb-4062-9cc7-25565ef776a4/download/pluto_newhorizons_global_dem_300m_jul2017_16bit.lbl
+https://planetarymaps.usgs.gov/mosaic//Pluto_NewHorizons_Global_DEM_300m_Jul2017_16bit.tif
+cite authors
+Radius A
+Radius C
+## page pluto_new_horizons_lorri_mvic_global_mosaic_300m
+bytes 25311
+https://astrogeology.usgs.gov/ckan/dataset/a5f1b7f4-9822-4697-a201-e23ef4bd3e16/resource/c031825d-e2ec-4761-a2a1-c42fde794f64/download/pluto_newhorizons_global_mosaic_300m_jul2017_8bit_pds3.lbl
+https://astrogeology.usgs.gov/ckan/dataset/a5f1b7f4-9822-4697-a201-e23ef4bd3e16/resource/d654329d-bc64-43c3-a844-fcede2d1ce77/download/pluto_newhorizons_global_mosaic_300m_jul2017_8bit.lbl
+https://planetarymaps.usgs.gov/mosaic/Pluto_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif
+cite authors
+Radius A
+Radius C
+## page charon_new_horizons_lorri_mvic_global_dem_300m
+bytes 25595
+https://astrogeology.usgs.gov/ckan/dataset/f322149d-a7e0-432b-934f-dbcdf6d22800/resource/38cb4cb9-b82b-460a-ba6b-40a20d8bb5d6/download/charon_newhorizons_global_dem_300m_jul2017_16bit.lbl
+https://astrogeology.usgs.gov/ckan/dataset/f322149d-a7e0-432b-934f-dbcdf6d22800/resource/a9f981e1-f2df-4592-a569-eb82d0961b95/download/charon_newhorizons_global_dem_300m_jul2017_16bit_pds3.lbl
+https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_DEM_300m_Jul2017_16bit.tif
+cite authors
+Radius A
+Radius C
+## page charon_new_horizons_lorri_mvic_global_mosaic_300m
+bytes 24817
+https://astrogeology.usgs.gov/ckan/dataset/93827f6c-8feb-42b6-98e6-b0ce57c7d2c8/resource/086c7b1f-4c51-486d-ab6a-edbc4a1902e6/download/charon_newhorizons_global_mosaic_300m_jul2017_8bit_pds3.lbl
+https://astrogeology.usgs.gov/ckan/dataset/93827f6c-8feb-42b6-98e6-b0ce57c7d2c8/resource/dd59f4b5-7998-4905-98ce-a74d3b177b2f/download/charon_newhorizons_global_mosaic_300m_jul2017_8bit.lbl
+https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif
+cite authors
+Radius A
+Radius C
+## page titan_cassini_iss_global_mosaic_4005m
+bytes 29966
+https://astrogeology.usgs.gov/ckan/dataset/8ee17e4e-26c6-4e22-9c23-bc9a4c7ed35e/resource/1c67c148-e7d4-4e4e-8a3e-f74ad9f1d32c/download/titan_iss_p19658_mosaic_global_4km.lbl
+https://astrogeology.usgs.gov/ckan/dataset/8ee17e4e-26c6-4e22-9c23-bc9a4c7ed35e/resource/f34d11a6-cfbb-4f00-aec4-58fd09b7865f/download/titan_iss_p19658_mosaic_global_4km_pds3.lbl
+https://planetarymaps.usgs.gov/mosaic/Titan_ISS_P19658_Mosaic_Global_4km.tif
+cite authors
+radius of Titan used for projection of this map is 1,600 miles (2,575 kilometers). Pixel resolution is 4005 meters per pixel (
+Radius A
+Radius C
+## page titan_cassini_iss_near_global_mosaic_450m
+bytes 24056
+https://astrogeology.usgs.gov/ckan/dataset/f2008ed2-d851-4d70-b360-a38b76e7fd13/resource/1c011526-231d-4083-b49e-5c88c44604c5/download/titan_iss_globe_65sto45n_450m_avgmos_pds3.lbl
+https://astrogeology.usgs.gov/ckan/dataset/f2008ed2-d851-4d70-b360-a38b76e7fd13/resource/b64125c6-e10f-4ce4-8f08-55592217e3f5/download/titan_iss_globe_65sto45n_450m_avgmos.lbl
+https://planetarymaps.usgs.gov/mosaic/Titan_ISS_Globe_65Sto45N_450M_AvgMos.tif
+cite authors
+Radius A
+Radius C
+## page enceladus_cassini_global_mosaic_110m
+bytes 25978
+https://astrogeology.usgs.gov/ckan/dataset/30bff65e-56bb-4fd1-bd04-edd9bc2e77d0/resource/9f60754a-c7ef-4a96-81e6-50dcc1c4ad6d/download/enceladus_cassini_mosaic_global_110m.lbl
+https://astrogeology.usgs.gov/ckan/dataset/30bff65e-56bb-4fd1-bd04-edd9bc2e77d0/resource/a1cd5aec-9dc9-4d3a-a59c-4fef8d86476e/download/enceladus_cassini_mosaic_global_110m_pds3.lbl
+https://planetarymaps.usgs.gov/mosaic/Enceladus_Cassini_mosaic_global_110m.tif
+Public domain
+cite authors
+radius (252.1 km per pixel). The map is an equidistant (simple cylindrical) projection and has a scale of 110 meters (360 feet
+radius of Enceladus used for projection of this map is 252 kilometers (157 miles). Like other recent Enceladus global maps, th
+Radius A
+Radius C
+## page callisto_galileo_voyager_global_mosaic_1km
+bytes 27043
+https://astrogeology.usgs.gov/ckan/dataset/a80abd68-7ed9-440e-829a-76376779164f/resource/0b2f0b5f-36d9-4b02-8901-026cffa44393/download/callisto_voyager_galileossi_global_mosaic_1km_pds3.lbl
+https://astrogeology.usgs.gov/ckan/dataset/a80abd68-7ed9-440e-829a-76376779164f/resource/66433621-ca46-4563-994f-c615931adb42/download/callisto_voyager_galileossi_global_mosaic_1km.lbl
+https://planetarymaps.usgs.gov/mosaic/Callisto_Voyager_GalileoSSI_global_mosaic_1km.tif
+public domain
+Radius A
+Radius C
+## page europa_voyager_galileo_ssi_global_mosaic_500m
+bytes 31009
+https://astrogeology.usgs.gov/ckan/dataset/4080036f-afc5-422e-abe9-1c0c8e4f98ea/resource/8638d940-e761-4c28-ad71-a73819fa811f/download/europa_voyager_galileossi_global_mosaic_500m_pds3.lbl
+https://astrogeology.usgs.gov/ckan/dataset/4080036f-afc5-422e-abe9-1c0c8e4f98ea/resource/db62f55a-9d03-474e-a349-1fd7d8f0d5fc/download/europa_voyager_galileossi_global_mosaic_500m.lbl
+https://planetarymaps.usgs.gov/mosaic/Europa_Voyager_GalileoSSI_global_mosaic_500m.tif
+radius of 1,562.09 kilometers. A Simple Cylindrical projection was used at a resolution of 500 m. A plot of the footprints of 
+radius was used for mapping (1562.09 km) (Davies,  M. E.,  Colvin,  T. R.,  Oberst,  J.,  Zeitler,  W.,  Schuster,  P.,  Neuku
+Radius A
+Radius C
+## page io_galileo_ssi_grayscale_global_mosaic_1km
+bytes 31938
+https://astrogeology.usgs.gov/ckan/dataset/72b1ba18-1256-43c1-a5c4-e42b0da4b4c3/resource/13b6ad8d-5aa4-4955-ba6e-4211c0230b73/download/io_galileo_ssi_global_mosaic_1km_pds3.lbl
+https://astrogeology.usgs.gov/ckan/dataset/72b1ba18-1256-43c1-a5c4-e42b0da4b4c3/resource/39ec52e1-e6ef-4a2b-b9cd-1ce7449cd0e4/download/io_galileo_ssi_global_mosaic_1km.lbl
+https://planetarymaps.usgs.gov/mosaic/Io_Galileo_SSI_Global_Mosaic_1km.tif
+Public domain
+Radius A
+Radius C
+## page ganymede_voyager_galileo_ssi_global_mosaic_1km
+bytes 33174
+https://astrogeology.usgs.gov/ckan/dataset/57cad6e2-ed52-4b99-9d44-afbb9def6450/resource/32769bd3-7a00-4aa6-9ce8-52126cbd4384/download/ganymede_voyager_galileossi_global_mosaic_1km.lbl
+https://astrogeology.usgs.gov/ckan/dataset/57cad6e2-ed52-4b99-9d44-afbb9def6450/resource/5dd1a702-cc43-436e-b4ce-00776f29c7f2/download/ganymede_voyager_galileossi_global_mosaic_1km_pds3.lbl
+https://planetarymaps.usgs.gov/mosaic/Ganymede_Voyager_GalileoSSI_global_mosaic_1km.tif
+public domain
+Radius A
+Radius C
+## page ganymede_voyager_galileo_ssi_global_clrmosaic_1435m
+bytes 12188
+## page io_galileo_ssi_voyager_global_mosaic_clrmerge_1km
+bytes 12188
+## page io_voyager_galileo_ssi_global_mosaic_1km
+bytes 32331
+https://astrogeology.usgs.gov/ckan/dataset/b9102ce8-3ee4-4848-8558-3dab5f52091a/resource/969983df-7b71-4b98-87fa-c858a8da4b9d/download/io_galileossi-voyager_global_mosaic_1km_pds3.lbl
+https://astrogeology.usgs.gov/ckan/dataset/b9102ce8-3ee4-4848-8558-3dab5f52091a/resource/ca342229-fa0e-446b-8b5b-fb31bd1acdda/download/io_galileossi-voyager_global_mosaic_1km.lbl
+https://planetarymaps.usgs.gov/mosaic/Io_GalileoSSI-Voyager_Global_Mosaic_1km.tif
+public domain
+Radius A
+Radius C
+## page dione_cassini_iss_global_mosaic_154m
+bytes 12188
+## page rhea_cassini_iss_global_mosaic_417m
+bytes 12188
+## page tethys_cassini_iss_global_mosaic_293m
+bytes 12188
+## page mimas_cassini_iss_global_mosaic_208m
+bytes 12188
+## page iapetus_cassini_iss_global_mosaic_783m
+bytes 12188
+## page titan_cassini_radar_global_topography
+bytes 12188
+## page titan_global_topography
+bytes 12188
+## gdalinfo
+======== https://planetarymaps.usgs.gov/mosaic//Pluto_NewHorizons_Global_DEM_300m_Jul2017_16bit.tif
+HTTP/1.1 200 OK
+Content-Length: 619512743
+Size is 24888, 12444
+            ELLIPSOID["Pluto",1188300,0,
+        PARAMETER["Longitude of natural origin",180,
+Origin = (-3733200.000000000000000,1866600.000000000000000)
+Pixel Size = (300.000000000000000,-300.000000000000000)
+Upper Left  (-3733200.000, 1866600.000) (  0d 0' 7.89"W, 90d 0' 3.94"N)
+Lower Right ( 3733200.000,-1866600.000) (  0d 0' 7.89"E, 90d 0' 3.94"S)
+Band 1 Block=24888x1 Type=Int16, ColorInterp=Gray
+  NoData Value=-32768
+======== https://planetarymaps.usgs.gov/mosaic/Callisto_Voyager_GalileoSSI_global_mosaic_1km.tif
+HTTP/1.1 200 OK
+Content-Length: 114640717
+Size is 15138, 7569
+            ELLIPSOID["Callisto",2409300.0488,0,
+        PARAMETER["Longitude of natural origin",180,
+Origin = (-7569039.333603600040078,3784519.666801800020039)
+Pixel Size = (1000.005196671099952,-1000.005196671099952)
+Upper Left  (-7569039.334, 3784519.667) (  0d 0' 0.00"E, 90d 0' 0.00"N)
+Lower Right ( 7569039.334,-3784519.667) (  0d 0' 0.00"W, 90d 0' 0.00"S)
+Band 1 Block=15138x1 Type=Byte, ColorInterp=Gray
+  NoData Value=0
+======== https://planetarymaps.usgs.gov/mosaic/Ceres_Dawn_FC_DLR_global_20ppd_Oct2015.tif
+HTTP/1.1 200 OK
+Content-Length: 27280830
+Size is 7383, 3691
+            ELLIPSOID["CERES_localRadius",470000,0,
+        PARAMETER["Longitude of natural origin",180,
+Origin = (-1476600.000000000000000,738200.000000000000000)
+Pixel Size = (400.000000000000000,-400.000000000000000)
+Upper Left  (-1476600.000,  738200.000) (  0d 0'22.58"W, 89d59'27.40"N)
+Lower Right ( 1476600.000, -738200.000) (  0d 0'22.58"E, 89d59'27.40"S)
+Band 1 Block=7383x1 Type=Byte, ColorInterp=Gray
+  NoData Value=0
+======== https://planetarymaps.usgs.gov/mosaic/Ceres_Dawn_FC_HAMO_DTM_DLR_Global_60ppd_Oct2016.tif
+HTTP/1.1 200 OK
+Content-Length: 466647217
+Size is 21600, 10800
+            ELLIPSOID["CERES_localRadius",470000,0,
+        PARAMETER["Longitude of natural origin",180,
+Origin = (-1476548.547479999950156,738274.273739999975078)
+Pixel Size = (136.717458099999988,-136.717458099999988)
+Upper Left  (-1476548.547,  738274.274) (  0d 0' 0.00"W, 90d 0' 0.00"N)
+Lower Right ( 1476548.547, -738274.274) (  0d 0' 0.00"E, 90d 0' 0.00"S)
+Band 1 Block=21600x1 Type=Int16, ColorInterp=Gray
+  NoData Value=-32768
+  Offset: 470000,   Scale:1
+======== https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_DEM_300m_Jul2017_16bit.tif
+HTTP/1.1 200 OK
+Content-Length: 161176369
+Size is 12693, 6347
+            ELLIPSOID["Charon",606000,0,
+        PARAMETER["Longitude of natural origin",0,
+Origin = (-1903950.000000000000000,952200.000000000000000)
+Pixel Size = (300.000000000000000,-300.000000000000000)
+Upper Left  (-1903950.000,  952200.000) (179d59'10.70"E, 90d 1'41.24"N)
+Lower Right ( 1903950.000, -951900.000) (179d59'10.70"W, 89d59'59.12"S)
+Band 1 Block=12693x1 Type=Int16, ColorInterp=Gray
+  NoData Value=-32768
+======== https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif
+HTTP/1.1 200 OK
+Content-Length: 80613890
+Size is 12693, 6347
+            ELLIPSOID["Charon",606000,0,
+        PARAMETER["Longitude of natural origin",0,
+Origin = (-1903950.000000000000000,952200.000000000000000)
+Pixel Size = (300.000000000000000,-300.000000000000000)
+Upper Left  (-1903950.000,  952200.000) (179d59'10.70"E, 90d 1'41.24"N)
+Lower Right ( 1903950.000, -951900.000) (179d59'10.70"W, 89d59'59.12"S)
+Band 1 Block=12693x1 Type=Byte, ColorInterp=Gray
+  NoData Value=0
+======== https://planetarymaps.usgs.gov/mosaic/Enceladus_Cassini_mosaic_global_110m.tif
+HTTP/1.1 200 OK
+Content-Length: 103759864
+Size is 14401, 7201
+            ELLIPSOID["Enceladus",252000,0,
+        PARAMETER["Longitude of natural origin",180,
+Origin = (0.000000000000000,395840.674352310015820)
+Pixel Size = (109.955742875639999,-109.955742875639999)
+Upper Left  (       0.000,  395840.674) (180d 0' 0.00"E, 90d 0' 0.00"N)
+Lower Right ( 1583472.653, -395950.630) (179d58'30.00"W, 90d 1'30.00"S)
+Band 1 Block=14401x1 Type=Byte, ColorInterp=Gray
+  NoData Value=0
+======== https://planetarymaps.usgs.gov/mosaic/Europa_Voyager_GalileoSSI_global_mosaic_500m.tif
+HTTP/1.1 200 OK
+Content-Length: 192777263
+Size is 19631, 9816
+            ELLIPSOID["Europa",1562089.9658,0,
+        PARAMETER["Longitude of natural origin",180,
+Origin = (-4907750.345543599687517,2453875.172771799843758)
+Pixel Size = (499.974566579420014,-499.974566579420014)
+Upper Left  (-4907750.346, 2453875.173) (  0d 0'39.61"W, 90d 0'19.81"N)
+Lower Right ( 4907250.371,-2453875.173) (  0d 0'26.41"W, 90d 0'19.81"S)
+Band 1 Block=19631x1 Type=Byte, ColorInterp=Gray
+  NoData Value=0
+  Offset: -0.0029527571,   Scale:0.0059055141
+======== https://planetarymaps.usgs.gov/mosaic/Ganymede_Voyager_GalileoSSI_global_mosaic_1km.tif
+HTTP/1.1 200 OK
+Content-Length: 136844537
+Size is 16539, 8270
+            ELLIPSOID["Ganymede",2632344.9707,0,
+        PARAMETER["Longitude of natural origin",180,
+Origin = (-8270555.675418499857187,4135277.837709300220013)
+Pixel Size = (1000.067191707199981,-1000.067191707199981)
+Upper Left  (-8270555.675, 4135277.838) (  0d 1' 2.69"W, 90d 0'31.35"N)
+Lower Right ( 8269555.608,-4135277.838) (  0d 0'15.67"W, 90d 0'31.35"S)
+Band 1 Block=16539x1 Type=Byte, ColorInterp=Gray
+  NoData Value=0
+  Offset: -0.0029527571,   Scale:0.0059055141
+======== https://planetarymaps.usgs.gov/mosaic/Io_GalileoSSI-Voyager_Global_Mosaic_1km.tif
+HTTP/1.1 200 OK
+Content-Length: 65546342
+Size is 11445, 5723
+            ELLIPSOID["Io",1821460,0,
+        PARAMETER["Longitude of natural origin",0,
+Origin = (-5723000.000000000000000,2862000.000000000000000)
+Pixel Size = (1000.000000000000000,-1000.000000000000000)
+Upper Left  (-5723000.000, 2862000.000) (179d58'39.07"E, 90d 1'37.08"N)
+Lower Right ( 5722000.000,-2861000.000) (179d59'27.69"E, 89d59'43.84"S)
+Band 1 Block=11445x1 Type=Byte, ColorInterp=Gray
+  NoData Value=0
+  Offset: -0.0029527571,   Scale:0.0059055141
+======== https://planetarymaps.usgs.gov/mosaic/Io_Galileo_SSI_Global_Mosaic_1km.tif
+HTTP/1.1 200 OK
+Content-Length: 65546342
+Size is 11445, 5723
+            ELLIPSOID["Io",1821460,0,
+        PARAMETER["Longitude of natural origin",0,
+Origin = (-5723000.000000000000000,2862000.000000000000000)
+Pixel Size = (1000.000000000000000,-1000.000000000000000)
+Upper Left  (-5723000.000, 2862000.000) (179d58'39.07"E, 90d 1'37.08"N)
+Lower Right ( 5722000.000,-2861000.000) (179d59'27.69"E, 89d59'43.84"S)
+Band 1 Block=11445x1 Type=Byte, ColorInterp=Gray
+  NoData Value=0
+  Offset: -0.0029527571,   Scale:0.0059055141
+======== https://planetarymaps.usgs.gov/mosaic/Pluto_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif
+HTTP/1.1 200 OK
+Content-Length: 309806463
+Size is 24888, 12444
+            ELLIPSOID["Pluto",1188300,0,
+        PARAMETER["Longitude of natural origin",180,
+Origin = (-3733200.000000000000000,1866600.000000000000000)
+Pixel Size = (300.000000000000000,-300.000000000000000)
+Upper Left  (-3733200.000, 1866600.000) (  0d 0' 7.89"W, 90d 0' 3.94"N)
+Lower Right ( 3733200.000,-1866600.000) (  0d 0' 7.89"E, 90d 0' 3.94"S)
+Band 1 Block=24888x1 Type=Byte, ColorInterp=Gray
+  NoData Value=0
+======== https://planetarymaps.usgs.gov/mosaic/Titan_ISS_Globe_65Sto45N_450M_AvgMos.tif
+HTTP/1.1 200 OK
+Content-Length: 1580151015
+Size is 35953, 10987
+            ELLIPSOID["Titan_localRadius",2575000,0,
+        PARAMETER["Longitude of natural origin",180,
+Origin = (-8089650.000000000000000,2022750.000000000000000)
+Pixel Size = (450.000000000000000,-450.000000000000000)
+Upper Left  (-8089650.000, 2022750.000) (  0d 0'22.74"W, 45d 0'28.01"N)
+Lower Right ( 8089200.000,-2921400.000) (  0d 0'13.31"W, 65d 0'12.43"S)
+Band 1 Block=35953x1 Type=Float32, ColorInterp=Gray
+  NoData Value=-3.4028227e+38
+======== https://planetarymaps.usgs.gov/mosaic/Titan_ISS_P19658_Mosaic_Global_4km.tif
+HTTP/1.1 200 OK
+Content-Length: 8169529
+Size is 4040, 2020
+            ELLIPSOID["Titan_localRadius",2575000,0,
+        PARAMETER["Longitude of natural origin",180,
+Origin = (-8089601.082994000054896,4044800.541497000027448)
+Pixel Size = (4004.753011400000105,-4004.753011400000105)
+Upper Left  (-8089601.083, 4044800.541) (  0d 0' 0.00"W, 90d 0' 0.00"N)
+Lower Right ( 8089601.083,-4044800.542) (  0d 0' 0.00"E, 90d 0' 0.00"S)
+Band 1 Block=4040x2 Type=Byte, ColorInterp=Gray
+  NoData Value=0
