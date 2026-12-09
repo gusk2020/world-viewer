@@ -27,7 +27,7 @@
     "surfaceGamma": 1.0,
     "reliefColourRangeMetres": [
       -5000,
-      6000
+      7000
     ],
     "reliefColourRangeNote": "標高色と岩盤の色の両端（m）。この天体の地形の最低〜最高を1000 m単位で外側へ丸めた値（tools/prepare_outer_dem.pyが書く）。"
   },
@@ -58,7 +58,45 @@
         "width": 2048,
         "height": 1024
       }
-    ]
+    ],
+    "processing": {
+      "sourceDimensions": [
+        24888,
+        12444
+      ],
+      "sourceFirstColumnWestEdgeEastLongitude": -0.0021914316577635873,
+      "sourceCentralMeridianDegrees": 180.0,
+      "sourcePixelDegrees": [
+        0.014464978417844564,
+        0.014464978417844564
+      ],
+      "sourceValueScale": 1.0,
+      "sourceValueOffsetMetres": 0.0,
+      "sourceValueMeaning": "height",
+      "sourceReferenceRadiusMetres": 1188300,
+      "displayReferenceRadiusMetres": 1188300,
+      "datumShiftMetres": 0,
+      "referenceEllipsoidMetres": null,
+      "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means",
+      "outputMinMaxMetres": [
+        -4040.9375,
+        6062.5
+      ],
+      "observedMinMaxMetres": [
+        -4040.9375,
+        6062.5
+      ],
+      "observedAreaShare": 0.45237770771919966,
+      "missingCellsAfterResampling": 1123166,
+      "missingFractionAfterResampling": 0.5355672836303711,
+      "missingAreaShare": 0.5476222922808003,
+      "missingLatitudeBoundsDegrees": [
+        -89.91,
+        53.53
+      ],
+      "missingPolicy": "placeholder: harmonic (Laplace) surface continuing the observed edge heights; no invented craters, ridges or basins; hatched as 補完 in the viewer",
+      "observedField": "obs: share of valid source pixels per cell (0..1), shipped in stages/fields.bin"
+    }
   },
   "globeTexture": "./worlds/pluto/photo.jpg",
   "image": {
@@ -66,6 +104,15 @@
     "credit": "NASA/JHUAPL/SwRI（New Horizons LORRI/MVIC）、USGS Astrogeology（Schenk et al. 2018）、パブリックドメイン",
     "kind": "New Horizons LORRI/MVIC global mosaic (grayscale, 300 m/px; far side only at low resolution)",
     "referenceRadiusMetres": 1188300,
-    "warning": "Grayscale mosaic. The far side was imaged only at low resolution from far away; black where unseen."
+    "warning": "Grayscale mosaic. The far side was imaged only at low resolution from far away; black where unseen.",
+    "processing": {
+      "firstColumnEastLongitude": -0.0021914316577635873,
+      "longitudeRollColumns": 1024,
+      "stretch": "1-99.5 percentile of observed pixels to 25-250; unobserved pixels black",
+      "size": [
+        2048,
+        1024
+      ]
+    }
   }
 }

@@ -1,0 +1,67 @@
+# build 2026-12-09T22:00Z
+## ceres OK
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+221c90|OK  |    72MiB/s|/home/runner/work/world-viewer/world-viewer/work/image.tif
+
+Status Legend:
+(OK):download completed.
+[#e49526 117MiB/445MiB(26%) CN:12 DL:213MiB ETA:1s]
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+e49526|OK  |   399MiB/s|/home/runner/work/world-viewer/world-viewer/work/dem.tif
+
+Status Legend:
+(OK):download completed.
+ceres {"sourceDimensions": [21600, 10800], "sourceFirstColumnWestEdgeEastLongitude": -3.569371642697661e-08, "sourceCentralMeridianDegrees": 180.0, "sourcePixelDegrees": [0.01666666666997164, 0.01666666666997164], "sourceValueScale": 1.0, "sourceValueOffsetMetres": 470000.0, "sourceValueMeaning": "radius", "sourceReferenceRadiusMetres": 470000, "displayReferenceRadiusMetres": 470000, "datumShiftMetres": null, "referenceEllipsoidMetres": [482000, 446000], "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means", "outputM
+ceres stage bytes 6804000 ice cells 60134 vegetation classes [11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+## pluto OK
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+bc0321|OK  |   628MiB/s|/home/runner/work/world-viewer/world-viewer/work/image.tif
+
+Status Legend:
+(OK):download completed.
+[#2f989c 252MiB/590MiB(42%) CN:12 DL:355MiB]
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+2f989c|OK  |   440MiB/s|/home/runner/work/world-viewer/world-viewer/work/dem.tif
+
+Status Legend:
+(OK):download completed.
+pluto {"sourceDimensions": [24888, 12444], "sourceFirstColumnWestEdgeEastLongitude": -0.0021914316577635873, "sourceCentralMeridianDegrees": 180.0, "sourcePixelDegrees": [0.014464978417844564, 0.014464978417844564], "sourceValueScale": 1.0, "sourceValueOffsetMetres": 0.0, "sourceValueMeaning": "height", "sourceReferenceRadiusMetres": 1188300, "displayReferenceRadiusMetres": 1188300, "datumShiftMetres": 0, "referenceEllipsoidMetres": null, "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means", "outputMinMaxMetres": [-
+pluto stage bytes 6804000 ice cells 0 vegetation classes [12, 13, 15, 16, 18, 19, 20, 21, 22, 23, 24]
+## titan FAILED
+        PARAMETER["False easting",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["(E)",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["(N)",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-8083983.304463899694383,4039182.762966999784112)
+Pixel Size = (11235.557059713000854,-11235.557059713000854)
+Traceback (most recent call last):
+  File "/home/runner/work/world-viewer/world-viewer/tools/prepare_outer_dem.py", line 268, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/world-viewer/world-viewer/tools/prepare_outer_dem.py", line 191, in main
+    raise ValueError("The published interpolation must cover every cell")
+ValueError: The published interpolation must cover every cell
