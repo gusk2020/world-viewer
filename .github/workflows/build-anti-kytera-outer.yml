@@ -8,6 +8,10 @@ name: Build Anti-KyTerra outer bodies
 # config.json and in anti-kytera/viewer/worlds/OUTER_BODIES.md.
 on:
   workflow_dispatch:
+    inputs:
+      bodies:
+        description: 'space-separated body ids'
+        default: 'ceres pluto titan'
   push:
     branches: [claude/sleepy-goldberg-vasrdf]
     paths:
@@ -29,13 +33,15 @@ jobs:
           sudo apt-get install -y -qq gdal-bin aria2 >/dev/null || { sleep 30; sudo apt-get update -qq; sudo apt-get install -y -qq gdal-bin aria2 >/dev/null; }
           python3 -m pip install --quiet --break-system-packages numpy scipy scikit-learn pillow
       - name: Build
+        env:
+          BODIES: ${{ github.event.inputs.bodies }}
         run: |
           # Each body in its own shell, so one body's failure (for example too
           # little observed terrain) is recorded and does not stop the others.
           mkdir -p anti-kytera/viewer/worlds/_research
           log=anti-kytera/viewer/worlds/_research/build-outer-log.txt
           echo "# build $(date -u +%Y-%m-%dT%H:%MZ)" > $log
-          for body in ceres pluto titan; do
+          for body in ${BODIES:-ceres pluto titan}; do
             if bash -euo pipefail tools/build_outer_body.sh $body > >(tee work-$body.log) 2>&1; then
               echo "## $body OK" >> $log
             else

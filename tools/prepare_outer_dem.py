@@ -186,10 +186,14 @@ def main():
                            / (np.cos(np.radians(90 - (np.arange(H) + .5) * 180 / H)).sum() * W))
     if observed_share < t.get("minimumObservedAreaShare", 0.3):
         raise ValueError(f"Only {observed_share:.1%} of the surface observed; not enough to support a globe")
+    edge_filled = 0
     if published_fill:
-        if missing.any():
-            raise ValueError("The published interpolation must cover every cell")
-        filled = height
+        # Resampling the 0.25-degree grid onto 2048x1024 can leave the outermost
+        # polar rows without a source pixel; only that sliver may be filled.
+        if missing.mean() > 0.01:
+            raise ValueError(f"The published interpolation leaves {missing.mean():.2%} of cells empty")
+        edge_filled = int(missing.sum())
+        filled = harmonic_fill(np.where(missing, 0, height), missing) if edge_filled else height
     else:
         filled = harmonic_fill(np.where(missing, 0, height), missing)
     if not np.isfinite(filled).all() or np.abs(filled).max() > 30000:
@@ -234,6 +238,7 @@ def main():
         "missingAreaShare": 1 - observed_share,
         "missingLatitudeBoundsDegrees": [round(float(lat[unobs_rows[-1]]), 2), round(float(lat[unobs_rows[0]]), 2)] if unobs_rows.size else None,
         "missingPolicy": t.get("publishedFillPolicy") if published_fill else "placeholder: harmonic (Laplace) surface continuing the observed edge heights; no invented craters, ridges or basins; hatched as 補完 in the viewer",
+        "resamplingEdgeCellsFilled": edge_filled,
         "observedField": "obs: share of valid source pixels per cell (0..1), shipped in stages/fields.bin",
     }
     lo, hi = float(filled.min()), float(filled.max())

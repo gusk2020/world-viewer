@@ -21,7 +21,7 @@
       "label": "仮想海面",
       "downToMetres": -5000,
       "downStepMetres": 50,
-      "upToMetres": 6000,
+      "upToMetres": 7000,
       "upStepMetres": 50
     },
     "surfaceGamma": 1.0,
