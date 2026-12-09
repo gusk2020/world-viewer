@@ -1,0 +1,1692 @@
+# probe round 5 2026-12-09T21:56Z
+## Corlies readme
+This readme file was generated on 2024-07-11 by Zoe Learner Ponterio
+
+GENERAL INFORMATION
+
+Title of Dataset: 
+Cassini Synthetic Aperture RADAR Derived Digital Topographic Models of Saturn's Moon Titan
+
+Author/Principal Investigator Information
+Name: Paul Corlies
+ORCID: https://orcid.org/0000-0002-6417-9316
+Institution: Spectral Sciences, Inc.
+Address: 30 Fourth Avenue, Suite 2, Burlington, MA 01803
+Email: pmc232@cornell.edu
+
+Author/Associate or Co-investigator Information
+Name: Alexander Hayes
+ORCID: https://orcid.org/0000-0001-6397-2630
+Institution: Cornell University
+Address: 412 Space Sciences Building, Cornell University, Ithaca, NY 14853
+Email: hayes@astro.cornell.edu
+
+Author/Alternate Contact Information
+Name: Zoe Learner Ponterio
+ORCID:
+Institution: Cornell University
+Address: 317 Space Sciences Building, Cornell University, Ithaca, NY 14853
+Email: zap9@cornell.edu
+
+Date of data collection: 2004-07-01 Ð 2017-09-15 
+
+Geographic location of data collection: Titan (moon of Saturn)
+
+Information about funding sources that supported the collection of the data: OBSERVING SATURNS RINGS IN THE MICROWAVE WITH CASSINI Award # NNX14AR27G
+
+
+SHARING/ACCESS INFORMATION
+
+Licenses/restrictions placed on the data: The Titan SAR-topo derived digital topographic models dataset will be shared under a Creative Commons Universal Public Domain Dedication (CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/); the data will be openly available for re-use, modification and distribution; proper attribution to the original data creators is appreciated.
+
+Links to publications that cite or use the data: https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2017GL075518
+
+Links to other publicly accessible locations of the data: https://data.astro.cornell.edu/titan_topo_corlies/
+
+Links/relationships to ancillary data sets: https://data.astro.cornell.edu/RADAR/
+
+Was data derived from another source?
+If yes, list source(s): 
+
+Recommended citation for this dataset: P. Corlies. (2017) SAR-Topo Derived Digital Topographic Models of Saturn's Moon Titan. Cornell University Library's eCommons Digital Repository. DOI: https://doi.org/10.7298/m4dv-gv95
+
+
+DATA & FILE OVERVIEW
+
+File List:
+alt_32PPD.cub
+dtm_32PPD.cub
+sar_32PPD.cub
+topo_4PPD_interp.cub
+topo_4PPD.cub
+
+Additional related data collected that was not included in the current data package: 
+
+Are there multiple versions of the dataset?
+No## Corlies license
+eCommons Deposit License
+
+By agreeing to this license, you (the author(s) or copyright owner) grant to the Cornell University Library (CUL) the non-exclusive right to reproduce, translate (as defined below), and/or distribute your submission (including the abstract) worldwide in print and electronic format and in any medium now known or hereafter developed, including but not limited to audio or video.
+
+You agree that CUL may, without changing the content, translate the submission to any medium or format for the purposes of preservation, web accessibility, improving user experience, or similar purposes.
+
+You also agree that CUL may keep more than one copy of this submission for purposes of security, back-up and preservation.
+
+You represent that the submission is your original work, and that you have the right to grant the rights contained in this license. You also represent that your submission does not, to the best of your knowledge, infringe upon anyone's copyright.
+
+If the submission contains material for which you do not hold copyright, you represent that you have obtained the unrestricted permission of the copyright owner to grant CUL the rights required by this license, and that such third-party owned material is clearly identified and acknowledged within the text or content of the submission.
+
+IF THE SUBMISSION IS BASED UPON WORK THAT HAS BEEN SPONSORED OR SUPPORTED BY AN AGENCY OR ORGANIZATION OTHER THAN CUL, YOU REPRESENT THAT YOU HAVE FULFILLED ANY RIGHT OF REVIEW OR OTHER OBLIGATIONS REQUIRED BY SUCH CONTRACT OR AGREEMENT.
+
+CUL will clearly identify your name(s) as the author(s) or owner(s) of the submission, and will not make any alteration, other than as allowed by this license, to your submission.
+
+FERPA AUTHORIZATION (for students)
+
+The Family Educational Rights and Privacy Act (FERPA) protects educational records of students. Students whose educational works appear in eCommons must give permission to Cornell University to provide online access to their work. Material deposited in eCommons is openly accessible worldwide over the Web.
+
+By depositing content in eCommons, you agree to make your work publicly accessible in furtherance of the University's educational and research mission.
+## topo.cub label
+Object = IsisCube
+  Object = Core
+    StartByte   = 65537
+    Format      = Tile
+    TileSamples = 480
+    TileLines   = 360
+    Group = Dimensions
+      Samples = 1440
+      Lines   = 720
+      Bands   = 1
+    End_Group
+    Group = Pixels
+      Type       = Real
+      ByteOrder  = Lsb
+      Base       = 0.0
+      Multiplier = 1.0
+    End_Group
+  End_Object
+  Group = Mapping
+    ProjectionName       = Equirectangular
+    CenterLongitude      = 0.0
+    TargetName           = TITAN
+    EquatorialRadius     = 2575000.0 <meters>
+    PolarRadius          = 2575000.0 <meters>
+    LatitudeType         = Planetocentric
+    LongitudeDirection   = PositiveEast
+    LongitudeDomain      = 180
+    MinimumLatitude      = -90.0
+    MaximumLatitude      = 90.0
+    MinimumLongitude     = -180.0
+    MaximumLongitude     = 180.0
+    UpperLeftCornerX     = -8083983.3044639 <meters>
+    UpperLeftCornerY     = 4039182.762967 <meters>
+    PixelResolution      = 11235.557059713 <meters>
+    Scale                = 4.0 <pixels/degree>
+    CenterLatitude       = 0.0
+    CenterLatitudeRadius = 2575000.0
+  End_Group
+End_Object
+Object = Label
+  Bytes = 65536
+End_Object
+Object = History
+  Name      = IsisCube
+  StartByte = 4212737
+  Bytes     = 1257
+End_Object
+EBv1-Bg
+BV"hB
+q}wA
+B,&5BXtTB#
+YAy5
+j<yB&{}B?
+u{B]
+qBpb
+xDIB
+]pBxDuB
+`B@B
+#wTB
+RaB4
+UevB
+BxDvB
+`=B$SrBK0
+r9B=
+BxD1B
+VB<0+B
+\BxD
+>?-B
+b9BH
+EBBh=BB
+{sqA
+lJAv
+SFA~.MA
+4(RB
+6pBeUcB
+f`BF
+8*aAs
+A7glA
+|SBi
+`p=Af
+bEB\
+\}cB
+5.BMi
+c^B*
+-VBf
+jHBrB9B
+)JDBG
+WzBd
+di$A6
+%BpP
+10^B3
+`BHjRB
+A5:QB
+Nr)B>x
+BBY{FB
+LEB5
+Ah{~
+[B&+QBbUDB
+8CGB
+HVAo
+	pB}n
+PB%!<B
+q&.B
+BfU'
+@:vEAt
+@hy|
++o@BtB
+@a2+
+hB~%
+>B96
+eB?>YA
+&KBKf
+Lz<A6
+7B:M{B
+9BQE	B
+0/j?
+U_Bv
+"CbP
+pv#BR
+B-e9@
+sed: couldn't write 4 items to stdout: Broken pipe
+## topo.cub gdalinfo
+Driver: ISIS3/USGS Astrogeology ISIS cube (Version 3)
+Files: topo.cub
+Size is 1440, 720
+Coordinate System is:
+PROJCRS["Equirectangular TITAN",
+    BASEGEOGCRS["GCS_TITAN",
+        DATUM["D_TITAN",
+            ELLIPSOID["TITAN_localRadius",2575000,0,
+                LENGTHUNIT["metre",1,
+                    ID["EPSG",9001]]]],
+        PRIMEM["Reference_Meridian",0,
+            ANGLEUNIT["degree",0.0174532925199433,
+                ID["EPSG",9122]]]],
+    CONVERSION["Equidistant Cylindrical",
+        METHOD["Equidistant Cylindrical",
+            ID["EPSG",1028]],
+        PARAMETER["Latitude of 1st standard parallel",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Longitude of natural origin",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["False easting",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["(E)",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["(N)",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-8083983.304463899694383,4039182.762966999784112)
+Pixel Size = (11235.557059713000854,-11235.557059713000854)
+Corner Coordinates:
+Upper Left  (-8083983.304, 4039182.763) (179d52'30.00"W, 89d52'30.00"N)
+Lower Left  (-8083983.304,-4050418.320) (179d52'30.00"W, 90d 7'30.00"S)
+Upper Right ( 8095218.862, 4039182.763) (179d52'30.00"W, 89d52'30.00"N)
+Lower Right ( 8095218.862,-4050418.320) (179d52'30.00"W, 90d 7'30.00"S)
+Center      (    5617.779,   -5617.779) (  0d 7'30.00"E,  0d 7'30.00"S)
+Band 1 Block=480x360 Type=Float32, ColorInterp=Undefined
+  Minimum=-1733.608, Maximum=819.627, Mean=-410.969, StdDev=350.957
+  NoData Value=-3.4028227e+38
+  Mask Flags: 
+  Metadata:
+    STATISTICS_MINIMUM=-1733.6076660156
+    STATISTICS_MAXIMUM=819.62707519531
+    STATISTICS_MEAN=-410.96946973147
+    STATISTICS_STDDEV=350.95693307621
+    STATISTICS_VALID_PERCENT=15.57
+/usr/lib/python3/dist-packages/osgeo/gdal.py:606: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
+  warnings.warn(
+valid area share 0.13706798543285176 min/max -1733.607666015625 819.6270751953125 mean -410.96946973148
+lat 85 valid 0.202 mean -696.663
+lat 60 valid 0.127 mean -550.962
+lat 30 valid 0.109 mean -110.312
+lat 0 valid 0.231 mean 6.854
+lat -30 valid 0.092 mean -312.497
+lat -60 valid 0.192 mean -611.543
+lat -85 valid 0.133 mean -764.524
+## interp.cub label
+Object = IsisCube
+  Object = Core
+    StartByte   = 65537
+    Format      = Tile
+    TileSamples = 480
+    TileLines   = 360
+    Group = Dimensions
+      Samples = 1440
+      Lines   = 720
+      Bands   = 1
+    End_Group
+    Group = Pixels
+      Type       = Real
+      ByteOrder  = Lsb
+      Base       = 0.0
+      Multiplier = 1.0
+    End_Group
+  End_Object
+  Group = Mapping
+    ProjectionName       = Equirectangular
+    CenterLongitude      = 0.0
+    TargetName           = TITAN
+    EquatorialRadius     = 2575000.0 <meters>
+    PolarRadius          = 2575000.0 <meters>
+    LatitudeType         = Planetocentric
+    LongitudeDirection   = PositiveEast
+    LongitudeDomain      = 180
+    MinimumLatitude      = -90.0
+    MaximumLatitude      = 90.0
+    MinimumLongitude     = -180.0
+    MaximumLongitude     = 180.0
+    UpperLeftCornerX     = -8083983.3044639 <meters>
+    UpperLeftCornerY     = 4039182.762967 <meters>
+    PixelResolution      = 11235.557059713 <meters>
+    Scale                = 4.0 <pixels/degree>
+    CenterLatitude       = 0.0
+    CenterLatitudeRadius = 2575000.0
+  End_Group
+End_Object
+Object = Label
+  Bytes = 65536
+End_Object
+Object = History
+  Name      = IsisCube
+  StartByte = 4212737
+  Bytes     = 1257
+End_Object
+=k]j>
+JiA!
+L>?[
+9E@Za^@r
+w@Ic
+Q@v!
+]f@bq:@)
+O?>7
+	e@ M
+T'A?
+QAZc
+tAF]cA
+BA^u3A
+]H@h
+-@@j$@
+G@rOU@
+	AvG
+ACq AeE(A
+@A:DIA!
+cA]GmA
+vADW
+AF2tA
+-A;f4A
+MjA+
+p#Bvl(B
+A-Bo+%BeN
+-]Ap
++A j,A
+o1A1
+BAieGA
+eLAA
+QAIiWAtf]A
+)qAxPxA&
+B%G	B>;
+l%BZ',B]A3B
+:BmkBB
+8RBX
+zkB TmB
+WdBY
+SxA4ztA
+YkA>akA
+$~AJB
+z%BYp+B;
+tPCB
+<B)b7B
+&B[(!B
+BfT B
+)BB*/B\
+HABSIHB
+jB7:uB
+*QBr(QB
+1OBe
+=BkU7B
+B]`!BRX%BR
+GBi NB
+X\BRfdB
+^B!=]B
+8ZBm
+u&Bg
+4CBq'HB
+XB<j_B!afB,
+YB__SBn
+!B*N
+(B(L+B
+5B.M9B-
+AB3+EB
+sIBq
+WbB%GhB
+EBv1-Bg
+e!uB'
+CsB-
+oB?.jB>
+-B={)B
+sed: couldn't write 5 items to stdout: Broken pipe
+## interp.cub gdalinfo
+Driver: ISIS3/USGS Astrogeology ISIS cube (Version 3)
+Files: interp.cub
+Size is 1440, 720
+Coordinate System is:
+PROJCRS["Equirectangular TITAN",
+    BASEGEOGCRS["GCS_TITAN",
+        DATUM["D_TITAN",
+            ELLIPSOID["TITAN_localRadius",2575000,0,
+                LENGTHUNIT["metre",1,
+                    ID["EPSG",9001]]]],
+        PRIMEM["Reference_Meridian",0,
+            ANGLEUNIT["degree",0.0174532925199433,
+                ID["EPSG",9122]]]],
+    CONVERSION["Equidistant Cylindrical",
+        METHOD["Equidistant Cylindrical",
+            ID["EPSG",1028]],
+        PARAMETER["Latitude of 1st standard parallel",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Longitude of natural origin",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["False easting",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["(E)",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["(N)",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-8083983.304463899694383,4039182.762966999784112)
+Pixel Size = (11235.557059713000854,-11235.557059713000854)
+Corner Coordinates:
+Upper Left  (-8083983.304, 4039182.763) (179d52'30.00"W, 89d52'30.00"N)
+Lower Left  (-8083983.304,-4050418.320) (179d52'30.00"W, 90d 7'30.00"S)
+Upper Right ( 8095218.862, 4039182.763) (179d52'30.00"W, 89d52'30.00"N)
+Lower Right ( 8095218.862,-4050418.320) (179d52'30.00"W, 90d 7'30.00"S)
+Center      (    5617.779,   -5617.779) (  0d 7'30.00"E,  0d 7'30.00"S)
+Band 1 Block=480x360 Type=Float32, ColorInterp=Undefined
+  Minimum=-1763.661, Maximum=819.627, Mean=-358.451, StdDev=302.818
+  NoData Value=-3.4028227e+38
+  Mask Flags: 
+  Metadata:
+    STATISTICS_MINIMUM=-1763.6611328125
+    STATISTICS_MAXIMUM=819.62707519531
+    STATISTICS_MEAN=-358.45139844083
+    STATISTICS_STDDEV=302.81825043135
+    STATISTICS_VALID_PERCENT=100
+/usr/lib/python3/dist-packages/osgeo/gdal.py:606: FutureWarning: Neither gdal.UseExceptions() nor gdal.DontUseExceptions() has been explicitly called. In GDAL 4.0, exceptions will be enabled by default.
+  warnings.warn(
+valid area share 1.0 min/max -1763.6611328125 819.6270751953125 mean -358.4513984408278
+lat 85 valid 1.0 mean -632.422
+lat 60 valid 1.0 mean -494.672
+lat 30 valid 1.0 mean -255.526
+lat 0 valid 1.0 mean -102.954
+lat -30 valid 1.0 mean -196.295
+lat -60 valid 1.0 mean -578.677
+lat -85 valid 1.0 mean -609.335
+## GTDR zip
+-rw-r--r-- 1 runner runner 268687930 Dec  9 21:56 gtdr.zip
+Archive:  gtdr.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  2013-06-07 11:45   gtdr-data/
+     2816  2013-06-06 11:30   gtdr-data/GT0EB00N090_T077_V01.IMG.gz
+     2067  2013-06-06 11:30   gtdr-data/GT0EB00N090_T077_V01.LAB
+     5875  2013-06-06 11:30   gtdr-data/GT0EB00N090_T077_V01.LBL
+     2818  2013-06-06 11:30   gtdr-data/GT0EB00N270_T077_V01.IMG.gz
+     2072  2013-06-06 11:30   gtdr-data/GT0EB00N270_T077_V01.LAB
+     5878  2013-06-06 11:30   gtdr-data/GT0EB00N270_T077_V01.LBL
+    10384  2013-06-06 11:30   gtdr-data/GT0ED00N090_T077_V01.IMG.gz
+     1909  2013-06-06 11:30   gtdr-data/GT0ED00N090_T077_V01.LAB
+     5827  2013-06-06 11:30   gtdr-data/GT0ED00N090_T077_V01.LBL
+    10380  2013-06-06 11:30   gtdr-data/GT0ED00N270_T077_V01.IMG.gz
+     1901  2013-06-06 11:30   gtdr-data/GT0ED00N270_T077_V01.LAB
+     5817  2013-06-06 11:30   gtdr-data/GT0ED00N270_T077_V01.LBL
+   374397  2013-06-06 11:30   gtdr-data/GT1EB00N090_T077_V01.IMG.gz
+     2067  2013-06-06 11:30   gtdr-data/GT1EB00N090_T077_V01.LAB
+     5800  2013-06-06 11:30   gtdr-data/GT1EB00N090_T077_V01.LBL
+   374568  2013-06-06 11:30   gtdr-data/GT1EB00N270_T077_V01.IMG.gz
+     2072  2013-06-06 11:30   gtdr-data/GT1EB00N270_T077_V01.LAB
+     5803  2013-06-06 11:30   gtdr-data/GT1EB00N270_T077_V01.LBL
+  5711861  2013-06-06 11:30   gtdr-data/GT1ED00N090_T077_V01.IMG.gz
+     1909  2013-06-06 11:30   gtdr-data/GT1ED00N090_T077_V01.LAB
+     5752  2013-06-06 11:30   gtdr-data/GT1ED00N090_T077_V01.LBL
+  5718246  2013-06-06 11:30   gtdr-data/GT1ED00N270_T077_V01.IMG.gz
+     1901  2013-06-06 11:30   gtdr-data/GT1ED00N270_T077_V01.LAB
+     5742  2013-06-06 11:30   gtdr-data/GT1ED00N270_T077_V01.LBL
+   444613  2013-06-06 11:30   gtdr-data/GT2EB00N090_T077_V01.IMG.gz
+     2067  2013-06-06 11:30   gtdr-data/GT2EB00N090_T077_V01.LAB
+     5800  2013-06-06 11:30   gtdr-data/GT2EB00N090_T077_V01.LBL
+   442245  2013-06-06 11:30   gtdr-data/GT2EB00N270_T077_V01.IMG.gz
+     2072  2013-06-06 11:30   gtdr-data/GT2EB00N270_T077_V01.LAB
+     5803  2013-06-06 11:30   gtdr-data/GT2EB00N270_T077_V01.LBL
+  6964647  2013-06-06 11:30   gtdr-data/GT2ED00N090_T077_V01.IMG.gz
+     1909  2013-06-06 11:30   gtdr-data/GT2ED00N090_T077_V01.LAB
+     5752  2013-06-06 11:30   gtdr-data/GT2ED00N090_T077_V01.LBL
+  6832537  2013-06-06 11:30   gtdr-data/GT2ED00N270_T077_V01.IMG.gz
+     1901  2013-06-06 11:30   gtdr-data/GT2ED00N270_T077_V01.LAB
+     5742  2013-06-06 11:30   gtdr-data/GT2ED00N270_T077_V01.LBL
+   441879  2013-06-06 11:30   gtdr-data/GT3EB00N090_T077_V01.IMG.gz
+     2067  2013-06-06 11:30   gtdr-data/GT3EB00N090_T077_V01.LAB
+     5800  2013-06-06 11:30   gtdr-data/GT3EB00N090_T077_V01.LBL
+   444368  2013-06-06 11:30   gtdr-data/GT3EB00N270_T077_V01.IMG.gz
+     2072  2013-06-06 11:30   gtdr-data/GT3EB00N270_T077_V01.LAB
+     5803  2013-06-06 11:30   gtdr-data/GT3EB00N270_T077_V01.LBL
+  6871775  2013-06-06 11:30   gtdr-data/GT3ED00N090_T077_V01.IMG.gz
+     1909  2013-06-06 11:30   gtdr-data/GT3ED00N090_T077_V01.LAB
+     5752  2013-06-06 11:30   gtdr-data/GT3ED00N090_T077_V01.LBL
+  6918497  2013-06-06 11:30   gtdr-data/GT3ED00N270_T077_V01.IMG.gz
+     1901  2013-06-06 11:30   gtdr-data/GT3ED00N270_T077_V01.LAB
+     5742  2013-06-06 11:30   gtdr-data/GT3ED00N270_T077_V01.LBL
+   455278  2013-06-06 11:30   gtdr-data/GT4EB00N090_T077_V01.IMG.gz
+     2067  2013-06-06 11:30   gtdr-data/GT4EB00N090_T077_V01.LAB
+     5800  2013-06-06 11:30   gtdr-data/GT4EB00N090_T077_V01.LBL
+   454726  2013-06-06 11:30   gtdr-data/GT4EB00N270_T077_V01.IMG.gz
+     2072  2013-06-06 11:30   gtdr-data/GT4EB00N270_T077_V01.LAB
+     5803  2013-06-06 11:30   gtdr-data/GT4EB00N270_T077_V01.LBL
+  7141005  2013-06-06 11:30   gtdr-data/GT4ED00N090_T077_V01.IMG.gz
+     1909  2013-06-06 11:30   gtdr-data/GT4ED00N090_T077_V01.LAB
+### ./gtdr-data/GTVEB00N270_T077_V01.LBL
+PDS_VERSION_ID                 = PDS3
+
+/* FILE FORMAT AND LENGTH */
+
+RECORD_TYPE                    = FIXED_LENGTH
+RECORD_BYTES                   = 1440
+FILE_RECORDS                   = 365
+LABEL_RECORDS                  = 5
+
+/* POINTERS TO START RECORDS OF OBJECTS IN FILE */
+
+^IMAGE                         = ("GTVEB00N270_T077_V01.IMG",6)
+
+/* IMAGE DESCRIPTION */
+
+DATA_SET_ID                    = "CO-SSA-RADAR-5-GTDR-V1.0"
+DATA_SET_NAME                  = "CASSINI ORBITER SSA RADAR 5 GTDR V1.0"
+PRODUCER_INSTITUTION_NAME      = "STANFORD UNIVERSITY"
+PRODUCER_ID                    = STANFORD
+PRODUCER_FULL_NAME             = "HOWARD A. ZEBKER"
+PRODUCT_ID                     = "GTVEB00N270_T077_V01"
+PRODUCT_VERSION_ID             = 1
+INSTRUMENT_HOST_NAME           = "CASSINI ORBITER"
+INSTRUMENT_HOST_ID             = CO
+INSTRUMENT_NAME                = "CASSINI RADAR"
+INSTRUMENT_ID                  = RADAR
+TARGET_NAME                    = TITAN
+START_TIME                     = "2004-300T15:26:07.678"
+STOP_TIME                      = "2011-171T18:50:00.265"
+SPACECRAFT_CLOCK_START_COUNT   = 1477497089
+SPACECRAFT_CLOCK_STOP_COUNT    = 1687289930
+PRODUCT_CREATION_TIME          = 2012-278T16:42:19.000
+SOURCE_PRODUCT_ID = ("ABDR_04_D035_V02","ABDR_04_D045_V02","ABDR_04_D065_V02",
+  "ABDR_04_D082_V02","ABDR_04_D087_V02","ABDR_04_D100_V02","ABDR_04_D108_V02",
+  "ABDR_04_D111_V02","ABDR_04_D120_V02","ABDR_04_D126_V02","ABDR_04_D127_V02",
+  "ABDR_04_D131_V02","ABDR_04_D149_V02","ABDR_04_D157_V02","ABDR_04_D161_V02",
+  "ABDR_04_D166_V02","ABDR_04_D167_V02","ABDR_04_D174_V02","ABDR_04_D177_V02",
+  "ABDR_04_D181_V02","ABDR_04_D193_V02","ABDR_04_D195_V02","ABDR_04_D199_V02",
+  "ABDR_04_D203_V02","ABDR_04_D210_V02","ABDR_04_D229_V02",
+  "BIFQI49N071_D035_T00AS01_V02","BIFQI22N068_D045_T003S01_V02",
+  "BIFQI51S012_D059_T007S01_V02","BIFQI10S251_D065_T008S01_V02",
+  "BIFQI11S116_D082_T013S01_V02","BIFQI80N051_D087_T016S01_V02",
+  "BIFQI10N052_D093_T017S01_V02","BIFQI66N015_D098_T018S01_V02",
+  "BIFQI69N342_D100_T019S01_V02","BIFQI26N267_D108_T021S01_V02",
+  "BIFQI26N009_D111_T023S01_V02","BIFQI33N028_D120_T025S01_V02",
+  "BIFQI52N010_D126_T028S01_V02","BIFQI65N015_D127_T029S01_V02",
+  "BIFQI61N250_D131_T030S01_V02","BIFQI88S198_D157_T039S01_V02",
+  "BIFQI35S109_D161_T041S01_V02","BIFQI10S194_D161_T041S02_V02",
+  "BIFQH30S065_D161_T041S03_V02","BIFQI09N141_D166_T043S01_V02",
+  "BIFQI03N158_D167_T044S01_V02","BIFQI26S117_D174_T048S01_V02",
+  "BIFQI22S255_D177_T049S02_V02","BIFQI28S319_D181_T050S01_V02",
+  "BIFQI26S167_D193_T055S01_V02","BIFQI36S166_D195_T056S01_V02",
+  "BIFQI46S161_D199_T057S01_V02","BIFQI62S167_D200_T058S01_V02",
+  "BIFQI67S152_D201_T059S01_V02","BIFQI08S236_D203_T061S01_V02",
+  "BIFQI69N225_D210_T064S01_V02","BIFQI78S004_D211_T065S01_V02",
+  "BIFQI69S187_D211_T065S02_V02","")
+MISSION_PHASE_NAME             = TOUR
+MISSION_NAME                   = "CASSINI-HUYGENS"
+SOFTWARE_VERSION_ID            = "V1.0"
+
+/* DESCRIPTION OF OBJECTS CONTAINED IN FILE */
+
+OBJECT                         = IMAGE
+  LINES                        = 360
+  LINE_SAMPLES                 = 360
+  SAMPLE_TYPE                  = PC_REAL
+  SAMPLE_BITS                  = 32
+  CHECKSUM                     = 70338544
+  SCALING_FACTOR               = 1.0
+  OFFSET                       = 0.0
+  MISSING_CONSTANT             = 16#FF7FFFFB#
+  NOTE                         = "The data values in this file represent the
+    elevation of a Titan surface model in meters relative to a reference
+    sphere  with a radius of 2575.0 km.  The model represented here  consists
+    of a triaxial ellipsoid with no translations  and no rotations relative to
+    the Titan body fixed  coordinate system.  It is the result of a
+    least-squares  fit to all available Cassini RADAR altimetry and  SARTopo
+    data from Titan flybys TA through T77."
+END_OBJECT                     = IMAGE
+
+OBJECT                         
+### ./gtdr-data/GTSEB00N090_T077_V01.LBL
+PDS_VERSION_ID                 = PDS3
+
+/* FILE FORMAT AND LENGTH */
+
+RECORD_TYPE                    = FIXED_LENGTH
+RECORD_BYTES                   = 1440
+FILE_RECORDS                   = 365
+LABEL_RECORDS                  = 5
+
+/* POINTERS TO START RECORDS OF OBJECTS IN FILE */
+
+^IMAGE                         = ("GTSEB00N090_T077_V01.IMG",6)
+
+/* IMAGE DESCRIPTION */
+
+DATA_SET_ID                    = "CO-SSA-RADAR-5-GTDR-V1.0"
+DATA_SET_NAME                  = "CASSINI ORBITER SSA RADAR 5 GTDR V1.0"
+PRODUCER_INSTITUTION_NAME      = "STANFORD UNIVERSITY"
+PRODUCER_ID                    = STANFORD
+PRODUCER_FULL_NAME             = "HOWARD A. ZEBKER"
+PRODUCT_ID                     = "GTSEB00N090_T077_V01"
+PRODUCT_VERSION_ID             = 1
+INSTRUMENT_HOST_NAME           = "CASSINI ORBITER"
+INSTRUMENT_HOST_ID             = CO
+INSTRUMENT_NAME                = "CASSINI RADAR"
+INSTRUMENT_ID                  = RADAR
+TARGET_NAME                    = TITAN
+START_TIME                     = "2004-300T15:26:07.678"
+STOP_TIME                      = "2011-171T18:50:00.265"
+SPACECRAFT_CLOCK_START_COUNT   = 1477497089
+SPACECRAFT_CLOCK_STOP_COUNT    = 1687289930
+PRODUCT_CREATION_TIME          = 2012-278T16:42:17.000
+SOURCE_PRODUCT_ID = ("ABDR_04_D035_V02","ABDR_04_D045_V02","ABDR_04_D065_V02",
+  "ABDR_04_D082_V02","ABDR_04_D087_V02","ABDR_04_D100_V02","ABDR_04_D108_V02",
+  "ABDR_04_D111_V02","ABDR_04_D120_V02","ABDR_04_D126_V02","ABDR_04_D127_V02",
+  "ABDR_04_D131_V02","ABDR_04_D149_V02","ABDR_04_D157_V02","ABDR_04_D161_V02",
+  "ABDR_04_D166_V02","ABDR_04_D167_V02","ABDR_04_D174_V02","ABDR_04_D177_V02",
+  "ABDR_04_D181_V02","ABDR_04_D193_V02","ABDR_04_D195_V02","ABDR_04_D199_V02",
+  "ABDR_04_D203_V02","ABDR_04_D210_V02","ABDR_04_D229_V02",
+  "BIFQI49N071_D035_T00AS01_V02","BIFQI22N068_D045_T003S01_V02",
+  "BIFQI51S012_D059_T007S01_V02","BIFQI10S251_D065_T008S01_V02",
+  "BIFQI11S116_D082_T013S01_V02","BIFQI80N051_D087_T016S01_V02",
+  "BIFQI10N052_D093_T017S01_V02","BIFQI66N015_D098_T018S01_V02",
+  "BIFQI69N342_D100_T019S01_V02","BIFQI26N267_D108_T021S01_V02",
+  "BIFQI26N009_D111_T023S01_V02","BIFQI33N028_D120_T025S01_V02",
+  "BIFQI52N010_D126_T028S01_V02","BIFQI65N015_D127_T029S01_V02",
+  "BIFQI61N250_D131_T030S01_V02","BIFQI88S198_D157_T039S01_V02",
+  "BIFQI35S109_D161_T041S01_V02","BIFQI10S194_D161_T041S02_V02",
+  "BIFQH30S065_D161_T041S03_V02","BIFQI09N141_D166_T043S01_V02",
+  "BIFQI03N158_D167_T044S01_V02","BIFQI26S117_D174_T048S01_V02",
+  "BIFQI22S255_D177_T049S02_V02","BIFQI28S319_D181_T050S01_V02",
+  "BIFQI26S167_D193_T055S01_V02","BIFQI36S166_D195_T056S01_V02",
+  "BIFQI46S161_D199_T057S01_V02","BIFQI62S167_D200_T058S01_V02",
+  "BIFQI67S152_D201_T059S01_V02","BIFQI08S236_D203_T061S01_V02",
+  "BIFQI69N225_D210_T064S01_V02","BIFQI78S004_D211_T065S01_V02",
+  "BIFQI69S187_D211_T065S02_V02","")
+MISSION_PHASE_NAME             = TOUR
+MISSION_NAME                   = "CASSINI-HUYGENS"
+SOFTWARE_VERSION_ID            = "V1.0"
+
+/* DESCRIPTION OF OBJECTS CONTAINED IN FILE */
+
+OBJECT                         = IMAGE
+  LINES                        = 360
+  LINE_SAMPLES                 = 360
+  SAMPLE_TYPE                  = PC_REAL
+  SAMPLE_BITS                  = 32
+  CHECKSUM                     = 73406211
+  SCALING_FACTOR               = 1.0
+  OFFSET                       = 0.0
+  MISSING_CONSTANT             = 16#FF7FFFFB#
+  NOTE                         = "The data values in this file represent the
+    elevation of a Titan surface model in meters relative to a reference
+    sphere  with a radius of 2575.0 km.  The model represented here  consists
+    of a sphere with translations in all three axes but no rotations relative
+    to the Titan body fixed coordinate system.   It is the result of a
+    least-squares fit to all available  Cassini RADAR altimetry and SARTopo
+    data from Titan flybys  TA through T77."
+END_OBJECT                     = IMAGE
+
+OBJECT                       
+### ./gtdr-data/GTTEB00N270_T077_V01.LBL
+PDS_VERSION_ID                 = PDS3
+
+/* FILE FORMAT AND LENGTH */
+
+RECORD_TYPE                    = FIXED_LENGTH
+RECORD_BYTES                   = 1440
+FILE_RECORDS                   = 365
+LABEL_RECORDS                  = 5
+
+/* POINTERS TO START RECORDS OF OBJECTS IN FILE */
+
+^IMAGE                         = ("GTTEB00N270_T077_V01.IMG",6)
+
+/* IMAGE DESCRIPTION */
+
+DATA_SET_ID                    = "CO-SSA-RADAR-5-GTDR-V1.0"
+DATA_SET_NAME                  = "CASSINI ORBITER SSA RADAR 5 GTDR V1.0"
+PRODUCER_INSTITUTION_NAME      = "STANFORD UNIVERSITY"
+PRODUCER_ID                    = STANFORD
+PRODUCER_FULL_NAME             = "HOWARD A. ZEBKER"
+PRODUCT_ID                     = "GTTEB00N270_T077_V01"
+PRODUCT_VERSION_ID             = 1
+INSTRUMENT_HOST_NAME           = "CASSINI ORBITER"
+INSTRUMENT_HOST_ID             = CO
+INSTRUMENT_NAME                = "CASSINI RADAR"
+INSTRUMENT_ID                  = RADAR
+TARGET_NAME                    = TITAN
+START_TIME                     = "2004-300T15:26:07.678"
+STOP_TIME                      = "2011-171T18:50:00.265"
+SPACECRAFT_CLOCK_START_COUNT   = 1477497089
+SPACECRAFT_CLOCK_STOP_COUNT    = 1687289930
+PRODUCT_CREATION_TIME          = 2012-278T16:42:18.000
+SOURCE_PRODUCT_ID = ("ABDR_04_D035_V02","ABDR_04_D045_V02","ABDR_04_D065_V02",
+  "ABDR_04_D082_V02","ABDR_04_D087_V02","ABDR_04_D100_V02","ABDR_04_D108_V02",
+  "ABDR_04_D111_V02","ABDR_04_D120_V02","ABDR_04_D126_V02","ABDR_04_D127_V02",
+  "ABDR_04_D131_V02","ABDR_04_D149_V02","ABDR_04_D157_V02","ABDR_04_D161_V02",
+  "ABDR_04_D166_V02","ABDR_04_D167_V02","ABDR_04_D174_V02","ABDR_04_D177_V02",
+  "ABDR_04_D181_V02","ABDR_04_D193_V02","ABDR_04_D195_V02","ABDR_04_D199_V02",
+  "ABDR_04_D203_V02","ABDR_04_D210_V02","ABDR_04_D229_V02",
+  "BIFQI49N071_D035_T00AS01_V02","BIFQI22N068_D045_T003S01_V02",
+  "BIFQI51S012_D059_T007S01_V02","BIFQI10S251_D065_T008S01_V02",
+  "BIFQI11S116_D082_T013S01_V02","BIFQI80N051_D087_T016S01_V02",
+  "BIFQI10N052_D093_T017S01_V02","BIFQI66N015_D098_T018S01_V02",
+  "BIFQI69N342_D100_T019S01_V02","BIFQI26N267_D108_T021S01_V02",
+  "BIFQI26N009_D111_T023S01_V02","BIFQI33N028_D120_T025S01_V02",
+  "BIFQI52N010_D126_T028S01_V02","BIFQI65N015_D127_T029S01_V02",
+  "BIFQI61N250_D131_T030S01_V02","BIFQI88S198_D157_T039S01_V02",
+  "BIFQI35S109_D161_T041S01_V02","BIFQI10S194_D161_T041S02_V02",
+  "BIFQH30S065_D161_T041S03_V02","BIFQI09N141_D166_T043S01_V02",
+  "BIFQI03N158_D167_T044S01_V02","BIFQI26S117_D174_T048S01_V02",
+  "BIFQI22S255_D177_T049S02_V02","BIFQI28S319_D181_T050S01_V02",
+  "BIFQI26S167_D193_T055S01_V02","BIFQI36S166_D195_T056S01_V02",
+  "BIFQI46S161_D199_T057S01_V02","BIFQI62S167_D200_T058S01_V02",
+  "BIFQI67S152_D201_T059S01_V02","BIFQI08S236_D203_T061S01_V02",
+  "BIFQI69N225_D210_T064S01_V02","BIFQI78S004_D211_T065S01_V02",
+  "BIFQI69S187_D211_T065S02_V02","")
+MISSION_PHASE_NAME             = TOUR
+MISSION_NAME                   = "CASSINI-HUYGENS"
+SOFTWARE_VERSION_ID            = "V1.0"
+
+/* DESCRIPTION OF OBJECTS CONTAINED IN FILE */
+
+OBJECT                         = IMAGE
+  LINES                        = 360
+  LINE_SAMPLES                 = 360
+  SAMPLE_TYPE                  = PC_REAL
+  SAMPLE_BITS                  = 32
+  CHECKSUM                     = 70255258
+  SCALING_FACTOR               = 1.0
+  OFFSET                       = 0.0
+  MISSING_CONSTANT             = 16#FF7FFFFB#
+  NOTE                         = "The data values in this file represent the
+    elevation of a Titan surface model in meters relative to a reference
+    sphere  with a radius of 2575.0 km.  The model represented here  consists
+    of a triaxial ellipsoid with translations in all three axes and three
+    angles of rotation relative to the Titan body fixed coordinate system.  It
+    is the result of a least-squares fit to all available Cassini RADAR
+    altimetry and SARTopo data from Titan flybys TA through T77."
+END_OBJECT                     = IMAGE
+
+OBJECT  
+### ./gtdr-data/GT7ED00N270_T077_V01.LBL
+PDS_VERSION_ID                 = PDS3
+
+/* FILE FORMAT AND LENGTH */
+
+RECORD_TYPE                    = FIXED_LENGTH
+RECORD_BYTES                   = 5760
+FILE_RECORDS                   = 1442
+LABEL_RECORDS                  = 2
+
+/* POINTERS TO START RECORDS OF OBJECTS IN FILE */
+
+^IMAGE                         = ("GT7ED00N270_T077_V01.IMG",3)
+
+/* IMAGE DESCRIPTION */
+
+DATA_SET_ID                    = "CO-SSA-RADAR-5-GTDR-V1.0"
+DATA_SET_NAME                  = "CASSINI ORBITER SSA RADAR 5 GTDR V1.0"
+PRODUCER_INSTITUTION_NAME      = "STANFORD UNIVERSITY"
+PRODUCER_ID                    = STANFORD
+PRODUCER_FULL_NAME             = "HOWARD A. ZEBKER"
+PRODUCT_ID                     = "GT7ED00N270_T077_V01"
+PRODUCT_VERSION_ID             = 1
+INSTRUMENT_HOST_NAME           = "CASSINI ORBITER"
+INSTRUMENT_HOST_ID             = CO
+INSTRUMENT_NAME                = "CASSINI RADAR"
+INSTRUMENT_ID                  = RADAR
+TARGET_NAME                    = TITAN
+START_TIME                     = "2004-300T15:26:07.678"
+STOP_TIME                      = "2011-171T18:50:00.265"
+SPACECRAFT_CLOCK_START_COUNT   = 1477497089
+SPACECRAFT_CLOCK_STOP_COUNT    = 1687289930
+PRODUCT_CREATION_TIME          = 2012-278T16:41:43.000
+SOURCE_PRODUCT_ID = ("ABDR_04_D035_V02","ABDR_04_D045_V02","ABDR_04_D065_V02",
+  "ABDR_04_D082_V02","ABDR_04_D087_V02","ABDR_04_D100_V02","ABDR_04_D108_V02",
+  "ABDR_04_D111_V02","ABDR_04_D120_V02","ABDR_04_D126_V02","ABDR_04_D127_V02",
+  "ABDR_04_D131_V02","ABDR_04_D149_V02","ABDR_04_D157_V02","ABDR_04_D161_V02",
+  "ABDR_04_D166_V02","ABDR_04_D167_V02","ABDR_04_D174_V02","ABDR_04_D177_V02",
+  "ABDR_04_D181_V02","ABDR_04_D193_V02","ABDR_04_D195_V02","ABDR_04_D199_V02",
+  "ABDR_04_D203_V02","ABDR_04_D210_V02","ABDR_04_D229_V02",
+  "BIFQI49N071_D035_T00AS01_V02","BIFQI22N068_D045_T003S01_V02",
+  "BIFQI51S012_D059_T007S01_V02","BIFQI10S251_D065_T008S01_V02",
+  "BIFQI11S116_D082_T013S01_V02","BIFQI80N051_D087_T016S01_V02",
+  "BIFQI10N052_D093_T017S01_V02","BIFQI66N015_D098_T018S01_V02",
+  "BIFQI69N342_D100_T019S01_V02","BIFQI26N267_D108_T021S01_V02",
+  "BIFQI26N009_D111_T023S01_V02","BIFQI33N028_D120_T025S01_V02",
+  "BIFQI52N010_D126_T028S01_V02","BIFQI65N015_D127_T029S01_V02",
+  "BIFQI61N250_D131_T030S01_V02","BIFQI88S198_D157_T039S01_V02",
+  "BIFQI35S109_D161_T041S01_V02","BIFQI10S194_D161_T041S02_V02",
+  "BIFQH30S065_D161_T041S03_V02","BIFQI09N141_D166_T043S01_V02",
+  "BIFQI03N158_D167_T044S01_V02","BIFQI26S117_D174_T048S01_V02",
+  "BIFQI22S255_D177_T049S02_V02","BIFQI28S319_D181_T050S01_V02",
+  "BIFQI26S167_D193_T055S01_V02","BIFQI36S166_D195_T056S01_V02",
+  "BIFQI46S161_D199_T057S01_V02","BIFQI62S167_D200_T058S01_V02",
+  "BIFQI67S152_D201_T059S01_V02","BIFQI08S236_D203_T061S01_V02",
+  "BIFQI69N225_D210_T064S01_V02","BIFQI78S004_D211_T065S01_V02",
+  "BIFQI69S187_D211_T065S02_V02","")
+MISSION_PHASE_NAME             = TOUR
+MISSION_NAME                   = "CASSINI-HUYGENS"
+SOFTWARE_VERSION_ID            = "V1.0"
+
+/* DESCRIPTION OF OBJECTS CONTAINED IN FILE */
+
+OBJECT                         = IMAGE
+  LINES                        = 1440
+  LINE_SAMPLES                 = 1440
+  SAMPLE_TYPE                  = PC_REAL
+  SAMPLE_BITS                  = 32
+  CHECKSUM                     = 1093722198
+  SCALING_FACTOR               = 1.0
+  OFFSET                       = 0.0
+  MISSING_CONSTANT             = 16#FF7FFFFB#
+  NOTE                         = "The data values in this file represent the
+    elevation of a Titan surface model in meters relative to a reference
+    sphere  with a radius of 2575.0 km.  The model represented here  consists
+    of a spherical harmonic expansion through degree and order 7.  It is the
+    result of a least-squares fit to  all available Cassini RADAR altimetry
+    and SARTopo data from  Titan flybys TA through T77."
+END_OBJECT                     = IMAGE
+
+OBJECT                         = IMAGE_MAP_PROJECTION
+  ^DATA_SET_MAP_PROJECTION    
+### ./gtdr-data/GTZED00N270_T077_V01.LBL
+PDS_VERSION_ID                 = PDS3
+
+/* FILE FORMAT AND LENGTH */
+
+RECORD_TYPE                    = FIXED_LENGTH
+RECORD_BYTES                   = 5760
+FILE_RECORDS                   = 1442
+LABEL_RECORDS                  = 2
+
+/* POINTERS TO START RECORDS OF OBJECTS IN FILE */
+
+^IMAGE                         = ("GTZED00N270_T077_V01.IMG",3)
+
+/* IMAGE DESCRIPTION */
+
+DATA_SET_ID                    = "CO-SSA-RADAR-5-GTDR-V1.0"
+DATA_SET_NAME                  = "CASSINI ORBITER SSA RADAR 5 GTDR V1.0"
+PRODUCER_INSTITUTION_NAME      = "STANFORD UNIVERSITY"
+PRODUCER_ID                    = STANFORD
+PRODUCER_FULL_NAME             = "HOWARD A. ZEBKER"
+PRODUCT_ID                     = "GTZED00N270_T077_V01"
+PRODUCT_VERSION_ID             = 1
+INSTRUMENT_HOST_NAME           = "CASSINI ORBITER"
+INSTRUMENT_HOST_ID             = CO
+INSTRUMENT_NAME                = "CASSINI RADAR"
+INSTRUMENT_ID                  = RADAR
+TARGET_NAME                    = TITAN
+START_TIME                     = "2004-300T15:26:07.678"
+STOP_TIME                      = "2011-171T18:50:00.265"
+SPACECRAFT_CLOCK_START_COUNT   = 1477497089
+SPACECRAFT_CLOCK_STOP_COUNT    = 1687289930
+PRODUCT_CREATION_TIME          = 2012-278T16:42:12.000
+SOURCE_PRODUCT_ID = ("ABDR_04_D035_V02","ABDR_04_D045_V02","ABDR_04_D065_V02",
+  "ABDR_04_D082_V02","ABDR_04_D087_V02","ABDR_04_D100_V02","ABDR_04_D108_V02",
+  "ABDR_04_D111_V02","ABDR_04_D120_V02","ABDR_04_D126_V02","ABDR_04_D127_V02",
+  "ABDR_04_D131_V02","ABDR_04_D149_V02","ABDR_04_D157_V02","ABDR_04_D161_V02",
+  "ABDR_04_D166_V02","ABDR_04_D167_V02","ABDR_04_D174_V02","ABDR_04_D177_V02",
+  "ABDR_04_D181_V02","ABDR_04_D193_V02","ABDR_04_D195_V02","ABDR_04_D199_V02",
+  "ABDR_04_D203_V02","ABDR_04_D210_V02","ABDR_04_D229_V02",
+  "BIFQI49N071_D035_T00AS01_V02","BIFQI22N068_D045_T003S01_V02",
+  "BIFQI51S012_D059_T007S01_V02","BIFQI10S251_D065_T008S01_V02",
+  "BIFQI11S116_D082_T013S01_V02","BIFQI80N051_D087_T016S01_V02",
+  "BIFQI10N052_D093_T017S01_V02","BIFQI66N015_D098_T018S01_V02",
+  "BIFQI69N342_D100_T019S01_V02","BIFQI26N267_D108_T021S01_V02",
+  "BIFQI26N009_D111_T023S01_V02","BIFQI33N028_D120_T025S01_V02",
+  "BIFQI52N010_D126_T028S01_V02","BIFQI65N015_D127_T029S01_V02",
+  "BIFQI61N250_D131_T030S01_V02","BIFQI88S198_D157_T039S01_V02",
+  "BIFQI35S109_D161_T041S01_V02","BIFQI10S194_D161_T041S02_V02",
+  "BIFQH30S065_D161_T041S03_V02","BIFQI09N141_D166_T043S01_V02",
+  "BIFQI03N158_D167_T044S01_V02","BIFQI26S117_D174_T048S01_V02",
+  "BIFQI22S255_D177_T049S02_V02","BIFQI28S319_D181_T050S01_V02",
+  "BIFQI26S167_D193_T055S01_V02","BIFQI36S166_D195_T056S01_V02",
+  "BIFQI46S161_D199_T057S01_V02","BIFQI62S167_D200_T058S01_V02",
+  "BIFQI67S152_D201_T059S01_V02","BIFQI08S236_D203_T061S01_V02",
+  "BIFQI69N225_D210_T064S01_V02","BIFQI78S004_D211_T065S01_V02",
+  "BIFQI69S187_D211_T065S02_V02","")
+MISSION_PHASE_NAME             = TOUR
+MISSION_NAME                   = "CASSINI-HUYGENS"
+SOFTWARE_VERSION_ID            = "V1.0"
+
+/* DESCRIPTION OF OBJECTS CONTAINED IN FILE */
+
+OBJECT                         = IMAGE
+  LINES                        = 1440
+  LINE_SAMPLES                 = 1440
+  SAMPLE_TYPE                  = PC_REAL
+  SAMPLE_BITS                  = 32
+  CHECKSUM                     = 1108466371
+  SCALING_FACTOR               = 1.0
+  OFFSET                       = 0.0
+  MISSING_CONSTANT             = 16#FF7FFFFB#
+  NOTE                         = "The data values in this file represent the
+    elevation of a Titan surface model in meters relative to a reference
+    sphere  with a radius of 2575.0 km.  The model represented here  consists
+    of a biaxial ellipsoid (spheroid) with no  translations and no rotations
+    relative to the Titan body  fixed coordinate system.  It is the result of
+    a least- squares fit to all available Cassini RADAR altimetry  and SARTopo
+    data from Titan flybys TA through T77."
+END_OBJECT                     = IMAGE
+
+OBJECT          
+### ./gtdr-data/GT8EB00N270_T077_V01.LBL
+PDS_VERSION_ID                 = PDS3
+
+/* FILE FORMAT AND LENGTH */
+
+RECORD_TYPE                    = FIXED_LENGTH
+RECORD_BYTES                   = 1440
+FILE_RECORDS                   = 365
+LABEL_RECORDS                  = 5
+
+/* POINTERS TO START RECORDS OF OBJECTS IN FILE */
+
+^IMAGE                         = ("GT8EB00N270_T077_V01.IMG",6)
+
+/* IMAGE DESCRIPTION */
+
+DATA_SET_ID                    = "CO-SSA-RADAR-5-GTDR-V1.0"
+DATA_SET_NAME                  = "CASSINI ORBITER SSA RADAR 5 GTDR V1.0"
+PRODUCER_INSTITUTION_NAME      = "STANFORD UNIVERSITY"
+PRODUCER_ID                    = STANFORD
+PRODUCER_FULL_NAME             = "HOWARD A. ZEBKER"
+PRODUCT_ID                     = "GT8EB00N270_T077_V01"
+PRODUCT_VERSION_ID             = 1
+INSTRUMENT_HOST_NAME           = "CASSINI ORBITER"
+INSTRUMENT_HOST_ID             = CO
+INSTRUMENT_NAME                = "CASSINI RADAR"
+INSTRUMENT_ID                  = RADAR
+TARGET_NAME                    = TITAN
+START_TIME                     = "2004-300T15:26:07.678"
+STOP_TIME                      = "2011-171T18:50:00.265"
+SPACECRAFT_CLOCK_START_COUNT   = 1477497089
+SPACECRAFT_CLOCK_STOP_COUNT    = 1687289930
+PRODUCT_CREATION_TIME          = 2012-278T16:42:16.000
+SOURCE_PRODUCT_ID = ("ABDR_04_D035_V02","ABDR_04_D045_V02","ABDR_04_D065_V02",
+  "ABDR_04_D082_V02","ABDR_04_D087_V02","ABDR_04_D100_V02","ABDR_04_D108_V02",
+  "ABDR_04_D111_V02","ABDR_04_D120_V02","ABDR_04_D126_V02","ABDR_04_D127_V02",
+  "ABDR_04_D131_V02","ABDR_04_D149_V02","ABDR_04_D157_V02","ABDR_04_D161_V02",
+  "ABDR_04_D166_V02","ABDR_04_D167_V02","ABDR_04_D174_V02","ABDR_04_D177_V02",
+  "ABDR_04_D181_V02","ABDR_04_D193_V02","ABDR_04_D195_V02","ABDR_04_D199_V02",
+  "ABDR_04_D203_V02","ABDR_04_D210_V02","ABDR_04_D229_V02",
+  "BIFQI49N071_D035_T00AS01_V02","BIFQI22N068_D045_T003S01_V02",
+  "BIFQI51S012_D059_T007S01_V02","BIFQI10S251_D065_T008S01_V02",
+  "BIFQI11S116_D082_T013S01_V02","BIFQI80N051_D087_T016S01_V02",
+  "BIFQI10N052_D093_T017S01_V02","BIFQI66N015_D098_T018S01_V02",
+  "BIFQI69N342_D100_T019S01_V02","BIFQI26N267_D108_T021S01_V02",
+  "BIFQI26N009_D111_T023S01_V02","BIFQI33N028_D120_T025S01_V02",
+  "BIFQI52N010_D126_T028S01_V02","BIFQI65N015_D127_T029S01_V02",
+  "BIFQI61N250_D131_T030S01_V02","BIFQI88S198_D157_T039S01_V02",
+  "BIFQI35S109_D161_T041S01_V02","BIFQI10S194_D161_T041S02_V02",
+  "BIFQH30S065_D161_T041S03_V02","BIFQI09N141_D166_T043S01_V02",
+  "BIFQI03N158_D167_T044S01_V02","BIFQI26S117_D174_T048S01_V02",
+  "BIFQI22S255_D177_T049S02_V02","BIFQI28S319_D181_T050S01_V02",
+  "BIFQI26S167_D193_T055S01_V02","BIFQI36S166_D195_T056S01_V02",
+  "BIFQI46S161_D199_T057S01_V02","BIFQI62S167_D200_T058S01_V02",
+  "BIFQI67S152_D201_T059S01_V02","BIFQI08S236_D203_T061S01_V02",
+  "BIFQI69N225_D210_T064S01_V02","BIFQI78S004_D211_T065S01_V02",
+  "BIFQI69S187_D211_T065S02_V02","")
+MISSION_PHASE_NAME             = TOUR
+MISSION_NAME                   = "CASSINI-HUYGENS"
+SOFTWARE_VERSION_ID            = "V1.0"
+
+/* DESCRIPTION OF OBJECTS CONTAINED IN FILE */
+
+OBJECT                         = IMAGE
+  LINES                        = 360
+  LINE_SAMPLES                 = 360
+  SAMPLE_TYPE                  = PC_REAL
+  SAMPLE_BITS                  = 32
+  CHECKSUM                     = 69496721
+  SCALING_FACTOR               = 1.0
+  OFFSET                       = 0.0
+  MISSING_CONSTANT             = 16#FF7FFFFB#
+  NOTE                         = "The data values in this file represent the
+    elevation of a Titan surface model in meters relative to a reference
+    sphere  with a radius of 2575.0 km.  The model represented here  consists
+    of a spherical harmonic expansion through degree and order 8.  It is the
+    result of a least-squares fit to  all available Cassini RADAR altimetry
+    and SARTopo data from  Titan flybys TA through T77."
+END_OBJECT                     = IMAGE
+
+OBJECT                         = IMAGE_MAP_PROJECTION
+  ^DATA_SET_MAP_PROJECTION     = "D
+### ./gtdr-data/GTSED00N090_T077_V01.LBL
+PDS_VERSION_ID                 = PDS3
+
+/* FILE FORMAT AND LENGTH */
+
+RECORD_TYPE                    = FIXED_LENGTH
+RECORD_BYTES                   = 5760
+FILE_RECORDS                   = 1442
+LABEL_RECORDS                  = 2
+
+/* POINTERS TO START RECORDS OF OBJECTS IN FILE */
+
+^IMAGE                         = ("GTSED00N090_T077_V01.IMG",3)
+
+/* IMAGE DESCRIPTION */
+
+DATA_SET_ID                    = "CO-SSA-RADAR-5-GTDR-V1.0"
+DATA_SET_NAME                  = "CASSINI ORBITER SSA RADAR 5 GTDR V1.0"
+PRODUCER_INSTITUTION_NAME      = "STANFORD UNIVERSITY"
+PRODUCER_ID                    = STANFORD
+PRODUCER_FULL_NAME             = "HOWARD A. ZEBKER"
+PRODUCT_ID                     = "GTSED00N090_T077_V01"
+PRODUCT_VERSION_ID             = 1
+INSTRUMENT_HOST_NAME           = "CASSINI ORBITER"
+INSTRUMENT_HOST_ID             = CO
+INSTRUMENT_NAME                = "CASSINI RADAR"
+INSTRUMENT_ID                  = RADAR
+TARGET_NAME                    = TITAN
+START_TIME                     = "2004-300T15:26:07.678"
+STOP_TIME                      = "2011-171T18:50:00.265"
+SPACECRAFT_CLOCK_START_COUNT   = 1477497089
+SPACECRAFT_CLOCK_STOP_COUNT    = 1687289930
+PRODUCT_CREATION_TIME          = 2012-278T16:41:51.000
+SOURCE_PRODUCT_ID = ("ABDR_04_D035_V02","ABDR_04_D045_V02","ABDR_04_D065_V02",
+  "ABDR_04_D082_V02","ABDR_04_D087_V02","ABDR_04_D100_V02","ABDR_04_D108_V02",
+  "ABDR_04_D111_V02","ABDR_04_D120_V02","ABDR_04_D126_V02","ABDR_04_D127_V02",
+  "ABDR_04_D131_V02","ABDR_04_D149_V02","ABDR_04_D157_V02","ABDR_04_D161_V02",
+  "ABDR_04_D166_V02","ABDR_04_D167_V02","ABDR_04_D174_V02","ABDR_04_D177_V02",
+  "ABDR_04_D181_V02","ABDR_04_D193_V02","ABDR_04_D195_V02","ABDR_04_D199_V02",
+  "ABDR_04_D203_V02","ABDR_04_D210_V02","ABDR_04_D229_V02",
+  "BIFQI49N071_D035_T00AS01_V02","BIFQI22N068_D045_T003S01_V02",
+  "BIFQI51S012_D059_T007S01_V02","BIFQI10S251_D065_T008S01_V02",
+  "BIFQI11S116_D082_T013S01_V02","BIFQI80N051_D087_T016S01_V02",
+  "BIFQI10N052_D093_T017S01_V02","BIFQI66N015_D098_T018S01_V02",
+  "BIFQI69N342_D100_T019S01_V02","BIFQI26N267_D108_T021S01_V02",
+  "BIFQI26N009_D111_T023S01_V02","BIFQI33N028_D120_T025S01_V02",
+  "BIFQI52N010_D126_T028S01_V02","BIFQI65N015_D127_T029S01_V02",
+  "BIFQI61N250_D131_T030S01_V02","BIFQI88S198_D157_T039S01_V02",
+  "BIFQI35S109_D161_T041S01_V02","BIFQI10S194_D161_T041S02_V02",
+  "BIFQH30S065_D161_T041S03_V02","BIFQI09N141_D166_T043S01_V02",
+  "BIFQI03N158_D167_T044S01_V02","BIFQI26S117_D174_T048S01_V02",
+  "BIFQI22S255_D177_T049S02_V02","BIFQI28S319_D181_T050S01_V02",
+  "BIFQI26S167_D193_T055S01_V02","BIFQI36S166_D195_T056S01_V02",
+  "BIFQI46S161_D199_T057S01_V02","BIFQI62S167_D200_T058S01_V02",
+  "BIFQI67S152_D201_T059S01_V02","BIFQI08S236_D203_T061S01_V02",
+  "BIFQI69N225_D210_T064S01_V02","BIFQI78S004_D211_T065S01_V02",
+  "BIFQI69S187_D211_T065S02_V02","")
+MISSION_PHASE_NAME             = TOUR
+MISSION_NAME                   = "CASSINI-HUYGENS"
+SOFTWARE_VERSION_ID            = "V1.0"
+
+/* DESCRIPTION OF OBJECTS CONTAINED IN FILE */
+
+OBJECT                         = IMAGE
+  LINES                        = 1440
+  LINE_SAMPLES                 = 1440
+  SAMPLE_TYPE                  = PC_REAL
+  SAMPLE_BITS                  = 32
+  CHECKSUM                     = 1175166312
+  SCALING_FACTOR               = 1.0
+  OFFSET                       = 0.0
+  MISSING_CONSTANT             = 16#FF7FFFFB#
+  NOTE                         = "The data values in this file represent the
+    elevation of a Titan surface model in meters relative to a reference
+    sphere  with a radius of 2575.0 km.  The model represented here  consists
+    of a sphere with translations in all three axes but no rotations relative
+    to the Titan body fixed coordinate system.   It is the result of a
+    least-squares fit to all available  Cassini RADAR altimetry and SARTopo
+    data from Titan flybys  TA through T77."
+END_OBJECT                     = IMAGE
+
+OBJECT                  
+### ./gtdr-data/GTDED00N270_T077_V01.LBL
+PDS_VERSION_ID                 = PDS3
+
+/* FILE FORMAT AND LENGTH */
+
+RECORD_TYPE                    = FIXED_LENGTH
+RECORD_BYTES                   = 5760
+FILE_RECORDS                   = 1441
+LABEL_RECORDS                  = 1
+
+/* POINTERS TO START RECORDS OF OBJECTS IN FILE */
+
+^IMAGE                         = ("GTDED00N270_T077_V01.IMG",2)
+
+/* IMAGE DESCRIPTION */
+
+DATA_SET_ID                    = "CO-SSA-RADAR-5-GTDR-V1.0"
+DATA_SET_NAME                  = "CASSINI ORBITER SSA RADAR 5 GTDR V1.0"
+PRODUCER_INSTITUTION_NAME      = "STANFORD UNIVERSITY"
+PRODUCER_ID                    = STANFORD
+PRODUCER_FULL_NAME             = "HOWARD A. ZEBKER"
+PRODUCT_ID                     = "GTDED00N270_T077_V01"
+PRODUCT_VERSION_ID             = 1
+INSTRUMENT_HOST_NAME           = "CASSINI ORBITER"
+INSTRUMENT_HOST_ID             = CO
+INSTRUMENT_NAME                = "CASSINI RADAR"
+INSTRUMENT_ID                  = RADAR
+TARGET_NAME                    = TITAN
+START_TIME                     = "2004-300T15:26:07.678"
+STOP_TIME                      = "2011-171T18:50:00.265"
+SPACECRAFT_CLOCK_START_COUNT   = 1477497089
+SPACECRAFT_CLOCK_STOP_COUNT    = 1687289930
+PRODUCT_CREATION_TIME          = 2013-156T13:57:35.000
+SOURCE_PRODUCT_ID = ("ABDR_04_D035_V02","ABDR_04_D045_V02","ABDR_04_D065_V02",
+  "ABDR_04_D082_V02","ABDR_04_D087_V02","ABDR_04_D100_V02","ABDR_04_D108_V02",
+  "ABDR_04_D111_V02","ABDR_04_D120_V02","ABDR_04_D126_V02","ABDR_04_D127_V02",
+  "ABDR_04_D131_V02","ABDR_04_D149_V02","ABDR_04_D157_V02","ABDR_04_D161_V02",
+  "ABDR_04_D166_V02","ABDR_04_D167_V02","ABDR_04_D174_V02","ABDR_04_D177_V02",
+  "ABDR_04_D181_V02","ABDR_04_D193_V02","ABDR_04_D195_V02","ABDR_04_D199_V02",
+  "ABDR_04_D203_V02","ABDR_04_D210_V02","ABDR_04_D229_V02",
+  "BIFQI49N071_D035_T00AS01_V02","BIFQI22N068_D045_T003S01_V02",
+  "BIFQI51S012_D059_T007S01_V02","BIFQI10S251_D065_T008S01_V02",
+  "BIFQI11S116_D082_T013S01_V02","BIFQI80N051_D087_T016S01_V02",
+  "BIFQI10N052_D093_T017S01_V02","BIFQI66N015_D098_T018S01_V02",
+  "BIFQI69N342_D100_T019S01_V02","BIFQI26N267_D108_T021S01_V02",
+  "BIFQI26N009_D111_T023S01_V02","BIFQI33N028_D120_T025S01_V02",
+  "BIFQI52N010_D126_T028S01_V02","BIFQI65N015_D127_T029S01_V02",
+  "BIFQI61N250_D131_T030S01_V02","BIFQI88S198_D157_T039S01_V02",
+  "BIFQI35S109_D161_T041S01_V02","BIFQI10S194_D161_T041S02_V02",
+  "BIFQH30S065_D161_T041S03_V02","BIFQI09N141_D166_T043S01_V02",
+  "BIFQI03N158_D167_T044S01_V02","BIFQI26S117_D174_T048S01_V02",
+  "BIFQI22S255_D177_T049S02_V02","BIFQI28S319_D181_T050S01_V02",
+  "BIFQI26S167_D193_T055S01_V02","BIFQI36S166_D195_T056S01_V02",
+  "BIFQI46S161_D199_T057S01_V02","BIFQI62S167_D200_T058S01_V02",
+  "BIFQI67S152_D201_T059S01_V02","BIFQI08S236_D203_T061S01_V02",
+  "BIFQI69N225_D210_T064S01_V02","BIFQI78S004_D211_T065S01_V02",
+  "BIFQI69S187_D211_T065S02_V02","")
+MISSION_PHASE_NAME             = TOUR
+MISSION_NAME                   = "CASSINI-HUYGENS"
+SOFTWARE_VERSION_ID            = "V1.0"
+
+/* DESCRIPTION OF OBJECTS CONTAINED IN FILE */
+
+OBJECT                         = IMAGE
+  LINES                        = 1440
+  LINE_SAMPLES                 = 1440
+  SAMPLE_TYPE                  = PC_REAL
+  SAMPLE_BITS                  = 32
+  CHECKSUM                     = 878700239
+  SCALING_FACTOR               = 1.0
+  OFFSET                       = 0.0
+  MISSING_CONSTANT             = 16#FF7FFFFB#
+  NOTE                         = "The data values in this file represent the
+    distance in  kilometers from a given point to the nearest topographic
+    measurement.  Calculation of the distance is based on all available
+    Cassini RADAR altimetry and SARTopo data  from Titan flybys TA through T77."
+END_OBJECT                     = IMAGE
+
+OBJECT                         = IMAGE_MAP_PROJECTION
+  ^DATA_SET_MAP_PROJECTION     = "DSMAP.CAT"
+  MAP_PROJECTION_TYPE          = "EQUIRECTANGULAR"
+  A_AXIS_RADIUS                = 2575.0<KM>
+  B_AXIS_RADIUS         
+## USGS Titan GTDR page text
+ 
+ 
+ 
+	 
+	 Astropedia - Titan Cassini GTDR Data 
+	 
+	 
+		
+ 
+	 
+	 
+ 
+ 
+	 
+	 
+	 
+	 
+	 
+	 0 
+	 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+		 
+	 
+		 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Lunar and Planetary Cartographic Catalog 
+ 
+ 
+ Return to search
+ 
+ 
+ 
+ 
+	 
+		 
+ Download -->
+	 
+	 Sample (jpg) 1024px wide 
+	 Download (256.24 MB) 
+ 
+	 
+	 
+	 open 
+ 
+ 
+ 
+ Titan Cassini GTDR Data 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Originators 
+ 
+ 
+ 
+ USGS Astrogeology Science Center
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Publisher 
+ 
+ 
+ 
+ USGS Astrogeology Science Center
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Abstract 
+ 
+ 
+ 
+ These files are part of the Global Topographic Data Record (GTDR) series of Digital Map Products (DMP) produced by the Cassini RADAR Science Team. They contain a variety of different models for the global shape of Titan obtained by interpolation or by least-squares fitting to RADAR altimetry and SARTopo data. Data values in the files (except GTD*) represent the elevation in meters of the model surface relative to a reference sphere with a radius of 2575.0 km.
+ 
+ 
+ 
+ 
+ 
+ Contact and Distribution 
+ 
+ 
+ 
+ 
+ 
+ 
+ Format 
+ 
+ 
+ 
+ Tabular Data
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Access Scope 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Native Data Set Environment 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Astrogeology Theme 
+ 
+ 
+ 
+ Topography
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Mission Names 
+ 
+ 
+ 
+ Cassini-Huygens
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Online Package Link 
+ 
+ 
+ 
+ https://astrogeology.usgs.gov/search/map/titan_cassini_gtdr_data
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ External File Size 
+ 
+ 
+ 
+ 268687930
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Online File Link 
+ 
+ 
+ 
+ http://astropedia.astrogeology.usgs.gov/download/Titan/Cassini/GTDR/gtdr-data.zip
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Contact Address 
+ 
+ 
+ 
+ 2255 N. Gemini Drive
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Contact City 
+ 
+ 
+ 
+ Flagstaff
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Contact State 
+ 
+ 
+ 
+ AZ
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Contact Postal Code 
+ 
+ 
+ 
+ 86001
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Contact Email 
+ 
+ 
+ 
+ [email&#160;protected] 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Geospatial Information 
+ 
+ var target = "Titan";
+ document.getElementById("page-background").style.backgroundImage="url('../images/backgrounds/" + target.toLowerCase().replace(/\s/g,'') + ".jpg')";
+ 
+ 
+ 
+ Target 
+ 
+ 
+ 
+ Titan
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ System 
+ 
+ 
+ 
+ Saturn
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Object Type 
+ 
+ 
+ 
+ Grid Cell
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Quad Name 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Horizontal Coordinate System Units 
+ 
+ 
+ 
+ Degrees
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ FGDC: XML Metadata 
+ 
+ var currentURL = window.location.href+'.xml';
+ document.getElementById('fgdcLink').href=currentURL;
+ 
+ 
+ 
+ 
+ Ancillary Data 
+ 
+ 
+ 
+ 
+ Harmonic Expansions 
+ 
+ 
+ 
+ Ellipse Fits with Data 
+ 
+ 
+ 
+ thumb image 
+ 
+ 
+ 
+ 
+ Related Products 
+ 
+ 
+ 
+ 
+ 
+function wideImageToggle() {
+ var wi = document.getElementById("wide-image");
+ var wiText = document.getElementById("wide-image-toggle");
+ var imageHeight = wi.offsetHeight;
+ 
+ if (wi.classList.contains("open")) { //close
+	wi.classList.remove("open");
+	wiText.innerHTML = "Open";
+ } else { //open
+	wi.classList.add("open");
+	wiText.innerHTML = "Close";
+ } 
+ 
+}
+function urlify(text) {
+ var urlRegex =/(\b(https?|ftp):\/\/[-A-Z0-9+&@#\/%?=~_|!:,.;]*[-A-Z0-9+&@#\/%=~_|])/ig;
+ return text.replace(urlRegex,' $1 ');
+}
+var dd = document.getElementsByClassName("metaText");
+for (i=0;i<dd.length;i++) {
+ dd[i].innerHTML = urlify(dd[i].innerHTML);
+}
+ 
+ 
+		 
+ 
+ 
+ 
+ ISIS 
+ 
+ 
+ 
+ Planetary Nomenclature 
+ 
+ 
+ 
+ Map a Planet 2 
+ 
+ 
+ 
+ PDS Cartography and Imaging Science Node 
+ 
+ 
+ 
+ AstroLink 
+ 
+ 
+ 
+ Photogrammetry Guest Facility 
+ 
+ 
+ 
+ PILOT 
+ 
+ 
+ 
+ MRCTR GIS Lab 
+ 
+ 
+ 
+		 
+ 
+ 
+ About 
+ 
+ 
+ USGS Astrogeology Science Center 
+ 
+ 
+		 
+	 (function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67742557ffa5708',t:'MTc5Njg1MzM3OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67742557ffa5708',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})(); 
+ 
