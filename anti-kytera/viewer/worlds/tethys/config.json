@@ -1,0 +1,48 @@
+{
+  "id": "tethys",
+  "name": "テティス",
+  "antiKyTerraStages": true,
+  "body": {
+    "radiusMetres": 531000,
+    "axialTiltDegrees": 26.73,
+    "dayLengthHours": 45.3071,
+    "orbitPeriodDays": 10759.22,
+    "rotationDirection": 1,
+    "axialTiltNote": "Equatorial, synchronous moon of Saturn: Saturn's obliquity to its orbit (26.73 deg) is used, as for Titan",
+    "assumedGravityMps2": 9.80665,
+    "assumedAtmosphere": "Earth composition",
+    "assumedSolarFlux": "Earth-equivalent at top of atmosphere",
+    "radiation": "ignored"
+  },
+  "display": {
+    "autoScale": true,
+    "surfaceGamma": 1.0
+  },
+  "terrain": {
+    "source": [
+      "https://sbnarchive.psi.edu/pds4/cassini/satellite-tethys.cassini.shape-models-maps/data/global/tethys_eqradius_g.tif",
+      "https://sbnarchive.psi.edu/pds4/cassini/satellite-tethys.cassini.shape-models-maps/data/global/tethys_npradius_g.tif",
+      "https://sbnarchive.psi.edu/pds4/cassini/satellite-tethys.cassini.shape-models-maps/data/global/tethys_spradius_g.tif"
+    ],
+    "observedSource": "https://sbnarchive.psi.edu/pds4/cassini/satellite-tethys.cassini.shape-models-maps/data/global/tethys_numimg_c.cub",
+    "observedFromCount": true,
+    "sourceProduct": "Cassini ISS stereophotoclinometry (SPC) global shape model, PDS Small Bodies Node bundle 2025 (Gaskell-type SPC; radius map, GeoTIFF/ISIS). The whole globe is the authors' model; pixels never imaged (numimg = 0) are their estimate between maplets",
+    "sourceLicence": "NASA PDS (public). Cite the bundle (urn:nasa:pds:satellite-tethys.cassini.shape-models-maps) and its ref.txt",
+    "sourceReferenceRadiusMetres": "fromProduct",
+    "sourceValueMeaning": "auto",
+    "referenceEllipsoidMetres": "fit",
+    "publishedFillPolicy": "published: the SPC global shape model is continuous over the whole body; cells whose 1-degree bin has no image (numimg = 0) are the model's estimate, hatched as 推定",
+    "encoding": {
+      "type": "rg16-metres",
+      "offsetMetres": 32000
+    }
+  },
+  "globeTexture": "./worlds/tethys/photo.jpg",
+  "image": {
+    "source": "https://planetarymaps.usgs.gov/mosaic/Tethys_Cassini_mosaic_global_293m.tif",
+    "credit": "NASA/JPL/SSI（Cassini ISS）、USGS Astrogeology、パブリックドメイン",
+    "kind": "Cassini global mosaic 293 m",
+    "referenceRadiusMetres": "fromProduct",
+    "warning": "白黒の探査画像。明暗は地表の明るさで、高さではない。"
+  }
+}

@@ -14,8 +14,8 @@
 body=$1
 W=anti-kytera/viewer/worlds
 fetch() {   # url dest
-  aria2c -x 12 -s 12 -k 4M --file-allocation=none --console-log-level=warn -o "$2" "$1" \
-    || curl --fail --location --retry 3 -o "$2" "$1"
+  aria2c -x 4 -s 12 -k 4M --file-allocation=none --console-log-level=warn -o "$2" "$1" \
+    || { sleep 30; curl --fail --location --retry 5 --retry-delay 30 --retry-all-errors -o "$2" "$1"; }
 }
 cfg() { python3 -c "import json,sys; c=json.load(open('$W/$body/config.json')); v=eval(sys.argv[1]); print('' if v is None else v)" "$1"; }
 rm -rf work && mkdir work
@@ -26,12 +26,22 @@ itype=$(gdalinfo -json work/image.src | python3 -c "import json,sys; print(json.
 # own valid range so that 0 keeps meaning "not imaged".
 if [ "$itype" = Byte ]; then scale=""; else
   scale=$(gdalinfo -json -stats work/image.src | python3 -c "import json,sys; b=json.load(sys.stdin)['bands'][0]; print(f\"-scale {b['minimum']} {b['maximum']} 1 255\")"); fi
-gdal_translate -q -of ENVI -ot Byte $scale $bands -r average -outsize 2048 1024 work/image.src work/image.bin
+# Warp onto the same whole-globe -180..180 grid (a sphere of the image's own
+# radius), area-averaged; some products span slightly less than 360 degrees.
+IR=$(gdalinfo -json work/image.src | python3 -c "import json,re,sys; w=json.load(sys.stdin)['coordinateSystem']['wkt']; print(re.search(r'ELLIPSOID\[\"[^\"]*\",\s*([0-9.]+)', w).group(1))")
+gdal_translate -q -of VRT -ot Byte $scale $bands work/image.src work/image.vrt
+gdalwarp -q -overwrite -of ENVI -t_srs "+proj=longlat +R=$IR +no_defs" -te -180 -90 180 90 -ts 2048 1024 -r average -dstnodata 0 work/image.vrt work/image.bin
 gdalinfo -json work/image.bin > work/image.json
 rm -f work/image.src
-fetch "$(cfg "c['terrain']['source']")" work/dem.src
-gdalinfo work/dem.src | head -60
-SRS="+proj=longlat +R=$(cfg "c['terrain']['sourceReferenceRadiusMetres']") +no_defs"
+# terrain.source is one URL, or a list of pieces (e.g. an equatorial and two
+# polar maps) that are warped together onto the global grid.
+srcs=$(cfg "' '.join(c['terrain']['source']) if isinstance(c['terrain']['source'], list) else c['terrain']['source']")
+n=0; pieces=""
+for u in $srcs; do n=$((n+1)); fetch "$u" work/dem$n.src; gdalinfo work/dem$n.src | head -60; pieces="$pieces work/dem$n.src"; sleep 3; done
+# Warp onto a sphere of the product's own radius (its WKT ELLIPSOID), so
+# no datum shift is introduced.
+RR=$(gdalinfo -json work/dem1.src | python3 -c "import json,re,sys; w=json.load(sys.stdin)['coordinateSystem']['wkt']; print(re.search(r'ELLIPSOID\[\"[^\"]*\",\s*([0-9.]+)', w).group(1))")
+SRS="+proj=longlat +R=$RR +no_defs"
 observed=$(cfg "c['terrain'].get('observedSource')")
 warp=$(cfg "c['terrain'].get('warpToGrid', False)")
 extra=""
@@ -43,12 +53,12 @@ if [ -n "$observed" ]; then
   extra="--observed-raw work/obs.bin --observed-info work/obs.json"
   warp=True
 fi
-if [ "$warp" = True ]; then
-  gdalwarp -q -overwrite -of ENVI -ot Float32 -t_srs "$SRS" -te -180 -90 180 90 -ts 2048 1024 -r bilinear work/dem.src work/dem.bin
+if [ "$warp" = True ] || [ $n -gt 1 ]; then
+  gdalwarp -q -overwrite -of ENVI -ot Float32 -dstnodata -3.4e38 -t_srs "$SRS" -te -180 -90 180 90 -ts 2048 1024 -r bilinear $pieces work/dem.bin
 else
-  gdal_translate -q -of ENVI work/dem.src work/dem.bin
+  gdal_translate -q -of ENVI work/dem1.src work/dem.bin
 fi
-rm -f work/dem.src work/observed.src
+rm -f work/dem*.src work/observed.src
 gdalinfo -json work/dem.bin > work/dem.json
 python3 tools/prepare_outer_dem.py "$body" work/dem.bin work/dem.json $extra \
   --image work/image.bin --image-info work/image.json

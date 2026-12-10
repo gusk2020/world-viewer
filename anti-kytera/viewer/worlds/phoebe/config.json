@@ -1,0 +1,45 @@
+{
+  "id": "phoebe",
+  "name": "フェーベ",
+  "antiKyTerraStages": true,
+  "body": {
+    "radiusMetres": 106500,
+    "axialTiltDegrees": 23.73,
+    "dayLengthHours": 9.2735,
+    "orbitPeriodDays": 10759.22,
+    "rotationDirection": 1,
+    "axialTiltNote": "Angle between the IAU pole (RA 356.90, Dec 77.80) and Saturn's orbit normal (i 2.486, node 113.67); the same computation gives Saturn's own 26.73",
+    "assumedGravityMps2": 9.80665,
+    "assumedAtmosphere": "Earth composition",
+    "assumedSolarFlux": "Earth-equivalent at top of atmosphere",
+    "radiation": "ignored",
+    "orbitNote": "Phoebe circles Saturn retrograde; its own spin is prograde (9.27 h)"
+  },
+  "display": {
+    "autoScale": true,
+    "surfaceGamma": 1.0
+  },
+  "terrain": {
+    "source": "https://sbnarchive.psi.edu/pds4/cassini/satellite-phoebe.cassini.shape-models-maps_V1_0/data/phoebe_radius_g.tif",
+    "observedSource": "https://sbnarchive.psi.edu/pds4/cassini/satellite-phoebe.cassini.shape-models-maps_V1_0/data/phoebe_numimg_c.cub",
+    "observedFromCount": true,
+    "sourceProduct": "Cassini ISS stereophotoclinometry (SPC) global shape model, PDS Small Bodies Node bundle 2025 (Gaskell-type SPC; radius map, GeoTIFF/ISIS). The whole globe is the authors' model; pixels never imaged (numimg = 0) are their estimate between maplets",
+    "sourceLicence": "NASA PDS (public). Cite the bundle (urn:nasa:pds:satellite-phoebe.cassini.shape-models-maps) and its ref.txt",
+    "sourceReferenceRadiusMetres": "fromProduct",
+    "sourceValueMeaning": "auto",
+    "referenceEllipsoidMetres": "fit",
+    "publishedFillPolicy": "published: the SPC global shape model is continuous over the whole body; cells whose 1-degree bin has no image (numimg = 0) are the model's estimate, hatched as 推定",
+    "encoding": {
+      "type": "rg16-metres",
+      "offsetMetres": 32000
+    }
+  },
+  "globeTexture": "./worlds/phoebe/photo.jpg",
+  "image": {
+    "source": "https://sbnarchive.psi.edu/pds4/cassini/satellite-phoebe.cassini.shape-models-maps_V1_0/data/phoebe_albedo_g.tif",
+    "credit": "NASA/JPL/SSI（Cassini ISS）、PDS Small Bodies Node のSPC形状モデル付属のアルベド図、パブリックドメイン",
+    "kind": "SPC albedo map (normal albedo solved with the shape; not raw brightness)",
+    "referenceRadiusMetres": "fromProduct",
+    "warning": "アルベド（地表の明るさ）の図。高さではない。"
+  }
+}

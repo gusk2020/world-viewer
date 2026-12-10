@@ -1,0 +1,40 @@
+{
+  "id": "charon",
+  "name": "カロン",
+  "antiKyTerraStages": true,
+  "body": {
+    "radiusMetres": 606000,
+    "axialTiltDegrees": 122.53,
+    "dayLengthHours": 153.2935,
+    "orbitPeriodDays": 90560,
+    "rotationDirection": -1,
+    "axialTiltNote": "Charon's equator and spin are locked to Pluto's (mutually synchronous pair), so Pluto's 122.53 deg and retrograde sense are used",
+    "assumedGravityMps2": 9.80665,
+    "assumedAtmosphere": "Earth composition",
+    "assumedSolarFlux": "Earth-equivalent at top of atmosphere",
+    "radiation": "ignored"
+  },
+  "display": {
+    "autoScale": true,
+    "surfaceGamma": 1.0
+  },
+  "terrain": {
+    "source": "https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_DEM_300m_Jul2017_16bit.tif",
+    "sourceProduct": "Charon New Horizons LORRI/MVIC Global DEM 300 m (Schenk et al. 2018), 12693x6347 Int16; encounter hemisphere only",
+    "sourceLicence": "USGS Astrogeology: public domain; cite Schenk et al. (2018) Icarus 315",
+    "sourceReferenceRadiusMetres": "fromProduct",
+    "sourceValueMeaning": "auto",
+    "encoding": {
+      "type": "rg16-metres",
+      "offsetMetres": 32000
+    }
+  },
+  "globeTexture": "./worlds/charon/photo.jpg",
+  "image": {
+    "source": "https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif",
+    "credit": "NASA/JHUAPL/SwRI（New Horizons LORRI/MVIC）、USGS Astrogeology（Schenk et al. 2018）、パブリックドメイン",
+    "kind": "New Horizons global mosaic 300 m",
+    "referenceRadiusMetres": "fromProduct",
+    "warning": "白黒の探査画像。遠い側は低解像度、写っていない所は黒。明暗は地表の明るさで、高さではない。"
+  }
+}

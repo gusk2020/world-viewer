@@ -155,6 +155,11 @@ def main():
     if band.get("type") not in DTYPES:
         raise ValueError(f"Unsupported DEM sample type {band.get('type')}")
     src_r = t["sourceReferenceRadiusMetres"]
+    if src_r == "fromProduct":
+        # the sphere the product itself is mapped on (its WKT ELLIPSOID)
+        m = re.search(r'ELLIPSOID\["[^"]*",\s*([0-9.]+)', info.get("coordinateSystem", {}).get("wkt", ""))
+        src_r = float(m.group(1))
+        t["sourceReferenceRadiusMetresFromProduct"] = src_r
     scale, off = float(band.get("scale", 1)), float(band.get("offset", 0))
     mean, obs, geo = area_average(a.dem_raw, (info["size"][1], info["size"][0]), band.get("noDataValue"),
                                   info, src_r, scale, off, DTYPES[band["type"]])
@@ -174,13 +179,26 @@ def main():
     lon_cols = -180 + (np.arange(W) + .5) * 360 / W
     ell = t.get("referenceEllipsoidMetres")
     fitted = None
-    if t["sourceValueMeaning"] not in ("radius", "height"):
+    meaning = t["sourceValueMeaning"]
+    if meaning == "auto":
+        # Labels of some products do not say whether a value is a radius or a
+        # height; a radius is within a few % of the body radius, a height is
+        # not. Decided once from the product itself and recorded.
+        med = float(np.nanmedian(mean))
+        if abs(med * 1000 - src_r) < 0.2 * src_r:      # radius stored in km
+            mean = mean * 1000
+            t["sourceValueUnitDetected"] = "km (converted to m)"
+            med *= 1000
+        meaning = "radius" if abs(med - src_r) < 0.2 * src_r else "height"
+        t["sourceValueMeaningDetected"] = f"{meaning} (median value {med:.0f} m against reference radius {src_r} m)"
+    t_meaning = meaning
+    if meaning not in ("radius", "height"):
         raise ValueError("terrain.sourceValueMeaning must be radius or height")
     if ell:
         # Height above the body's reference ellipsoid, so a flattened or
         # elongated body is not flooded by its overall shape alone
         # (planetocentric latitude; axes along the body-fixed x, y, z).
-        radius = mean if t["sourceValueMeaning"] == "radius" else mean + src_r
+        radius = mean if t_meaning == "radius" else mean + src_r
         phi = np.radians(lat_rows)[:, None]
         lam = np.radians(lon_cols)[None, :]
         cx, sx = np.cos(phi) * np.cos(lam), np.cos(phi) * np.sin(lam)
@@ -199,7 +217,7 @@ def main():
         else:
             ea, eb, ec = ell
         height = radius - 1 / np.sqrt(cx ** 2 / ea ** 2 + sx ** 2 / eb ** 2 + sz ** 2 / ec ** 2)
-    elif t["sourceValueMeaning"] == "radius":
+    elif t_meaning == "radius":
         height = mean - display_r
     else:
         height = mean + src_r - display_r
@@ -247,9 +265,9 @@ def main():
     t["processing"] = {
         "sourceDimensions": info["size"], **geo,
         "sourceValueScale": scale, "sourceValueOffsetMetres": off,
-        "sourceValueMeaning": t["sourceValueMeaning"],
+        "sourceValueMeaning": t_meaning,
         "sourceReferenceRadiusMetres": src_r, "displayReferenceRadiusMetres": display_r,
-        "datumShiftMetres": (src_r - display_r) if t["sourceValueMeaning"] == "height" else None,
+        "datumShiftMetres": (src_r - display_r) if t_meaning == "height" and not ell else None,
         "referenceEllipsoidMetres": t.get("referenceEllipsoidMetres"),
         "fittedEllipsoidMetres": fitted,
         "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means",
@@ -266,13 +284,29 @@ def main():
     }
     lo, hi = float(filled.min()), float(filled.max())
     config["display"]["reliefColourRangeMetres"] = [int(np.floor(lo / 1000) * 1000), int(np.ceil(hi / 1000) * 1000)]
+    d = config["display"]
+    if d.get("autoScale"):
+        # Drawing scale and slider range from the body's own relief (display
+        # choices, not data): relief x exaggeration about 8 % of the radius,
+        # as for Mars (10x); the sea slider spans the whole relief range in
+        # about 120 steps each way, rounded to 1-2-5 metres.
+        lo_m, hi_m = d["reliefColourRangeMetres"]
+        nice = lambda x: min((v for v in (1, 2, 5, 10, 20, 50, 100, 200, 500, 1000) if v >= x), default=1000)
+        d["verticalExaggeration"] = max(1, int(round(0.08 * display_r / max(hi - lo, 1))))
+        d["seaLevel"] = {"label": "仮想海面", "downToMetres": lo_m, "downStepMetres": nice(-lo_m / 120),
+                         "upToMetres": hi_m, "upStepMetres": nice(hi_m / 120)}
+        d["seaLevel"]["downToMetres"] = int(np.floor(lo_m / d["seaLevel"]["downStepMetres"])) * d["seaLevel"]["downStepMetres"]
+        d["seaLevel"]["upToMetres"] = int(np.ceil(hi_m / d["seaLevel"]["upStepMetres"])) * d["seaLevel"]["upStepMetres"]
     if a.image:
         ii = json.loads(a.image_info.read_text())
         nb = len(ii["bands"])
         img = np.fromfile(a.image, dtype=np.uint8).reshape(nb, H, W).astype(float)[:3 if nb >= 3 else 1]
         # gdal_translate keeps the source georeferencing (rescaled); the first
         # column's longitude decides the roll, exactly as for any USGS map.
-        lon0, *_ = georef(ii, config["image"]["referenceRadiusMetres"])
+        ir = config["image"]["referenceRadiusMetres"]
+        if ir == "fromProduct":
+            ir = float(re.search(r'ELLIPSOID\["[^"]*",\s*([0-9.]+)', ii["coordinateSystem"]["wkt"]).group(1))
+        lon0, *_ = georef(ii, ir)
         ishift, ifrac = roll_columns(lon0)
         if abs(ifrac) > .1:
             raise ValueError(f"Image first column {lon0} E is not on the output grid")

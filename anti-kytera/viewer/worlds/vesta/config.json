@@ -1,0 +1,41 @@
+{
+  "id": "vesta",
+  "name": "ベスタ",
+  "antiKyTerraStages": true,
+  "body": {
+    "radiusMetres": 262700,
+    "axialTiltDegrees": 27.44,
+    "dayLengthHours": 5.342128,
+    "orbitPeriodDays": 1325.75,
+    "rotationDirection": 1,
+    "axialTiltNote": "Angle between the IAU/Dawn pole (RA 309.03, Dec 42.24) and Vesta's orbit normal (i 7.14, node 103.81)",
+    "assumedGravityMps2": 9.80665,
+    "assumedAtmosphere": "Earth composition",
+    "assumedSolarFlux": "Earth-equivalent at top of atmosphere",
+    "radiation": "ignored"
+  },
+  "display": {
+    "autoScale": true,
+    "surfaceGamma": 1.0
+  },
+  "terrain": {
+    "source": "https://planetarymaps.usgs.gov/mosaic/Vesta_Dawn_HAMO_DTM_DLR_Global_48ppd.tif",
+    "sourceProduct": "Vesta Dawn FC HAMO Global DTM 93 m (DLR, Preusker et al.), 17280x8640 Float32; ~95% of the surface from stereo, the rest interpolated by the producer",
+    "sourceLicence": "USGS Astrogeology: public domain (access constraints: none); cite DLR / Preusker et al.",
+    "sourceReferenceRadiusMetres": "fromProduct",
+    "sourceValueMeaning": "auto",
+    "referenceEllipsoidMetres": "fit",
+    "encoding": {
+      "type": "rg16-metres",
+      "offsetMetres": 32000
+    }
+  },
+  "globeTexture": "./worlds/vesta/photo.jpg",
+  "image": {
+    "source": "https://planetarymaps.usgs.gov/mosaic/Vesta_Dawn_FC_HAMO_Mosaic_Global_74ppd.tif",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA（Dawn FC）、USGS Astrogeology、パブリックドメイン",
+    "kind": "Dawn FC HAMO global mosaic 60 m",
+    "referenceRadiusMetres": "fromProduct",
+    "warning": "白黒の探査画像。明暗は地表の明るさで、高さではない。"
+  }
+}

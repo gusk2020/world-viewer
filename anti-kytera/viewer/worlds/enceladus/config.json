@@ -1,0 +1,41 @@
+{
+  "id": "enceladus",
+  "name": "エンケラドゥス",
+  "antiKyTerraStages": true,
+  "body": {
+    "radiusMetres": 252100,
+    "axialTiltDegrees": 26.73,
+    "dayLengthHours": 32.8853,
+    "orbitPeriodDays": 10759.22,
+    "rotationDirection": 1,
+    "axialTiltNote": "Equatorial, synchronous moon of Saturn: Saturn's obliquity to its orbit (26.73 deg) is used, as for Titan",
+    "assumedGravityMps2": 9.80665,
+    "assumedAtmosphere": "Earth composition",
+    "assumedSolarFlux": "Earth-equivalent at top of atmosphere",
+    "radiation": "ignored"
+  },
+  "display": {
+    "autoScale": true,
+    "surfaceGamma": 1.0
+  },
+  "terrain": {
+    "source": "https://asc-astropedia.s3.us-west-2.amazonaws.com/Enceladus/Cassini/Enceladus_Cassini_DEM_global_200m_schenk2024.tif",
+    "sourceProduct": "Enceladus Cassini Global DEM 200 m (Schenk & McKinnon 2024, Icarus 408; USGS Astrogeology / PDS, published 2024-08-12): image control network plus ~100 stereo DEMs, 8049x4025 Float32",
+    "sourceLicence": "USGS Astrogeology / PDS: public domain; cite Schenk & McKinnon (2024)",
+    "sourceReferenceRadiusMetres": "fromProduct",
+    "sourceValueMeaning": "auto",
+    "referenceEllipsoidMetres": "fit",
+    "encoding": {
+      "type": "rg16-metres",
+      "offsetMetres": 32000
+    }
+  },
+  "globeTexture": "./worlds/enceladus/photo.jpg",
+  "image": {
+    "source": "https://asc-astropedia.s3.us-west-2.amazonaws.com/Enceladus/Cassini/Enceladus_Cassini_mosaic_global_100m_schenk2024.tif",
+    "credit": "NASA/JPL/SSI（Cassini ISS）、USGS Astrogeology（Schenk & McKinnon 2024）、パブリックドメイン",
+    "kind": "Cassini ISS global mosaic 100 m",
+    "referenceRadiusMetres": "fromProduct",
+    "warning": "白黒の探査画像。明暗は地表の明るさで、高さではない。"
+  }
+}
