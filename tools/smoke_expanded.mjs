@@ -35,7 +35,19 @@ try {
   }
   await ready('kasoku-sekai');
   console.log('Ready Earth');
-  for (const id of ['moon', 'mars', 'mercury', 'venus', 'titan', 'ceres', 'pluto', 'kasoku-sekai']) {
+  // Every body the page offers, in picker order, then back to Earth.
+  const ids = await page.evaluate(() => [...document.querySelectorAll('#world-select option')].map(o => o.value));
+  const outer = new Set(await page.evaluate(async () => {
+    const idx = await (await fetch('./worlds/index.json')).json();
+    const out = [];
+    for (const w of idx.worlds) {
+      const c = await (await fetch(w.config)).json();
+      if (c.terrain?.processing?.observedField) out.push(w.id);
+    }
+    return out;
+  }));
+  console.log('Bodies:', ids.join(' '), '| with observed field:', [...outer].join(' '));
+  for (const id of [...ids.filter(x => x !== 'kasoku-sekai'), 'kasoku-sekai']) {
     console.log('Switching to', id);
     await page.selectOption('#world-select', id);
     await ready(id);
@@ -50,7 +62,7 @@ try {
       await page.waitForFunction(() => document.querySelector('#ak-readout')?.textContent.includes('教師'));
     }
     // bodies with unobserved terrain say so in the readout and the score line
-    if (['titan', 'ceres', 'pluto'].includes(id)) {
+    if (outer.has(id)) {
       const t = await page.locator('#ak-readout').textContent();
       if (!/地形( 未観測|\s*観測データ)/.test(t)) throw Error(`${id} readout lacks observed/placeholder terrain`);
       console.log(id, 'readout:', t.replace(/\s+/g, ' ').slice(0, 160));
@@ -71,7 +83,7 @@ try {
     await page.locator('#view-toggle').click();
   }
   if (errors.length) throw Error(errors.join('\n'));
-  console.log('Phone-width preview passed: eight bodies, image/elevation, seven stages, simple vegetation, 2D/3D, sliders.');
+  console.log(`Phone-width preview passed: ${ids.length} bodies, image/elevation, seven stages, simple vegetation, 2D/3D, sliders.`);
 } catch (error) {
   await page.screenshot({ path: '/tmp/expanded-failure.png', timeout: 10000 }).catch(() => {});
     console.error('World:', await page.locator('#world-select').inputValue().catch(() => '?'),

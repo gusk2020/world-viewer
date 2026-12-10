@@ -1,0 +1,53 @@
+# probe5 2026-12-10T09:55:06Z
+## https://ntrs.nasa.gov/api/citations/20220001836/downloads/Williams_etal_2021_PSJ_IoDatabase.pdf
+psj.pdf: PDF document, version 1.7 (zip deflate encoded)
+3:https://doi.org/10.3847/PSJ/ac097f
+22:image, topographic, geologic, and thermal emission data of Io in one geospatially registered location to form the
+28:database, and demonstrate how they can be used. We conclude with a discussion of how our database relates to
+49:NASAʼs robotic planetary missions (see https://www.lpi.usra.
+50:edu/mapsit/about/ and https://science.nasa.gov/science-pink/s3fspublic/atoms/ﬁles/PDE%20IRB%20Final%20Report.pdf (NASA
+84:Planetary Science Division (see MAPSIT Roadmap: https://
+101:of the Creative Commons Attribution 4.0 licence. Any further
+153:Geissler 2005); geologic map—Williams et al. (2011); topography—White
+191:Letters: https://doi.org/10.1016/j.epsl.2012.10.032
+207:de Kleer et al. (2019), Astronomical Journal: https://doi.org/
+214:Cantrall et al. (2018), Icarus: https://doi.org/10.1016/j.icarus.
+221:de Pater et al. (2014), Icarus: https://doi.org/10.1016/j.icarus.
+228:Marchis et al. (2005), Icarus: https://doi.org/10.1016/j.icarus.
+237:Veeder et al. (2015), Icarus: https://doi.org/10.1016/j.icarus.
+238:2014.07.028; also SOM in Davies et al. (2015), Icarus: https://
+239:doi.org/10.1016/j.icarus.2015.08.003
+248:Galileo, and references therein: https://link.springer.com/
+253:Williams et al. (2002), JGR-Planets: https://doi.org/10.1029/
+258:Williams et al. (2004), Icarus: https://doi.org/10.1016/j.
+263:Williams et al. (2005), Icarus: https://doi.org/10.1016/j.
+268:Williams et al. (2007), Icarus: https://doi.org/10.1016/j.
+273:Bunte et al. (2008), Icarus: https://doi.org/10.1016/j.icarus.
+278:Leone et al. (2009), J. Volcanology Geothermal Res.: https://
+279:doi.org/10.1016/j.jvolgeores.2009.07.019
+283:Bunte et al. (2010), Icarus: https://doi.org/10.1016/j.icarus.
+288:Crown et al. (1992), USGS map: https://pubs.er.usgs.gov/
+293:Williams et al. (2011), USGS map: http://pubs.usgs.gov/
+298:Spencer et al. (2007), Science: https://doi.org/10.1126/
+303:Tsang et al. (2014), JGR-Planets: https://doi.org/10.1002/
+336:Stereo photoclinometry, Figure 5(a)
+338:White et al. (2014), JGR-Planets: https://doi.org/10.1002/
+347:Keszthelyi et al. (2001), JGR-Planets: https://doi.org/10.
+356:Keszthelyi et al. (2001), JGR-Planets: https://doi.org/10.
+365:Turtle et al. (2004), Icarus: https://doi.org/10.1016/j.icarus.
+372:USGS Astropedia: https://astrogeology.usgs.gov/maps/iovoyager-galileo-global-mosaics See also: Becker & Geissler
+373:(2005), 36th LPSC: https://www.lpi.usra.edu/meetings/
+380:USGS Astropedia: https://astrogeology.usgs.gov/maps/iovoyager-galileo-global-mosaics See also: Becker & Geissler
+381:(2005), 36th LPSC: https://www.lpi.usra.edu/meetings/
+398:Io (Williams et al. 2011: http://pubs.usgs.gov/sim/3168/).3
+418:including the digital elevation model (DEM) of Io made using
+419:stereo photoclinometry (White et al. 2014), global geologic
+479:Figures 5–6 demonstrate the functionality of the Io GIS
+512:emission, topographic, and image data for any location on Io.
+609:their demonstrated performance in handling planetary geospatial data. We chose to use the combined Galileo–Voyager
+625:made freely available for download both at the PDS and at our
+629:project can be downloaded from https://rpif.asu.edu/downloads/
+651:To sign up for an account, go to https://jmars.asu.edu/.
+679:https://orcid.org/0000-0002-7930-9347
+755:Survey Scientiﬁc Investigations Map 3168, scale 1:15,000,000, https://
+## USGS mosaic directory entries naming Io

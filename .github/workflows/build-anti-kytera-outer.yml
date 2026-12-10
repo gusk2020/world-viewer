@@ -1,6 +1,7 @@
 name: Build Anti-KyTerra outer bodies
 
-# Ceres, Pluto and Titan: download each body's public DEM and image mosaic on
+# Outer and small bodies (Ceres, Pluto, Titan earlier; Charon, Vesta,
+# Enceladus and the Saturn moons with SPC models now): download each body's public DEM and image mosaic on
 # the runner (the sandbox cannot reach these hosts), make the phone-sized
 # terrain, the observed-coverage field and a grayscale photo, apply the
 # Earth-trained stage rules (anti-kytera/stat/predict_planet.py), and commit
@@ -11,9 +12,9 @@ on:
     inputs:
       bodies:
         description: 'space-separated body ids'
-        default: 'ceres pluto titan'
+        default: 'charon vesta enceladus mimas tethys dione rhea phoebe'
   push:
-    branches: [claude/sleepy-goldberg-vasrdf]
+    branches: [claude/anti-kytera-more-bodies]
     paths:
       - '.github/workflows/build-anti-kytera-outer.yml'
       - 'tools/build_outer_body.sh'
@@ -40,10 +41,11 @@ jobs:
           # little observed terrain) is recorded and does not stop the others.
           mkdir -p anti-kytera/viewer/worlds/_research
           log=anti-kytera/viewer/worlds/_research/build-outer-log.txt
-          echo "# build $(date -u +%Y-%m-%dT%H:%MZ)" > $log
-          for body in ${BODIES:-ceres pluto titan}; do
+          echo "# build $(date -u +%Y-%m-%dT%H:%MZ)" >> $log
+          for body in ${BODIES:-charon vesta enceladus mimas tethys dione rhea phoebe}; do
             if bash -euo pipefail tools/build_outer_body.sh $body > >(tee work-$body.log) 2>&1; then
               echo "## $body OK" >> $log
+            sleep 20
             else
               echo "## $body FAILED" >> $log
             fi
@@ -55,8 +57,9 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add anti-kytera/viewer/worlds/_research anti-kytera/viewer/worlds/ceres anti-kytera/viewer/worlds/pluto anti-kytera/viewer/worlds/titan
+          for b in ${BODIES:-charon vesta enceladus mimas tethys dione rhea phoebe}; do git add anti-kytera/viewer/worlds/$b; done
+          git add anti-kytera/viewer/worlds/_research
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Generate Ceres, Pluto and Titan terrain, coverage and Earth-rule colouring [skip ci]'
+          git commit -m 'Generate outer/small-body terrain, coverage and Earth-rule colouring [skip ci]'
           git pull --rebase origin "${{ github.ref_name }}"
           git push origin HEAD:"${{ github.ref_name }}"

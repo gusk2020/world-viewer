@@ -61,7 +61,7 @@ def packed(output, arrays, source):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--body", choices=["mercury", "venus", "moon", "mars", "ceres", "pluto", "titan"], required=True)
+    p.add_argument("--body", required=True, help="world id under anti-kytera/viewer/worlds")
     p.add_argument("--bed", type=Path, help="2048x1024 south-first float32 metres, lon -180..180")
     p.add_argument("--obs", type=Path, help="2048x1024 south-first float32 observed share 0..1 "
                    "(bodies whose DEM has unobserved, placeholder-filled areas)")

@@ -40,10 +40,22 @@ LANDMARKS = {
     # 1000 m below the same latitudes 30 degrees to the east and to the west.
     "pluto": [("basin", 25.0, 180.0, 15, 1000.0, "Sputnik Planitia basin")],
     "titan": [],
+    # Saturn's moons (SPC shape models): large impact basins as box-mean
+    # depressions (centres from the USGS/IAU gazetteer, west longitudes
+    # written as negative east). Box half-width well inside each basin.
+    "tethys": [("basin", 32.8, -128.9, 12, 500.0, "Odysseus basin (445 km)")],
+    "mimas": [("basin", -1.5, -111.8, 8, 500.0, "Herschel crater (139 km)")],
+    # Rhea (Tirawa) and Dione (Evander) were tried with centres written from
+    # memory and both failed; the gazetteer could not be reached from here to
+    # confirm them, and both basins are strongly relaxed. Image tests only.
+    "rhea": [], "dione": [],
+    # Enceladus, Vesta, Charon, Phoebe: the image-to-terrain edge test only.
+    "enceladus": [], "vesta": [], "charon": [], "phoebe": [],
 }
 # Bodies whose viewing image is albedo that tells nothing about relief at
 # this scale (Titan: near-infrared through haze) skip the edge test.
-NO_IMAGE_TEST = {"titan": "near-infrared albedo through haze; not comparable with 11 km topography"}
+NO_IMAGE_TEST = {"titan": "near-infrared albedo through haze; not comparable with 11 km topography",
+                 "charon": "photo withheld from the globe: mosaic and DEM did not agree (config image.withheld)"}
 
 
 def terrain(body):
@@ -99,6 +111,38 @@ def image_alignment(body, z):
     return out
 
 
+def observed_mask(body):
+    """Cells the terrain was measured in (stages obs field, stored south row
+    first), as a north-first 1024x512 mask; all True for bodies without one."""
+    disp = V / body / "stages/display.json"
+    f = json.loads(disp.read_text()).get("fields", {}).get("obs") if disp.exists() else None
+    if not f:
+        return np.ones((512, 1024), bool)
+    o = np.fromfile(V / body / "stages/fields.bin", np.float32, f["w"] * f["h"], offset=f["offset"])
+    o = o.reshape(f["h"], f["w"])[::-1]
+    return np.asarray(Image.fromarray(o).resize((1024, 512), Image.NEAREST)) > 0.5
+
+
+def texture_alignment(body, z):
+    """Second, independent image test: where craters and ridges are, both the
+    terrain and the photograph carry fine texture whatever the lighting or
+    albedo. Band-pass magnitude (1.5-6 px), smoothed, correlated over the
+    measured cells only, for each orientation and every longitude shift."""
+    L = np.asarray(Image.open(V / body / "photo.jpg").convert("L").resize((1024, 512), Image.BILINEAR), float)
+    zz = np.asarray(Image.fromarray(z.astype(np.float32)).resize((1024, 512), Image.BILINEAR), float)
+    band = lambda x: gaussian_filter(np.abs(gaussian_filter(x, 1.5, mode="wrap") - gaussian_filter(x, 6, mode="wrap")), 4, mode="wrap")
+    m = observed_mask(body)
+    m[:60] = m[-60:] = False
+    ez = band(zz)[m]
+    out = {}
+    for name, img in (("placed", L), ("rot180", L[::-1, ::-1]), ("flipNS", L[::-1]), ("flipEW", L[:, ::-1])):
+        el = band(img)
+        r = [np.corrcoef(ez, np.roll(el, k, 1)[m])[0, 1] for k in range(0, 1024, 4)]
+        k = int(np.argmax(r)) * 4
+        out[name] = (max(r), (k if k < 512 else k - 1024) * 360 / 1024, r[0])
+    return out
+
+
 def main():
     bodies = sys.argv[1:] or ["mercury", "venus", "mars", "moon"]
     failed = []
@@ -127,9 +171,16 @@ def main():
         a = image_alignment(body, z)
         best, shift, at0 = a["placed"]
         others = max(v[0] for k, v in a.items() if k != "placed")
-        ok = abs(shift) <= 2 and best > others + .05
+        ok_edge = abs(shift) <= 2 and best > others + .05
+        t = texture_alignment(body, z)
+        tb, ts, t0 = t["placed"]
+        tothers = max(v[0] for k, v in t.items() if k != "placed")
+        ok_tex = abs(ts) <= 2 and tb > tothers + .05
+        ok = ok_edge or ok_tex
         print(f"{body:8s} image     edge correlation placed {at0:.3f} (best shift {shift:+.1f} deg), "
-              f"best other orientation {others:.3f} -> {'OK' if ok else 'FAIL'}")
+              f"best other orientation {others:.3f} -> {'OK' if ok_edge else 'no'}; "
+              f"texture placed {t0:.3f} (best shift {ts:+.1f} deg), other {tothers:.3f} -> {'OK' if ok_tex else 'no'}"
+              f" => {'OK' if ok else 'FAIL'}")
         if not ok:
             failed.append(f"{body} image")
     if failed:

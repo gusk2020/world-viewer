@@ -1,0 +1,126 @@
+# probe6 2026-12-10T09:57:01Z
+## paper lines 400-440, 600-660
+(2011) global geologic map of Io were produced are already
+available in ArcGISTM. These include a set of four combined
+Galileo–Voyager global mosaics (Becker & Geissler 2005), in
+which the mosaicked images were geodetically controlled
+using a triaxial ellipsoid shape model and the best available
+Galileo control point network (Archinal et al. 2001). Reported
+horizontal accuracy is nominally 1 pixel, translating to 1 km in
+low-latitude regions with good coverage. These mosaics were
+recommended to be used as foundational data products for Io
+(Laura & Beyer 2021) and thus are the best available prepared
+and controlled data set on which to build an Io PSDI.
+Table 1 lists the published Io data sets we chose to include in
+this ﬁrst version of the database, which were listed in our
+selected PDART proposal. In addition to the combined
+Galileo–Voyager mosaics, we wanted to include all other
+regional-scale Galileo Solid State Imager (SSI) mosaics
+(∼150–900 m pixel−1 spatial resolution; Keszthelyi et al.
+2001; Turtle et al. 2004) as well as other SSI-derived products,
+including the digital elevation model (DEM) of Io made using
+stereo photoclinometry (White et al. 2014), global geologic
+maps from Voyager (Crown et al. 1992) and Galileo (Williams
+
+et al. 2011) data, derived geologic maps from the regional SSI
+mosaics (Williams et al. 2002, 2004, 2005, 2007; Bunte et al.
+2008, 2010; Leone et al. 2009), as well as global mosaics from
+the New Horizons Long Range Reconnaissance Imager
+(LORRI) and the Linear Etalon Infrared Spectral Array
+(LEISA) instruments, obtained during the 2007 February ﬂyby
+(Spencer et al. 2007; Tsang et al. 2014). Some thermal
+emission data of Io exists both in image format, and as tables of
+hot spot area, power, and temperature information. We
+included thermal emission data as derived from the Galileo
+Near Infrared Mapping Spectrometer (NIMS) Thermal Emission Database (NITED: Veeder et al. 2009, 2011, 2012, 2015;
+Davies et al. 2012a, 2012b, 2015), New Horizons’ LEISA
+instrument (Tsang et al. 2014), and several Earth-based
+telescopes such as Keck and Gemini using AO, as reported
+in multiple papers (Marchis et al. 2005; de Pater et al. 2014;
+Cantrall et al. 2018; de Kleer et al. 2019). Finally, a study by
+Hamilton et al. (2013) used the location and clustering of
+subsets of hot spots that were then compared with underlying
+geology and were subsequently compared to models of heat
+Io PSDI.
+
+5. Policies and Standards
+Every PSDI must address data policy issues and standards,
+as well as the community of data users, access, and the data
+themselves. Our approach for the Io GIS Database as a proto-Io
+PSDI is outlined in Figure 7. In terms of standards, we chose
+ArcGISTM and JMARS because of the wide usage of these
+software in the planetary science community, and because of
+their demonstrated performance in handling planetary geospatial data. We chose to use the combined Galileo–Voyager
+global mosaics of Becker & Geissler (2005) as our foundational
+data products, as recommended by Laura & Beyer (2021),
+because they represent the best global image products produced
+for Io since the end of the Galileo mission and were produced
+using the best geodetic control (Archinal et al. 2001). All other
+data are registered to these products. Finally, all data included
+in version 1.0 of the Io GIS Database have already been
+previously peer-reviewed and published, and thus have passed
+the scrutiny of the planetary science community.
+
+6. Peer Review and Access
+Io GIS Database version 1.0 will undergo peer-review for
+formatting and operability considerations by the NASA PDS
+Imaging and Cartography Node during fall 2021. Upon
+approval, it will be considered open access, and it will be
+made freely available for download both at the PDS and at our
+university website, and announcements will be made to the
+planetary science community through various listservers and
+newsletters. A pre-PDS review copy of the whole Zipped Arc
+project can be downloaded from https://rpif.asu.edu/downloads/
+PDART_Io_DB_GIS_data_1.0_v2.zip. Accessing the data in
+7
+
+The Planetary Science Journal, 2:148 (9pp), 2021 August
+
+Williams, Nelson, & Milazzo
+
+Figure 7. Proposed Io PSDI structure utilizing this database, derived from Figure 1. It includes statements on data standards, updates, and policies, etc.
+
+project was funded by grant #80NSSC19K0412 from
+NASAʼs Planetary Data Archiving, Restoration, and Tools
+(PDART) program, with GIS support provided by the Ronald
+Greeley Center for Planetary Studies, the NASA Regional
+Planetary Information Facility (RPIF) at ASU under grant
+#80NSSC17K0293. This database will be archived in the
+NASA Planetary Data System (PDS), with the Cartography
+and Imaging Science Node, and we thank Lisa Gaddis and
+Trent Hare of the US Geological Survey for their support and
+assistance.
+
+JMARS via a web browser will require a free JMARS account.
+To sign up for an account, go to https://jmars.asu.edu/.
+7. Conclusions and Future Directions
+We constructed a GIS database containing a variety of
+higher-order data products of Jupiterʼs volcanic moon Io,
+derived from NASAʼs Voyager, Galileo, and New Horizons
+missions, and from Earth-based telescopic observations using
+AO. Contained in both ArcGISTM and JMARS software, Io GIS
+Database version 1.0 is designed to serve as the initial data
+component of an Io PSDI. The goal of this database is to collect
+as many peer-reviewed and published, higher-order data
+## https://rpif.asu.edu/downloads/
+curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the webpage mentioned above.
+## https://rpif.asu.edu/downloads
+curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the webpage mentioned above.
+## https://rpif.asu.edu/
+curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20)
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the webpage mentioned above.
+## PDS search hints

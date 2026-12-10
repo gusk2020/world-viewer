@@ -12,16 +12,16 @@ import { ramp, seaColour, AGREE, SIMPLE_VEG, simpleVeg, SNOW, SEA_ICE } from "./
 // 標準 and 標高色, so the record and the screen cannot disagree.
 export function gapShort(p) {
   if (p?.observedAreaShare != null && p.missingAreaShare > 1e-4)
-    return `地形の観測${(100 * p.observedAreaShare).toFixed(0)}%・残りは${String(p.missingPolicy).startsWith("published") ? "研究者の補間" : "仮置き"}（斜線）`;
+    return `地形の観測${(100 * p.observedAreaShare).toFixed(0)}%・残りは${String(p.missingPolicy).startsWith("published") ? "研究者の推定（点々）" : "仮置き（斜線）"}`;
   return p?.missingCellsAfterResampling ? `地形の欠損${(100 * p.missingFractionAfterResampling).toFixed(2)}%を補完` : "";
 }
 export function gapNote(p) {
   // Bodies whose probe saw only part of the surface (prepare_outer_dem.py):
   // the unobserved area is a smooth placeholder, never presented as terrain.
   if (p?.observedAreaShare != null && p.missingAreaShare > 1e-4 && String(p.missingPolicy).startsWith("published"))
-    return `探査機が地形を直接測った所は表面積の${(100 * p.observedAreaShare).toFixed(1)}%。残り${(100 * p.missingAreaShare).toFixed(1)}%は、研究者が観測点の間を補間して公表した地形（細かな起伏はない）。補間の所は斜線で示す。そこの海陸や気候は補間地形の上の結果で、観測事実ではない。`;
+    return `探査機が地形を直接測った所は表面積の${(100 * p.observedAreaShare).toFixed(1)}%。残り${(100 * p.missingAreaShare).toFixed(1)}%は、研究者が観測の間を推定・補間して公表した地形（細かな起伏はない）。推定の所は点々で示す（このアプリが作った仮置きの面は斜線）。そこの海陸や気候は推定地形の上の結果で、観測事実ではない。`;
   if (p?.observedAreaShare != null && p.missingAreaShare > 1e-4)
-    return `探査機の地形データが覆うのは表面積の${(100 * p.observedAreaShare).toFixed(1)}%。残り${(100 * p.missingAreaShare).toFixed(1)}%は観測されておらず、観測域の縁の高さをなめらかにつないだ仮置きの面（クレーター・山・盆地は作っていない）。仮置きの所は斜線で示す。そこの海陸や気候も仮置きの地形の上の結果で、観測事実ではない。`;
+    return `探査機の地形データが覆うのは表面積の${(100 * p.observedAreaShare).toFixed(1)}%。残り${(100 * p.missingAreaShare).toFixed(1)}%は観測されておらず、観測域の縁の高さをなめらかにつないだ仮置きの面（クレーター・山・盆地は作っていない）。仮置きの所は斜線で示す（研究者が公表した推定の面は点々）。そこの海陸や気候も仮置きの地形の上の結果で、観測事実ではない。`;
   return p?.missingCellsAfterResampling
     ? `地形の欠損 ${(100 * p.missingFractionAfterResampling).toFixed(2)}%（2048×1024格子の${p.missingCellsAfterResampling.toLocaleString()}セル）は、最も近い観測済みの高さで埋めた。埋めた所は平らな段状に見え、観測された細部はない。`
     : "";
@@ -29,7 +29,7 @@ export function gapNote(p) {
 // "観測" / "仮置き" for the centre readout, from the obs share field (bodies with one)
 export function obsText(share, processing) {
   if (share == null) return "";
-  const what = String(processing?.missingPolicy).startsWith("published") ? "研究者が公表した補間の面" : "仮置きの面";
+  const what = String(processing?.missingPolicy).startsWith("published") ? "研究者が公表した推定の面（点々）" : "このアプリの仮置きの面（斜線）";
   return share >= 0.5 ? `<br><span class="k">地形</span> 観測データ（このセルの${Math.round(100 * share)}%が観測）`
     : `<br><span class="w">地形 未観測：${what}（このセルの観測${Math.round(100 * share)}%）。ここの地形・海陸・気候は観測事実ではない</span>`;
 }
