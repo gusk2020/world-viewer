@@ -1,0 +1,612 @@
+## https://asc-astropedia.s3.us-west-2.amazonaws.com/Enceladus/Cassini/Enceladus_Cassini_DEM_global_200m_schenk2024.tif
+HTTP/1.1 200 OK
+Content-Length: 129613723
+Driver: GTiff/GeoTIFF
+Files: /vsicurl/https://asc-astropedia.s3.us-west-2.amazonaws.com/Enceladus/Cassini/Enceladus_Cassini_DEM_global_200m_schenk2024.tif
+Size is 8049, 4025
+Coordinate System is:
+PROJCRS["SimpleCylindrical Enceladus",
+    BASEGEOGCRS["GCS_Enceladus",
+        DATUM["D_Enceladus",
+            ELLIPSOID["Enceladus",256200,0,
+                LENGTHUNIT["metre",1,
+                    ID["EPSG",9001]]]],
+        PRIMEM["Reference_Meridian",0,
+            ANGLEUNIT["degree",0.0174532925199433,
+                ID["EPSG",9122]]]],
+    CONVERSION["Equidistant Cylindrical",
+        METHOD["Equidistant Cylindrical",
+            ID["EPSG",1028]],
+        PARAMETER["Latitude of 1st standard parallel",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Longitude of natural origin",180,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["False easting",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-805000.000000000000000,402600.000000000000000)
+Pixel Size = (200.000000000000000,-200.000000000000000)
+Metadata:
+  AREA_OR_POINT=Area
+Image Structure Metadata:
+  INTERLEAVE=BAND
+Corner Coordinates:
+## https://asc-astropedia.s3.us-west-2.amazonaws.com/Enceladus/Cassini/Enceladus_Cassini_mosaic_global_100m_schenk2024.tif
+HTTP/1.1 200 OK
+Content-Length: 518340175
+Driver: GTiff/GeoTIFF
+Files: /vsicurl/https://asc-astropedia.s3.us-west-2.amazonaws.com/Enceladus/Cassini/Enceladus_Cassini_mosaic_global_100m_schenk2024.tif
+Size is 16098, 8049
+Coordinate System is:
+PROJCRS["SimpleCylindrical Enceladus",
+    BASEGEOGCRS["GCS_Enceladus",
+        DATUM["D_Enceladus",
+            ELLIPSOID["Enceladus",256200,0,
+                LENGTHUNIT["metre",1,
+                    ID["EPSG",9001]]]],
+        PRIMEM["Reference_Meridian",0,
+            ANGLEUNIT["degree",0.0174532925199433,
+                ID["EPSG",9122]]]],
+    CONVERSION["Equidistant Cylindrical",
+        METHOD["Equidistant Cylindrical",
+            ID["EPSG",1028]],
+        PARAMETER["Latitude of 1st standard parallel",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Longitude of natural origin",180,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["False easting",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-804900.000000000000000,402500.000000000000000)
+Pixel Size = (100.000000000000000,-100.000000000000000)
+Metadata:
+  AREA_OR_POINT=Area
+Image Structure Metadata:
+  INTERLEAVE=BAND
+Corner Coordinates:
+## https://planetarymaps.usgs.gov/mosaic/Vesta_Dawn_HAMO_DTM_DLR_Global_48ppd.tif
+HTTP/1.1 200 OK
+Content-Length: 597266585
+Driver: GTiff/GeoTIFF
+Files: /vsicurl/https://planetarymaps.usgs.gov/mosaic/Vesta_Dawn_HAMO_DTM_DLR_Global_48ppd.tif
+Size is 17280, 8640
+Coordinate System is:
+PROJCRS["SimpleCylindrical Vesta",
+    BASEGEOGCRS["GCS_Vesta",
+        DATUM["D_Vesta",
+            ELLIPSOID["Vesta",255000,0,
+                LENGTHUNIT["metre",1,
+                    ID["EPSG",9001]]]],
+        PRIMEM["Reference_Meridian",0,
+            ANGLEUNIT["degree",0.0174532925199433,
+                ID["EPSG",9122]]]],
+    CONVERSION["Equidistant Cylindrical",
+        METHOD["Equidistant Cylindrical",
+            ID["EPSG",1028]],
+        PARAMETER["Latitude of 1st standard parallel",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Longitude of natural origin",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["False easting",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-801106.126664999988861,400553.063332999998238)
+Pixel Size = (92.720616509999999,-92.720616509999999)
+Metadata:
+  AREA_OR_POINT=Area
+Image Structure Metadata:
+  INTERLEAVE=BAND
+Corner Coordinates:
+## https://planetarymaps.usgs.gov/mosaic/Vesta_Dawn_FC_HAMO_Mosaic_Global_74ppd.tif
+HTTP/1.1 200 OK
+Content-Length: 356659263
+Driver: GTiff/GeoTIFF
+Files: /vsicurl/https://planetarymaps.usgs.gov/mosaic/Vesta_Dawn_FC_HAMO_Mosaic_Global_74ppd.tif
+Size is 26704, 13352
+Coordinate System is:
+PROJCRS["SimpleCylindrical Vesta",
+    BASEGEOGCRS["GCS_Vesta",
+        DATUM["D_Vesta",
+            ELLIPSOID["Vesta",255000,0,
+                LENGTHUNIT["metre",1,
+                    ID["EPSG",9001]]]],
+        PRIMEM["Reference_Meridian",0,
+            ANGLEUNIT["degree",0.0174532925199433,
+                ID["EPSG",9122]]]],
+    CONVERSION["Equidistant Cylindrical",
+        METHOD["Equidistant Cylindrical",
+            ID["EPSG",1028]],
+        PARAMETER["Latitude of 1st standard parallel",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Longitude of natural origin",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["False easting",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-801106.126664999988861,400553.063332999998238)
+Pixel Size = (59.998960949999997,-59.998960949999997)
+Metadata:
+  AREA_OR_POINT=Area
+Image Structure Metadata:
+  INTERLEAVE=BAND
+Corner Coordinates:
+## https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_DEM_300m_Jul2017_16bit.tif
+HTTP/1.1 200 OK
+Content-Length: 161176369
+Driver: GTiff/GeoTIFF
+Files: /vsicurl/https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_DEM_300m_Jul2017_16bit.tif
+Size is 12693, 6347
+Coordinate System is:
+PROJCRS["SimpleCylindrical Charon",
+    BASEGEOGCRS["GCS_Charon",
+        DATUM["D_Charon",
+            ELLIPSOID["Charon",606000,0,
+                LENGTHUNIT["metre",1,
+                    ID["EPSG",9001]]]],
+        PRIMEM["Reference_Meridian",0,
+            ANGLEUNIT["degree",0.0174532925199433,
+                ID["EPSG",9122]]]],
+    CONVERSION["Equidistant Cylindrical",
+        METHOD["Equidistant Cylindrical",
+            ID["EPSG",1028]],
+        PARAMETER["Latitude of 1st standard parallel",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Longitude of natural origin",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["False easting",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-1903950.000000000000000,952200.000000000000000)
+Pixel Size = (300.000000000000000,-300.000000000000000)
+Metadata:
+  AREA_OR_POINT=Area
+Image Structure Metadata:
+  INTERLEAVE=BAND
+Corner Coordinates:
+## https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif
+HTTP/1.1 200 OK
+Content-Length: 80613890
+Driver: GTiff/GeoTIFF
+Files: /vsicurl/https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif
+Size is 12693, 6347
+Coordinate System is:
+PROJCRS["SimpleCylindrical Charon",
+    BASEGEOGCRS["GCS_Charon",
+        DATUM["D_Charon",
+            ELLIPSOID["Charon",606000,0,
+                LENGTHUNIT["metre",1,
+                    ID["EPSG",9001]]]],
+        PRIMEM["Reference_Meridian",0,
+            ANGLEUNIT["degree",0.0174532925199433,
+                ID["EPSG",9122]]]],
+    CONVERSION["Equidistant Cylindrical",
+        METHOD["Equidistant Cylindrical",
+            ID["EPSG",1028]],
+        PARAMETER["Latitude of 1st standard parallel",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Longitude of natural origin",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["False easting",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-1903950.000000000000000,952200.000000000000000)
+Pixel Size = (300.000000000000000,-300.000000000000000)
+Metadata:
+  AREA_OR_POINT=Area
+Image Structure Metadata:
+  INTERLEAVE=BAND
+Corner Coordinates:
+## https://planetarymaps.usgs.gov/mosaic/Io_GalileoSSI-Voyager_Global_Mosaic_1km.tif
+HTTP/1.1 200 OK
+Content-Length: 65546342
+Driver: GTiff/GeoTIFF
+Files: /vsicurl/https://planetarymaps.usgs.gov/mosaic/Io_GalileoSSI-Voyager_Global_Mosaic_1km.tif
+Size is 11445, 5723
+Coordinate System is:
+PROJCRS["SimpleCylindrical Io",
+    BASEGEOGCRS["GCS_Io",
+        DATUM["D_Io",
+            ELLIPSOID["Io",1821460,0,
+                LENGTHUNIT["metre",1,
+                    ID["EPSG",9001]]]],
+        PRIMEM["Reference_Meridian",0,
+            ANGLEUNIT["degree",0.0174532925199433,
+                ID["EPSG",9122]]]],
+    CONVERSION["Equidistant Cylindrical",
+        METHOD["Equidistant Cylindrical",
+            ID["EPSG",1028]],
+        PARAMETER["Latitude of 1st standard parallel",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Longitude of natural origin",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["False easting",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-5723000.000000000000000,2862000.000000000000000)
+Pixel Size = (1000.000000000000000,-1000.000000000000000)
+Metadata:
+  AREA_OR_POINT=Area
+Image Structure Metadata:
+  INTERLEAVE=BAND
+Corner Coordinates:
+## https://sbnarchive.psi.edu/pds4/cassini/satellite-mimas.cassini.shape-models-maps/data/mimas_radius_g.tif
+HTTP/2 200 
+content-length: 9881891
+Driver: GTiff/GeoTIFF
+Files: /vsicurl/https://sbnarchive.psi.edu/pds4/cassini/satellite-mimas.cassini.shape-models-maps/data/mimas_radius_g.tif
+Size is 2222, 1111
+Coordinate System is:
+PROJCRS["SimpleCylindrical Mimas",
+    BASEGEOGCRS["GCS_Mimas",
+        DATUM["D_Mimas",
+            ELLIPSOID["Mimas",198200,0,
+                LENGTHUNIT["metre",1,
+                    ID["EPSG",9001]]]],
+        PRIMEM["Reference_Meridian",0,
+            ANGLEUNIT["degree",0.0174532925199433,
+                ID["EPSG",9122]]]],
+    CONVERSION["Equidistant Cylindrical",
+        METHOD["Equidistant Cylindrical",
+            ID["EPSG",1028]],
+        PARAMETER["Latitude of 1st standard parallel",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Longitude of natural origin",180,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["False easting",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-622663.663941500009969,311331.831970750004984)
+Pixel Size = (559.132762890789991,-559.132762890789991)
+Metadata:
+  AREA_OR_POINT=Area
+Image Structure Metadata:
+  INTERLEAVE=BAND
+Corner Coordinates:
+## https://sbnarchive.psi.edu/pds4/cassini/satellite-mimas.cassini.shape-models-maps/data/mimas_albedo_g.tif
+HTTP/2 200 
+content-length: 9881891
+Driver: GTiff/GeoTIFF
+Files: /vsicurl/https://sbnarchive.psi.edu/pds4/cassini/satellite-mimas.cassini.shape-models-maps/data/mimas_albedo_g.tif
+Size is 2222, 1111
+Coordinate System is:
+PROJCRS["SimpleCylindrical Mimas",
+    BASEGEOGCRS["GCS_Mimas",
+        DATUM["D_Mimas",
+            ELLIPSOID["Mimas",198200,0,
+                LENGTHUNIT["metre",1,
+                    ID["EPSG",9001]]]],
+        PRIMEM["Reference_Meridian",0,
+            ANGLEUNIT["degree",0.0174532925199433,
+                ID["EPSG",9122]]]],
+    CONVERSION["Equidistant Cylindrical",
+        METHOD["Equidistant Cylindrical",
+            ID["EPSG",1028]],
+        PARAMETER["Latitude of 1st standard parallel",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Longitude of natural origin",180,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["False easting",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-622663.663941500009969,311331.831970750004984)
+Pixel Size = (559.132762890789991,-559.132762890789991)
+Metadata:
+  AREA_OR_POINT=Area
+Image Structure Metadata:
+  INTERLEAVE=BAND
+Corner Coordinates:
+## https://sbnarchive.psi.edu/pds4/cassini/satellite-mimas.cassini.shape-models-maps/data/mimas_numimg_c.cub
+HTTP/2 200 
+content-length: 326357
+Driver: ISIS3/USGS Astrogeology ISIS cube (Version 3)
+Files: /vsicurl/https://sbnarchive.psi.edu/pds4/cassini/satellite-mimas.cassini.shape-models-maps/data/mimas_numimg_c.cub
+Size is 360, 180
+Coordinate System is:
+PROJCRS["SimpleCylindrical Mimas",
+    BASEGEOGCRS["GCS_Mimas",
+        DATUM["D_Mimas",
+            ELLIPSOID["Mimas",198200,0,
+                LENGTHUNIT["metre",1,
+                    ID["EPSG",9001]]]],
+        PRIMEM["Reference_Meridian",0,
+            ANGLEUNIT["degree",0.0174532925199433,
+                ID["EPSG",9122]]]],
+    CONVERSION["Equidistant Cylindrical",
+        METHOD["Equidistant Cylindrical",
+            ID["EPSG",1028]],
+        PARAMETER["Latitude of 1st standard parallel",0,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Longitude of natural origin",180,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["False easting",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["(E)",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["(N)",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-622663.663941500009969,311331.831970750004984)
+Pixel Size = (3459.242577452800106,-3459.242577452800106)
+Corner Coordinates:
+Upper Left  ( -622663.664,  311331.832) (  0d 0' 0.00"W, 90d 0' 0.00"N)
+Lower Left  ( -622663.664, -311331.832) (  0d 0' 0.00"W, 90d 0' 0.00"S)
+Upper Right (  622663.664,  311331.832) (  0d 0' 0.00"E, 90d 0' 0.00"N)
+Lower Right (  622663.664, -311331.832) (  0d 0' 0.00"E, 90d 0' 0.00"S)
+## https://sbnarchive.psi.edu/pds4/cassini/satellite-phoebe.cassini.shape-models-maps_V1_0/data/phoebe_radius_g.tif
+HTTP/2 200 
+content-length: 9881895
+ERROR 11: HTTP response code: 429
+gdalinfo failed - unable to open '/vsicurl/https://sbnarchive.psi.edu/pds4/cassini/satellite-phoebe.cassini.shape-models-maps_V1_0/data/phoebe_radius_g.tif'.
+Object = IsisCube
+  Object = Core
+
+    Group = Dimensions
+      Samples = 8049
+      Lines   = 4025
+      Bands   = 1
+    End_Group
+
+    Group = Pixels
+      Type       = Real
+      ByteOrder  = Lsb
+      Base       = 0.0
+      Multiplier = 1.0
+    End_Group
+    StartByte = 24824
+    ^Core     = Enceladus_Cassini_DEM_global_200m_schenk2024.tif
+    Format    = BandSequential
+  End_Object
+
+  Group = BandBin
+    FilterName   = CL1/CL2
+    OriginalBand = 1
+    Center       = 651.065000000000055
+    Width        = 340.923000000000002
+  End_Group
+
+  Group = Mapping
+    TargetName           = Enceladus
+    EquatorialRadius     = 256200.0 <meters>
+    PolarRadius          = 256200.0 <meters>
+    LatitudeType         = Planetocentric
+    LongitudeDirection   = PositiveEast
+    LongitudeDomain      = 180
+    MinimumLatitude      = -89.9914975646538835
+    MinimumLongitude     = -0.0277225137832647107
+    MaximumLatitude      = 90.0362249491293625
+    MaximumLongitude     = -0.0170048706922221599
+    ProjectionName       = Equirectangular
+    CenterLongitude      = 180.0
+    CenterLatitude       = 0.0
+    CenterLatitudeRadius = 256200.0
+    UpperLeftCornerX     = -805000.0
+    UpperLeftCornerY     = 402600.0
+    PixelResolution      = 200.0 <meters/pixel>
+    Scale                = 22.3576677180473595 <pixels/degree>
+  End_Group
+End_Object
+
+Object = Label
+  Bytes = 1574             
+End_Object
+
+Object = History
+  Name      = IsisCube
+  StartByte = 1
+  Bytes     = 22539
+  ^History  = Enceladus_Cassini_DEM_global_200m_schenk2024.History.IsisCube
+End_Object
+End
+Object = IsisCube
+  Object = Core
+    StartByte = 69786
+    Format    = BandSequential
+
+    Group = Dimensions
+      Samples = 17280
+      Lines   = 8640
+      Bands   = 1
+    End_Group
+
+    Group = Pixels
+      Type       = Real
+      ByteOrder  = Lsb
+      Base       = 0.0
+      Multiplier = 1.0
+    End_Group
+    ^Core     = Vesta_Dawn_HAMO_DTM_DLR_Global_48ppd.tif
+  End_Object
+
+  Group = Archive
+    DataSetId               = Vesta_Dawn_HAMO_DTM_DLR_Global_48ppd
+    ProducerInstitutionName = "German Aerospace Center (DLR)"
+    ProducerId              = DLR
+    ProducerFullName        = "German Aerospace Center (DLR), Institute of
+                               Planetary Research"
+    ProductId               = 20131210
+    ProductVersionId        = 1
+    InstrumentHostName      = DAWN
+    InstrumentName          = "Framing Camera"
+    InstrumentId            = FC
+    TargetName              = VESTA
+    MissionPhaseName        = "High Altitude Mapping Orbit"
+  End_Group
+
+  Group = Mapping
+    ProjectionName     = SimpleCylindrical
+    CenterLongitude    = 0.0
+    TargetName         = Vesta
+    EquatorialRadius   = 255000.0 <meters>
+    PolarRadius        = 255000.0 <meters>
+    LatitudeType       = Planetocentric
+    LongitudeDirection = PositiveEast
+    LongitudeDomain    = 180
+    MinimumLatitude    = -90.0
+    MaximumLatitude    = 90.0
+    MinimumLongitude   = -180.0
+    MaximumLongitude   = 180.0
+    UpperLeftCornerX   = -801106.126664999989 <meters>
+    UpperLeftCornerY   = 400553.063332999998 <meters>
+    PixelResolution    = 92.7206170000000043 <meters/pixel>
+    Scale              = 48.0 <pixel/degree>
+    CenterLatitude     = 0.0
+  End_Group
+End_Object
+
+Object = Label
+  Bytes = 1903             
+End_Object
+
+Object = History
+  Name      = IsisCube
+  StartByte = 1
+  Bytes     = 905
+  ^History  = Vesta_Dawn_HAMO_DTM_DLR_Global_48ppd.History.IsisCube
+End_Object
+End

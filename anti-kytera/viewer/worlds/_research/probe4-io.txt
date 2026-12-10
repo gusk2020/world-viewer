@@ -1,0 +1,28 @@
+## fdp jupiter around Cube
+1827-            
+1828-            
+1829-                
+1830:                    <td>[Cube]</td>
+1831-                
+1832-            
+1833-            
+--
+1961-            
+1962-            
+1963-                
+1964:                    <td>[Cube]</td>
+1965-                
+1966-            
+1967-            
+## wiley suppl
+HTTP/2 403 
+date: Thu, 10 Dec 2026 09:44:18 GMT
+content-type: text/html; charset=UTF-8
+content-length: 5233
+accept-ch: Sec-CH-UA-Bitness, Sec-CH-UA-Arch, Sec-CH-UA-Full-Version, Sec-CH-UA-Mobile, Sec-CH-UA-Model, Sec-CH-UA-Platform-Version, Sec-CH-UA-Full-Version-List, Sec-CH-UA-Platform, Sec-CH-UA, UA-Bitness, UA-Arch, UA-Full-Version, UA-Mobile, UA-Model, UA-Platform-Version, UA-Platform, UA
+5233 w1.html
+5226 w2.html
+[{'start': {'date-parts': [[2014, 6, 13]], 'date-time': '2014-06-13T00:00:00Z', 'timestamp': 1402617600000}, 'content-version': 'vor', 'delay-in-days': 12, 'URL': 'http://onlinelibrary.wiley.com/termsAndConditions#vor'}]
+['https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1002%2F2013JE004591', 'https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1002%2F2013JE004591', 'https://onlinelibrary.wiley.com/doi/pdf/10.1002/2013JE004591', 'https://onlinelibrary.wiley.com/doi/full-xml/10.1002/2013JE004591', 'https://agupubs.onlinelibrary.wiley.com/doi/pdf/10.1002/2013JE004591']
+{"best_oa_location":null,"data_standard":2,"doi":"10.1002/2013je004591","doi_url":"https://doi.org/10.1002/2013je004591","first_oa_location":null,"genre":"journal-article","has_repository_copy":false,"is_oa":false,"is_paratext":false,"journal_is_in_doaj":false,"journal_is_oa":false,"journal_issn_l":"2169-9097","journal_issns":"2169-9097,2169-9100","journal_name":"Journal of Geophysical Research Planets","oa_locations":[],"oa_locations_embargoed":[],"oa_status":"closed","published_date":"2014-06-01","publisher":"American Geophysical Union (AGU)","title":"A new stereo topographic map of Io: Implications for geology from global to local scales","updated":"2026-11-20T13:44:49Z","year":2014,"z_authors":[{"author_position":"first","is_corresponding":false,"raw_affiliation_strings":["NASA Ames Research Center, Moffett Field, California, USA,"],"raw_author_name":"Oliver L. White"},{"author_position":"middle","is_corresponding":false,"raw_affiliation_strings":["Lunar and Planetary Institute, Houston, Texas, USA"],"raw_author_name":"Paul M. Schenk"},{"author_position":"middle","is_corresponding":false,"raw_affiliation_strings":["Department of Earth and Planetary Sciences; University of California, Santa Cruz; California USA"],"raw_author_name":"Francis Nimmo"},{"author_position":"last","is_corresponding":false,"raw_affiliation_strings":["Lunar and Planetary Institute, Houston, Texas, USA"],"raw_author_name":"Trudi Hoogenboom"}]}
+
