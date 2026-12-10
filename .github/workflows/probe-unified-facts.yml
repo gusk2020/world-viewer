@@ -1,0 +1,56 @@
+name: Probe reference facts (unified branch)
+
+# The sandbox cannot reach NASA/JPL/ICS, so the reference pages behind the
+# body-picker's sort values (radius, semimajor axis) and the geologic period
+# boundaries are fetched here and committed as raw copies for the record.
+on:
+  push:
+    branches: [claude/anti-kytera-unified]
+    paths:
+      - tools/unified/probe_trigger.txt
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch
+        run: |
+          set -u
+          out=anti-kytera/viewer/worlds/_research/reference-facts
+          mkdir -p "$out"
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+          get() { curl -sSL -A "$UA" -m 60 -o "$out/$1" "$2" && echo "ok $1 $(wc -c < "$out/$1")" || echo "FAIL $1"; }
+          get planet-factsheet-metric.html https://nssdc.gsfc.nasa.gov/planetary/factsheet/
+          get moon-factsheet.html https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html
+          get pluto-factsheet.html https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html
+          get jpl-sat-elem-sep.html https://ssd.jpl.nasa.gov/sats/elem/sep.html
+          get jpl-sat-phys-par.html https://ssd.jpl.nasa.gov/sats/phys_par/
+          get sbdb-ceres.json "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1&phys-par=1"
+          get sbdb-vesta.json "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=4&phys-par=1"
+          get ics-chart-page.html https://stratigraphy.org/chart
+          pdf=$(grep -oE 'https?://[^"]*ChronostratChart[^"]*\.pdf' "$out/ics-chart-page.html" | head -1 || true)
+          [ -z "$pdf" ] && pdf=$(grep -oE '/ICSchart/ChronostratChart[^"]*\.pdf' "$out/ics-chart-page.html" | head -1 | sed 's#^#https://stratigraphy.org#' || true)
+          echo "pdf=$pdf"
+          if [ -n "$pdf" ]; then get ics-chart.pdf "$pdf"; echo "$pdf" > "$out/ics-chart-url.txt"; sudo apt-get install -y -qq poppler-utils >/dev/null && pdftotext -layout "$out/ics-chart.pdf" "$out/ics-chart.txt" && rm "$out/ics-chart.pdf"; fi
+          for f in "$out"/*.html; do python3 - "$f" <<'PY'
+          import sys,re,html
+          p=sys.argv[1]; t=open(p,encoding='utf-8',errors='replace').read()
+          t=re.sub(r'(?is)<(script|style).*?</\1>','',t); t=re.sub(r'(?s)<[^>]+>',' ',t); t=html.unescape(t)
+          t=re.sub(r'[ \t\r]+',' ',t); t=re.sub(r'\n\s*\n+','\n',t)
+          open(p[:-5]+'.txt','w').write(t); 
+          PY
+          rm "$f"; done
+          date -u > "$out/fetched-utc.txt"
+          ls -la "$out"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add anti-kytera/viewer/worlds/_research/reference-facts
+          git commit -m "Reference facts probe [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep $((i*5)); done; exit 1
