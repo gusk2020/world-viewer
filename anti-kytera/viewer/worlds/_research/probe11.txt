@@ -1,0 +1,27 @@
+# probe11 2026-12-10T18:33:04Z
+## Io_SphHarmCoef_Norm.txt 1118 -> 56 bytes
+## README.md 2198 -> 56 bytes
+## ThomasLimbP.txt 232973 -> 56 bytes
+license https://spdx.org/licenses/CC0-1.0.html
+authors ['Szilard Gyalay', 'Francis Nimmo']
+related [{'relationship': 'software', 'identifierType': 'DOI', 'identifier': 'https://doi.org/10.5281/zenodo.10041958'}, {'relationship': 'primary_article', 'identifierType': 'DOI', 'identifier': 'https://doi.org/10.1029/2023gl106993'}]
+methods <p>The dataset for Io limb topography used in White et al. (2014, <em>JGR: Planets, 119</em>(6)) has been provided courtesy of Peter Thomas. This topography is measured with respect to the reference ellipsoid of Io (Thomas et al., 1998, <em>Icarus 135</em>(1)).</p>
+<p>Spherical harmonic degree 3 and 4 coefficients were generated with the method summarized in White et al. (2014), using smoothing parameter r = 3*10^7.</p>
+usage 
+## Io mosaics
+### Io_GalileoSSI-Voyager_Global_Mosaic_1km.tif
+Size is 11445, 5723
+            ELLIPSOID["Io",1821460,0,
+        PARAMETER["Longitude of natural origin",0,
+Origin = (-5723000.000000000000000,2862000.000000000000000)
+Pixel Size = (1000.000000000000000,-1000.000000000000000)
+Band 1 Block=11445x1 Type=Byte, ColorInterp=Gray
+  NoData Value=0
+### Io_Galileo_SSI_Global_Mosaic_1km.tif
+Size is 11445, 5723
+            ELLIPSOID["Io",1821460,0,
+        PARAMETER["Longitude of natural origin",0,
+Origin = (-5723000.000000000000000,2862000.000000000000000)
+Pixel Size = (1000.000000000000000,-1000.000000000000000)
+Band 1 Block=11445x1 Type=Byte, ColorInterp=Gray
+  NoData Value=0
