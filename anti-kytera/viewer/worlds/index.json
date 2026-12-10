@@ -1,5 +1,5 @@
 {
-  "_note": "Earth -> Moon -> Mars -> Mercury -> Venus -> Titan -> Ceres -> Pluto; the picker groups them by group (惑星 / 衛星 / 準惑星) in first-appearance order",
+  "_note": "Earth, Moon, Mars, Mercury, Venus, Titan, Ceres, Pluto, then the Saturn moons, Charon and Vesta; the picker groups them by group (惑星 / 衛星 / 準惑星 / 小惑星) in first-appearance order",
   "default": "kasoku-sekai",
   "worlds": [
     {
@@ -49,6 +49,54 @@
       "label": "冥王星",
       "group": "準惑星",
       "config": "./worlds/pluto/config.json"
+    },
+    {
+      "id": "enceladus",
+      "label": "エンケラドゥス",
+      "group": "衛星",
+      "config": "./worlds/enceladus/config.json"
+    },
+    {
+      "id": "mimas",
+      "label": "ミマス",
+      "group": "衛星",
+      "config": "./worlds/mimas/config.json"
+    },
+    {
+      "id": "tethys",
+      "label": "テティス",
+      "group": "衛星",
+      "config": "./worlds/tethys/config.json"
+    },
+    {
+      "id": "dione",
+      "label": "ディオネ",
+      "group": "衛星",
+      "config": "./worlds/dione/config.json"
+    },
+    {
+      "id": "rhea",
+      "label": "レア",
+      "group": "衛星",
+      "config": "./worlds/rhea/config.json"
+    },
+    {
+      "id": "phoebe",
+      "label": "フェーベ",
+      "group": "衛星",
+      "config": "./worlds/phoebe/config.json"
+    },
+    {
+      "id": "charon",
+      "label": "カロン",
+      "group": "衛星",
+      "config": "./worlds/charon/config.json"
+    },
+    {
+      "id": "vesta",
+      "label": "ベスタ",
+      "group": "小惑星",
+      "config": "./worlds/vesta/config.json"
     }
   ]
 }

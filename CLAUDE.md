@@ -306,6 +306,17 @@ al.'s published interpolation) is carried as the `obs` field and hatched in
 every view. Galilean moons and Enceladus were not added: images only, no
 global DEM. Great Journey / two-population PRs and ship-designer untouched.
 
+**More bodies (branch `claude/anti-kytera-more-bodies`, Draft PR on top of #31).**
+Enceladus, Mimas, Tethys, Dione, Rhea, Phoebe, Charon and Vesta added (16 bodies);
+read `anti-kytera/viewer/worlds/MORE_BODIES.md` first. Owner's rule (2026-12-10): no
+cut-off by observed share; keep observed / researchers' estimate (dots, e.g. SPC,
+Titan) / our own fill (stripes) apart. `prepare_outer_dem.py` now detects km and
+radius-vs-height (`sourceValueMeaning: "auto"`), fits a triaxial reference ellipsoid
+to the product (`referenceEllipsoidMetres: "fit"`) and sizes the display itself
+(`display.autoScale`). Charon's photo is withheld (mosaic and DEM disagree). Io is
+held: its ~75 % DEM is only in a paywalled Wiley supplement and the Io GIS Database
+zip is 404. Irregular small bodies need polyhedron meshes and a geoid; held.
+
 ## Architecture (Three.js for 3D, OpenLayers for 2D, one page, toggle button)
 
 **Three.js** for the 3D globe, **OpenLayers** for the 2D map, both mounted

@@ -100,7 +100,6 @@
       "observedField": "obs: share of valid source pixels per cell (0..1), shipped in stages/fields.bin"
     }
   },
-  "globeTexture": "./worlds/charon/photo.jpg",
   "image": {
     "source": "https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif",
     "credit": "NASA/JHUAPL/SwRI（New Horizons LORRI/MVIC）、USGS Astrogeology（Schenk et al. 2018）、パブリックドメイン",
@@ -115,6 +114,7 @@
         2048,
         1024
       ]
-    }
+    },
+    "withheld": "Not drawn (2026-12-10): the USGS Charon New Horizons global mosaic and the Charon DEM of the same release did not line up when checked here. The mosaic's sharp area matches the DEM's coverage, but individual features (chasmata, craters) look about 20-60 deg apart in longitude, and no correlation test (edge, band-pass texture, 2-D cross-correlation, mirrored) gave one clear answer. Rather than drape an image that may be misplaced over measured terrain, the globe shows the terrain colouring only. photo.jpg is kept in the repository for a later check."
   }
 }
