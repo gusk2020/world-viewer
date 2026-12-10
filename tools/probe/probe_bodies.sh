@@ -1,19 +1,34 @@
 #!/usr/bin/env bash
-# Research probe round 6 (GitHub runner): follow the Io GIS Database paper's
-# own download pointers (rpif.asu.edu, PDS) to see whether White et al.'s
-# stereo DEM is openly downloadable. Output: _research/probe6-io.txt
+# Research probe round 7 (GitHub runner): rpif.asu.edu serves an incomplete
+# certificate chain (no intermediate). Complete it the standard way -- fetch
+# the issuer named in the leaf's Authority Information Access field -- and
+# keep full verification on. Then list the Io GIS Database zip named in
+# Williams et al. 2021 and inspect any DEM in it. Output: _research/probe7-io.txt
 set -u
-O=anti-kytera/viewer/worlds/_research
-g() { curl -sSL -m 120 --retry 2 "$@"; }
-sudo apt-get install -y -qq poppler-utils >/dev/null 2>&1
+O=$PWD/anti-kytera/viewer/worlds/_research
+sudo apt-get install -y -qq gdal-bin unzip >/dev/null 2>&1
+W=$(mktemp -d); cd $W
 {
-echo "# probe6 $(date -u +%FT%TZ)"
-g https://ntrs.nasa.gov/api/citations/20220001836/downloads/Williams_etal_2021_PSJ_IoDatabase.pdf -o psj.pdf
-pdftotext psj.pdf psj.txt; echo "## paper lines 400-440, 600-660"; sed -n '400,440p;600,660p' psj.txt
-for u in https://rpif.asu.edu/downloads/ https://rpif.asu.edu/downloads https://rpif.asu.edu/; do
-  echo "## $u"; g "$u" | grep -oiE 'href="[^"]*"' | grep -iE 'io|gis|zip|dem|download' | head -40
+echo "# probe7 $(date -u +%FT%TZ)"
+openssl s_client -connect rpif.asu.edu:443 -servername rpif.asu.edu -showcerts </dev/null 2>/dev/null \
+  | awk '/BEGIN CERT/{p=1} p{print} /END CERT/{exit}' > leaf.pem
+openssl x509 -in leaf.pem -noout -subject -issuer -enddate
+AIA=$(openssl x509 -in leaf.pem -noout -text | grep -oE 'CA Issuers - URI:[^ ]+' | sed 's/.*URI://' | head -1)
+echo "AIA issuer: $AIA"
+curl -sSL -m 60 "$AIA" -o inter.der
+openssl x509 -inform DER -in inter.der -out inter.pem 2>/dev/null || cp inter.der inter.pem
+openssl x509 -in inter.pem -noout -subject -issuer
+cat /etc/ssl/certs/ca-certificates.crt inter.pem > bundle.pem
+Z=https://rpif.asu.edu/downloads/PDART_Io_DB_GIS_data_1.0_v2.zip
+echo "## HEAD $Z"; curl -sSI --cacert bundle.pem -m 60 "$Z"
+curl -sSL --cacert bundle.pem -m 3000 --retry 3 "$Z" -o io.zip; ls -l io.zip
+echo "## zip listing"; unzip -l io.zip | head -300
+echo "## DEM-like members"
+unzip -l io.zip | grep -iE 'dem|topo|elev|stereo|white|\.cub|\.tif|\.img' | head -60
+mkdir x; unzip -q io.zip -d x 2>/dev/null
+for f in $(find x -type f | grep -iE 'dem|topo|elev|white' | grep -iE '\.(tif|cub|img|lbl|adf)$|hdr.adf' | head -8); do
+  echo "## gdalinfo $f"; gdalinfo -stats "$f" 2>&1 | head -60
 done
-echo "## PDS search hints"
-g "https://pds-imaging.jpl.nasa.gov/search/?q=io%20dem" | grep -oiE 'href="[^"]*io[^"]*"' | head -20
-g "https://planetarymaps.usgs.gov/mosaic/" | grep -oiE 'href="[^"]*(Io|io_)[^"]*"' | head -20
-} > $O/probe6-io.txt 2>&1
+find x -iname '*dem*' -o -iname '*topo*' | head -40
+find x -iname '*read*' -o -iname '*.txt' -o -iname '*.xml' | head -20
+} > $O/probe7-io.txt 2>&1
