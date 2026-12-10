@@ -1,0 +1,289 @@
+## sbn pds4 cassini
+/pds4/
+?C=D;O=A
+?C=M;O=A
+?C=N;O=D
+?C=S;O=A
+cassini_cda_v1.0.zip
+cassini_cda_v1.0/
+cassini_high_rate_detector.zip
+cassini_high_rate_detector/
+satellite-dione.cassini.shape-models-maps.zip
+satellite-dione.cassini.shape-models-maps/
+satellite-mimas.cassini.shape-models-maps.zip
+satellite-mimas.cassini.shape-models-maps/
+satellite-phoebe.cassini.shape-models-maps_V1_0.zip
+satellite-phoebe.cassini.shape-models-maps_V1_0/
+satellite-rhea.cassini.shape-models-maps.zip
+satellite-rhea.cassini.shape-models-maps/
+satellite-tethys.cassini.shape-models-maps.zip
+satellite-tethys.cassini.shape-models-maps/
+saturn_satellite_shape_models_V1_0.zip
+saturn_satellite_shape_models_V1_0/
+### satellite-dione.cassini.shape-models-maps/
+  data/
+    collection_satellite-dione.cassini.shape-models-maps_data.xml
+    collection_satellite-dione.cassini.shape-models-maps_data_inventory.csv
+    global/
+    regionalleadingequator/
+    regionalleadinghighlat/
+    regionaltrailingequator/
+    regionaltrailinghighlat/
+  document/
+    AA_Document_Index.txt
+    AA_Document_Index.xml
+    bundle_description.txt
+    bundle_description.xml
+    collection_satellite-dione.cassini.shape-models-maps_document.xml
+    collection_satellite-dione.cassini.shape-models-maps_document_inventory.csv
+    dioneimagelist.txt
+    dioneimagelist.xml
+    dionekernellist.txt
+    dionekernellist.xml
+    dioneregionaldtmassessment.pdf
+    dioneregionaldtmassessment.xml
+    dioneshapeassessment.pdf
+    dioneshapeassessment.xml
+    dionevisualcmp.pdf
+    dionevisualcmp.xml
+    leqs00294imagelist.txt
+    leqs00294imagelist.xml
+    lhln50284imagelist.txt
+    lhln50284imagelist.xml
+    productdescription.pdf
+    productdescription.xml
+    ref.txt
+    ref.xml
+    teqn01113imagelist.txt
+    teqn01113imagelist.xml
+    thln48083imagelist.txt
+    thln48083imagelist.xml
+### satellite-mimas.cassini.shape-models-maps/
+  data/
+    collection_satellite-mimas.cassini.shape-models-maps_data.xml
+    collection_satellite-mimas.cassini.shape-models-maps_data_inventory.csv
+    mimas_128_i.tab
+    mimas_128_i.xml
+    mimas_128_o.obj
+    mimas_128_o.xml
+    mimas_128_p.tab
+    mimas_128_p.xml
+    mimas_512_i.tab
+    mimas_512_i.xml
+    mimas_512_o.obj
+    mimas_512_o.xml
+    mimas_512_p.tab
+    mimas_512_p.xml
+    mimas_albedo_c.cub
+    mimas_albedo_c.xml
+    mimas_albedo_g.tif
+    mimas_albedo_g.xml
+    mimas_bestimg_c.cub
+    mimas_bestimg_c.xml
+    mimas_bestmap_c.cub
+    mimas_bestmap_c.xml
+    mimas_numimg_c.cub
+    mimas_numimg_c.xml
+    mimas_radius_c.cub
+    mimas_radius_c.xml
+    mimas_radius_g.tif
+    mimas_radius_g.xml
+    mimas_sigma_c.cub
+    mimas_sigma_c.xml
+  document/
+    AA_Document_Index.txt
+    AA_Document_Index.xml
+    bundle_description.txt
+    bundle_description.xml
+    collection_satellite-mimas.cassini.shape-models-maps_document.xml
+    collection_satellite-mimas.cassini.shape-models-maps_document_inventory.csv
+    mimasimagelist1.txt
+    mimasimagelist1.xml
+    mimasimagelist2.txt
+    mimasimagelist2.xml
+    mimaskernellist1.txt
+    mimaskernellist1.xml
+    mimaskernellist2.txt
+    mimaskernellist2.xml
+    mimasshapeassessment.pdf
+    mimasshapeassessment.xml
+    mimasvisualcmp.pdf
+    mimasvisualcmp.xml
+    productdescription.pdf
+    productdescription.xml
+    ref.txt
+    ref.xml
+### satellite-phoebe.cassini.shape-models-maps_V1_0/
+  data/
+    collection_satellite-phoebe.cassini.shape-models-maps_data.xml
+    collection_satellite-phoebe.cassini.shape-models-maps_data_inventory.csv
+    phoebe_128_i.tab
+    phoebe_128_i.xml
+    phoebe_128_o.obj
+    phoebe_128_o.xml
+    phoebe_128_p.tab
+    phoebe_128_p.xml
+    phoebe_512_i.tab
+    phoebe_512_i.xml
+    phoebe_512_o.obj
+    phoebe_512_o.xml
+    phoebe_512_p.tab
+    phoebe_512_p.xml
+    phoebe_albedo_c.cub
+    phoebe_albedo_c.xml
+    phoebe_albedo_g.tif
+    phoebe_albedo_g.xml
+    phoebe_bestmap_c.cub
+    phoebe_bestmap_c.xml
+    phoebe_maxres_c.cub
+    phoebe_maxres_c.xml
+    phoebe_numimg_c.cub
+    phoebe_numimg_c.xml
+    phoebe_radius_c.cub
+    phoebe_radius_c.xml
+    phoebe_radius_g.tif
+    phoebe_radius_g.xml
+    phoebe_sigma_c.cub
+    phoebe_sigma_c.xml
+  document/
+    AA_Document_Index.txt
+    AA_Document_Index.xml
+    bundle_description.txt
+    bundle_description.xml
+    collection_satellite-phoebe.cassini.shape-models-maps_document.xml
+    collection_satellite-phoebe.cassini.shape-models-maps_document_inventory.csv
+    issna.co.txt
+    issna.co.xml
+    isswa.co.txt
+    isswa.co.xml
+    mission.cassini-huygens.txt
+    mission.cassini-huygens.xml
+    phoebeimglist.txt
+    phoebeimglist.xml
+    phoebekernellist.txt
+    phoebekernellist.xml
+    phoebeshapeassessment.pdf
+    phoebeshapeassessment.xml
+    productdescription.txt
+    productdescription.xml
+    ref.txt
+    ref.xml
+    spacecraft.co.txt
+    spacecraft.co.xml
+### satellite-rhea.cassini.shape-models-maps/
+  data/
+    collection_satellite-rhea.cassini.shape-models-maps_data.xml
+    collection_satellite-rhea.cassini.shape-models-maps_data_inventory.csv
+    rhea_128_i.tab
+    rhea_128_i.xml
+    rhea_128_o.obj
+    rhea_128_o.xml
+    rhea_128_p.tab
+    rhea_128_p.xml
+    rhea_512_i.tab
+    rhea_512_i.xml
+    rhea_512_o.obj
+    rhea_512_o.xml
+    rhea_512_p.tab
+    rhea_512_p.xml
+    rhea_albedo_c.cub
+    rhea_albedo_c.xml
+    rhea_albedo_g.tif
+    rhea_albedo_g.xml
+    rhea_bestimg_c.cub
+    rhea_bestimg_c.xml
+    rhea_bestmap_c.cub
+    rhea_bestmap_c.xml
+    rhea_numimg_c.cub
+    rhea_numimg_c.xml
+    rhea_radius_c.cub
+    rhea_radius_c.xml
+    rhea_radius_g.tif
+    rhea_radius_g.xml
+    rhea_sigma_c.cub
+    rhea_sigma_c.xml
+  document/
+    AA_Document_Index.txt
+    AA_Document_Index.xml
+    bundle_description.txt
+    bundle_description.xml
+    collection_satellite-rhea.cassini.shape-models-maps_document.xml
+    collection_satellite-rhea.cassini.shape-models-maps_document_inventory.csv
+    productdescription.pdf
+    productdescription.xml
+    ref.txt
+    ref.xml
+    rheaimagelist.txt
+    rheaimagelist.xml
+    rheakernellist.txt
+    rheakernellist.xml
+    rheashapeassessment.pdf
+    rheashapeassessment.xml
+    rheavisualcmp.pdf
+    rheavisualcmp.xml
+### satellite-tethys.cassini.shape-models-maps/
+  data/
+    collection_satellite-tethys.cassini.shape-models-maps_data.xml
+    collection_satellite-tethys.cassini.shape-models-maps_data_inventory.csv
+    global/
+    regionalleadingequator/
+    regionalleadinghighlat/
+    regionaltrailingequator/
+    regionaltrailinghighlat/
+  document/
+    AA_Document_Index.txt
+    AA_Document_Index.xml
+    bundle_description.txt
+    bundle_description.xml
+    collection_satellite-tethys.cassini.shape-models-maps_document.xml
+    collection_satellite-tethys.cassini.shape-models-maps_document_inventory.csv
+    leqs06283imagelist.txt
+    leqs06283imagelist.xml
+    lhln19244imagelist.txt
+    lhln19244imagelist.xml
+    productdescription.pdf
+    productdescription.xml
+    ref.txt
+    ref.xml
+    teqs04076imagelist.txt
+    teqs04076imagelist.xml
+    tethysimagelist.txt
+    tethysimagelist.xml
+    tethyskernellist.txt
+    tethyskernellist.xml
+    tethysregionaldtmassessment.pdf
+    tethysregionaldtmassessment.xml
+    tethysshapeassessment.pdf
+    tethysshapeassessment.xml
+    tethysvisualcmp.pdf
+    tethysvisualcmp.xml
+    thln21112imagelist.txt
+    thln21112imagelist.xml
+## sbn pds3 cassini
+/pds3/
+?C=D;O=A
+?C=M;O=A
+?C=N;O=D
+?C=S;O=A
+cda/
+hrd/
+## sbn pds3 voyager
+## sbn pds3 galileo
+/pds3/
+?C=D;O=A
+?C=M;O=A
+?C=N;O=D
+?C=S;O=A
+derived/
+gdds/
+idagaspra/
+## sbn pds4 galileo
+/pds4/
+?C=D;O=A
+?C=M;O=A
+?C=N;O=D
+?C=S;O=A
+derived/
+galileo-dds.zip
+galileo-dds/
+## sbn pds4 voyager

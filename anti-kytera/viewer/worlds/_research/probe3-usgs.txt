@@ -1,0 +1,92 @@
+## STAC collections
+lunar_orbiter_laser_altimeter | Lunar Orbiter Laser Altimeter (LOLA) Shot Observations
+galileo_usgs_photogrammetrically_controlled_observations | Absolutely controlled Galileo Observations
+kaguya_terrain_camera_monoscopic_uncontrolled_observations | Kaguya/SELENE Terrain Camera (TC) Monoscopic Observations
+kaguya_terrain_camera_usgs_dtms_v2_equi | Kaguya/SELENE Terrain Camera (TC) Version 2.0 USGS DTMs
+mro_hirise_socet_dtms | Mars Reconnaissance Orbiter (MRO) High Resolution Imaging Science Experiment (HiRISE) Socet Set Created Digital Terrain Models (DTMs)
+kaguya_terrain_camera_stereoscopic_uncontrolled_observations | Kaguya/SELENE Terrain Camera (TC) Stereoscopic Observations
+galileo_usgs_photogrammetrically_controlled_mosaics | Absolutely controlled Galileo Observation Mosaics
+mo_themis_controlled_mosaics | Mars Odyssey (MO) Thermal Emission Imaging System (THEMIS) Infrared (IR) Controlled Image Mosaics
+kaguya_terrain_camera_usgs_dtms_v2_northpolar | Kaguya/SELENE Terrain Camera (TC) Version 2.0 USGS DTMs
+mro_ctx_controlled_usgs_dtms | Mars Reconnaissance Orbiter (MRO) Context Camera (CTX) Digital Terrain Models (DTMs)
+kaguya_terrain_camera_usgs_dtms_v2_southpolar | Kaguya/SELENE Terrain Camera (TC) Version 2.0 USGS DTMs
+mro_hirise_socet_dtms_test | Mars Reconnaissance Orbiter (MRO) High Resolution Imaging Science Experiment (HiRISE) Socet Set Created Digital Terrain Models (DTMs)
+voyager_usgs_photogrammetrically_controlled_observations | Absolutely controlled Voyager Observations
+galileo_usgs_photogrammetrically_controlled_dtms | Absolutely controlled Galileo Observation DTMs
+kaguya_terrain_camera_spsupport_uncontrolled_observations | Kaguya/SELENE Terrain Camera (TC) Spectral Profiler Support Observations
+kaguya_terrain_camera_usgs_dtms_v2 | Kaguya/SELENE Terrain Camera (TC) Version 2.0 USGS DTMs
+kaguya_terrain_camera_usgs_dtms | Kaguya/SELENE Terrain Camera (TC) USGS DTMs
+mro_hirise_uncontrolled_observations | Mars Reconnaissance Orbiter (MRO) High Resolution Imaging Science Experiment (HiRISE) Observations
+## page enceladus-cassini-global-dem-200m-schenk
+https://asc-astropedia.s3.us-west-2.amazonaws.com/Enceladus/Cassini/Enceladus_Cassini_DEM_global_200m_schenk2024.tif
+https://astrogeology.usgs.gov/ckan/dataset/811a9e97-16f8-460d-b3aa-a8125ea3a2a5/resource/226f895f-8ede-4b7f-aad4-f40e44bd9fd6/download/enceladus_cassini_dem_global_200m_schenk2024.xml
+https://astrogeology.usgs.gov/ckan/dataset/811a9e97-16f8-460d-b3aa-a8125ea3a2a5/resource/d4d48dee-9bc0-417b-bd6c-d206582a4089/download/enceladus_cassini_dem_global_200m_schenk2024.lbl
+## page enceladus-cassini-global-mosaic-100m-schenk
+https://asc-astropedia.s3.us-west-2.amazonaws.com/Enceladus/Cassini/Enceladus_Cassini_mosaic_global_100m_schenk2024.tif
+https://astrogeology.usgs.gov/ckan/dataset/64282c9f-ed8e-49cd-b7bb-e520d8a46908/resource/7d1abefb-9796-42e9-826a-870d1ceef9b3/download/enceladus_cassini_mosaic_global_100m_schenk2024.lbl
+https://astrogeology.usgs.gov/ckan/dataset/64282c9f-ed8e-49cd-b7bb-e520d8a46908/resource/b93387de-613c-4164-bc14-2b57551fed1e/download/enceladus_cassini_mosaic_global_100m_schenk2024.xml
+## page enceladus_cassini_iss_gridded_radius_2_2km
+https://astrogeology.usgs.gov/ckan/dataset/435746d3-8c87-4717-a25e-01efeef81765/resource/159f1060-d992-465b-ba57-e80a7aa3a26d/download/enceladus_2019pm_sps_nmad.tif
+https://astrogeology.usgs.gov/ckan/dataset/435746d3-8c87-4717-a25e-01efeef81765/resource/3f004c33-5858-432f-99e7-ee19e3ee702b/download/enceladus_2019pm_radius.lbl
+https://astrogeology.usgs.gov/ckan/dataset/435746d3-8c87-4717-a25e-01efeef81765/resource/6166f2a8-6796-4d59-bcbd-2cccba528653/download/enceladus_2019pm_sps_radius.tif
+https://astrogeology.usgs.gov/ckan/dataset/435746d3-8c87-4717-a25e-01efeef81765/resource/71f7be68-b0aa-4af5-8ea0-171f51fa03a3/download/enceladus_2019pm_count.tif
+https://astrogeology.usgs.gov/ckan/dataset/435746d3-8c87-4717-a25e-01efeef81765/resource/82ab8145-7b3f-4ce1-a531-13f0af98a4dd/download/enceladus_2019pm_nps_count.tif
+https://astrogeology.usgs.gov/ckan/dataset/435746d3-8c87-4717-a25e-01efeef81765/resource/8aafe104-d6e1-4bf5-851e-9f6316a2adf4/download/enceladus_2019pm_nmad.tif
+https://astrogeology.usgs.gov/ckan/dataset/435746d3-8c87-4717-a25e-01efeef81765/resource/95695037-1e89-48fd-927c-60c35b6771ef/download/enceladus_2019pm_nps_nmad.tif
+https://astrogeology.usgs.gov/ckan/dataset/435746d3-8c87-4717-a25e-01efeef81765/resource/c3231e06-09f1-48c9-9e3a-2744dbf1258f/download/enceladus_2019pm_radius.xml
+https://astrogeology.usgs.gov/ckan/dataset/435746d3-8c87-4717-a25e-01efeef81765/resource/d599bd36-1ede-429c-ac5c-04c9a9510ae7/download/enceladus_2019pm_sps_count.tif
+https://astrogeology.usgs.gov/ckan/dataset/435746d3-8c87-4717-a25e-01efeef81765/resource/e28d5d61-327b-46c7-b7aa-6d57c937b842/download/enceladus_2019pm_nps_radius.tif
+https://planetarymaps.usgs.gov/mosaic/Enceladus/enceladus_cassini_iss_shapemodel_bland_2019/enceladus_2019pm_radius.tif
+## page enceladus_cassini_iss_global_point_cloud
+https://astrogeology.usgs.gov/ckan/dataset/f538fa44-278b-4ee2-8513-2223468ec440/resource/cab20f0c-55ad-4123-82e4-f6c67a62a66b/download/enceladus_2019pm_point_cloud.xml
+## page io_voyager_galileo_ssi_global_mosaic_1km
+//pds_san/PDS_Derived/MAP2/images/Io_GalileoSSI-Voyager_Global_Mosaic_1km.lbl
+https://astrogeology.usgs.gov/ckan/dataset/b9102ce8-3ee4-4848-8558-3dab5f52091a/resource/969983df-7b71-4b98-87fa-c858a8da4b9d/download/io_galileossi-voyager_global_mosaic_1km_pds3.lbl
+https://astrogeology.usgs.gov/ckan/dataset/b9102ce8-3ee4-4848-8558-3dab5f52091a/resource/ca342229-fa0e-446b-8b5b-fb31bd1acdda/download/io_galileossi-voyager_global_mosaic_1km.lbl
+https://planetarymaps.usgs.gov/mosaic/Io_GalileoSSI-Voyager_Global_Mosaic_1km.tif
+## page europa_voyager_galileo_ssi_global_mosaic_500m
+https://astrogeology.usgs.gov/ckan/dataset/4080036f-afc5-422e-abe9-1c0c8e4f98ea/resource/8638d940-e761-4c28-ad71-a73819fa811f/download/europa_voyager_galileossi_global_mosaic_500m_pds3.lbl
+https://astrogeology.usgs.gov/ckan/dataset/4080036f-afc5-422e-abe9-1c0c8e4f98ea/resource/db62f55a-9d03-474e-a349-1fd7d8f0d5fc/download/europa_voyager_galileossi_global_mosaic_500m.lbl
+https://planetarymaps.usgs.gov/mosaic/Europa_Voyager_GalileoSSI_global_mosaic_500m.tif
+## page ganymede_voyager_galileo_ssi_global_mosaic_1km
+//pds_san/PDS_Derived/MAP2/images/Ganymede_Voyager_GalileoSSI_global_mosaic_1km.lbl
+https://astrogeology.usgs.gov/ckan/dataset/57cad6e2-ed52-4b99-9d44-afbb9def6450/resource/32769bd3-7a00-4aa6-9ce8-52126cbd4384/download/ganymede_voyager_galileossi_global_mosaic_1km.lbl
+https://astrogeology.usgs.gov/ckan/dataset/57cad6e2-ed52-4b99-9d44-afbb9def6450/resource/5dd1a702-cc43-436e-b4ce-00776f29c7f2/download/ganymede_voyager_galileossi_global_mosaic_1km_pds3.lbl
+https://planetarymaps.usgs.gov/mosaic/Ganymede_Voyager_GalileoSSI_global_mosaic_1km.tif
+## page callisto_voyager_galileo_ssi_global_mosaic_1km
+## page vesta_dawn_fc_hamo_global_dtm_93m
+https://astrogeology.usgs.gov/ckan/dataset/5f8e2dae-368e-4b47-8252-3c4bb2d99af5/resource/05d69016-1d7f-4b7e-8a83-7870c6d6ad35/download/vesta_dawn_hamo_dtm_dlr_global_48ppd.lbl
+https://astrogeology.usgs.gov/ckan/dataset/5f8e2dae-368e-4b47-8252-3c4bb2d99af5/resource/ca2a7104-3149-40c5-817d-86d016e283ce/download/vesta_dawn_hamo_dtm_dlr_global_48ppd.xml
+https://astrogeology.usgs.gov/ckan/dataset/5f8e2dae-368e-4b47-8252-3c4bb2d99af5/resource/d17ddfc6-7fd5-4ca8-9690-8535e4a53619/download/vesta_dawn_hamo_dtm_dlr_global_48ppd_pds3.lbl
+https://planetarymaps.usgs.gov/mosaic/Vesta_Dawn_HAMO_DTM_DLR_Global_48ppd.tif
+## page vesta_dawn_fc_hamo_global_mosaic_60m
+https://astrogeology.usgs.gov/ckan/dataset/ec63e420-a8bd-4a90-9341-a5754b551574/resource/171c005c-0f6c-4dcb-bf2e-8b3d14a58e07/download/vesta_dawn_fc_hamo_mosaic_global_74ppd_pds3.lbl
+https://astrogeology.usgs.gov/ckan/dataset/ec63e420-a8bd-4a90-9341-a5754b551574/resource/ba6617f3-86e3-44e0-9c2f-0b2ca595758d/download/vesta_dawn_fc_hamo_mosaic_global_74ppd.lbl
+https://planetarymaps.usgs.gov/mosaic/Vesta_Dawn_FC_HAMO_Mosaic_Global_74ppd.tif
+## page mimas_cassini_global_mosaic_77m
+## page tethys_cassini_global_mosaic_293m
+https://astrogeology.usgs.gov/ckan/dataset/e40296c1-b4bf-46d8-86af-4b6cf0301b0c/resource/42693df3-3928-477d-8626-653d41699864/download/tethys_cassini_mosaic_global_293m.lbl
+https://astrogeology.usgs.gov/ckan/dataset/e40296c1-b4bf-46d8-86af-4b6cf0301b0c/resource/daf2b5a1-cbde-4309-9281-6e0f2d765c4b/download/tethys_cassini_mosaic_global_293m_pds3.lbl
+https://planetarymaps.usgs.gov/mosaic/Tethys_Cassini_mosaic_global_293m.tif
+## page dione_cassini_voyager_global_mosaic_154m
+//pds_san/PDS_Derived/MAP2/images/Dione_Cassini_Voyager_mosaic_global_154m.lbl
+https://astrogeology.usgs.gov/ckan/dataset/acb98ae6-ec50-42df-9a74-142d177bbe6d/resource/2db01a74-6e48-4654-a568-15a03c08458d/download/dione_cassini_voyager_mosaic_global_154m_pds3.lbl
+https://astrogeology.usgs.gov/ckan/dataset/acb98ae6-ec50-42df-9a74-142d177bbe6d/resource/f79f032d-34d0-4527-8992-7e4d8a560535/download/dione_cassini_voyager_mosaic_global_154m.lbl
+https://planetarymaps.usgs.gov/mosaic/Dione_Cassini_Voyager_mosaic_global_154m.tif
+## page rhea_cassini_global_mosaic_417m
+## page iapetus_cassini_global_mosaic_783m
+## page phoebe_cassini_global_mosaic_165m
+## page triton_voyager_2_global_mosaic_600m
+## page miranda_voyager_2_global_mosaic_500m
+## page ariel_voyager_2_global_mosaic_600m
+## page titania_voyager_2_global_mosaic_1km
+## page oberon_voyager_2_global_mosaic_1km
+## page umbriel_voyager_2_global_mosaic_1km
+## page charon_new_horizons_lorri_mvic_global_dem_300m
+https://astrogeology.usgs.gov/ckan/dataset/f322149d-a7e0-432b-934f-dbcdf6d22800/resource/38cb4cb9-b82b-460a-ba6b-40a20d8bb5d6/download/charon_newhorizons_global_dem_300m_jul2017_16bit.lbl
+https://astrogeology.usgs.gov/ckan/dataset/f322149d-a7e0-432b-934f-dbcdf6d22800/resource/a9f981e1-f2df-4592-a569-eb82d0961b95/download/charon_newhorizons_global_dem_300m_jul2017_16bit_pds3.lbl
+https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_DEM_300m_Jul2017_16bit.tif
+## page charon_new_horizons_lorri_mvic_global_mosaic_300m
+https://astrogeology.usgs.gov/ckan/dataset/93827f6c-8feb-42b6-98e6-b0ce57c7d2c8/resource/086c7b1f-4c51-486d-ab6a-edbc4a1902e6/download/charon_newhorizons_global_mosaic_300m_jul2017_8bit_pds3.lbl
+https://astrogeology.usgs.gov/ckan/dataset/93827f6c-8feb-42b6-98e6-b0ce57c7d2c8/resource/dd59f4b5-7998-4905-98ce-a74d3b177b2f/download/charon_newhorizons_global_mosaic_300m_jul2017_8bit.lbl
+https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif
