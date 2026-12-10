@@ -1,0 +1,169 @@
+# probe10 2026-12-10T18:29:36Z
+## Zenodo 10041958
+title: Data from: Long wavelength topography of Io and predicted isostatic topography resulting from spatial variation in Io's tidal heating
+creators: ['Gyalay, Szilard', 'Nimmo, Francis']
+license: {'id': 'mit-license'}
+doi: 10.5281/zenodo.10041958 related: [{'identifier': '10.5061/dryad.b8gtht7k6', 'relation': 'isSourceOf', 'scheme': 'doi'}]
+description:  After deriving equations that describe the response of isostatic, long-wavelength topography to spatial variation of Io's tidal heating, we use these equations to plot this response as a function of tidal heat variation. We compare the possible range of topographic amplitude to the observed global shape of Io (after subtraction of its hydrostatic shape). 
+FILE io_heat_flux_topography.py 3127 https://zenodo.org/api/records/10041958/files/io_heat_flux_topography.py/content
+### io_heat_flux_topography.py (3127 bytes): Python script, ASCII text executable, with CRLF line terminators
+#### head ./io_heat_flux_topography.py (91 lines)
+# -*- coding: utf-8 -*-
+"""
+Created on Mon Oct 16 15:37:26 2023
+
+@author: test
+"""
+import numpy as np
+import matplotlib.pyplot as plt
+
+dF_o_F=np.linspace(-0.99999,0.99999,199999)
+
+thermal_diff=1.0e-6 # m^2 s^-1
+
+alpha=3.0e-5 # K^-1
+
+rho=3000.0 # kg m^-3
+
+delta_H=4.5e5 # W kg^-1 
+
+C_p=1000.0 # W kg^-1 K^-1 
+
+delta_T=1500. # K
+
+F_0=2.0 # W m^-2
+
+#d_0=23.0e3 # m
+d_0=14.7e3
+
+v_0=F_0/(rho*delta_H + rho*C_p*delta_T)
+
+h_pratt_vconst=np.multiply(dF_o_F,thermal_diff*alpha*(delta_T + delta_H/C_p)/v_0)
+
+h_pratt_vprop=np.multiply(dF_o_F,thermal_diff*alpha*delta_T/v_0)
+
+h_airy_vprop=np.multiply(-d_0/11.0, np.divide(dF_o_F,np.add(1.0,dF_o_F)))
+
+h_airy_vconst=np.divide(np.subtract(np.multiply(thermal_diff/v_0,
+                                                np.log(np.divide(np.add(np.multiply(5.0e-3,
+                                                                                    np.exp(v_0*d_0/thermal_diff)),
+                                                                        dF_o_F),
+                                                                 np.add(5.0e-3,
+                                                                        dF_o_F)))),
+                                    d_0),
+                        11.0)
+
+h_airy_vconst_alt=-np.multiply(thermal_diff/(v_0*11),
+                              np.log(np.add(1.0,
+                                            np.divide(dF_o_F,
+                                                      2.9
+## Dryad file list
+Io_SphHarmCoef_Norm.txt 1118 text/plain
+README.md 2198 text/markdown
+ThomasLimbP.txt 232973 text/plain
+## Europa USGS controlled DTMs on S3
+2023-06-05 03:55:33      23819 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Agenor/Agenor.json
+2023-06-05 03:55:33     168472 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Agenor/Agenor.tif
+2023-06-05 03:55:33      29461 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Agenor/Agenor_ClrConf.tif
+2023-06-05 03:55:33      29461 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Agenor/Agenor_FOM.tif
+2023-06-05 03:55:33      22307 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Agenor/Agenor_hillshade.jpg
+2023-06-05 03:55:33      24474 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Agenor/Agenor_hillshade.tif
+2023-06-05 03:55:33        867 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Agenor/provenance.txt
+2023-06-05 03:55:33      14272 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Cilix_Crater/Cilix_Crater.json
+2023-06-05 03:55:33      39708 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Cilix_Crater/Cilix_Crater.tif
+2023-06-05 03:55:33       9656 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Cilix_Crater/Cilix_Crater_ClrConf.tif
+2023-06-05 03:55:33       9656 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Cilix_Crater/Cilix_Crater_FOM.tif
+2023-06-05 03:55:33       7731 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Cilix_Crater/Cilix_Crater_hillshade.jpg
+2023-06-05 03:55:33       8991 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Cilix_Crater/Cilix_Crater_hillshade.tif
+2023-06-05 03:55:33        981 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Cilix_Crater/provenance.txt
+2023-06-05 03:55:33      15842 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Pwyll_Crater/Pwyll_Crater.json
+2023-06-05 03:55:33      50720 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Pwyll_Crater/Pwyll_Crater.tif
+2023-06-05 03:55:33      13094 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Pwyll_Crater/Pwyll_Crater_ClrConf.tif
+2023-06-05 03:55:33      13094 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Pwyll_Crater/Pwyll_Crater_FOM.tif
+2023-06-05 03:55:33       7077 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Pwyll_Crater/Pwyll_Crater_hillshade.jpg
+2023-06-05 03:55:33       7947 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Pwyll_Crater/Pwyll_Crater_hillshade.tif
+2023-06-05 03:55:34        981 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Pwyll_Crater/provenance.txt
+2023-06-05 03:55:34      20186 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Rhadamanthys/Rhadamanthys.json
+2023-06-05 03:55:34     271306 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Rhadamanthys/Rhadamanthys.tif
+2023-06-05 03:55:34      34270 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Rhadamanthys/Rhadamanthys_ClrConf.tif
+2023-06-05 03:55:34      34270 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Rhadamanthys/Rhadamanthys_FOM.tif
+2023-06-05 03:55:34      41517 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Rhadamanthys/Rhadamanthys_hillshade.jpg
+2023-06-05 03:55:34      48205 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Rhadamanthys/Rhadamanthys_hillshade.tif
+2023-06-05 03:55:34       1962 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Rhadamanthys/provenance.txt
+2023-06-05 03:55:34      17199 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Yelland_Ridges/Yelland_Ridges.json
+2023-06-05 03:55:34      54052 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Yelland_Ridges/Yelland_Ridges.tif
+2023-06-05 03:55:34      16998 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Yelland_Ridges/Yelland_Ridges_ClrConf.tif
+2023-06-05 03:55:34      16998 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Yelland_Ridges/Yelland_Ridges_FOM.tif
+2023-06-05 03:55:34      10606 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Yelland_Ridges/Yelland_Ridges_hillshade.jpg
+2023-06-05 03:55:34      15427 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Yelland_Ridges/Yelland_Ridges_hillshade.tif
+2023-06-05 03:55:34       1019 jupiter/europa/galileo_voyager/usgs_controlled_dtms/Yelland_Ridges/provenance.txt
+### jupiter/europa/galileo_voyager/usgs_controlled_dtms/Agenor/Agenor.tif
+Size is 642, 133
+PROJCRS["Europa (2015) - Sphere / Ocentric / Equirectangular, clon = 180",
+        PARAMETER["Longitude of natural origin",180,
+Pixel Size = (614.007895169921539,-614.007895169921539)
+Upper Left  (-1236786.108,-1146375.000) (134d35'54.69"E, 42d 4'57.19"S)
+Lower Right ( -842593.039,-1228038.050) (149d 4' 8.58"E, 45d 4'49.23"S)
+### jupiter/europa/galileo_voyager/usgs_controlled_dtms/Agenor/Agenor_ClrConf.tif
+Size is 642, 133
+PROJCRS["Europa (2015) - Sphere / Ocentric / Equirectangular, clon = 180",
+        PARAMETER["Longitude of natural origin",180,
+Pixel Size = (614.007895169921539,-614.007895169921539)
+Upper Left  (-1236786.108,-1146375.000) (134d35'54.69"E, 42d 4'57.19"S)
+Lower Right ( -842593.039,-1228038.050) (149d 4' 8.58"E, 45d 4'49.23"S)
+### jupiter/europa/galileo_voyager/usgs_controlled_dtms/Cilix_Crater/Cilix_Crater.tif
+Size is 156, 144
+PROJCRS["Europa (2015) - Sphere / Ocentric / Equirectangular, clon = 180",
+        PARAMETER["Longitude of natural origin",180,
+Pixel Size = (250.125632237626945,-250.125632237626945)
+Upper Left  (  -67777.354,   84375.000) (177d30'43.00"E,  3d 5'50.43"N)
+Lower Right (  -28757.755,   48356.909) (178d56'39.57"E,  1d46'30.52"N)
+### jupiter/europa/galileo_voyager/usgs_controlled_dtms/Cilix_Crater/Cilix_Crater_ClrConf.tif
+Size is 156, 144
+PROJCRS["Europa (2015) - Sphere / Ocentric / Equirectangular, clon = 180",
+        PARAMETER["Longitude of natural origin",180,
+Pixel Size = (250.125632237626945,-250.125632237626945)
+Upper Left  (  -67777.354,   84375.000) (177d30'43.00"E,  3d 5'50.43"N)
+Lower Right (  -28757.755,   48356.909) (178d56'39.57"E,  1d46'30.52"N)
+### jupiter/europa/galileo_voyager/usgs_controlled_dtms/Pwyll_Crater/Pwyll_Crater.tif
+Size is 218, 90
+PROJCRS["Europa (2015) - Sphere / Ocentric / Equirectangular, clon = 180",
+        PARAMETER["Longitude of natural origin",180,
+Pixel Size = (814.721366767815653,-814.721366767815653)
+Upper Left  (-2569339.748, -652125.000) ( 85d40'53.38"E, 23d56'20.44"S)
+Lower Right (-2391730.490, -725449.923) ( 92d12' 5.02"E, 26d37'50.57"S)
+### jupiter/europa/galileo_voyager/usgs_controlled_dtms/Pwyll_Crater/Pwyll_Crater_ClrConf.tif
+Size is 218, 90
+PROJCRS["Europa (2015) - Sphere / Ocentric / Equirectangular, clon = 180",
+        PARAMETER["Longitude of natural origin",180,
+Pixel Size = (814.721366767815653,-814.721366767815653)
+Upper Left  (-2569339.748, -652125.000) ( 85d40'53.38"E, 23d56'20.44"S)
+Lower Right (-2391730.490, -725449.923) ( 92d12' 5.02"E, 26d37'50.57"S)
+### jupiter/europa/galileo_voyager/usgs_controlled_dtms/Rhadamanthys/Rhadamanthys.tif
+Size is 506, 351
+PROJCRS["Europa (2015) - Sphere / Ocentric / Equirectangular, clon = 180",
+        PARAMETER["Longitude of natural origin",180,
+Pixel Size = (227.650936385106490,-227.650936385106490)
+Upper Left  (-1306356.027, 1006900.000) (132d 2'40.79"E, 36d57'45.12"N)
+Lower Right (-1191164.653,  926994.521) (136d16'23.71"E, 34d 1'45.35"N)
+### jupiter/europa/galileo_voyager/usgs_controlled_dtms/Rhadamanthys/Rhadamanthys_ClrConf.tif
+Size is 506, 351
+PROJCRS["Europa (2015) - Sphere / Ocentric / Equirectangular, clon = 180",
+        PARAMETER["Longitude of natural origin",180,
+Pixel Size = (227.650936385106490,-227.650936385106490)
+Upper Left  (-1306356.027, 1006900.000) (132d 2'40.79"E, 36d57'45.12"N)
+Lower Right (-1191164.653,  926994.521) (136d16'23.71"E, 34d 1'45.35"N)
+### jupiter/europa/galileo_voyager/usgs_controlled_dtms/Yelland_Ridges/Yelland_Ridges.tif
+Size is 196, 132
+PROJCRS["Europa (2015) - Sphere / Ocentric / Equirectangular, clon = 180",
+        PARAMETER["Longitude of natural origin",180,
+Pixel Size = (61.814749332840975,-61.814749332840975)
+Upper Left  ( -467411.651, -454410.000) (162d50'30.03"E, 16d40'51.76"S)
+Lower Right ( -455295.960, -462569.547) (163d17'11.16"E, 16d58'50.07"S)
+### jupiter/europa/galileo_voyager/usgs_controlled_dtms/Yelland_Ridges/Yelland_Ridges_ClrConf.tif
+Size is 196, 132
+PROJCRS["Europa (2015) - Sphere / Ocentric / Equirectangular, clon = 180",
+        PARAMETER["Longitude of natural origin",180,
+Pixel Size = (61.814749332840975,-61.814749332840975)
+Upper Left  ( -467411.651, -454410.000) (162d50'30.03"E, 16d40'51.76"S)
+Lower Right ( -455295.960, -462569.547) (163d17'11.16"E, 16d58'50.07"S)

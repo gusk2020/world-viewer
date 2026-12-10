@@ -195,8 +195,9 @@ html, body {
   white-space: nowrap;
 }
 
-/* The scale bar sits on the map itself, where a scale bar belongs, rather
-   than in the control panel -- and only while a graticule is shown. */
+/* The distance scale bar sits on the map itself, where a scale bar belongs,
+   rather than in the control panel: always shown, in 3D and 2D, on every
+   body (main.js updateScaleBar). */
 #scale-bar {
   position: fixed;
   left: 14px;

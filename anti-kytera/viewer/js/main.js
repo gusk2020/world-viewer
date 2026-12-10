@@ -6,6 +6,7 @@
 // in v1s (climate-v1-stable-ui js/main.js).
 import { initGlobe3D } from "./globe3d.js";
 import { initMap2D } from "./map2d.js";
+import { bodyShape, metresPerPixel2D, niceScale } from "./scale.js";
 import { loadStages } from "./stages.js";
 import { ramp } from "./stage-draw.js";
 import { gapShort, gapNote, centreText, obsText } from "./stage-panel.js";
@@ -69,7 +70,8 @@ async function main() {
     map2dEl.hidden = mode !== "2d";
     axisButton.hidden = mode !== "3d";
     axisReadout.hidden = mode !== "3d";
-    scaleBar.hidden = mode !== "3d" || GRATICULE_STATES[graticuleIndex].mode === "off";
+    shownScale = null;
+    updateScaleBar();
     toggleButton.textContent = mode === "3d" ? "2Dに切替" : "3Dに切替";
   }
   function draw2d(extent, w, h) {
@@ -250,7 +252,6 @@ async function main() {
     if (map2d) map2d.setGraticule(state.mode);
     graticuleButton.textContent = `線 ${state.label}`;
     graticuleButton.classList.toggle("active", state.mode !== "off");
-    scaleBar.hidden = mode !== "3d" || state.mode === "off";
   }
   graticuleButton.addEventListener("click", () => { graticuleIndex = (graticuleIndex + 1) % GRATICULE_STATES.length; applyGraticule(); });
   function applyLineColor() {
@@ -261,15 +262,32 @@ async function main() {
   colorButton.addEventListener("click", () => { lineWhite = !lineWhite; applyLineColor(); });
 
   let shownAxis = null, shownScale = null, frame = 0;
+  // Distance scale bar, always on, in both views and on every body: ground
+  // metres per pixel at the screen centre from the body's real shape
+  // (js/scale.js). In 2D the Mercator scale changes with latitude, so the
+  // label says it holds at the centre's latitude.
+  function updateScaleBar() {
+    if (!globe3d || !world) { scaleBar.hidden = true; return; }
+    let mpp;
+    if (mode === "2d" && map2d) {
+      const s = map2d.getScaleInfo();
+      mpp = metresPerPixel2D(bodyShape(world.config), s.lng, s.lat, globe3d.sampleElevation(s.lng, s.lat), s.resolution);
+    } else mpp = globe3d.getMetresPerPixel();
+    if (!(mpp > 0) || !Number.isFinite(mpp)) { scaleBar.hidden = true; return; }
+    scaleBar.hidden = false;
+    const bottom = `${$("bottom-controls").offsetHeight + 24}px`;
+    if (scaleBar.style.bottom !== bottom) scaleBar.style.bottom = bottom;
+    const bar = niceScale(mpp);
+    const text = mode === "2d" ? `${bar.text}（中央の緯度で）` : bar.text;
+    const key = `${text}|${bar.pixels}`;
+    if (key !== shownScale) { shownScale = key; scaleBarLine.style.width = `${bar.pixels}px`; scaleBarLabel.textContent = text; }
+    window.__akScale = { metresPerPixel: mpp, metres: bar.metres, pixels: bar.pixels, text, mode };
+  }
   function onFrame() {
     if (!globe3d) return;
     const rounded = Math.round(globe3d.getAxisAngle());
     if (rounded !== shownAxis) { shownAxis = rounded; axisReadout.textContent = `${rounded}°`; }
-    if (!scaleBar.hidden) {
-      scaleBar.style.bottom = `${$("bottom-controls").offsetHeight + 24}px`;
-      const bar = scaleBarFor(globe3d.getMetresPerPixel());
-      if (bar.text !== shownScale) { shownScale = bar.text; scaleBarLine.style.width = `${bar.pixels}px`; scaleBarLabel.textContent = bar.text; }
-    }
+    if (mode === "3d") updateScaleBar();
     if (mode === "3d" && frame++ % 6 === 0) updateReadout();
   }
 
@@ -372,6 +390,7 @@ async function main() {
         map2d = initMap2D("map2d", draw2d);
         map2d.map.on("moveend", updateReadout);
         map2d.map.on("postrender", updateReadout);
+        map2d.map.on("postrender", updateScaleBar);
       } else map2d.map.updateSize();
       map2d.setGraticule(GRATICULE_STATES[graticuleIndex].mode);
       map2d.setGraticuleColor(lineWhite ? "#ffffff" : "#000000");
@@ -392,22 +411,17 @@ async function main() {
     look: (lng, lat, zoom) => (mode === "2d" ? map2d.setView({ lng, lat, zoom }) : globe3d.setView({ lng, lat, zoom })),
     view: () => (mode === "2d" ? map2d.getView() : globe3d.getView()),
     mode: () => mode,
+    // scale-bar test: CSS pixel of the ground at lng/lat (h metres) in the current view
+    project: (lng, lat, h) => {
+      if (mode === "2d") { const p = map2d.map.getPixelFromCoordinate(ol.proj.fromLonLat([lng, lat])); return { x: p[0], y: p[1] }; }
+      return globe3d.projectLngLat(lng, lat, h);
+    },
+    height: (lng, lat) => globe3d.sampleElevation(lng, lat),
+    config: () => world.config,
   };
 
   const first = index.worlds.find((e) => e.id === index.default) || index.worlds[0];
   await loadWorld(first);
-}
-
-function scaleBarFor(metresPerPixel) {
-  const TARGET_PIXELS = 96;
-  const target = metresPerPixel * TARGET_PIXELS;
-  const magnitude = Math.pow(10, Math.floor(Math.log10(target)));
-  const metres = [1, 2, 5, 10].reduce((best, step) =>
-    Math.abs(step * magnitude - target) < Math.abs(best * magnitude - target) ? step : best) * magnitude;
-  return {
-    pixels: Math.round(metres / metresPerPixel),
-    text: metres >= 1000 ? `${Math.round(metres / 1000)} km` : `${Math.round(metres)} m`,
-  };
 }
 
 main().catch((err) => {

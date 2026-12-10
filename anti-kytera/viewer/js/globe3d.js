@@ -20,6 +20,7 @@ import { buildCubeSphere } from "./cubeSphere.js";
 import { buildHypsometricRamp } from "./hypsometric.js";
 import { buildGraticule } from "./graticule.js";
 import { prepareSurfaceTexture } from "./surface.js";
+import { bodyShape, surfacePoint } from "./scale.js";
 
 const MIN_DISTANCE = 1.3;
 const MAX_DISTANCE = 8;
@@ -316,16 +317,39 @@ export async function initGlobe3D(containerId, worldConfig, onFrame = null) {
     if (graticule) graticule.setColor(hex);
   }
 
-  // Ground metres per screen pixel, at the point of the globe nearest the
-  // camera. A single number can only ever be approximate on a sphere -- the
-  // scale falls away towards the limb -- so this is the scale at the middle
-  // of the view, which is what a scale bar on a globe can honestly claim.
+  // Ground metres per screen pixel at the screen centre, measured along the
+  // screen's horizontal (the scale bar is horizontal). The drawn globe is a
+  // radius-1 sphere with exaggerated relief, while the real body may be an
+  // ellipsoid; so a short horizontal step on the drawn surface is mapped to
+  // the same two directions on the body's real shape (js/scale.js) and the
+  // two lengths compared. A single number can only be the scale at the middle
+  // of the view -- it falls away towards the limb.
+  const _shape = bodyShape(worldConfig);
+  const _cv = new THREE.Vector3(), _right = new THREE.Vector3(), _qv = new THREE.Vector3();
   function getMetresPerPixel() {
-    const toSurface = Math.max(0.01, camera.position.length() - 1);
-    const worldPerPixel =
-      (2 * toSurface * Math.tan((camera.fov * Math.PI) / 360)) /
-      renderer.domElement.clientHeight;
-    return worldPerPixel * body.radiusMetres;
+    const centre = getCentre();
+    if (!centre) return NaN;
+    const h = metresAt(centre.lng, centre.lat);
+    const rDraw = radiusForMetres(h);
+    // the centre ray meets the drawn surface (a sphere of radius rDraw there)
+    _ray.setFromCamera(new THREE.Vector2(0, 0), camera);
+    const o = _ray.ray.origin, d = _ray.ray.direction;
+    const b = o.dot(d), disc = b * b - (o.dot(o) - rDraw * rDraw);
+    if (disc < 0) return NaN;
+    const toSurface = -b - Math.sqrt(disc);
+    _cv.copy(o).addScaledVector(d, toSurface).normalize();            // world frame
+    _right.set(1, 0, 0).applyQuaternion(camera.quaternion);
+    _right.addScaledVector(_cv, -_right.dot(_cv)).normalize();
+    const eps = 1e-4;
+    _qv.copy(_cv).addScaledVector(_right, eps).normalize();
+    const drawn = rDraw * _cv.distanceTo(_qv);
+    const inv = _q.copy(body3d.quaternion).invert();
+    const a = _cv.clone().applyQuaternion(inv), c = _qv.clone().applyQuaternion(inv);
+    const la = directionToLngLat(a.x, a.y, a.z), lc = directionToLngLat(c.x, c.y, c.z);
+    const pa = surfacePoint(_shape, la.lng, la.lat, h), pc = surfacePoint(_shape, lc.lng, lc.lat, h);
+    const ground = Math.hypot(pa[0] - pc[0], pa[1] - pc[1], pa[2] - pc[2]);
+    const worldPerPixel = (2 * toSurface * Math.tan((camera.fov * Math.PI) / 360)) / renderer.domElement.clientHeight;
+    return worldPerPixel * (ground / drawn);
   }
 
   // The light follows the camera instead of sitting at a fixed point in
@@ -466,7 +490,18 @@ export async function initGlobe3D(containerId, worldConfig, onFrame = null) {
     return directionToLngLat(p.x, p.y, p.z);
   }
 
+  // Test hook: CSS-pixel position of the drawn ground at lng/lat, `metres`
+  // above the reference (used only to check the scale bar independently).
+  function projectLngLat(lng, lat, metres = 0) {
+    const d = lngLatToDirection(lng, lat);
+    const v = new THREE.Vector3(d.x, d.y, d.z).multiplyScalar(radiusForMetres(metres)).applyQuaternion(body3d.quaternion);
+    v.project(camera);
+    const el = renderer.domElement;
+    return { x: (v.x + 1) / 2 * el.clientWidth, y: (1 - v.y) / 2 * el.clientHeight };
+  }
+
   return {
+    projectLngLat,
     getView,
     setView,
     setSeaLevel,

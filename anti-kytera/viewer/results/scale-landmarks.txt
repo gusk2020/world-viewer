@@ -1,0 +1,12 @@
+kasoku-sekai 3d: Tokyo Station - Osaka Station: bar-estimate 396.4 km vs published 403.8 km (-1.8%) [WGS84 ellipsoid geodesic (Vincenty, computed here)] bar 200 km
+kasoku-sekai 2d: Tokyo Station - Osaka Station: bar-estimate 403.1 km vs published 403.8 km (-0.2%) [WGS84 ellipsoid geodesic (Vincenty, computed here)] bar 500 km（中央の緯度で）
+kasoku-sekai 3d: London (Charing Cross) - Paris (Notre-Dame): bar-estimate 343.8 km vs published 344.1 km (-0.1%) [WGS84 ellipsoid geodesic (Vincenty, computed here)] bar 200 km
+kasoku-sekai 2d: London (Charing Cross) - Paris (Notre-Dame): bar-estimate 343.8 km vs published 344.1 km (-0.1%) [WGS84 ellipsoid geodesic (Vincenty, computed here)] bar 200 km（中央の緯度で）
+dione 3d: Mezentius - Tiburtus: bar-estimate 110.3 km vs published 114.5 km (-3.7%) [IAU gazetteer centres, great circle on the body radius] bar 100 km
+dione 2d: Mezentius - Tiburtus: bar-estimate 114.9 km vs published 114.5 km (0.3%) [IAU gazetteer centres, great circle on the body radius] bar 200 km（中央の緯度で）
+rhea 3d: Tane - Ligoupup: bar-estimate 138.1 km vs published 147.5 km (-6.4%) [IAU gazetteer centres, great circle on the body radius] bar 100 km
+rhea 2d: Tane - Ligoupup: bar-estimate 147.8 km vs published 147.5 km (0.2%) [IAU gazetteer centres, great circle on the body radius] bar 200 km（中央の緯度で）
+tethys 3d: Salmoneus - Achilles: bar-estimate 98.8 km vs published 102.5 km (-3.6%) [IAU gazetteer centres, great circle on the body radius] bar 100 km
+tethys 2d: Salmoneus - Achilles: bar-estimate 103.4 km vs published 102.5 km (0.9%) [IAU gazetteer centres, great circle on the body radius] bar 200 km（中央の緯度で）
+mimas 3d: Lot - Merlin: bar-estimate 41.7 km vs published 43.0 km (-3.2%) [IAU gazetteer centres, great circle on the body radius] bar 20 km
+mimas 2d: Lot - Merlin: bar-estimate 43.0 km vs published 43.0 km (-0.1%) [IAU gazetteer centres, great circle on the body radius] bar 50 km（中央の緯度で）

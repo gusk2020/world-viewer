@@ -1,0 +1,419 @@
+# gazetteer 2026-12-10T18:24:58Z
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/AMALTHEA_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/ARIEL_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/BENNU_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/CALLISTO_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/CERES_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/CHARON_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/DACTYL_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/DEIMOS_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/DIDYMOS_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/DIMORPHOS_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/DINKINESH_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/DIONE_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/DONALDJOHANSON_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/ENCELADUS_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/EPIMETHEUS_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/EROS_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/EUROPA_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/GANYMEDE_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/GASPRA_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/HYPERION_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/IAPETUS_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/IDA_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/IO_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/ITOKAWA_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/JANUS_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/LUTETIA_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/MARS_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/MATHILDE_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/MERCURY_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/MIMAS_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/MIRANDA_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/MOON_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/NIX_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/OBERON_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/PHOBOS_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/PHOEBE_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/PLUTO_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/PROTEUS_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/PUCK_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/RHEA_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/RYUGU_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/STEINS_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/TETHYS_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/THEBE_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/TITAN_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/TITANIA_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/TRITON_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/UMBRIEL_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/VENUS_nomenclature_center_pts.zip
+https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/VESTA_nomenclature_center_pts.zip
+http://planetarynames.wr.usgs.gov/old_shapefiles/IO_nomenclature.zip
+http://planetarynames.wr.usgs.gov/old_shapefiles/MARS_MDIM20_nomenclature.zip
+http://planetarynames.wr.usgs.gov/old_shapefiles/MERCURY_UNKNOWN_nomenclature.zip
+http://planetarynames.wr.usgs.gov/old_shapefiles/MERCURY_PRELIM_nomenclature.zip
+http://planetarynames.wr.usgs.gov/old_shapefiles/MOON_UNKNOWN_nomenclature.zip
+http://planetarynames.wr.usgs.gov/old_shapefiles/MOON_ULCN2005_nomenclature.zip
+## DIONE from https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/DIONE_nomenclature_center_pts.zip
+fields ['name', 'clean_name', 'approvaldt', 'origin', 'diameter', 'center_lon', 'center_lat', 'type', 'code', 'approval', 'min_lon', 'max_lon', 'min_lat', 'max_lat', 'ethnicity', 'continent', 'quad_name', 'quad_code', 'link']
+Murranus | Murranus | 56.799999999999997 | 269.270000000000039 | 12.820000000000000 | Crater, craters | Adopted by IAU
+Liger | Liger | 53.000000000000000 | 233.370000000000005 | 24.000000000000000 | Crater, craters | Adopted by IAU
+Lucagus | Lucagus | 45.700000000000003 | 228.750000000000000 | 22.150000000000002 | Crater, craters | Adopted by IAU
+Metiscus | Metiscus | 43.799999999999997 | 266.710000000000036 | 6.000000000000000 | Crater, craters | Adopted by IAU
+Prytanis | Prytanis | 96.000000000000000 | 72.600000000000009 | -46.250000000000000 | Crater, craters | Adopted by IAU
+Mezentius | Mezentius | 51.000000000000000 | 177.000000000000000 | 19.160000000000000 | Crater, craters | Adopted by IAU
+Nisus | Nisus | 35.000000000000000 | 25.000000000000000 | -68.180000000000007 | Crater, craters | Adopted by IAU
+Pagasus | Pagasus | 67.000000000000000 | 119.000000000000000 | -3.000000000000000 | Crater, craters | Adopted by IAU
+Phaleris | Phaleris | 44.000000000000000 | 193.420000000000016 | -77.400000000000006 | Crater, craters | Adopted by IAU
+Janiculum Dorsa | Janiculum Dorsa | 900.000000000000000 | 215.900000000000006 | 24.600000000000001 | Dorsum, dorsa | Adopted by IAU
+Arpi Fossae | Arpi Fossae | 330.000000000000000 | 229.200000000000017 | 47.469999999999999 | Fossa, fossae | Adopted by IAU
+Clusium Fossae | Clusium Fossae | 260.000000000000000 | 58.460000000000001 | 39.270000000000003 | Fossa, fossae | Adopted by IAU
+Fidena Fossae | Fidena Fossae | 550.000000000000000 | 264.000000000000000 | 0.660000000000000 | Fossa, fossae | Adopted by IAU
+Petelia Fossae | Petelia Fossae | 225.000000000000000 | 277.569999999999993 | -8.160000000000000 | Fossa, fossae | Adopted by IAU
+Padua Chasmata | Padua Chasmata | 1025.000000000000000 | 112.830000000000013 | 17.699999999999999 | Chasma, chasmata | Adopted by IAU
+Amycus | Amycus | 27.300000000000001 | 271.379999999999995 | -37.520000000000003 | Crater, craters | Adopted by IAU
+Pactolus Catena | Pactolus Catena | 180.000000000000000 | 32.850000000000001 | 8.790000000000001 | Catena, catenae | Adopted by IAU
+Pantagias Catenae | Pantagias Catenae | 200.000000000000000 | 218.300000000000011 | -15.300000000000001 | Catena, catenae | Adopted by IAU
+Aurunca Chasmata | Aurunca Chasmata | 290.000000000000000 | 93.300000000000011 | 11.560000000000000 | Chasma, chasmata | Adopted by IAU
+Drepanum Chasma | Drepanum Chasma | 360.000000000000000 | 95.000000000000000 | -46.000000000000000 | Chasma, chasmata | Adopted by IAU
+Eurotas Chasmata | Eurotas Chasmata | 1000.000000000000000 | 58.650000000000006 | 4.940000000000000 | Chasma, chasmata | Adopted by IAU
+Lagus | Lagus | 77.000000000000000 | 257.050000000000011 | -13.560000000000000 | Crater, craters | Adopted by IAU
+Larides | Larides | 29.000000000000000 | 48.580000000000005 | 7.170000000000000 | Crater, craters | Adopted by IAU
+Latinus | Latinus | 130.000000000000000 | 159.000000000000000 | 52.190000000000005 | Crater, craters | Adopted by IAU
+Fadus | Fadus | 47.000000000000000 | 134.819999999999993 | -35.940000000000005 | Crater, craters | Adopted by IAU
+Acestes | Acestes | 108.000000000000000 | 116.630000000000010 | 50.100000000000001 | Crater, craters | Adopted by IAU
+Allecto | Allecto | 106.000000000000000 | 135.439999999999998 | -7.730000000000000 | Crater, craters | Adopted by IAU
+Amastrus | Amastrus | 62.399999999999999 | 122.969999999999999 | -9.960000000000001 | Crater, craters | Adopted by IAU
+Anna | Anna | 14.199999999999999 | 270.040000000000020 | -63.380000000000003 | Crater, craters | Adopted by IAU
+Ascanius | Ascanius | 98.000000000000000 | 127.820000000000007 | 33.430000000000000 | Crater, craters | Adopted by IAU
+Aulestes | Aulestes | 50.000000000000000 | 212.270000000000010 | 9.900000000000000 | Crater, craters | Adopted by IAU
+Cretheus | Cretheus | 29.000000000000000 | 271.470000000000027 | -43.350000000000001 | Crater, craters | Adopted by IAU
+Daucus | Daucus | 80.000000000000000 | 58.859999999999999 | -15.380000000000001 | Crater, craters | Adopted by IAU
+Dercennus | Dercennus | 86.200000000000003 | 80.070000000000007 | 29.750000000000000 | Crater, craters | Adopted by IAU
+Entellus | Entellus | 63.000000000000000 | 149.460000000000008 | -10.930000000000000 | Crater, craters | Adopted by IAU
+Euryalus | Euryalus | 35.000000000000000 | 360.000000000000000 | -74.359999999999999 | Crater, craters | Adopted by IAU
+Eumelus | Eumelus | 35.100000000000001 | 294.040000000000020 | -0.100000000000000 | Crater, craters | Adopted by IAU
+Evander | Evander | 350.000000000000000 | 215.000000000000000 | -57.000000000000000 | Crater, craters | Adopted by IAU
+Herbesus | Herbesus | 58.399999999999999 | 203.890000000000015 | 34.680000000000000 | Crater, craters | Adopted by IAU
+Erulus | Erulus | 120.000000000000000 | 255.240000000000009 | -35.000000000000000 | Crater, craters | Adopted by IAU
+Sagaris | Sagaris | 53.000000000000000 | 255.800000000000011 | 4.930000000000001 | Crater, craters | Adopted by IAU
+Silvius | Silvius | 74.000000000000000 | 27.740000000000002 | -32.700000000000003 | Crater, craters | Adopted by IAU
+Tereus | Tereus | 45.000000000000000 | 115.000000000000000 | -2.600000000000000 | Crater, craters | Adopted by IAU
+Thymber | Thymber | 27.289999999999999 | 50.850000000000001 | 14.000000000000000 | Crater, craters | Adopted by IAU
+Tiburtus | Tiburtus | 59.000000000000000 | 170.270000000000010 | 29.110000000000003 | Crater, craters | Adopted by IAU
+Tyrrhus | Tyrrhus | 49.100000000000001 | 72.100000000000009 | 24.700000000000003 | Crater, craters | Adopted by IAU
+Aufidus Catena | Aufidus Catena | 275.000000000000000 | 63.600000000000001 | -78.000000000000000 | Catena, catenae | Adopted by IAU
+Camilla | Camilla | 31.899999999999999 | 299.389999999999986 | -4.360000000000000 | Crater, craters | Adopted by IAU
+Amata | Amata | 76.000000000000000 | 80.189999999999998 | 5.170000000000000 | Crater, craters | Adopted by IAU
+Anchises | Anchises | 47.000000000000000 | 295.000000000000000 | -34.000000000000000 | Crater, craters | Adopted by IAU
+Adrastus | Adrastus | 38.500000000000000 | 313.430000000000007 | -61.660000000000004 | Crater, craters | Adopted by IAU
+Aeneas | Aeneas | 161.000000000000000 | 313.730000000000018 | 25.890000000000001 | Crater, craters | Adopted by IAU
+Antenor | Antenor | 81.000000000000000 | 348.460000000000036 | -7.000000000000000 | Crater, craters | Adopted by IAU
+Oebalus | Oebalus | 35.700000000000003 | 8.400000000000000 | 44.469999999999999 | Crater, craters | Adopted by IAU
+Coras | Coras | 43.000000000000000 | 91.550000000000011 | 0.390000000000000 | Crater, craters | Adopted by IAU
+Alcander | Alcander | 120.000000000000000 | 64.510000000000005 | -52.890000000000001 | Crater, craters | Adopted by IAU
+Assaracus | Assaracus | 60.000000000000000 | 351.210000000000036 | 32.649999999999999 | Crater, craters | Adopted by IAU
+Lamyrus | Lamyrus | 61.000000000000000 | 104.390000000000001 | 53.670000000000002 | Crater, craters | Adopted by IAU
+Butes | Butes | 35.000000000000000 | 313.600000000000023 | 65.719999999999999 | Crater, craters | Adopted by IAU
+Galaesus | Galaesus | 79.000000000000000 | 63.750000000000000 | 46.770000000000003 | Crater, craters | Adopted by IAU
+Haemon | Haemon | 65.219999999999999 | 83.689999999999998 | 84.329999999999998 | Crater, craters | Adopted by IAU
+Creusa | Creusa | 36.200000000000003 | 283.680000000000007 | 49.190000000000005 | Crater, craters | Adopted by IAU
+Haemon | Haemon | 65.219999999999999 | 83.689999999999998 | 84.329999999999998 | Crater, craters | Adopted by IAU
+Iasus | Iasus | 54.000000000000000 | 114.080000000000013 | -22.130000000000003 | Crater, craters | Adopted by IAU
+Phorbas | Phorbas | 69.299999999999997 | 228.710000000000008 | 81.200000000000003 | Crater, craters | Adopted by IAU
+Salius | Salius | 44.000000000000000 | 178.270000000000010 | 65.090000000000003 | Crater, craters | Adopted by IAU
+Caieta | Caieta | 50.000000000000000 | 280.370000000000005 | -24.710000000000001 | Crater, craters | Adopted by IAU
+Cassandra | Cassandra | 13.000000000000000 | 113.780000000000001 | -39.840000000000003 | Crater, craters | Adopted by IAU
+Sulmo | Sulmo | 56.000000000000000 | 26.500000000000000 | 55.920000000000002 | Crater, craters | Adopted by IAU
+Catillus | Catillus | 42.200000000000003 | 84.700000000000003 | -2.380000000000000 | Crater, craters | Adopted by IAU
+Telon | Telon | 39.700000000000003 | 262.800000000000011 | -16.199999999999999 | Crater, craters | Adopted by IAU
+Volcens | Volcens | 74.000000000000000 | 91.490000000000009 | -13.840000000000000 | Crater, craters | Adopted by IAU
+Helorus Fossa | Helorus Fossa | 105.000000000000000 | 283.520000000000039 | -31.840000000000000 | Fossa, fossae | Adopted by IAU
+Himella Fossa | Himella Fossa | 147.000000000000000 | 23.450000000000003 | -45.600000000000001 | Fossa, fossae | Adopted by IAU
+Argiletum Fossae | Argiletum Fossae | 224.000000000000000 | 327.900000000000034 | 65.180000000000007 | Fossa, fossae | Adopted by IAU
+Lausus | Lausus | 23.500000000000000 | 337.240000000000009 | 34.810000000000002 | Crater, craters | Adopted by IAU
+Dido | Dido | 122.000000000000000 | 341.180000000000007 | -23.970000000000002 | Crater, craters | Adopted by IAU
+Arpi Fossae | Arpi Fossae | 425.000000000000000 | 241.000000000000000 | 52.000000000000000 | Fossa, fossae | Adopted by IAU
+Eurotas Chasmata | Eurotas Chasmata | 1200.000000000000000 | 90.000000000000000 | 18.000000000000000 | Chasma, chasmata | Adopted by IAU
+Ilia | Ilia | 52.399999999999999 | 13.730000000000000 | -0.500000000000000 | Crater, craters | Adopted by IAU
+Halys | Halys | 35.200000000000003 | 306.280000000000030 | -59.170000000000002 | Crater, craters | Adopted by IAU
+Italus | Italus | 35.700000000000003 | 283.590000000000032 | -18.470000000000002 | Crater, craters | Adopted by IAU
+Larissa Chasma | Larissa Chasma | 150.000000000000000 | 290.500000000000000 | 28.980000000000000 | Chasma, chasmata | Adopted by IAU
+Latagus | Latagus | 41.000000000000000 | 333.540000000000020 | 14.650000000000000 | Crater, craters | Adopted by IAU
+Latium Chasma | Latium Chasma | 360.000000000000000 | 296.069999999999993 | 20.000000000000000 | Chasma, chasmata | Adopted by IAU
+Magus | Magus | 45.799999999999997 | 335.650000000000034 | 18.440000000000001 | Crater, craters | Adopted by IAU
+Massicus | Massicus | 39.000000000000000 | 304.610000000000014 | -35.000000000000000 | Crater, craters | Adopted by IAU
+Palatine Chasmata | Palatine Chasmata | 1100.000000000000000 | 44.000000000000000 | -48.000000000000000 | Chasma, chasmata | Adopted by IAU
+Palinurus | Palinurus | 11.900000000000000 | 297.000000000000000 | -3.300000000000000 | Crater, craters | Adopted by IAU
+Romulus | Romulus | 90.700000000000003 | 333.150000000000034 | -8.150000000000000 | Crater, craters | Adopted by IAU
+Remus | Remus | 62.000000000000000 | 328.100000000000023 | -13.580000000000000 | Crater, craters | Adopted by IAU
+Ripheus | Ripheus | 34.000000000000000 | 323.199999999999989 | -56.470000000000006 | Crater, craters | Adopted by IAU
+Sabinus | Sabinus | 88.000000000000000 | 173.340000000000003 | -43.649999999999999 | Crater, craters | Adopted by IAU
+Tibur Chasmata | Tibur Chasmata | 156.000000000000000 | 290.699999999999989 | 60.000000000000000 | Chasma, chasmata | Adopted by IAU
+Turnus | Turnus | 101.000000000000000 | 14.690000000000001 | 15.590000000000002 | Crater, craters | Adopted by IAU
+Carthage Fossae | Carthage Fossae | 500.000000000000000 | 23.250000000000000 | 11.930000000000000 | Fossa, fossae | Adopted by IAU
+Hector | Hector | 39.000000000000000 | 290.730000000000018 | 42.160000000000004 | Crater, craters | Adopted by IAU
+Andromache | Andromache | 439.000000000000000 | 71.640000000000001 | 5.850000000000001 | Crater, craters | Adopted by IAU
+## RHEA from https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/RHEA_nomenclature_center_pts.zip
+fields ['name', 'clean_name', 'approvaldt', 'origin', 'diameter', 'center_lon', 'center_lat', 'type', 'code', 'approval', 'min_lon', 'max_lon', 'min_lat', 'max_lat', 'ethnicity', 'continent', 'quad_name', 'quad_code', 'link']
+Tore | Tore | 0.000000000000000 | 20.000000000000000 | 0.000000000000000 | Crater, craters | Adopted by IAU
+Kirinyaga Linea | Kirinyaga Linea | 400.000000000000000 | 231.200000000000017 | -1.800000000000000 | Linea, lineae | Adopted by IAU
+Chingaso | Chingaso | 47.799999999999997 | 254.000000000000000 | -17.100000000000001 | Crater, craters | Adopted by IAU
+Dangun | Dangun | 77.500000000000000 | 152.000000000000000 | 7.200000000000000 | Crater, craters | Adopted by IAU
+Dohitt | Dohitt | 93.400000000000006 | 285.900000000000034 | -18.000000000000000 | Crater, craters | Adopted by IAU
+Nzame | Nzame | 119.400000000000006 | 335.100000000000023 | 9.000000000000000 | Crater, craters | Adopted by IAU
+Obatala | Obatala | 67.200000000000003 | 90.300000000000011 | -1.100000000000000 | Crater, craters | Adopted by IAU
+Olorun | Olorun | 58.399999999999999 | 204.600000000000023 | 24.700000000000003 | Crater, craters | Adopted by IAU
+Pachacamac | Pachacamac | 46.799999999999997 | 276.300000000000011 | -23.400000000000002 | Crater, craters | Adopted by IAU
+Pokoh | Pokoh | 45.200000000000003 | 33.600000000000001 | -71.700000000000003 | Crater, craters | Adopted by IAU
+Pouliuli | Pouliuli | 59.799999999999997 | 75.600000000000009 | -16.900000000000002 | Crater, craters | Adopted by IAU
+Powehiwehi | Powehiwehi | 271.199999999999989 | 79.600000000000009 | -8.200000000000001 | Crater, craters | Adopted by IAU
+Puntan | Puntan | 33.000000000000000 | 67.600000000000009 | 33.899999999999999 | Crater, craters | Adopted by IAU
+Samni | Samni | 101.400000000000006 | 269.300000000000011 | -47.700000000000003 | Crater, craters | Adopted by IAU
+Seveki | Seveki | 89.099999999999994 | 195.300000000000011 | 12.900000000000000 | Crater, craters | Adopted by IAU
+Shedi | Shedi | 47.600000000000001 | 13.200000000000001 | -53.500000000000000 | Crater, craters | Adopted by IAU
+Tane | Tane | 82.599999999999994 | 302.600000000000023 | -12.500000000000000 | Crater, craters | Adopted by IAU
+Tawa | Tawa | 62.200000000000003 | 184.800000000000011 | 17.900000000000002 | Crater, craters | Adopted by IAU
+Tsuki-Yomi | Tsuki Yomi | 35.000000000000000 | 316.199999999999989 | 35.000000000000000 | Crater, craters | Adopted by IAU
+Tuwale | Tuwale | 59.600000000000001 | 117.600000000000009 | -78.000000000000000 | Crater, craters | Adopted by IAU
+Wakonda | Wakonda | 123.000000000000000 | 90.300000000000011 | 48.600000000000001 | Crater, craters | Adopted by IAU
+Wende | Wende | 83.000000000000000 | 133.599999999999994 | -56.300000000000004 | Crater, craters | Adopted by IAU
+Woyengi | Woyengi | 43.000000000000000 | 65.500000000000000 | 13.700000000000001 | Crater, craters | Adopted by IAU
+Wulbari | Wulbari | 33.000000000000000 | 271.100000000000023 | 67.000000000000000 | Crater, craters | Adopted by IAU
+Xowalaci | Xowalaci | 60.000000000000000 | 303.699999999999989 | 2.400000000000000 | Crater, craters | Adopted by IAU
+Zicum | Zicum | 76.799999999999997 | 248.800000000000011 | -50.900000000000006 | Crater, craters | Adopted by IAU
+Abassi | Abassi | 87.200000000000003 | 213.500000000000000 | -21.300000000000001 | Crater, craters | Adopted by IAU
+Anguta | Anguta | 46.700000000000003 | 170.000000000000000 | 25.700000000000003 | Crater, craters | Adopted by IAU
+Awonawilona | Awonawilona | 49.799999999999997 | 209.700000000000017 | -37.300000000000004 | Crater, craters | Adopted by IAU
+Ambat | Ambat | 42.899999999999999 | 58.300000000000004 | -76.400000000000006 | Crater, craters | Adopted by IAU
+Amma | Amma | 31.399999999999999 | 77.299999999999997 | -26.400000000000002 | Crater, craters | Adopted by IAU
+Amotken | Amotken | 64.599999999999994 | 157.300000000000011 | 0.700000000000000 | Crater, craters | Adopted by IAU
+Anansi | Anansi | 49.000000000000000 | 146.400000000000006 | -63.000000000000000 | Crater, craters | Adopted by IAU
+Atabei | Atabei | 30.399999999999999 | 109.300000000000011 | 16.000000000000000 | Crater, craters | Adopted by IAU
+Talapas | Talapas | 51.600000000000001 | 18.199999999999999 | -16.699999999999999 | Crater, craters | Adopted by IAU
+Dotet | Dotet | 40.399999999999999 | 155.300000000000011 | -45.900000000000006 | Crater, craters | Adopted by IAU
+Ehecatl | Ehecatl | 93.599999999999994 | 184.400000000000006 | -54.700000000000003 | Crater, craters | Adopted by IAU
+Enkai | Enkai | 48.399999999999999 | 113.700000000000003 | 38.000000000000000 | Crater, craters | Adopted by IAU
+Fuxi | Fuxi | 47.200000000000003 | 235.800000000000011 | -5.500000000000000 | Crater, craters | Adopted by IAU
+Glooskap | Glooskap | 63.200000000000003 | 302.800000000000011 | -35.000000000000000 | Crater, craters | Adopted by IAU
+Mamaldi | Mamaldi | 480.000000000000000 | 176.000000000000000 | 14.000000000000000 | Crater, craters | Adopted by IAU
+Koykamou Catena | Koykamou Catena | 110.000000000000000 | 116.000000000000000 | -70.000000000000000 | Catena, catenae | Adopted by IAU
+Mouru Catena | Mouru Catena | 80.000000000000000 | 16.500000000000000 | 48.500000000000000 | Catena, catenae | Adopted by IAU
+Onokoro Catenae | Onokoro Catenae | 240.000000000000000 | 31.500000000000000 | -44.700000000000003 | Catena, catenae | Adopted by IAU
+Thebeksan Catena | Thebeksan Catena | 220.000000000000000 | 186.000000000000000 | -39.500000000000000 | Catena, catenae | Adopted by IAU
+Wungaran Catenae | Wungaran Catenae | 350.000000000000000 | 281.000000000000000 | 22.500000000000000 | Catena, catenae | Adopted by IAU
+Avaiki Chasmata | Avaiki Chasmata | 580.000000000000000 | 81.000000000000000 | 25.000000000000000 | Chasma, chasmata | Adopted by IAU
+Galunlati Chasmata | Galunlati Chasmata | 740.000000000000000 | 70.000000000000000 | 38.000000000000000 | Chasma, chasmata | Adopted by IAU
+Pulag Chasma | Pulag Chasma | 190.000000000000000 | 93.500000000000000 | -33.000000000000000 | Chasma, chasmata | Adopted by IAU
+Vaupas Chasma | Vaupas Chasma | 280.000000000000000 | 100.000000000000000 | -35.000000000000000 | Chasma, chasmata | Adopted by IAU
+Yamsi Chasmata | Yamsi Chasmata | 380.000000000000000 | 79.500000000000000 | -28.000000000000000 | Chasma, chasmata | Adopted by IAU
+Harahvaiti Fossa | Harahvaiti Fossa | 190.000000000000000 | 189.000000000000000 | -36.000000000000000 | Fossa, fossae | Adopted by IAU
+Parun Fossa | Parun Fossa | 120.000000000000000 | 208.000000000000000 | -46.500000000000000 | Fossa, fossae | Adopted by IAU
+Kunlun Linea | Kunlun Linea | 180.000000000000000 | 52.000000000000000 | 45.000000000000000 | Linea, lineae | Adopted by IAU
+Puchou Catenae | Puchou Catenae | 620.000000000000000 | 273.000000000000000 | 32.000000000000000 | Catena, catenae | Adopted by IAU
+Kuma | Kuma | 50.000000000000000 | 82.799999999999997 | 10.000000000000000 | Crater, craters | Adopted by IAU
+Luli | Luli | 52.399999999999999 | 116.900000000000006 | 46.500000000000000 | Crater, craters | Adopted by IAU
+Madumda | Madumda | 82.599999999999994 | 295.199999999999989 | -36.899999999999999 | Crater, craters | Adopted by IAU
+Maheo | Maheo | 29.800000000000001 | 78.299999999999997 | 31.600000000000001 | Crater, craters | Adopted by IAU
+Napi | Napi | 55.799999999999997 | 185.200000000000017 | 26.900000000000002 | Crater, craters | Adopted by IAU
+Nishanu | Nishanu | 103.400000000000006 | 231.000000000000000 | -9.000000000000000 | Crater, craters | Adopted by IAU
+Fatu | Fatu | 88.000000000000000 | 183.900000000000006 | 7.700000000000000 | Crater, craters | Adopted by IAU
+Gborogboro | Gborogboro | 62.500000000000000 | 197.800000000000011 | -12.700000000000001 | Crater, craters | Adopted by IAU
+Gmerti | Gmerti | 57.200000000000003 | 167.400000000000006 | -52.000000000000000 | Crater, craters | Adopted by IAU
+Gucumatz | Gucumatz | 68.599999999999994 | 184.200000000000017 | 37.000000000000000 | Crater, craters | Adopted by IAU
+Huracan | Huracan | 71.200000000000003 | 171.500000000000000 | 53.200000000000003 | Crater, craters | Adopted by IAU
+Imberombera | Imberombera | 47.200000000000003 | 143.300000000000011 | -33.300000000000004 | Crater, craters | Adopted by IAU
+Inktomi | Inktomi | 47.200000000000003 | 247.900000000000006 | -14.100000000000001 | Crater, craters | Adopted by IAU
+Inmar | Inmar | 54.799999999999997 | 58.400000000000006 | -2.300000000000000 | Crater, craters | Adopted by IAU
+Kuksu | Kuksu | 34.600000000000001 | 71.299999999999997 | 25.300000000000001 | Crater, craters | Adopted by IAU
+Atum | Atum | 0.000000000000000 | 358.900000000000034 | -47.100000000000001 | Crater, craters | Adopted by IAU
+Ameta | Ameta | 0.000000000000000 | 338.100000000000023 | 53.300000000000004 | Crater, craters | Adopted by IAU
+Aananin | Aananin | 0.000000000000000 | 20.100000000000001 | 34.899999999999999 | Crater, craters | Adopted by IAU
+Imra | Imra | 28.000000000000000 | 225.800000000000011 | 19.000000000000000 | Crater, craters | Adopted by IAU
+Adjua | Adjua | 0.000000000000000 | 241.100000000000023 | 40.200000000000003 | Crater, craters | Adopted by IAU
+Agunua | Agunua | 0.000000000000000 | 293.800000000000011 | 63.300000000000004 | Crater, craters | Adopted by IAU
+Itciai | Itciai | 39.200000000000003 | 11.000000000000000 | -17.800000000000001 | Crater, craters | Adopted by IAU
+Arunaka | Arunaka | 0.000000000000000 | 337.900000000000034 | -15.300000000000001 | Crater, craters | Adopted by IAU
+Juok | Juok | 73.799999999999997 | 205.000000000000000 | 37.600000000000001 | Crater, craters | Adopted by IAU
+Kanobo | Kanobo | 75.799999999999997 | 322.600000000000023 | -63.800000000000004 | Crater, craters | Adopted by IAU
+Bumba | Bumba | 0.000000000000000 | 309.600000000000023 | 63.100000000000001 | Crater, craters | Adopted by IAU
+Burkhan | Burkhan | 0.000000000000000 | 49.400000000000006 | 66.799999999999997 | Crater, craters | Adopted by IAU
+Khutsau | Khutsau | 52.399999999999999 | 153.099999999999994 | 44.500000000000000 | Crater, craters | Adopted by IAU
+Karusakaibo | Karusakaibo | 43.399999999999999 | 139.300000000000011 | -14.200000000000001 | Crater, craters | Adopted by IAU
+Kurkyl | Kurkyl | 57.100000000000001 | 246.300000000000011 | -39.899999999999999 | Crater, craters | Adopted by IAU
+Ellyay | Ellyay | 0.000000000000000 | 268.199999999999989 | 71.400000000000006 | Crater, craters | Adopted by IAU
+Djuli | Djuli | 0.000000000000000 | 313.300000000000011 | -31.200000000000003 | Crater, craters | Adopted by IAU
+Lumawig | Lumawig | 49.799999999999997 | 223.500000000000000 | 58.000000000000000 | Crater, craters | Adopted by IAU
+Ligoupup | Ligoupup | 78.799999999999997 | 313.800000000000011 | -14.500000000000000 | Crater, craters | Adopted by IAU
+Con | Con | 0.000000000000000 | 347.300000000000011 | -25.800000000000001 | Crater, craters | Adopted by IAU
+Lowalangi | Lowalangi | 53.000000000000000 | 110.000000000000000 | -36.500000000000000 | Crater, craters | Adopted by IAU
+Mbir | Mbir | 46.000000000000000 | 48.100000000000001 | 46.600000000000001 | Crater, craters | Adopted by IAU
+Mumbi | Mumbi | 67.200000000000003 | 228.800000000000011 | -1.900000000000000 | Crater, craters | Adopted by IAU
+Faro | Faro | 0.000000000000000 | 246.000000000000000 | 45.300000000000004 | Crater, craters | Adopted by IAU
+Ndu | Ndu | 33.399999999999999 | 68.700000000000003 | -22.400000000000002 | Crater, craters | Adopted by IAU
+Nishke | Nishke | 74.200000000000003 | 311.000000000000000 | 3.800000000000000 | Crater, craters | Adopted by IAU
+Nainema | Nainema | 53.799999999999997 | 13.600000000000001 | 25.500000000000000 | Crater, craters | Adopted by IAU
+Nareau | Nareau | 73.599999999999994 | 118.100000000000009 | -24.900000000000002 | Crater, craters | Adopted by IAU
+Jumo | Jumo | 0.000000000000000 | 293.500000000000000 | 52.800000000000004 | Crater, craters | Adopted by IAU
+Haik | Haik | 0.000000000000000 | 330.699999999999989 | -36.600000000000001 | Crater, craters | Adopted by IAU
+Izanagi | Izanagi | 0.000000000000000 | 49.800000000000004 | -49.400000000000006 | Crater, craters | Adopted by IAU
+Izanami | Izanami | 0.000000000000000 | 46.600000000000001 | -46.300000000000004 | Crater, craters | Adopted by IAU
+Purusa | Purusa | 96.700000000000003 | 192.200000000000017 | -21.199999999999999 | Crater, craters | Adopted by IAU
+Iraca | Iraca | 0.000000000000000 | 247.900000000000006 | 39.399999999999999 | Crater, craters | Adopted by IAU
+Karora | Karora | 0.000000000000000 | 339.900000000000034 | 5.900000000000000 | Crater, craters | Adopted by IAU
+Khado | Khado | 0.000000000000000 | 0.900000000000000 | 41.600000000000001 | Crater, craters | Adopted by IAU
+Kumpara | Kumpara | 0.000000000000000 | 32.899999999999999 | 9.600000000000000 | Crater, craters | Adopted by IAU
+Quwai | Quwai | 38.799999999999997 | 294.000000000000000 | 19.600000000000001 | Crater, craters | Adopted by IAU
+Leza | Leza | 0.000000000000000 | 50.800000000000004 | -21.800000000000001 | Crater, craters | Adopted by IAU
+Shuzanghu | Shuzanghu | 47.799999999999997 | 349.699999999999989 | -74.900000000000006 | Crater, craters | Adopted by IAU
+Tasheting | Tasheting | 60.799999999999997 | 304.500000000000000 | -59.000000000000000 | Crater, craters | Adopted by IAU
+Malunga | Malunga | 0.000000000000000 | 303.800000000000011 | 65.100000000000009 | Crater, craters | Adopted by IAU
+Singbonga | Singbonga | 60.799999999999997 | 213.100000000000023 | -54.800000000000004 | Crater, craters | Adopted by IAU
+Melo | Melo | 0.000000000000000 | 352.900000000000034 | -53.200000000000003 | Crater, craters | Adopted by IAU
+Tulpar | Tulpar | 70.400000000000006 | 201.400000000000006 | 56.100000000000001 | Crater, craters | Adopted by IAU
+Num | Num | 0.000000000000000 | 267.300000000000011 | 24.000000000000000 | Crater, craters | Adopted by IAU
+Pedn | Pedn | 0.000000000000000 | 8.300000000000001 | 46.000000000000000 | Crater, craters | Adopted by IAU
+Utleygon | Utleygon | 58.200000000000003 | 165.099999999999994 | -20.100000000000001 | Crater, craters | Adopted by IAU
+Vatea | Vatea | 96.599999999999994 | 209.600000000000023 | 16.000000000000000 | Crater, craters | Adopted by IAU
+Ormazd | Ormazd | 0.000000000000000 | 301.500000000000000 | 52.500000000000000 | Crater, craters | Adopted by IAU
+Pan Ku | Pan Ku | 0.000000000000000 | 252.300000000000011 | 65.700000000000003 | Crater, craters | Adopted by IAU
+Wak | Wak | 57.799999999999997 | 165.700000000000017 | 29.600000000000001 | Crater, craters | Adopted by IAU
+Yehl | Yehl | 36.799999999999997 | 37.600000000000001 | 38.000000000000000 | Crater, craters | Adopted by IAU
+Uku | Uku | 0.000000000000000 | 264.500000000000000 | 78.700000000000003 | Crater, craters | Adopted by IAU
+Tika | Tika | 0.000000000000000 | 275.900000000000034 | 25.100000000000001 | Crater, craters | Adopted by IAU
+Taaroa | Taaroa | 0.000000000000000 | 264.500000000000000 | 16.500000000000000 | Crater, craters | Adopted by IAU
+Thunupa | Thunupa | 0.000000000000000 | 338.699999999999989 | 45.600000000000001 | Crater, craters | Adopted by IAU
+Tirawa | Tirawa | 0.000000000000000 | 208.300000000000011 | 34.200000000000003 | Crater, craters | Adopted by IAU
+Torom | Torom | 0.000000000000000 | 17.000000000000000 | -72.500000000000000 | Crater, craters | Adopted by IAU
+Xu | Xu | 0.000000000000000 | 288.100000000000023 | 55.000000000000000 | Crater, craters | Adopted by IAU
+Xamba | Xamba | 0.000000000000000 | 10.300000000000001 | 2.100000000000000 | Crater, craters | Adopted by IAU
+Yu-Ti | Yu Ti | 0.000000000000000 | 278.500000000000000 | 50.100000000000001 | Crater, craters | Adopted by IAU
+Haoso | Haoso | 0.000000000000000 | 347.500000000000000 | 8.300000000000001 | Crater, craters | Adopted by IAU
+Sholmo | Sholmo | 0.000000000000000 | 13.600000000000001 | 12.000000000000000 | Crater, craters | Adopted by IAU
+Lowa | Lowa | 0.000000000000000 | 343.400000000000034 | 40.899999999999999 | Crater, craters | Adopted by IAU
+Qat | Qat | 0.000000000000000 | 8.400000000000000 | -23.800000000000001 | Crater, craters | Adopted by IAU
+Heller | Heller | 0.000000000000000 | 44.900000000000006 | 10.100000000000000 | Crater, craters | Adopted by IAU
+Kiho | Kiho | 0.000000000000000 | 1.300000000000000 | -11.100000000000000 | Crater, craters | Adopted by IAU
+Manoid | Manoid | 0.000000000000000 | 351.500000000000000 | 29.500000000000000 | Crater, craters | Adopted by IAU
+Whanin | Whanin | 0.000000000000000 | 245.000000000000000 | 66.900000000000006 | Crater, craters | Adopted by IAU
+Wuraka | Wuraka | 0.000000000000000 | 356.000000000000000 | 25.100000000000001 | Crater, craters | Adopted by IAU
+Mubai | Mubai | 0.000000000000000 | 339.800000000000011 | 55.800000000000004 | Crater, craters | Adopted by IAU
+Bulagat | Bulagat | 0.000000000000000 | 344.800000000000011 | -38.200000000000003 | Crater, craters | Adopted by IAU
+Okikurumi | Okikurumi | 12.000000000000000 | 109.170000000000002 | -17.520000000000000 | Crater, craters | Adopted by IAU
+## CHARON from https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/CHARON_nomenclature_center_pts.zip
+fields ['name', 'clean_name', 'approvaldt', 'origin', 'diameter', 'center_lon', 'center_lat', 'type', 'code', 'approval', 'min_lon', 'max_lon', 'min_lat', 'max_lat', 'ethnicity', 'continent', 'quad_name', 'quad_code', 'link']
+Argo Chasma | Argo Chasma | 355.000000000000000 | 80.400000000000006 | 27.800000000000001 | Chasma, chasmata | Adopted by IAU
+Mandjet Chasma | Mandjet Chasma | 385.000000000000000 | 294.400000000000034 | 4.800000000000000 | Chasma, chasmata | Adopted by IAU
+Caleuche Chasma | Caleuche Chasma | 400.000000000000000 | 241.800000000000011 | 72.500000000000000 | Chasma, chasmata | Adopted by IAU
+Nasreddin | Nasreddin | 29.699999999999999 | 308.600000000000023 | 25.500000000000000 | Crater, craters | Adopted by IAU
+Pirx | Pirx | 90.000000000000000 | 256.300000000000011 | 55.200000000000003 | Crater, craters | Adopted by IAU
+Revati | Revati | 40.000000000000000 | 35.399999999999999 | 20.699999999999999 | Crater, craters | Adopted by IAU
+Nemo | Nemo | 44.000000000000000 | 314.100000000000023 | -15.700000000000001 | Crater, craters | Adopted by IAU
+Dorothy | Dorothy | 261.000000000000000 | 40.580000000000005 | 58.530000000000001 | Crater, craters | Adopted by IAU
+Sadko | Sadko | 28.000000000000000 | 331.199999999999989 | -16.100000000000001 | Crater, craters | Adopted by IAU
+Cora | Cora | 9.000000000000000 | 351.720000000000027 | 17.090000000000000 | Crater, craters | Adopted by IAU
+McCaffrey Dorsum | McCaffrey Dorsum | 420.000000000000000 | 294.889999999999986 | 74.280000000000001 | Dorsum, dorsa | Adopted by IAU
+Kubrick Mons | Kubrick Mons | 40.000000000000000 | 30.800000000000001 | 3.600000000000000 | Mons, montes | Adopted by IAU
+Butler Mons | Butler Mons | 90.599999999999994 | 38.740000000000002 | -9.480000000000000 | Mons, montes | Adopted by IAU
+Clarke Montes | Clarke Montes | 74.599999999999994 | 7.050000000000001 | -5.120000000000000 | Mons, montes | Adopted by IAU
+Neverland Regio | Neverland Regio | 465.000000000000000 | 60.000000000000000 | 85.000000000000000 | Regio, regiones | Adopted by IAU
+## TETHYS from https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/TETHYS_nomenclature_center_pts.zip
+fields ['name', 'clean_name', 'approvaldt', 'origin', 'diameter', 'center_lon', 'center_lat', 'type', 'code', 'approval', 'min_lon', 'max_lon', 'min_lat', 'max_lat', 'ethnicity', 'continent', 'quad_name', 'quad_code', 'link']
+Leocritus | Leocritus | 12.500000000000000 | 241.340000000000003 | 21.530000000000001 | Crater, craters | Adopted by IAU
+Leucothea | Leucothea | 13.800000000000001 | 236.160000000000025 | -4.260000000000000 | Crater, craters | Adopted by IAU
+Maron | Maron | 11.800000000000001 | 240.670000000000016 | 2.520000000000000 | Crater, craters | Adopted by IAU
+Medon | Medon | 18.699999999999999 | 216.689999999999998 | 25.500000000000000 | Crater, craters | Adopted by IAU
+Neleus | Neleus | 37.600000000000001 | 334.280000000000030 | -19.380000000000003 | Crater, craters | Adopted by IAU
+Naubolos | Naubolos | 54.500000000000000 | 54.820000000000000 | -72.189999999999998 | Crater, craters | Adopted by IAU
+Nausicaa | Nausicaa | 69.000000000000000 | 355.000000000000000 | 84.400000000000006 | Crater, craters | Adopted by IAU
+Eupithes | Eupithes | 22.300000000000001 | 188.790000000000020 | 18.710000000000001 | Crater, craters | Adopted by IAU
+Euanthes | Euanthes | 33.000000000000000 | 121.090000000000003 | 7.860000000000000 | Crater, craters | Adopted by IAU
+Ormenus | Ormenus | 39.799999999999997 | 316.150000000000034 | -20.390000000000001 | Crater, craters | Adopted by IAU
+Philoetius | Philoetius | 28.300000000000001 | 175.290000000000020 | 2.320000000000000 | Crater, craters | Adopted by IAU
+Polycaste | Polycaste | 23.000000000000000 | 273.590000000000032 | 1.380000000000000 | Crater, craters | Adopted by IAU
+Poseidon | Poseidon | 63.000000000000000 | 258.699999999999989 | -55.710000000000001 | Crater, craters | Adopted by IAU
+Rhexenor | Rhexenor | 38.000000000000000 | 294.780000000000030 | -75.630000000000010 | Crater, craters | Adopted by IAU
+Salmoneus | Salmoneus | 93.000000000000000 | 24.820000000000000 | -1.770000000000000 | Crater, craters | Adopted by IAU
+Eurylochus | Eurylochus | 44.799999999999997 | 332.319999999999993 | -5.070000000000000 | Crater, craters | Adopted by IAU
+Eurymachus | Eurymachus | 38.399999999999999 | 295.000000000000000 | -35.649999999999999 | Crater, craters | Adopted by IAU
+Arete | Arete | 13.000000000000000 | 61.000000000000000 | -4.670000000000000 | Crater, craters | Adopted by IAU
+Halius | Halius | 29.500000000000000 | 355.040000000000020 | 44.399999999999999 | Crater, craters | Adopted by IAU
+Hermione | Hermione | 68.200000000000003 | 211.310000000000002 | -38.399999999999999 | Crater, craters | Adopted by IAU
+Icarius | Icarius | 54.399999999999999 | 54.150000000000006 | -5.890000000000001 | Crater, craters | Adopted by IAU
+Irus | Irus | 26.500000000000000 | 115.190000000000012 | -27.000000000000000 | Crater, craters | Adopted by IAU
+Oenops | Oenops | 25.699999999999999 | 266.560000000000002 | 28.130000000000003 | Crater, craters | Adopted by IAU
+Ajax | Ajax | 88.000000000000000 | 78.000000000000000 | -28.410000000000000 | Crater, craters | Adopted by IAU
+Periboea | Periboea | 51.000000000000000 | 325.140000000000043 | 8.000000000000000 | Crater, craters | Adopted by IAU
+Theoclymenus | Theoclymenus | 34.299999999999997 | 154.370000000000005 | -14.430000000000001 | Crater, craters | Adopted by IAU
+Ogygia Chasma | Ogygia Chasma | 120.000000000000000 | 264.800000000000011 | 56.000000000000000 | Chasma, chasmata | Adopted by IAU
+Scheria Montes | Scheria Montes | 185.000000000000000 | 229.000000000000000 | 30.000000000000000 | Mons, montes | Adopted by IAU
+Anticleia | Anticleia | 100.700000000000003 | 327.629999999999995 | 51.310000000000002 | Crater, craters | Adopted by IAU
+Antinous | Antinous | 138.000000000000000 | 73.850000000000009 | -59.890000000000001 | Crater, craters | Adopted by IAU
+Achilles | Achilles | 58.600000000000001 | 35.620000000000005 | 0.600000000000000 | Crater, craters | Adopted by IAU
+Aietes | Aietes | 91.000000000000000 | 353.770000000000039 | -41.440000000000005 | Crater, craters | Adopted by IAU
+Alcinous | Alcinous | 50.000000000000000 | 147.390000000000015 | 30.310000000000002 | Crater, craters | Adopted by IAU
+Amphinomus | Amphinomus | 13.600000000000000 | 231.300000000000011 | -14.870000000000001 | Crater, craters | Adopted by IAU
+Demodocus | Demodocus | 125.000000000000000 | 341.790000000000020 | -59.370000000000005 | Crater, craters | Adopted by IAU
+Diomedes | Diomedes | 48.570000000000000 | 70.579999999999998 | 38.120000000000005 | Crater, craters | Adopted by IAU
+Elpenor | Elpenor | 60.000000000000000 | 96.310000000000002 | 53.430000000000000 | Crater, craters | Adopted by IAU
+Circe | Circe | 79.000000000000000 | 305.340000000000032 | -12.600000000000001 | Crater, craters | Adopted by IAU
+Dolius | Dolius | 190.000000000000000 | 149.670000000000016 | -30.150000000000002 | Crater, craters | Adopted by IAU
+Eurycleia | Eurycleia | 31.000000000000000 | 113.500000000000000 | 52.539999999999999 | Crater, craters | Adopted by IAU
+Eumaeus | Eumaeus | 30.000000000000000 | 308.879999999999995 | 23.100000000000001 | Crater, craters | Adopted by IAU
+Ithaca Chasma | Ithaca Chasma | 1219.000000000000000 | 353.900000000000034 | -14.000000000000000 | Chasma, chasmata | Adopted by IAU
+Nestor | Nestor | 38.200000000000003 | 295.189999999999998 | -54.000000000000000 | Crater, craters | Adopted by IAU
+Laertes | Laertes | 51.130000000000003 | 292.540000000000020 | -46.359999999999999 | Crater, craters | Adopted by IAU
+Melanthius | Melanthius | 250.000000000000000 | 167.390000000000015 | -58.500000000000000 | Crater, craters | Adopted by IAU
+Mentor | Mentor | 62.000000000000000 | 315.840000000000032 | 0.250000000000000 | Crater, craters | Adopted by IAU
+Odysseus | Odysseus | 445.000000000000000 | 231.110000000000014 | 32.820000000000000 | Crater, craters | Adopted by IAU
+Penelope | Penelope | 207.500000000000000 | 110.780000000000001 | -10.830000000000000 | Crater, craters | Adopted by IAU
+Phemius | Phemius | 75.900000000000006 | 73.780000000000001 | 11.320000000000000 | Crater, craters | Adopted by IAU
+Polyphemus | Polyphemus | 73.000000000000000 | 77.020000000000010 | -3.480000000000000 | Crater, craters | Adopted by IAU
+Teiresias | Teiresias | 14.500000000000000 | 359.170000000000016 | 60.390000000000001 | Crater, craters | Adopted by IAU
+Telemachus | Telemachus | 92.000000000000000 | 20.620000000000001 | 54.000000000000000 | Crater, craters | Adopted by IAU
+Telemus | Telemus | 320.000000000000000 | 3.110000000000000 | -34.530000000000001 | Crater, craters | Adopted by IAU
+## MIMAS from https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/MIMAS_nomenclature_center_pts.zip
+fields ['name', 'clean_name', 'approvaldt', 'origin', 'diameter', 'center_lon', 'center_lat', 'type', 'code', 'approval', 'min_lon', 'max_lon', 'min_lat', 'max_lat', 'ethnicity', 'continent', 'quad_name', 'quad_code', 'link']
+Bedivere | Bedivere | 25.000000000000000 | 210.580000000000013 | 9.570000000000000 | Crater, craters | Adopted by IAU
+Gawain | Gawain | 27.000000000000000 | 98.920000000000002 | -58.540000000000006 | Crater, craters | Adopted by IAU
+Accolon | Accolon | 48.000000000000000 | 175.590000000000003 | -70.560000000000002 | Crater, craters | Adopted by IAU
+Arthur | Arthur | 64.000000000000000 | 163.960000000000008 | -35.399999999999999 | Crater, craters | Adopted by IAU
+Avalon Chasma | Avalon Chasma | 120.000000000000000 | 213.000000000000000 | 35.000000000000000 | Chasma, chasmata | Adopted by IAU
+Balin | Balin | 35.000000000000000 | 277.490000000000009 | 14.710000000000001 | Crater, craters | Adopted by IAU
+Ban | Ban | 37.000000000000000 | 199.250000000000000 | 43.930000000000000 | Crater, craters | Adopted by IAU
+Percivale | Percivale | 20.000000000000000 | 181.140000000000015 | -3.010000000000000 | Crater, craters | Adopted by IAU
+Bors | Bors | 34.000000000000000 | 187.700000000000017 | 41.820000000000000 | Crater, craters | Adopted by IAU
+Galahad | Galahad | 34.000000000000000 | 214.689999999999998 | -45.320000000000000 | Crater, craters | Adopted by IAU
+Dagonet | Dagonet | 28.000000000000000 | 98.380000000000010 | 47.840000000000003 | Crater, craters | Adopted by IAU
+Lucas | Lucas | 40.000000000000000 | 139.650000000000006 | 40.750000000000000 | Crater, craters | Adopted by IAU
+Camelot Chasma | Camelot Chasma | 150.000000000000000 | 336.600000000000023 | -43.000000000000000 | Chasma, chasmata | Adopted by IAU
+Marhaus | Marhaus | 34.000000000000000 | 359.939999999999998 | -8.960000000000001 | Crater, craters | Adopted by IAU
+Melyodas | Melyodas | 40.000000000000000 | 282.810000000000002 | -74.930000000000007 | Crater, craters | Adopted by IAU
+Nero | Nero | 22.000000000000000 | 52.700000000000003 | -0.360000000000000 | Crater, craters | Adopted by IAU
+Royns | Royns | 22.100000000000001 | 12.510000000000000 | 32.460000000000001 | Crater, craters | Adopted by IAU
+Elaine | Elaine | 21.000000000000000 | 253.000000000000000 | 46.330000000000005 | Crater, craters | Adopted by IAU
+Herschel | Herschel | 139.000000000000000 | 248.240000000000009 | -1.380000000000000 | Crater, craters | Adopted by IAU
+Dynas | Dynas | 35.000000000000000 | 279.290000000000020 | 2.350000000000000 | Crater, craters | Adopted by IAU
+Gaheris | Gaheris | 23.000000000000000 | 61.810000000000002 | -44.570000000000000 | Crater, craters | Adopted by IAU
+Gareth | Gareth | 23.000000000000000 | 72.219999999999999 | -43.060000000000002 | Crater, craters | Adopted by IAU
+Igraine | Igraine | 38.000000000000000 | 128.789999999999992 | -41.990000000000002 | Crater, craters | Adopted by IAU
+Launcelot | Launcelot | 30.000000000000000 | 31.510000000000002 | -9.460000000000001 | Crater, craters | Adopted by IAU
+Gwynevere | Gwynevere | 42.000000000000000 | 36.300000000000004 | -17.600000000000001 | Crater, craters | Adopted by IAU
+Kay | Kay | 24.000000000000000 | 239.460000000000008 | 44.609999999999999 | Crater, craters | Adopted by IAU
+Iseult | Iseult | 21.000000000000000 | 326.220000000000027 | -47.240000000000002 | Crater, craters | Adopted by IAU
+Lamerok | Lamerok | 20.000000000000000 | 70.820000000000007 | -62.270000000000003 | Crater, craters | Adopted by IAU
+Lot | Lot | 22.000000000000000 | 128.400000000000006 | -31.460000000000001 | Crater, craters | Adopted by IAU
+Mark | Mark | 20.800000000000001 | 51.680000000000000 | -26.280000000000001 | Crater, craters | Adopted by IAU
+Merlin | Merlin | 37.000000000000000 | 140.990000000000009 | -38.430000000000000 | Crater, craters | Adopted by IAU
+Modred | Modred | 26.000000000000000 | 140.319999999999993 | 4.150000000000000 | Crater, craters | Adopted by IAU
+Morgan | Morgan | 43.000000000000000 | 115.020000000000010 | 24.210000000000001 | Crater, craters | Adopted by IAU
+Oeta Chasma | Oeta Chasma | 110.000000000000000 | 237.300000000000011 | 19.000000000000000 | Chasma, chasmata | Adopted by IAU
+Pangea Chasma | Pangea Chasma | 150.000000000000000 | 19.590000000000000 | -28.120000000000001 | Chasma, chasmata | Adopted by IAU
+Ossa Chasma | Ossa Chasma | 95.000000000000000 | 56.250000000000000 | -23.560000000000002 | Chasma, chasmata | Adopted by IAU
+Pelion Chasma | Pelion Chasma | 100.000000000000000 | 109.920000000000002 | -25.310000000000002 | Chasma, chasmata | Adopted by IAU
+Pellinore | Pellinore | 36.000000000000000 | 224.550000000000011 | 29.760000000000002 | Crater, craters | Adopted by IAU
+Palomides | Palomides | 10.000000000000000 | 198.000000000000000 | 3.390000000000000 | Crater, craters | Adopted by IAU
+Tristram | Tristram | 20.000000000000000 | 334.000000000000000 | -52.320000000000000 | Crater, craters | Adopted by IAU
+Uther | Uther | 34.000000000000000 | 109.829999999999998 | -35.160000000000004 | Crater, craters | Adopted by IAU
+Tintagil Catena | Tintagil Catena | 130.000000000000000 | 125.000000000000000 | -58.000000000000000 | Catena, catenae | Adopted by IAU

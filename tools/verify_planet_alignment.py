@@ -45,17 +45,22 @@ LANDMARKS = {
     # written as negative east). Box half-width well inside each basin.
     "tethys": [("basin", 32.8, -128.9, 12, 500.0, "Odysseus basin (445 km)")],
     "mimas": [("basin", -1.5, -111.8, 8, 500.0, "Herschel crater (139 km)")],
-    # Rhea (Tirawa) and Dione (Evander) were tried with centres written from
-    # memory and both failed; the gazetteer could not be reached from here to
-    # confirm them, and both basins are strongly relaxed. Image tests only.
+    # Rhea and Dione: the large basins (Tirawa, Evander) are strongly relaxed,
+    # so one-basin tests are weak; instead every gazetteer crater wider than
+    # 5 deg is tested together (CRATER_TEST_BODIES below).
     "rhea": [], "dione": [],
     # Enceladus, Vesta, Charon, Phoebe: the image-to-terrain edge test only.
     "enceladus": [], "vesta": [], "charon": [], "phoebe": [],
 }
 # Bodies whose viewing image is albedo that tells nothing about relief at
 # this scale (Titan: near-infrared through haze) skip the edge test.
-NO_IMAGE_TEST = {"titan": "near-infrared albedo through haze; not comparable with 11 km topography",
-                 "charon": "photo withheld from the globe: mosaic and DEM did not agree (config image.withheld)"}
+NO_IMAGE_TEST = {"titan": "near-infrared albedo through haze; not comparable with 11 km topography"}
+# Gazetteer crater test: mean depth contrast (centre disc vs. a ring outside
+# the rim) over all IAU craters wider than 5 deg, at the published centres,
+# against the same craters mirrored and shifted. The published positions
+# must be clearly deeper than every control.
+CRATER_TEST_BODIES = ["dione", "rhea", "tethys", "mimas"]
+CRATERS = V / "_research/gazetteer-craters.csv"
 
 
 def terrain(body):
@@ -108,6 +113,54 @@ def image_alignment(body, z):
         r = [np.corrcoef(ez.ravel(), np.roll(el, k, 1).ravel())[0, 1] for k in range(0, 1024, 4)]
         k = int(np.argmax(r)) * 4
         out[name] = (max(r), (k if k < 512 else k - 1024) * 360 / 1024, r[0])
+    return out
+
+
+def crater_contrast(z, radius_m, lat0, lon0, rad_deg):
+    H, W = z.shape
+    lat = np.radians(90 - (np.arange(H) + .5) * 180 / H)[:, None]
+    lon = np.radians(-180 + (np.arange(W) + .5) * 360 / W)[None, :]
+    p0, l0 = np.radians(lat0), np.radians(lon0)
+    d = np.degrees(np.arccos(np.clip(np.sin(lat) * np.sin(p0) + np.cos(lat) * np.cos(p0) * np.cos(lon - l0), -1, 1)))
+    w = np.cos(lat) * np.ones_like(lon)
+    ins, ann = d < .5 * rad_deg, (d > 1.15 * rad_deg) & (d < 1.7 * rad_deg)
+    return (z * w)[ins].sum() / w[ins].sum() - (z * w)[ann].sum() / w[ann].sum()
+
+
+def crater_alignment(body, z):
+    c = json.loads((V / body / "config.json").read_text())
+    radius = c["body"]["radiusMetres"]
+    zs = np.asarray(Image.fromarray(z.astype(np.float32)).resize((512, 256), Image.BILINEAR), float)
+    rows = [l.split(",") for l in CRATERS.read_text().splitlines() if l.startswith(body + ",")]
+    cr = [(float(d), float(lo), float(la)) for _, _, d, lo, la in rows]
+    def score(f):
+        return float(np.mean([crater_contrast(zs, radius, *f(la, (lo + 180) % 360 - 180),
+                                              np.degrees(d / 2 * 1000 / radius)) for d, lo, la in cr]))
+    out = {"published": score(lambda a, b: (a, b)), "mirror EW": score(lambda a, b: (a, -b)),
+           "mirror NS": score(lambda a, b: (-a, b))}
+    for s in (10, 20, 45, 90, 180):
+        out[f"shift +{s}"] = score(lambda a, b, s=s: (a, b + s))
+        out[f"shift -{s}"] = score(lambda a, b, s=s: (a, b - s))
+    return len(cr), out
+
+
+def shading_alignment(body, z):
+    """Third image test, the decisive one where the image is the stereo
+    source of the terrain: band-passed image brightness against the terrain's
+    band-passed slopes (any sun direction), over measured cells, for each
+    orientation and longitude shifts up to +-10 deg, at 2048 x 1024."""
+    L = np.asarray(Image.open(V / body / "photo.jpg").convert("L").resize(z.shape[::-1], Image.BILINEAR), float)
+    m = np.asarray(Image.fromarray(observed_mask(body).astype(np.uint8)).resize(z.shape[::-1], Image.NEAREST)).astype(bool) & (L > 5)
+    m[:150] = m[-150:] = False
+    bp = lambda x: gaussian_filter(x, 1, mode="wrap") - gaussian_filter(x, 5, mode="wrap")
+    gy, gx = np.gradient(bp(z))
+    ib = bp(L)
+    r = lambda a, b: np.corrcoef(a[m], b[m])[0, 1]
+    out = {}
+    for name, img in (("placed", ib), ("rot180", ib[::-1, ::-1]), ("flipNS", ib[::-1]), ("flipEW", ib[:, ::-1])):
+        best = max((float(np.hypot(r(gx, np.roll(img, k, 1)), r(gy, np.roll(img, k, 1)))), k * 360 / z.shape[1])
+                   for k in range(-56, 57, 2))
+        out[name] = best
     return out
 
 
@@ -165,6 +218,15 @@ def main():
                       f"expected {lat},{lon} -> {'OK' if ok else 'FAIL'} ({dist:.1f} deg)")
                 if not ok:
                     failed.append(f"{body} {label} {name}")
+        if body in CRATER_TEST_BODIES:
+            n, c = crater_alignment(body, z)
+            pub = c.pop("published")
+            ok = pub < -300 and pub <= min(c.values()) - 500
+            worst = min(c, key=c.get)
+            print(f"{body:8s} craters   {n} gazetteer craters: mean contrast {pub:.0f} m at published centres; "
+                  f"best control {worst} {c[worst]:.0f} m -> {'OK' if ok else 'FAIL'}")
+            if not ok:
+                failed.append(f"{body} craters")
         if body in NO_IMAGE_TEST:
             print(f"{body:8s} image     skipped: {NO_IMAGE_TEST[body]}")
             continue
@@ -176,10 +238,15 @@ def main():
         tb, ts, t0 = t["placed"]
         tothers = max(v[0] for k, v in t.items() if k != "placed")
         ok_tex = abs(ts) <= 2 and tb > tothers + .05
-        ok = ok_edge or ok_tex
+        sh = shading_alignment(body, z) if observed_mask(body).any() else None
+        sb, ss = sh["placed"]
+        sothers = max(v[0] for k, v in sh.items() if k != "placed")
+        ok_sh = abs(ss) <= 1 and sb >= .1 and sb >= 2 * sothers
+        ok = ok_edge or ok_tex or ok_sh
         print(f"{body:8s} image     edge correlation placed {at0:.3f} (best shift {shift:+.1f} deg), "
               f"best other orientation {others:.3f} -> {'OK' if ok_edge else 'no'}; "
-              f"texture placed {t0:.3f} (best shift {ts:+.1f} deg), other {tothers:.3f} -> {'OK' if ok_tex else 'no'}"
+              f"texture placed {t0:.3f} (best shift {ts:+.1f} deg), other {tothers:.3f} -> {'OK' if ok_tex else 'no'}; "
+              f"shading best {sb:.3f} at {ss:+.1f} deg, other {sothers:.3f} -> {'OK' if ok_sh else 'no'}"
               f" => {'OK' if ok else 'FAIL'}")
         if not ok:
             failed.append(f"{body} image")

@@ -1,0 +1,42 @@
+## dem: Size is 12693, 6347 / PARAMETER["Longitude of natural origin",0, / Origin = (-1903950.000000000000000,952200.000000000000000) / Pixel Size = (300.000000000000000,-300.000000000000000) / Band 1 Block=12693x1 Type=Int16, ColorInterp=Gray / NoData Value=-32768
+## img: Size is 12693, 6347 / PARAMETER["Longitude of natural origin",0, / Origin = (-1903950.000000000000000,952200.000000000000000) / Pixel Size = (300.000000000000000,-300.000000000000000) / Band 1 Block=12693x1 Type=Byte, ColorInterp=Gray / NoData Value=0
+grid 6346 3173 deg/px 0.05672864796722345
+dem valid share 0.4568385414716373 img>0 share 0.660240104990808
+## plain
+  texture |grad| dem vs img    peak +0.300 at dy -4 px (-0.23 deg) dx -2 px (-0.11 deg)  sharpness 1.09  at zero +0.276
+  dem d/dx vs img bp           peak +0.156 at dy +1 px (+0.06 deg) dx +0 px (+0.00 deg)  sharpness 16.17  at zero +0.150
+  dem d/dy vs img bp           peak +0.236 at dy +1 px (+0.06 deg) dx +0 px (+0.00 deg)  sharpness 17.25  at zero +0.232
+## mirror_EW
+  texture |grad| dem vs img    peak +0.180 at dy -53 px (-3.01 deg) dx +29 px (+1.65 deg)  sharpness 1.05  at zero +0.164
+  dem d/dx vs img bp           peak -0.012 at dy -36 px (-2.04 deg) dx -21 px (-1.19 deg)  sharpness 1.98  at zero -0.001
+  dem d/dy vs img bp           peak -0.013 at dy +17 px (+0.96 deg) dx +120 px (+6.81 deg)  sharpness 1.88  at zero +0.006
+## mirror_NS
+  texture |grad| dem vs img    peak +0.205 at dy +41 px (+2.33 deg) dx +120 px (+6.81 deg)  sharpness 1.04  at zero +0.180
+  dem d/dx vs img bp           peak -0.019 at dy +58 px (+3.29 deg) dx -40 px (-2.27 deg)  sharpness 2.12  at zero -0.001
+  dem d/dy vs img bp           peak +0.021 at dy +49 px (+2.78 deg) dx +43 px (+2.44 deg)  sharpness 1.88  at zero +0.000
+## roll180
+  texture |grad| dem vs img    peak -0.124 at dy -60 px (-3.40 deg) dx -120 px (-6.81 deg)  sharpness 1.03  at zero -0.110
+  dem d/dx vs img bp           peak +0.002 at dy +52 px (+2.95 deg) dx +79 px (+4.48 deg)  sharpness 1.86  at zero +0.001
+  dem d/dy vs img bp           peak -0.004 at dy +23 px (+1.30 deg) dx +104 px (+5.90 deg)  sharpness 1.75  at zero +0.000
+img detail inside DEM coverage 7.9983979311147 outside 0.9092152129085106
+  coverage shift -200 px (-11.3 deg): detail inside 8.043
+  coverage shift -180 px (-10.2 deg): detail inside 8.055
+  coverage shift -160 px (-9.1 deg): detail inside 8.061
+  coverage shift -140 px (-7.9 deg): detail inside 8.060
+  coverage shift -120 px (-6.8 deg): detail inside 8.056
+  coverage shift -100 px (-5.7 deg): detail inside 8.053
+  coverage shift -80 px (-4.5 deg): detail inside 8.048
+  coverage shift -60 px (-3.4 deg): detail inside 8.040
+  coverage shift -40 px (-2.3 deg): detail inside 8.027
+  coverage shift -20 px (-1.1 deg): detail inside 8.014
+  coverage shift +0 px (+0.0 deg): detail inside 7.998
+  coverage shift +20 px (+1.1 deg): detail inside 7.980
+  coverage shift +40 px (+2.3 deg): detail inside 7.959
+  coverage shift +60 px (+3.4 deg): detail inside 7.935
+  coverage shift +80 px (+4.5 deg): detail inside 7.910
+  coverage shift +100 px (+5.7 deg): detail inside 7.884
+  coverage shift +120 px (+6.8 deg): detail inside 7.860
+  coverage shift +140 px (+7.9 deg): detail inside 7.836
+  coverage shift +160 px (+9.1 deg): detail inside 7.808
+  coverage shift +180 px (+10.2 deg): detail inside 7.778
+  coverage shift +200 px (+11.3 deg): detail inside 7.747
