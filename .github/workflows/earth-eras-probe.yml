@@ -16,47 +16,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Probe 2
+      - name: Probe 3
         run: |
           set -x
-          set +e
           o=anti-kytera/viewer/worlds/_research/earth-eras
-          mkdir -p $o/mendeley w
-          python3 -m pip install --quiet --break-system-packages pygplates netCDF4 numpy > /dev/null 2>&1 && python3 -c "import pygplates;print('pygplates',pygplates.__version__)" > $o/pygplates.txt 2>&1 || echo "pygplates failed" > $o/pygplates.txt
-          curl -sSL https://api.osf.io/v2/licenses/563c1cf88c5e4a3877f9e96a/ > $o/osf-license.json
+          mkdir -p $o/mendeley $o/way w/d6 w/d1 w/osf
+          python3 -m pip install --quiet --break-system-packages pygplates netCDF4 numpy
           python3 -c "
           import json
           for x in json.load(open('$o/mendeley-files.json')):
               n=x['filename']
-              if n.endswith(('.rot','.txt')): print(x['content_details']['download_url'], n.replace(' ','_'))
-          " | while read u n; do curl -sSL --retry 3 -A 'Mozilla/5.0 (X11; Linux x86_64)' -o "$o/mendeley/$n" "$u" || echo "fail $n"; done
-          ls -la $o/mendeley; head -c 400 $o/mendeley/ReadMe.txt
+              if n.endswith('.gpml'): print(x['content_details']['download_url'], n.replace(' ','_').replace('1._','1_'))
+          " | while read u n; do curl -sSL --retry 3 -A 'Mozilla/5.0 (X11; Linux x86_64)' -o "$o/mendeley/$n" "$u"; done
+          ls -la $o/mendeley
           curl -sSL --retry 3 -o w/osf.zip https://osf.io/download/7gstm/
-          unzip -l w/osf.zip > $o/osf-zip-list.txt
+          (cd w/osf && unzip -q ../osf.zip 'The_climates_of_Earths_next_supercontinent/INPUT_FILES/*' 'The_climates_of_Earths_next_supercontinent/RUNDECKS/*')
+          ls w/osf/The_climates_of_Earths_next_supercontinent/RUNDECKS | head -50 > $o/osf-rundecks.txt
+          for f in w/osf/The_climates_of_Earths_next_supercontinent/RUNDECKS/*; do echo "== $f"; grep -iE "topo|Z72|TOPO|OZ|amasia|aurica|ocean|land" "$f" | head -20; done >> $o/osf-rundecks.txt
+          cat w/osf/The_climates_of_Earths_next_supercontinent/INPUT_FILES/*.names.txt > $o/osf-names.txt
           curl -sSL --retry 3 -o w/dem6.zip "https://zenodo.org/api/records/5460860/files/Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc.zip/content"
-          unzip -l w/dem6.zip > $o/zenodo-6min-list.txt
           curl -sSL --retry 3 -o w/dem1.zip "https://zenodo.org/api/records/5460860/files/Scotese_Wright_2018_Maps_1-88_1degX1deg_PaleoDEMS_nc.zip/content"
-          unzip -l w/dem1.zip > $o/zenodo-1deg-list.txt
-          mkdir w/d6 && cd w/d6 && unzip -q ../dem6.zip && cd ../..
-          f=$(find w/d6 -name '*.nc' | sort | head -1); echo "$f"
-          python3 -c "
-          import netCDF4,sys,numpy as np
-          d=netCDF4.Dataset(sys.argv[1]); print(d)
-          for k,v in d.variables.items(): print(k,v.dimensions,v.shape,v.dtype,{a:v.getncattr(a) for a in v.ncattrs()})
-          z=[v for v in d.variables.values() if len(v.shape)==2][0][:]
-          print('min max',np.nanmin(z),np.nanmax(z),'masked',np.ma.count_masked(z))
-          lat=d.variables[list(d.variables)[0]][:]; print('first vars', [ (k,d.variables[k][:3], d.variables[k][-3:]) for k in d.variables if len(d.variables[k].shape)==1])
-          " "$f" > $o/zenodo-6min-sample.txt 2>&1
-          # Inventory of OSF zip: look for topography/boundary files
-          mkdir w/osf && cd w/osf && unzip -q ../osf.zip -x '*.mp4' '*.mov' 2>/dev/null; cd ../..
-          find w/osf -type f \( -iname '*.nc' -o -iname '*TOPO*' -o -iname '*.txt' -o -iname '*.md' -o -iname '*readme*' \) | head -100 > $o/osf-topo-candidates.txt
-          for f in $(find w/osf -type f -iname '*.nc' | head -12); do echo "== $f"; python3 -c "
-          import netCDF4,sys
-          d=netCDF4.Dataset(sys.argv[1])
-          for k,v in d.variables.items(): print(' ',k,v.dimensions,v.shape,v.dtype,getattr(v,'long_name',''),getattr(v,'units',''))
-          " "$f"; done > $o/osf-nc-vars.txt 2>&1
-          for f in $(find w/osf -type f \( -iname '*readme*' -o -iname '*.md' \) | head -5); do echo "== $f"; head -c 6000 "$f"; done > $o/osf-readmes.txt 2>&1
-          ls -la $o
+          (cd w/d6 && unzip -q ../dem6.zip) && (cd w/d1 && unzip -q ../dem1.zip)
+          find w/d6 -name '*.csv' -not -path '*MACOSX*' -exec cp {} $o/PaleoAtlasTimeIntervals.csv \;
+          python3 tools/earth_eras/probe3.py
       - name: Commit
         run: |
           git config user.name 'github-actions[bot]'
