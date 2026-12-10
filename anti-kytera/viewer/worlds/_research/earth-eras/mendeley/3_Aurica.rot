@@ -1,0 +1,75 @@
+701  0.0   90.0    0.0    0.0  000 !Africa
+701 50.0  -67.97   80.41  167.04  000 !Calculated interactively by GPlates
+701 100.0  -72.716   80.9237  126.1864  000 !Calculated interactively by GPlates
+701 150.0  -68.9864   93.1895   83.415  000 !Calculated interactively by GPlates
+701 200.0  -75.0   90.19   60.05  000 !Calculated interactively by GPlates
+701 275.0   44.46  -79.8    6.92  000 !Calculated interactively by GPlates
+701 300.0   -41.2261 76.5029 -0.2299  000 !Africa	
+702  0.0   90.0    0.0    0.0  000 !Somali plate 
+702 50.0  -67.97   80.41  167.04  000 !Calculated interactively by GPlates
+702 100.0  -72.716   80.9237  126.1864  000 !Calculated interactively by GPlates
+702 150.0  -68.9864   93.1895   83.415  000 !Calculated interactively by GPlates
+702 200.0  -75.0   90.19   60.05  000 !Calculated interactively by GPlates
+702 275.0   44.46  -79.8    6.92  000 !Calculated interactively by GPlates
+702 300.0   1.8382 -138.0563 0.1104  000 !Somali plate		
+801  0.0   90.0    0.0    0.0  000 !Australia
+801 50.0   21.89   53.59   41.36  000 !Calculated interactively by GPlates
+801 100.0   21.89   53.59   41.36  000 !Calculated interactively by GPlates
+801 150.0   21.89   53.59   41.36  000 !Calculated interactively by GPlates
+801 200.0   21.89   53.59   41.36  000 !Calculated interactively by GPlates
+801 250.0   14.21   52.95   43.42  000 !Calculated interactively by GPlates
+801 275.0   20.27   52.53   14.41  000 !Calculated interactively by GPlates
+801 300.0   26.5366 59.5075 0.5459  000 !Australia			
+802  0.0   90.0    0.0    0.0  000 !East Antarctica
+802 50.0   -7.98 -126.77  -73.18  000 !Calculated interactively by GPlates
+802 100.0   -7.98 -126.77  -73.18  000 !Calculated interactively by GPlates
+802 150.0  -10.56 -126.0  -59.0  000 !Calculated interactively by GPlates
+802 200.0  -10.56 -120.0  -55.0  000 !Calculated interactively by GPlates
+802 250.0  -10.51  -90.0  -25.92  000 !Calculated interactively by GPlates
+802 275.0    5.09   89.7    3.59  000 !Calculated interactively by GPlates
+802 300.0   90.0    0.0    0.0  000 !East Antarctica	
+803  0.0   90.0    0.0    0.0  000 !West Antarctica
+803 50.0   -7.98 -126.77  -73.18  000 !Calculated interactively by GPlates
+803 100.0   -7.98 -126.77  -73.18  000 !Calculated interactively by GPlates
+803 150.0  -10.56 -126.0  -59.0  000 !Calculated interactively by GPlates
+803 200.0  -10.56 -120.0  -55.0  000 !Calculated interactively by GPlates
+803 250.0  -10.51  -90.0  -25.92  000 !Calculated interactively by GPlates
+803 275.0    5.09   89.7    3.59  000 !Calculated interactively by GPlates
+803 300.0   90.0    0.0    0.0  000 !West Antarctica			
+201  0.0   90.0    0.0    0.0  000 !South America
+201 50.0  -84.55   15.39  122.23  000 !South America
+201 100.0  -84.55   15.39  122.23  000 !Calculated interactively by GPlates
+201 150.0  -78.66  -12.83  105.65  000 !Calculated interactively by GPlates
+201 200.0  -68.7   20.61   55.33  000 !Calculated interactively by GPlates
+201 275.0   16.0 -148.45    2.27  000 !Calculated interactively by GPlates
+201 300.0   -12.846 36.5011 -0.1354 000 !South America		
+101  0.0   90.0    0.0    0.0  000 !North America
+101 50.0   76.98  155.23  -88.09  000 !Calculated interactively by GPlates
+101 100.0   76.98  155.23  -88.09  000 !Calculated interactively by GPlates
+101 150.0   70.98 -163.5  -70.34  000 !Calculated interactively by GPlates 
+101 250.0  -44.74  -99.6    7.83  000 !Calculated interactively by GPlates 
+101 275.0   31.94  140.05   -4.19  000 !Calculated interactively by GPlates
+101 300.0   -28.1632 -22.4189 0.1793  000 !North America
+102  0.0   90.0    0.0    0.0  000 !Greenland
+102 50.0   72.24  160.12  -95.05  000 !Calculated interactively by GPlates
+102 100.0   72.24  160.12  -95.05  000 !Calculated interactively by GPlates
+102 150.0   64.444 -170.4368  -78.9581  000 !Calculated interactively by GPlates
+102 200.0   64.8295 -170.621  -49.6276  000 !Calculated interactively by GPlates 
+102 250.0   29.64  139.56   -9.08  000 !Calculated interactively by GPlates
+102 275.0   15.24 -169.5   -4.06  000 !Calculated interactively by GPlates
+102 300.0   -15.1215 -78.3245 -0.2223  000 !Greenland
+301  0.0   90.0    0.0    0.0  000 !Eurasia
+301 50.0  -74.36   51.08  169.13  000 !Calculated interactively by GPlates
+301 150.0  -68.52   89.67   84.65  000 !Calculated interactively by GPlates
+301 200.0  -73.42   70.19   58.45  000 !Calculated interactively by GPlates
+301 250.0   75.13 -145.28  -15.46  000 !Calculated interactively by GPlates
+301 275.0   30.54  -52.75    6.75  000 !Calculated interactively by GPlates
+301 300.0   24.6512  -63.9148    0.234  000 !Eurasia
+302  0.0   90.0    0.0    0.0  000 !East Asia
+302 50.0  -39.26   45.39  -22.65  000 !Calculated interactively by GPlates
+302 100.0  -39.26   45.39  -22.65  000 !Calculated interactively by GPlates
+302 150.0  -35.01   45.81  -18.95  000 !Calculated interactively by GPlates
+302 200.0  -35.01   45.81  -18.95  000 !Calculated interactively by GPlates
+302 250.0  -27.01   45.81   -8.95  000 !Calculated interactively by GPlates
+302 275.0   30.54  -52.75    6.75  000 !Calculated interactively by GPlates
+302 300.0   -29.8125 -132.3741 0.0663  000 !East Asia
