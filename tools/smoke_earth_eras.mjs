@@ -53,7 +53,7 @@ try {
 
   // ---- past
   if (index.past.length) {
-    await timed('past first load', async () => { await page.locator('#era-kind [data-kind="past"]').click(); await ready(index.past[0].id); });
+    await timed('past first load', async () => { await page.locator('#era-kind [data-kind="past"]').click(); await ready(index.past.at(-1).id); });
     if ((await page.locator('#world-select').inputValue()) !== 'kasoku-sekai') throw Error('天体 list does not read 地球 on an era');
     const n = await stagesAll('past');
     if (!/PaleoDEM|Scotese/.test(n)) throw Error('past note lacks its source');
@@ -71,9 +71,9 @@ try {
     }
     // ◀ ▶ taps settle into one load
     const before = await page.evaluate(() => window.__akWorldId);
-    await page.locator('#era-prev').click(); await page.locator('#era-prev').click(); await page.locator('#era-prev').click();
+    await page.locator('#era-next').click(); await page.locator('#era-next').click(); await page.locator('#era-next').click();
     await page.waitForFunction((b) => window.__akWorldId && window.__akWorldId !== b && document.getElementById('loading').classList.contains('hidden'), before, { timeout: 120000 });
-    log('past ◀×3 ->', await page.evaluate(() => window.__akWorldId), '|', (await page.locator('#era-readout').textContent()).slice(0, 60));
+    log('past ▶×3 ->', await page.evaluate(() => window.__akWorldId), '|', (await page.locator('#era-readout').textContent()).slice(0, 60));
   } else log('past: none in index (skipped)');
 
   // ---- future: every scenario and every published grid
@@ -90,7 +90,7 @@ try {
     await timed(`future ${opt} -> ${last.id}`, () => ready(last.id));
     const n = await stagesAll(opt);
     if (!/Davies|Way/.test(n)) throw Error(`${opt} note lacks its source`);
-    if (!/確定|選択肢/.test(await page.locator('#era-readout').textContent())) throw Error('future readout does not say it is a scenario');
+    if (!/確定/.test(await page.locator('#era-readout').textContent())) throw Error('future readout does not say it is a scenario');
     await shot(`future-${opt}-veg`);
   }
 

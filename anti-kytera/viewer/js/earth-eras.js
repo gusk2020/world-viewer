@@ -31,7 +31,7 @@ export function createEraControl({ presentEntry, onSelect }) {
       for (const p of s.published) scenarioSelect.add(new Option(`${s.ja}・公表地形（${p.short.replace("・公表地形", "")}のみ）`, p.id));
     }
     scenario = scenarioSelect.options[0]?.value ?? null;
-    pastI = 0;
+    pastI = index.past.length - 1;   // the slider runs oldest -> newest; 過去 opens at the most recent map
   }
   const futureList = () => {
     const s = index.future.find((f) => f.id === scenario);
@@ -56,10 +56,10 @@ export function createEraControl({ presentEntry, onSelect }) {
     const e = items[i];
     if (!e) { readout.textContent = "この年代のデータがありません"; return; }
     if (kind === "past") {
-      readout.textContent = `${e.label}・地質学的な復元（観測ではない）\n全${index.past.length}件 ${index.past[0].short}〜${index.past.at(-1).short}・${index.stepMyr.past * 100}万年ごと`;
+      readout.textContent = `${e.label}・復元モデル（観測ではない）\n全${index.past.length}件 ${index.past[0].short}〜${index.past.at(-1).short}・${index.stepMyr.past * 100}万年ごと`;
     } else {
       const s = scenarioOf(e);
-      readout.textContent = `${e.label}・予測の選択肢の一つ（確定ではない）\n` + (e.kind === "way"
+      readout.textContent = `${e.label}・予測の一つ（確定ではない）\n` + (e.kind === "way"
         ? "研究者の公表地形（4°×5°の粗い格子）・この1年代のみ"
         : `全${s.eras.length}件 ${s.eras[0].short}〜${s.eras.at(-1).short}・${index.stepMyr.future * 100}万年ごと`);
     }
