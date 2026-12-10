@@ -1,34 +1,25 @@
 #!/usr/bin/env bash
-# Research probe round 7 (GitHub runner): rpif.asu.edu serves an incomplete
-# certificate chain (no intermediate). Complete it the standard way -- fetch
-# the issuer named in the leaf's Authority Information Access field -- and
-# keep full verification on. Then list the Io GIS Database zip named in
-# Williams et al. 2021 and inspect any DEM in it. Output: _research/probe7-io.txt
+# Research probe round 8 (GitHub runner), the last for Io: the rpif.asu.edu
+# zip named in Williams et al. 2021 is gone (404). Look for its archived copy
+# (Wayback, PDS search API, USGS STAC), and read the IAU gazetteer entries of
+# the basins used as alignment landmarks. Output: _research/probe8.txt
 set -u
-O=$PWD/anti-kytera/viewer/worlds/_research
-sudo apt-get install -y -qq gdal-bin unzip >/dev/null 2>&1
-W=$(mktemp -d); cd $W
+O=anti-kytera/viewer/worlds/_research
+g() { curl -sSL -m 120 --retry 2 "$@"; }
 {
-echo "# probe7 $(date -u +%FT%TZ)"
-openssl s_client -connect rpif.asu.edu:443 -servername rpif.asu.edu -showcerts </dev/null 2>/dev/null \
-  | awk '/BEGIN CERT/{p=1} p{print} /END CERT/{exit}' > leaf.pem
-openssl x509 -in leaf.pem -noout -subject -issuer -enddate
-AIA=$(openssl x509 -in leaf.pem -noout -text | grep -oE 'CA Issuers - URI:[^ ]+' | sed 's/.*URI://' | head -1)
-echo "AIA issuer: $AIA"
-curl -sSL -m 60 "$AIA" -o inter.der
-openssl x509 -inform DER -in inter.der -out inter.pem 2>/dev/null || cp inter.der inter.pem
-openssl x509 -in inter.pem -noout -subject -issuer
-cat /etc/ssl/certs/ca-certificates.crt inter.pem > bundle.pem
-Z=https://rpif.asu.edu/downloads/PDART_Io_DB_GIS_data_1.0_v2.zip
-echo "## HEAD $Z"; curl -sSI --cacert bundle.pem -m 60 "$Z"
-curl -sSL --cacert bundle.pem -m 3000 --retry 3 "$Z" -o io.zip; ls -l io.zip
-echo "## zip listing"; unzip -l io.zip | head -300
-echo "## DEM-like members"
-unzip -l io.zip | grep -iE 'dem|topo|elev|stereo|white|\.cub|\.tif|\.img' | head -60
-mkdir x; unzip -q io.zip -d x 2>/dev/null
-for f in $(find x -type f | grep -iE 'dem|topo|elev|white' | grep -iE '\.(tif|cub|img|lbl|adf)$|hdr.adf' | head -8); do
-  echo "## gdalinfo $f"; gdalinfo -stats "$f" 2>&1 | head -60
+echo "# probe8 $(date -u +%FT%TZ)"
+echo "## Wayback availability"
+g "https://archive.org/wayback/available?url=rpif.asu.edu/downloads/PDART_Io_DB_GIS_data_1.0_v2.zip"; echo
+g "https://web.archive.org/cdx/search/cdx?url=rpif.asu.edu/downloads/*&output=txt&limit=50"; echo
+echo "## PDS search API (Io GIS / Io DEM)"
+for q in "Io%20GIS" "Io%20digital%20elevation" "Io%20topography"; do
+  g "https://pds.nasa.gov/api/search/1/products?keywords=$q&limit=10&fields=title,lidvid" | head -c 3000; echo
 done
-find x -iname '*dem*' -o -iname '*topo*' | head -40
-find x -iname '*read*' -o -iname '*.txt' -o -iname '*.xml' | head -20
-} > $O/probe7-io.txt 2>&1
+echo "## USGS STAC collections mentioning Io"
+g "https://stac.astrogeology.usgs.gov/api/collections" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(c['id'],'|',c.get('title')) for c in d.get('collections',[]) if 'io' in (c['id']+' '+str(c.get('title'))).lower().split('_') or ' io ' in ' '+str(c.get('title')).lower()+' ']" 2>&1 | head -30
+echo "## Gazetteer"
+for t in "34_Dione:Evander" "36_Rhea:Tirawa" "33_Tethys:Odysseus" "32_Mimas:Herschel"; do
+  tg=${t%%:*}; f=${t##*:}; echo "### $f"
+  g "https://planetarynames.wr.usgs.gov/SearchResults?Target=$tg&Feature%20Name=$f" | sed 's/<[^>]*>/ /g' | tr -s ' \n' | grep -iE -A3 "$f" | head -20
+done
+} > $O/probe8.txt 2>&1
