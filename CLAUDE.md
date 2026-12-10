@@ -317,6 +317,18 @@ to the product (`referenceEllipsoidMetres: "fit"`) and sizes the display itself
 held: its ~75 % DEM is only in a paywalled Wiley supplement and the Io GIS Database
 zip is 404. Irregular small bodies need polyhedron meshes and a geoid; held.
 
+**Scale bar, Charon photo, more-body re-survey (branch `claude/anti-kytera-scale-more-bodies`,
+Draft PR on top of #32).** Read `anti-kytera/viewer/SCALE.md` and §5-§7 of
+`anti-kytera/viewer/worlds/MORE_BODIES.md`. The distance bar is always on in 3D and 2D on every
+body, computed only from `body.radiusMetres` / the reference ellipsoid (`js/scale.js`); checked to
+0.03% against an independent projection on all 16 bodies. Charon's photo is back: a full-resolution
+shading test showed it aligned (the earlier "20-60 deg offset" was a by-eye mistake). Dione/Rhea
+alignment now uses every IAU gazetteer crater wider than 5 deg (`_research/gazetteer-craters.csv`).
+No bodies added: Io's 75% DEM still has no public route, the Dryad Io shape (degree 3-4 only) needs a
+login; Europa <1% regional DTMs; Ganymede/Callisto none public; Iapetus/Uranian moons/Triton
+unreleased. Likely conflicts with line B: `anti-kytera/viewer/js/main.js`, `globe3d.js`,
+`map2d.js`, `tools/verify_planet_alignment.py`.
+
 ## Architecture (Three.js for 3D, OpenLayers for 2D, one page, toggle button)
 
 **Three.js** for the 3D globe, **OpenLayers** for the 2D map, both mounted

@@ -9,24 +9,16 @@
 #                               published global model, warped to 2048x1024
 #   terrain.warpToGrid          warp the DEM itself to 2048x1024 (needed with
 #                               observedSource, or for odd source grids)
-#   terrain.generate            optional command that makes the DEM first
-#                               (source then "file:<path>")
 #   image.source, image.bands   the viewing mosaic (band list, default "1")
 # Run with bash -euo pipefail. Only small results stay in the repository.
 body=$1
 W=anti-kytera/viewer/worlds
-fetch() {   # url dest; "file:<repo path>" copies a file made in this run
-  case "$1" in file:*) cp "${1#file:}" "$2"; return;; esac
+fetch() {   # url dest
   aria2c -x 4 -s 12 -k 4M --file-allocation=none --console-log-level=warn -o "$2" "$1" \
     || { sleep 30; curl --fail --location --retry 5 --retry-delay 30 --retry-all-errors -o "$2" "$1"; }
 }
 cfg() { python3 -c "import json,sys; c=json.load(open('$W/$body/config.json')); v=eval(sys.argv[1]); print('' if v is None else v)" "$1"; }
 rm -rf work && mkdir work
-# terrain.generate: a command (run from the repository root) that makes the
-# DEM from a committed published model first, e.g. a spherical-harmonic
-# shape evaluated onto a grid; terrain.source then names it as file:<path>.
-gen=$(cfg "c['terrain'].get('generate')")
-if [ -n "$gen" ]; then eval "$gen"; fi
 fetch "$(cfg "c['image']['source']")" work/image.src
 bands=""; for b in $(cfg "c['image'].get('bands','1')"); do bands="$bands -b $b"; done
 itype=$(gdalinfo -json work/image.src | python3 -c "import json,sys; print(json.load(sys.stdin)['bands'][0]['type'])")

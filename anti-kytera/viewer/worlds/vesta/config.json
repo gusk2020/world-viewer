@@ -32,7 +32,7 @@
   },
   "terrain": {
     "source": "https://planetarymaps.usgs.gov/mosaic/Vesta_Dawn_HAMO_DTM_DLR_Global_48ppd.tif",
-    "sourceProduct": "Vesta Dawn FC HAMO Global DTM 93 m (DLR, Preusker et al.), 17280x8640 Float32; ~95% of the surface from stereo, the rest interpolated by the producer",
+    "sourceProduct": "Vesta Dawn FC HAMO Global DTM 93 m (DLR, Preusker et al.), 17280x8640 Float32; the product has no gaps. How much is stereo and how much the producer filled was not confirmed from a source (an earlier note said ~95% stereo; no record of where that came from)",
     "sourceLicence": "USGS Astrogeology: public domain (access constraints: none); cite DLR / Preusker et al.",
     "sourceReferenceRadiusMetres": "fromProduct",
     "sourceValueMeaning": "auto",
