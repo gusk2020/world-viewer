@@ -1,0 +1,34 @@
+# probe7 2026-12-10T10:06:49Z
+subject=C=US, ST=Arizona, O=Arizona State University, CN=mars.la.asu.edu
+issuer=C=US, O=Internet2, CN=InCommon RSA Server CA 2
+notAfter=Jan  4 23:59:59 2027 GMT
+AIA issuer: http://crt.sectigo.com/InCommonRSAServerCA2.crt
+subject=C=US, O=Internet2, CN=InCommon RSA Server CA 2
+issuer=C=US, ST=New Jersey, L=Jersey City, O=The USERTRUST Network, CN=USERTrust RSA Certification Authority
+## HEAD https://rpif.asu.edu/downloads/PDART_Io_DB_GIS_data_1.0_v2.zip
+HTTP/1.1 404 Not Found
+Date: Thu, 10 Dec 2026 10:06:49 GMT
+Server: Apache/2.4.71 (Ubuntu)
+Expires: Wed, 11 Jan 1984 05:00:00 GMT
+Cache-Control: no-cache, must-revalidate, max-age=0, no-store, private
+X-Frame-Options: DENY
+Content-Security-Policy: frame-ancestors 'none'
+Link: <https://rgcps.asu.edu/wp-json/>; rel="https://api.w.org/"
+Content-Type: text/html; charset=UTF-8
+
+-rw-r--r-- 1 runner runner 84421 Dec 10 10:06 io.zip
+## zip listing
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of io.zip or
+        io.zip.zip, and cannot find io.zip.ZIP, period.
+Archive:  io.zip
+## DEM-like members
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of io.zip or
+        io.zip.zip, and cannot find io.zip.ZIP, period.
