@@ -180,6 +180,8 @@ def main():
     ell = t.get("referenceEllipsoidMetres")
     fitted = None
     meaning = t["sourceValueMeaning"]
+    t.pop("sourceValueUnitDetected", None)      # re-decided on every run
+    t.pop("sourceValueMeaningDetected", None)
     if meaning == "auto":
         # Labels of some products do not say whether a value is a radius or a
         # height; a radius is within a few % of the body radius, a height is
@@ -191,6 +193,15 @@ def main():
             med *= 1000
         meaning = "radius" if abs(med - src_r) < 0.2 * src_r else "height"
         t["sourceValueMeaningDetected"] = f"{meaning} (median value {med:.0f} m against reference radius {src_r} m)"
+        if meaning == "height" and "sourceValueUnitDetected" not in t:
+            lo_, hi_ = np.nanpercentile(mean, [0.1, 99.9])
+            if hi_ - lo_ < 100:
+                # A whole body's relief spanning under 100 m is not credible
+                # for anything this pipeline draws (all > 100 km across);
+                # such a product stores heights in km.
+                mean = mean * 1000
+                t["sourceValueUnitDetected"] = (f"km (converted to m): 0.1-99.9 % spread "
+                                                f"{hi_ - lo_:.2f} in file units")
     t_meaning = meaning
     if meaning not in ("radius", "height"):
         raise ValueError("terrain.sourceValueMeaning must be radius or height")
