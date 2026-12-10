@@ -802,3 +802,65 @@ export function evolveIce(opts) {
     },
   };
 }
+
+// ================================================================== driver
+// Share of the year the air over the sea is below the sea-ice threshold, as
+// stage-respond.js computes it (0.5-degree grid). Used for the waves' liquid
+// share and nothing else.
+export function seaIceShareFrom(temp, bed, W, cryo, obliquity, sea) {
+  const obl = Math.min(obliquity, 180 - obliquity) * DEG, out = new Float32Array(720 * 360), f = W / 720;
+  for (let j = 0; j < 360; j++) {
+    const lat = rowLat(j, 360), rng = cryo.rangeSeaPerWm2 * Math.abs(dailyInsolation(lat, obl) - dailyInsolation(lat, -obl));
+    for (let i = 0; i < 720; i++) {
+      if (bed[(j * f) * W + i * f] >= sea) continue;
+      const t = coarseAt(temp, 180, 90, i, j, 720, 360);
+      out[j * 720 + i] = coldShare(t, rng / 2, cryo.seaIceAirC);
+    }
+  }
+  return out;
+}
+
+// One request: the coastline first (on the original bedrock), then the ice
+// on the coastline's result. Everything the result depends on is in `input`,
+// so the same input always gives the same result.
+//   input: { bed (Int16Array 1440x720, the body's original bedrock),
+//     baseTemp, basePrecip (180x90 at the base conditions), baseIce (720x360),
+//     dT (mean-temperature offset, K), sea (manual sea level, m),
+//     radius, gravity, obliquity, spin, cryo, precipPerK, polarAmplification,
+//     coast: { level, complexity, bridge }, ice: { level }, seed }
+export function runEnvironment(input, onProgress = null, shouldStop = null) {
+  const W = 1440, H = 720, t0 = Date.now();
+  const amp = (j) => 1 + (input.polarAmplification ?? 0.8) * (Math.sin(rowLat(j, 90)) ** 2 - 1 / 3);
+  const temp = Float32Array.from(input.baseTemp, (v, k) => v + input.dT * amp(Math.floor(k / 180)));
+  const precip = Float32Array.from(input.basePrecip, (v) => v * Math.exp((input.precipPerK ?? 0.02) * input.dT));
+  const cL = input.coast?.level || 0, iL = input.ice?.level || 0;
+  const share = (cL ? 1 : 0) + (iL ? 1 : 0) || 1;
+  let done = 0;
+  const prog = (f) => onProgress && onProgress((done + f) / share);
+  let bed = input.bed, coastStats = null;
+  if (cL) {
+    const seaIce = seaIceShareFrom(temp, input.bed, W, input.cryo, input.obliquity, input.sea);
+    const r = evolveCoast({ bed: input.bed, W, H, sea: input.sea, radius: input.radius, seaIce, temp, precip,
+      level: cL, complexity: input.coast.complexity ?? 1, bridge: input.coast.bridge ?? 1,
+      seed: input.seed ?? 1, spin: input.spin ?? 1, onProgress: prog, shouldStop });
+    if (!r) return null;
+    bed = r.bed; coastStats = r.stats; done++;
+  }
+  let ice = null;
+  if (iL) {
+    ice = evolveIce({ bed, W, H, sea: input.sea, temp, precip, iceStart: input.baseIce,
+      baseTemp: input.baseTemp, basePrecip: input.basePrecip, baseIce: input.baseIce,
+      radius: input.radius, gravity: input.gravity, obliquity: input.obliquity, cryo: input.cryo,
+      level: iL, onProgress: prog, shouldStop });
+    if (!ice) return null;
+  }
+  // final bedrock: the coastline's result, pressed down (or lifted) by the ice load
+  const outBed = Float32Array.from(bed);
+  if (ice) for (let k = 0; k < outBed.length; k++) outBed[k] -= ice.depression[k];
+  return {
+    bed: cL || iL ? outBed : null,
+    iceH: ice ? ice.iceH : null, iceKind: ice ? ice.iceKind : null,
+    dSea: ice ? ice.dSea : 0, dTfb: ice ? ice.dTfb : 0,
+    stats: { coast: coastStats, ice: ice ? ice.stats : null, ms: Date.now() - t0 },
+  };
+}

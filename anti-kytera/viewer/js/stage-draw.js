@@ -6,7 +6,7 @@
 // Differences between the views are only what each view adds on top: in 3D
 // v1s's light and sea sphere, in 2D a flat relief shading and the water tint.
 import * as THREE from "three";
-import { ICE_MIN_M, DRAWN_KEYS } from "./stage-data.js";
+import { ICE_MIN_M, DRAWN_KEYS, polarFootprint } from "./stage-data.js";
 
 export const RAMPS = {
   rock: [[0, 58, 52, 50], [0.40, 104, 92, 80], [0.57, 150, 136, 108], [0.62, 128, 140, 96], [0.72, 150, 128, 88],
@@ -37,7 +37,35 @@ export const simpleVeg = (code) => SIMPLE_VEG.find((g) => g.codes.includes(code)
 const WATER = [47, 111, 168];          // v1s's sea colour (0x2f6fa8), for the 2D map
 // the arrays stage-respond.js rewrites in place
 const RESPONDING_KEYS = ["T_fit", "E_fit", "P_fit", "H_fit", "veg_fit", "snow", "seaice"];
-const STAGE_ID = { bed: 0, sea: 1, t2m: 2, hum: 2, precip: 2, ice: 3, veg: 4 };
+const STAGE_ID = { bed: 0, sea: 1, t2m: 2, hum: 2, precip: 2, ice: 3, veg: 4, climate16: 5 };
+
+// 気温×降水量 16色 (two-variable) map: fixed bins shared by every body and era
+// (never rescaled per body), so the same colour always means the same climate.
+// Rows: precipitation from dry (0) to wet (3); columns: temperature from cold
+// (0) to warm (3). Corners: cold-dry white/light grey, warm-dry gold, cold-wet
+// blue, warm-wet green; the cells between are interpolated and then hand-set
+// so that no cell looks like ice. Ice and sea ice have their own colours.
+export const CLIMATE16 = {
+  tEdges: [0, 10, 20],          // deg C: <0, 0-10, 10-20, >=20
+  pEdges: [250, 500, 1000],     // mm/yr: <250, 250-500, 500-1000, >=1000
+  tLabels: ["0℃未満", "0〜10℃", "10〜20℃", "20℃以上"],
+  pLabels: ["250mm未満", "250〜500mm", "500〜1000mm", "1000mm以上"],
+  // colours[p][t]
+  colours: [
+    [[232, 230, 226], [236, 222, 178], [232, 200, 112], [222, 172, 40]],
+    [[186, 204, 222], [204, 212, 160], [206, 198, 92], [196, 186, 52]],
+    [[112, 160, 210], [140, 186, 150], [150, 190, 84], [148, 186, 46]],
+    [[40, 104, 188], [64, 150, 156], [70, 156, 84], [36, 132, 54]],
+  ],
+  landIce: [205, 186, 238],     // ice sheets and glaciers: violet, never white
+  floatingIce: [176, 160, 222], // ice shelves / floating ice
+  seaIce: [196, 190, 224],      // sea ice, by its share of the year
+};
+export const climate16Bin = (t, p) => [
+  t < CLIMATE16.tEdges[0] ? 0 : t < CLIMATE16.tEdges[1] ? 1 : t < CLIMATE16.tEdges[2] ? 2 : 3,
+  p < CLIMATE16.pEdges[0] ? 0 : p < CLIMATE16.pEdges[1] ? 1 : p < CLIMATE16.pEdges[2] ? 2 : 3,
+];
+export const ICE_KIND_COLOURS = { 2: [170, 196, 232], 3: [214, 232, 246] };   // marine-grounded, floating (long-term change)
 
 export function ramp(name, x) {
   const r = RAMPS[name];
@@ -143,9 +171,14 @@ export function createStageDraw(ctx) {
   const floatTex = (a, w = a.meta.w, h = a.meta.h) => dataTex(a, w, h, THREE.RedFormat, THREE.FloatType, THREE.NearestFilter);
   for (const k of [...DRAWN_KEYS(S), "snow", "seaice"]) T[k] = floatTex(D[k]);
   for (const k of ["veg_fit", "veg_teacher"]) T[k] = dataTex(F[k], F[k].meta.w, F[k].meta.h, THREE.RedFormat, THREE.UnsignedByteType, THREE.NearestFilter);
-  T.normal = (() => {   // object-space relief normals, for the flat 2D map only
+  // kind of each ice cell after long-term change (0 none/land-grounded as before,
+  // 2 grounded on the sea floor, 3 floating); all zero unless one is applied
+  const kindArr = new Uint8Array(F.H_fit.meta.w * F.H_fit.meta.h);
+  T.kind = dataTex(kindArr, F.H_fit.meta.w, F.H_fit.meta.h, THREE.RedFormat, THREE.UnsignedByteType, THREE.NearestFilter);
+  const normalOut = new Uint8Array(D.bed.meta.w * D.bed.meta.h * 4);
+  function buildNormals() {   // object-space relief normals, for the flat 2D map only
     const f = D.bed.meta, a = D.bed, W = f.w, H = f.h, R = S.bodyRadiusMetres || 6.371e6, RELIEF = 25;
-    const out = new Uint8Array(W * H * 4), dy = Math.PI * R / H;
+    const out = normalOut, dy = Math.PI * R / H;
     for (let j = 0; j < H; j++) {
       const lat = (j + 0.5) / H * Math.PI - Math.PI / 2, cl = Math.cos(lat), sl = Math.sin(lat);
       const k = Math.min(W >> 2, Math.max(1, Math.round(1 / Math.max(cl, 1e-6))));
@@ -162,10 +195,10 @@ export function createStageDraw(ctx) {
         out[o + 2] = Math.round((z * 0.5 + 0.5) * 255); out[o + 3] = 255;
       }
     }
-    const t = dataTex(out, W, H, THREE.RGBAFormat, THREE.UnsignedByteType, THREE.LinearFilter);
-    t.wrapS = THREE.RepeatWrapping;
-    return t;
-  })();
+  }
+  buildNormals();
+  T.normal = dataTex(normalOut, D.bed.meta.w, D.bed.meta.h, THREE.RGBAFormat, THREE.UnsignedByteType, THREE.LinearFilter);
+  T.normal.wrapS = THREE.RepeatWrapping;
   {
     const rp = new Uint8Array(256 * RAMP_ROWS.length * 4);
     RAMP_ROWS.forEach((name, r) => {
@@ -189,7 +222,8 @@ export function createStageDraw(ctx) {
   const U = {
     akBed: { value: T.bed }, akNrm: { value: T.normal }, akFM: { value: T.T_fit }, akFT: { value: T.T_teacher },
     akHM: { value: T.H_fit }, akHT: { value: T.H_teacher }, akVM: { value: T.veg_fit }, akVT: { value: T.veg_teacher },
-    akSN: { value: T.snow }, akSI: { value: T.seaice },
+    akSN: { value: T.snow }, akSI: { value: T.seaice }, akKind: { value: T.kind },
+    akTC: { value: T.T_fit }, akPC: { value: T.P_fit },
     akRamp: { value: T.ramp }, akPal: { value: T.pal },
     akStage: { value: 0 }, akSrc: { value: 0 }, akRampRow: { value: 0 }, akNRamps: { value: RAMP_ROWS.length },
     akLo: { value: 0 }, akHi: { value: 1 }, akLog: { value: false }, akSeaLevel: { value: 0 }, akVegSimple: { value: false },
@@ -198,7 +232,7 @@ export function createStageDraw(ctx) {
   };
 
   const GLSL = /* glsl */`${GLSL_MARK}
-uniform sampler2D akBed, akNrm, akFM, akFT, akHM, akHT, akVM, akVT, akRamp, akPal, akSN, akSI;
+uniform sampler2D akBed, akNrm, akFM, akFT, akHM, akHT, akVM, akVT, akRamp, akPal, akSN, akSI, akKind, akTC, akPC;
 uniform int akStage, akSrc, akRampRow, akNRamps;
 uniform float akLo, akHi, akSeaLevel;
 uniform bool akLog, akVegSimple;
@@ -235,9 +269,10 @@ float akNorm(float x) {
   if (akLog) { float l0 = log(max(akLo, 1e-6)); return (log(max(x, akLo)) - l0) / (log(akHi) - l0); }
   return (x - akLo) / (akHi - akLo);
 }
-// ice > sea (at the current sea level) > vegetation
+// ice > sea (at the current sea level) > vegetation. After long-term change
+// the ice carries a kind: 2 grounded on the sea floor, 3 floating.
 int akVeg(sampler2D h, sampler2D v, vec2 ll, float z) {
-  if (akBil(h, ll) > AK_ICE_MIN) return 1;
+  if (akBil(h, ll) > AK_ICE_MIN) { int kd = akCls(akKind, ll); return kd == 2 || kd == 3 ? kd : 1; }
   if (z < akSeaLevel) return 0;
   int c = akCls(v, ll);
   return c == 0 ? 255 : c;
@@ -245,12 +280,22 @@ int akVeg(sampler2D h, sampler2D v, vec2 ll, float z) {
 // seasonal snow over land and sea ice over the sea, by their share of the year
 vec3 akSnow(vec3 c, vec2 ll) { return mix(c, vec3(${SNOW.join(",")}), 0.85 * clamp(akBil(akSN, ll), 0.0, 1.0)); }
 vec3 akSeaIce(vec3 c, vec2 ll) { return mix(c, vec3(${SEA_ICE.join(",")}), 0.9 * clamp(akBil(akSI, ll), 0.0, 1.0)); }
+const vec3 AK_C16[16] = vec3[16](${CLIMATE16.colours.flat().map((c) => `vec3(${c.join(",")})`).join(",")});
 // sRGB 0-255. relief: how strongly relief shading may modulate it on the flat map.
 vec3 akColour(vec2 ll, float z, out float relief) {
   bool sea = z < akSeaLevel;
   relief = sea ? 0.0 : 1.0;
   if (akStage == 0) { relief = 1.0; return akRock(z); }
   if (akStage == 1) return sea ? akSeaC(z - akSeaLevel) : akRock(z);
+  if (akStage == 5) {   // 気温×降水量 16色
+    if (akBil(akHM, ll) > AK_ICE_MIN) { relief = 0.5; return akCls(akKind, ll) == 3 ? vec3(${CLIMATE16.floatingIce.join(",")}) : vec3(${CLIMATE16.landIce.join(",")}); }
+    if (sea) return mix(akSeaC(z - akSeaLevel), vec3(${CLIMATE16.seaIce.join(",")}), 0.9 * clamp(akBil(akSI, ll), 0.0, 1.0));
+    float t = akBil(akTC, ll), p = akBil(akPC, ll);
+    int ti = t < ${CLIMATE16.tEdges[0].toFixed(1)} ? 0 : t < ${CLIMATE16.tEdges[1].toFixed(1)} ? 1 : t < ${CLIMATE16.tEdges[2].toFixed(1)} ? 2 : 3;
+    int pi = p < ${CLIMATE16.pEdges[0].toFixed(1)} ? 0 : p < ${CLIMATE16.pEdges[1].toFixed(1)} ? 1 : p < ${CLIMATE16.pEdges[2].toFixed(1)} ? 2 : 3;
+    relief = 0.6;
+    return AK_C16[pi * 4 + ti];
+  }
   if (akStage == 4) {
     if (akSrc == 2) {
       int m = akVeg(akHM, akVM, ll, z), t = akVeg(akHT, akVT, ll, z);
@@ -426,7 +471,16 @@ void main() {
   function refreshFields() {
     for (const k of RESPONDING_KEYS) T[k].needsUpdate = true;
   }
+  // The bedrock (F.bed) was rewritten or restored: redo its drawing copy, the
+  // 2D relief normals, and the ice kinds (null clears them).
+  function refreshBed(kind) {
+    polarFootprint(F.bed, F.bed.meta.w, F.bed.meta.h, D.bed);
+    buildNormals();
+    T.bed.needsUpdate = true; T.normal.needsUpdate = true;
+    if (kind) kindArr.set(kind); else kindArr.fill(0);
+    T.kind.needsUpdate = true;
+  }
 
-  return { createMaterial, createElevationMaterial, renderMercator, apply, refreshFields,
+  return { createMaterial, createElevationMaterial, renderMercator, apply, refreshFields, refreshBed,
     markPhotoMaterial: (m) => markPhotoMaterial(m, T.obs || null, hatchKind(ctx.processing)) };
 }

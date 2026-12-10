@@ -127,16 +127,18 @@ export function createResponder(data, rules, radiusMetres, obliquityDeg = 23.44)
   const tIdx = (t) => Math.max(0, Math.min(tBins.n - 1, Math.floor((t - tBins.lo) / tBins.step)));
   const pIdx = (p) => Math.max(0, Math.min(pBins.n - 1, Math.floor((Math.log10(Math.max(p, 10)) - pBins.log10lo) / pBins.step)));
 
-  let current = { sea: 0, dT: 0 };
+  let current = { sea: 0, dT: 0, force: false };
   // Recompute every stage for the given conditions; returns what changed.
-  function update(sea, dT) {
+  // force: the bedrock itself was changed (long-term change, evolve-core.js),
+  // so even 0 m / base temperature must be recomputed rather than restored.
+  function update(sea, dT, force = false) {
     const t0 = performance.now();
-    current = { sea, dT };
+    current = { sea, dT, force };
     let landShare = null;
-    const moved = !(sea === 0 && dT === 0);
+    const moved = force || !(sea === 0 && dT === 0);
     if (!moved) for (const k of [...KEYS, "veg_fit"]) F[k].set(base[k]);
     const L1 = moved ? land2(sea) : null;
-    const d1 = !moved || sea === 0 ? d0 : seaDistance(L1);
+    const d1 = !moved || (sea === 0 && !force) ? d0 : seaDistance(L1);
     if (moved) {
       const cP = Math.exp(physics.precipPerK * dT);
       for (let k = 0; k < W2 * H2; k++) {
@@ -196,8 +198,16 @@ export function createResponder(data, rules, radiusMetres, obliquityDeg = 23.44)
     for (const k of [...KEYS, "snow", "seaice"]) polarFootprint(F[k], F[k].meta.w, F[k].meta.h, D[k]);
     return { ms: performance.now() - t0, landShare };
   }
+  // After the bedrock array was rewritten in place (or restored): re-average it.
+  function bedChanged() {
+    for (let j = 0; j < HH; j++) for (let i = 0; i < WH; i++) {
+      let s = 0;
+      for (let b = 0; b < fh; b++) for (let a = 0; a < fh; a++) s += bed[(j * fh + b) * BW + i * fh + a];
+      bedH[j * WH + i] = s / (fh * fh);
+    }
+  }
   update(0, 0);   // the base's own snow and sea ice
-  return { update, atBase: () => current.sea === 0 && current.dT === 0, conditions: () => current };
+  return { update, bedChanged, base, atBase: () => current.sea === 0 && current.dT === 0 && !current.force, conditions: () => current };
 }
 
 // the rules, fetched once and shared by every body (tables flattened)
