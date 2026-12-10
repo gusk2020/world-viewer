@@ -70,3 +70,212 @@ Origin = (-8083983.304463899694383,4039182.762966999784112)
 Pixel Size = (11235.557059713000854,-11235.557059713000854)
 titan {"sourceDimensions": [2048, 1024], "sourceFirstColumnWestEdgeEastLongitude": -180.0, "sourceCentralMeridianDegrees": 0.0, "sourcePixelDegrees": [0.17578125, 0.17578125], "sourceValueScale": 1.0, "sourceValueOffsetMetres": 0.0, "sourceValueMeaning": "height", "sourceReferenceRadiusMetres": 2575000, "displayReferenceRadiusMetres": 2575000, "datumShiftMetres": 0, "referenceEllipsoidMetres": null, "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means", "outputMinMaxMetres": [-1734.3900146484375, 743.8927001953125], 
 titan stage bytes 6804000 ice cells 0 vegetation classes [11, 13, 18, 19, 20, 21, 22, 23, 25]
+# build 2026-12-10T09:55Z
+## charon OK
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-1903950.000000000000000,952200.000000000000000)
+Pixel Size = (300.000000000000000,-300.000000000000000)
+Metadata:
+  AREA_OR_POINT=Area
+Image Structure Metadata:
+  INTERLEAVE=BAND
+Corner Coordinates:
+Upper Left  (-1903950.000,  952200.000) (179d59'10.70"E, 90d 1'41.24"N)
+Lower Left  (-1903950.000, -951900.000) (179d59'10.70"E, 89d59'59.12"S)
+Upper Right ( 1903950.000,  952200.000) (179d59'10.70"W, 90d 1'41.24"N)
+Lower Right ( 1903950.000, -951900.000) (179d59'10.70"W, 89d59'59.12"S)
+Center      (       0.000,     150.000) (  0d 0' 0.01"E,  0d 0'51.06"N)
+Band 1 Block=12693x1 Type=Int16, ColorInterp=Gray
+  NoData Value=-32768
+charon {"sourceDimensions": [12693, 6347], "sourceFirstColumnWestEdgeEastLongitude": -180.01369538602822, "sourceCentralMeridianDegrees": 0.0, "sourcePixelDegrees": [0.02836424728370412, 0.02836424728370412], "sourceValueScale": 1.0, "sourceValueOffsetMetres": 0.0, "sourceValueMeaning": "height", "sourceReferenceRadiusMetres": 606000.0, "displayReferenceRadiusMetres": 606000, "datumShiftMetres": 0.0, "referenceEllipsoidMetres": null, "fittedEllipsoidMetres": null, "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means"
+charon stage bytes 6804000 ice cells 0 vegetation classes [11, 13, 15, 16, 18, 19, 20, 21, 23, 24, 25]
+## vesta OK
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-801106.126664999988861,400553.063332999998238)
+Pixel Size = (92.720616509999999,-92.720616509999999)
+Metadata:
+  AREA_OR_POINT=Area
+Image Structure Metadata:
+  INTERLEAVE=BAND
+Corner Coordinates:
+Upper Left  ( -801106.127,  400553.063) (180d 0' 0.00"W, 90d 0' 0.00"N)
+Lower Left  ( -801106.127, -400553.063) (180d 0' 0.00"W, 90d 0' 0.00"S)
+Upper Right (  801106.127,  400553.063) (180d 0' 0.00"E, 90d 0' 0.00"N)
+Lower Right (  801106.127, -400553.063) (180d 0' 0.00"E, 90d 0' 0.00"S)
+Center      (  -0.0000186,   0.0000098) (  0d 0' 0.00"W,  0d 0' 0.00"N)
+Band 1 Block=17280x1 Type=Float32, ColorInterp=Gray
+  NoData Value=-3.4028227e+38
+vesta {"sourceDimensions": [17280, 8640], "sourceFirstColumnWestEdgeEastLongitude": -179.99999999991073, "sourceCentralMeridianDegrees": 0.0, "sourcePixelDegrees": [0.020833333332839293, 0.020833333332839293], "sourceValueScale": 1.0, "sourceValueOffsetMetres": 0.0, "sourceValueMeaning": "radius", "sourceReferenceRadiusMetres": 255000.0, "displayReferenceRadiusMetres": 262700, "datumShiftMetres": null, "referenceEllipsoidMetres": "fit", "fittedEllipsoidMetres": [284507.0, 277559.8, 226004.0], "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/la
+vesta stage bytes 6804000 ice cells 1894 vegetation classes [11, 12, 13, 14, 15, 18, 20, 21, 22, 23, 24, 25]
+## enceladus OK
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-805000.000000000000000,402600.000000000000000)
+Pixel Size = (200.000000000000000,-200.000000000000000)
+Metadata:
+  AREA_OR_POINT=Area
+Image Structure Metadata:
+  INTERLEAVE=BAND
+Corner Coordinates:
+Upper Left  ( -805000.000,  402600.000) (  0d 1'39.80"W, 90d 2'10.41"N)
+Lower Left  ( -805000.000, -402400.000) (  0d 1'39.80"W, 89d59'29.39"S)
+Upper Right (  804800.000,  402600.000) (  0d 1' 1.22"W, 90d 2'10.41"N)
+Lower Right (  804800.000, -402400.000) (  0d 1' 1.22"W, 89d59'29.39"S)
+Center      (    -100.000,     100.000) (179d58'39.49"E,  0d 1'20.51"N)
+Band 1 Block=8049x1 Type=Float32, ColorInterp=Gray
+  NoData Value=-3.4028227e+38
+enceladus {"sourceDimensions": [8049, 4025], "sourceFirstColumnWestEdgeEastLongitude": -0.027722513783260183, "sourceCentralMeridianDegrees": 180.0, "sourcePixelDegrees": [0.0447273844754741, 0.0447273844754741], "sourceValueScale": 1.0, "sourceValueOffsetMetres": 0.0, "sourceValueMeaning": "height", "sourceReferenceRadiusMetres": 256200.0, "displayReferenceRadiusMetres": 252100, "datumShiftMetres": null, "referenceEllipsoidMetres": "fit", "fittedEllipsoidMetres": [256200.0, 256200.0, 256200.1], "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude
+enceladus stage bytes 6804000 ice cells 0 vegetation classes [11, 14, 15, 16, 18, 19, 20, 22, 23]
+## mimas OK
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Longitude of natural origin",180,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["False easting",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["(E)",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["(N)",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-622663.663941500009969,311331.831970750004984)
+Pixel Size = (3459.242577452800106,-3459.242577452800106)
+mimas {"sourceDimensions": [2048, 1024], "sourceFirstColumnWestEdgeEastLongitude": -180.0, "sourceCentralMeridianDegrees": 0.0, "sourcePixelDegrees": [0.17578125, 0.17578125], "sourceValueScale": 1.0, "sourceValueOffsetMetres": 0.0, "sourceValueMeaning": "radius", "sourceReferenceRadiusMetres": 198200.0, "displayReferenceRadiusMetres": 198200, "datumShiftMetres": null, "referenceEllipsoidMetres": "fit", "fittedEllipsoidMetres": [207304.0, 196449.4, 191164.1], "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means", "ou
+mimas stage bytes 6804000 ice cells 4651 vegetation classes [11, 15, 18, 19, 20, 21, 22, 23, 24, 25]
+## tethys OK
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Longitude of natural origin",180,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["False easting",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["(E)",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["(N)",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-1668185.699056199984625,834092.849528089980595)
+Pixel Size = (9267.698328089900315,-9267.698328089900315)
+tethys {"sourceDimensions": [2048, 1024], "sourceFirstColumnWestEdgeEastLongitude": -180.0, "sourceCentralMeridianDegrees": 0.0, "sourcePixelDegrees": [0.17578125, 0.17578125], "sourceValueScale": 1.0, "sourceValueOffsetMetres": 0.0, "sourceValueMeaning": "radius", "sourceReferenceRadiusMetres": 531000.0, "displayReferenceRadiusMetres": 531000, "datumShiftMetres": null, "referenceEllipsoidMetres": "fit", "fittedEllipsoidMetres": [536934.1, 527769.0, 525198.1], "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means", "o
+tethys stage bytes 6804000 ice cells 5920 vegetation classes [11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25]
+## dione OK
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Longitude of natural origin",180,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["False easting",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["(E)",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["(N)",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-1763690.115725300041959,881845.057862650020979)
+Pixel Size = (9798.278420696200556,-9798.278420696200556)
+dione {"sourceDimensions": [2048, 1024], "sourceFirstColumnWestEdgeEastLongitude": -180.0, "sourceCentralMeridianDegrees": 0.0, "sourcePixelDegrees": [0.17578125, 0.17578125], "sourceValueScale": 1.0, "sourceValueOffsetMetres": 0.0, "sourceValueMeaning": "radius", "sourceReferenceRadiusMetres": 561400.0, "displayReferenceRadiusMetres": 561400, "datumShiftMetres": null, "referenceEllipsoidMetres": "fit", "fittedEllipsoidMetres": [563046.2, 560783.4, 559056.3], "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means", "ou
+dione stage bytes 6804000 ice cells 2834 vegetation classes [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+## rhea OK
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Longitude of natural origin",180,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["False easting",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["(E)",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["(N)",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-2398605.991015799809247,1199302.995507899904624)
+Pixel Size = (13325.588838977000705,-13325.588838977000705)
+rhea {"sourceDimensions": [2048, 1024], "sourceFirstColumnWestEdgeEastLongitude": -180.0, "sourceCentralMeridianDegrees": 0.0, "sourcePixelDegrees": [0.17578125, 0.17578125], "sourceValueScale": 1.0, "sourceValueOffsetMetres": 0.0, "sourceValueMeaning": "radius", "sourceReferenceRadiusMetres": 763500.0, "displayReferenceRadiusMetres": 763500, "datumShiftMetres": null, "referenceEllipsoidMetres": "fit", "fittedEllipsoidMetres": [765632.9, 762157.2, 761537.4], "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means", "out
+rhea stage bytes 6804000 ice cells 4671 vegetation classes [11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25]
+## phoebe OK
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8823]],
+        PARAMETER["Longitude of natural origin",180,
+            ANGLEUNIT["degree",0.0174532925199433],
+            ID["EPSG",8802]],
+        PARAMETER["False easting",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8806]],
+        PARAMETER["False northing",0,
+            LENGTHUNIT["metre",1],
+            ID["EPSG",8807]]],
+    CS[Cartesian,2],
+        AXIS["(E)",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["(N)",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-334579.617607310006861,167289.808803660009289)
+Pixel Size = (1858.775653374000058,-1858.775653374000058)
+phoebe {"sourceDimensions": [2048, 1024], "sourceFirstColumnWestEdgeEastLongitude": -180.0, "sourceCentralMeridianDegrees": 0.0, "sourcePixelDegrees": [0.17578125, 0.17578125], "sourceValueScale": 1.0, "sourceValueOffsetMetres": 0.0, "sourceValueMeaning": "radius", "sourceReferenceRadiusMetres": 106500.0, "displayReferenceRadiusMetres": 106500, "datumShiftMetres": null, "referenceEllipsoidMetres": "fit", "fittedEllipsoidMetres": [107358.4, 111387.3, 100687.7], "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means", "o
+phoebe stage bytes 6804000 ice cells 53715 vegetation classes [11, 12, 13, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25]

@@ -16,7 +16,19 @@
   },
   "display": {
     "autoScale": true,
-    "surfaceGamma": 1.0
+    "surfaceGamma": 1.0,
+    "reliefColourRangeMetres": [
+      -15000,
+      7000
+    ],
+    "verticalExaggeration": 2,
+    "seaLevel": {
+      "label": "仮想海面",
+      "downToMetres": -15000,
+      "downStepMetres": 200,
+      "upToMetres": 7000,
+      "upStepMetres": 100
+    }
   },
   "terrain": {
     "source": "https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_DEM_300m_Jul2017_16bit.tif",
@@ -27,6 +39,65 @@
     "encoding": {
       "type": "rg16-metres",
       "offsetMetres": 32000
+    },
+    "sourceReferenceRadiusMetresFromProduct": 606000.0,
+    "sourceValueMeaningDetected": "height (median value -116 m against reference radius 606000.0 m)",
+    "levels": [
+      {
+        "url": "./worlds/charon/terrain/charon_512x256.png",
+        "width": 512,
+        "height": 256
+      },
+      {
+        "url": "./worlds/charon/terrain/charon_1024x512.png",
+        "width": 1024,
+        "height": 512
+      },
+      {
+        "url": "./worlds/charon/terrain/charon_2048x1024.png",
+        "width": 2048,
+        "height": 1024
+      }
+    ],
+    "processing": {
+      "sourceDimensions": [
+        12693,
+        6347
+      ],
+      "sourceFirstColumnWestEdgeEastLongitude": -180.01369538602822,
+      "sourceCentralMeridianDegrees": 0.0,
+      "sourcePixelDegrees": [
+        0.02836424728370412,
+        0.02836424728370412
+      ],
+      "sourceValueScale": 1.0,
+      "sourceValueOffsetMetres": 0.0,
+      "sourceValueMeaning": "height",
+      "sourceReferenceRadiusMetres": 606000.0,
+      "displayReferenceRadiusMetres": 606000,
+      "datumShiftMetres": 0.0,
+      "referenceEllipsoidMetres": null,
+      "fittedEllipsoidMetres": null,
+      "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means",
+      "outputMinMaxMetres": [
+        -14023.027777777752,
+        6867.5
+      ],
+      "observedMinMaxMetres": [
+        -14023.027777777752,
+        6867.5
+      ],
+      "observedAreaShare": 0.4431293148425004,
+      "missingCellsAfterResampling": 1139765,
+      "missingFractionAfterResampling": 0.5434823036193848,
+      "missingAreaShare": 0.5568706851574996,
+      "missingLatitudeBoundsDegrees": [
+        -89.91,
+        53.7
+      ],
+      "missingPolicy": "placeholder: harmonic (Laplace) surface continuing the observed edge heights; no invented craters, ridges or basins; hatched as 補完 in the viewer",
+      "resamplingEdgeCellsFilled": 0,
+      "observedField": "obs: share of valid source pixels per cell (0..1), shipped in stages/fields.bin"
     }
   },
   "globeTexture": "./worlds/charon/photo.jpg",
@@ -35,6 +106,15 @@
     "credit": "NASA/JHUAPL/SwRI（New Horizons LORRI/MVIC）、USGS Astrogeology（Schenk et al. 2018）、パブリックドメイン",
     "kind": "New Horizons global mosaic 300 m",
     "referenceRadiusMetres": "fromProduct",
-    "warning": "白黒の探査画像。遠い側は低解像度、写っていない所は黒。明暗は地表の明るさで、高さではない。"
+    "warning": "白黒の探査画像。遠い側は低解像度、写っていない所は黒。明暗は地表の明るさで、高さではない。",
+    "processing": {
+      "firstColumnEastLongitude": -180.0,
+      "longitudeRollColumns": 0,
+      "stretch": "1-99.5 percentile of observed pixels to 25-250; unobserved pixels black",
+      "size": [
+        2048,
+        1024
+      ]
+    }
   }
 }

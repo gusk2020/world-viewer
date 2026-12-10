@@ -16,7 +16,19 @@
   },
   "display": {
     "autoScale": true,
-    "surfaceGamma": 1.0
+    "surfaceGamma": 1.0,
+    "reliefColourRangeMetres": [
+      -11000,
+      5000
+    ],
+    "verticalExaggeration": 1,
+    "seaLevel": {
+      "label": "仮想海面",
+      "downToMetres": -11000,
+      "downStepMetres": 100,
+      "upToMetres": 5000,
+      "upStepMetres": 50
+    }
   },
   "terrain": {
     "source": "https://sbnarchive.psi.edu/pds4/cassini/satellite-mimas.cassini.shape-models-maps/data/mimas_radius_g.tif",
@@ -31,6 +43,66 @@
     "encoding": {
       "type": "rg16-metres",
       "offsetMetres": 32000
+    },
+    "sourceReferenceRadiusMetresFromProduct": 198200.0,
+    "sourceValueMeaningDetected": "radius (median value 195433 m against reference radius 198200.0 m)",
+    "levels": [
+      {
+        "url": "./worlds/mimas/terrain/mimas_512x256.png",
+        "width": 512,
+        "height": 256
+      },
+      {
+        "url": "./worlds/mimas/terrain/mimas_1024x512.png",
+        "width": 1024,
+        "height": 512
+      },
+      {
+        "url": "./worlds/mimas/terrain/mimas_2048x1024.png",
+        "width": 2048,
+        "height": 1024
+      }
+    ],
+    "processing": {
+      "sourceDimensions": [
+        2048,
+        1024
+      ],
+      "sourceFirstColumnWestEdgeEastLongitude": -180.0,
+      "sourceCentralMeridianDegrees": 0.0,
+      "sourcePixelDegrees": [
+        0.17578125,
+        0.17578125
+      ],
+      "sourceValueScale": 1.0,
+      "sourceValueOffsetMetres": 0.0,
+      "sourceValueMeaning": "radius",
+      "sourceReferenceRadiusMetres": 198200.0,
+      "displayReferenceRadiusMetres": 198200,
+      "datumShiftMetres": null,
+      "referenceEllipsoidMetres": "fit",
+      "fittedEllipsoidMetres": [
+        207304.0,
+        196449.4,
+        191164.1
+      ],
+      "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means",
+      "outputMinMaxMetres": [
+        -10245.243783479644,
+        4370.809481074277
+      ],
+      "observedMinMaxMetres": [
+        -10245.243783479644,
+        4370.809481074277
+      ],
+      "observedAreaShare": 0.9999999999999998,
+      "missingCellsAfterResampling": 0,
+      "missingFractionAfterResampling": 0.0,
+      "missingAreaShare": 2.220446049250313e-16,
+      "missingLatitudeBoundsDegrees": null,
+      "missingPolicy": "published: the SPC global shape model is continuous over the whole body; cells whose 1-degree bin has no image (numimg = 0) are the model's estimate, hatched as 推定",
+      "resamplingEdgeCellsFilled": 9206,
+      "observedField": "obs: share of valid source pixels per cell (0..1), shipped in stages/fields.bin"
     }
   },
   "globeTexture": "./worlds/mimas/photo.jpg",
@@ -39,6 +111,15 @@
     "credit": "NASA/JPL/SSI（Cassini ISS）、PDS Small Bodies Node のSPC形状モデル付属のアルベド図、パブリックドメイン",
     "kind": "SPC albedo map (normal albedo solved with the shape; not raw brightness)",
     "referenceRadiusMetres": "fromProduct",
-    "warning": "アルベド（地表の明るさ）の図。高さではない。"
+    "warning": "アルベド（地表の明るさ）の図。高さではない。",
+    "processing": {
+      "firstColumnEastLongitude": -180.0,
+      "longitudeRollColumns": 0,
+      "stretch": "1-99.5 percentile of observed pixels to 25-250; unobserved pixels black",
+      "size": [
+        2048,
+        1024
+      ]
+    }
   }
 }

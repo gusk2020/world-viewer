@@ -16,7 +16,19 @@
   },
   "display": {
     "autoScale": true,
-    "surfaceGamma": 1.0
+    "surfaceGamma": 1.0,
+    "reliefColourRangeMetres": [
+      -5000,
+      5000
+    ],
+    "verticalExaggeration": 5,
+    "seaLevel": {
+      "label": "仮想海面",
+      "downToMetres": -5000,
+      "downStepMetres": 50,
+      "upToMetres": 5000,
+      "upStepMetres": 50
+    }
   },
   "terrain": {
     "source": [
@@ -35,6 +47,66 @@
     "encoding": {
       "type": "rg16-metres",
       "offsetMetres": 32000
+    },
+    "sourceReferenceRadiusMetresFromProduct": 561400.0,
+    "sourceValueMeaningDetected": "radius (median value 560255 m against reference radius 561400.0 m)",
+    "levels": [
+      {
+        "url": "./worlds/dione/terrain/dione_512x256.png",
+        "width": 512,
+        "height": 256
+      },
+      {
+        "url": "./worlds/dione/terrain/dione_1024x512.png",
+        "width": 1024,
+        "height": 512
+      },
+      {
+        "url": "./worlds/dione/terrain/dione_2048x1024.png",
+        "width": 2048,
+        "height": 1024
+      }
+    ],
+    "processing": {
+      "sourceDimensions": [
+        2048,
+        1024
+      ],
+      "sourceFirstColumnWestEdgeEastLongitude": -180.0,
+      "sourceCentralMeridianDegrees": 0.0,
+      "sourcePixelDegrees": [
+        0.17578125,
+        0.17578125
+      ],
+      "sourceValueScale": 1.0,
+      "sourceValueOffsetMetres": 0.0,
+      "sourceValueMeaning": "radius",
+      "sourceReferenceRadiusMetres": 561400.0,
+      "displayReferenceRadiusMetres": 561400,
+      "datumShiftMetres": null,
+      "referenceEllipsoidMetres": "fit",
+      "fittedEllipsoidMetres": [
+        563046.2,
+        560783.4,
+        559056.3
+      ],
+      "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means",
+      "outputMinMaxMetres": [
+        -4514.005913286819,
+        4229.653430178994
+      ],
+      "observedMinMaxMetres": [
+        -4514.005913286819,
+        4229.653430178994
+      ],
+      "observedAreaShare": 0.9999999999999998,
+      "missingCellsAfterResampling": 0,
+      "missingFractionAfterResampling": 0.0,
+      "missingAreaShare": 2.220446049250313e-16,
+      "missingLatitudeBoundsDegrees": null,
+      "missingPolicy": "published: the SPC global shape model is continuous over the whole body; cells whose 1-degree bin has no image (numimg = 0) are the model's estimate, hatched as 推定",
+      "resamplingEdgeCellsFilled": 80,
+      "observedField": "obs: share of valid source pixels per cell (0..1), shipped in stages/fields.bin"
     }
   },
   "globeTexture": "./worlds/dione/photo.jpg",
@@ -43,6 +115,15 @@
     "credit": "NASA/JPL/SSI（Cassini ISS、Voyager）、USGS Astrogeology、パブリックドメイン",
     "kind": "Cassini-Voyager global mosaic 154 m",
     "referenceRadiusMetres": "fromProduct",
-    "warning": "白黒の探査画像。明暗は地表の明るさで、高さではない。"
+    "warning": "白黒の探査画像。明暗は地表の明るさで、高さではない。",
+    "processing": {
+      "firstColumnEastLongitude": -180.0,
+      "longitudeRollColumns": 0,
+      "stretch": "1-99.5 percentile of observed pixels to 25-250; unobserved pixels black",
+      "size": [
+        2048,
+        1024
+      ]
+    }
   }
 }

@@ -16,7 +16,19 @@
   },
   "display": {
     "autoScale": true,
-    "surfaceGamma": 1.0
+    "surfaceGamma": 1.0,
+    "reliefColourRangeMetres": [
+      -1000,
+      1000
+    ],
+    "verticalExaggeration": 4152,
+    "seaLevel": {
+      "label": "仮想海面",
+      "downToMetres": -1000,
+      "downStepMetres": 10,
+      "upToMetres": 1000,
+      "upStepMetres": 10
+    }
   },
   "terrain": {
     "source": "https://asc-astropedia.s3.us-west-2.amazonaws.com/Enceladus/Cassini/Enceladus_Cassini_DEM_global_200m_schenk2024.tif",
@@ -28,6 +40,66 @@
     "encoding": {
       "type": "rg16-metres",
       "offsetMetres": 32000
+    },
+    "sourceReferenceRadiusMetresFromProduct": 256200.0,
+    "sourceValueMeaningDetected": "height (median value 0 m against reference radius 256200.0 m)",
+    "levels": [
+      {
+        "url": "./worlds/enceladus/terrain/enceladus_512x256.png",
+        "width": 512,
+        "height": 256
+      },
+      {
+        "url": "./worlds/enceladus/terrain/enceladus_1024x512.png",
+        "width": 1024,
+        "height": 512
+      },
+      {
+        "url": "./worlds/enceladus/terrain/enceladus_2048x1024.png",
+        "width": 2048,
+        "height": 1024
+      }
+    ],
+    "processing": {
+      "sourceDimensions": [
+        8049,
+        4025
+      ],
+      "sourceFirstColumnWestEdgeEastLongitude": -0.027722513783260183,
+      "sourceCentralMeridianDegrees": 180.0,
+      "sourcePixelDegrees": [
+        0.0447273844754741,
+        0.0447273844754741
+      ],
+      "sourceValueScale": 1.0,
+      "sourceValueOffsetMetres": 0.0,
+      "sourceValueMeaning": "height",
+      "sourceReferenceRadiusMetres": 256200.0,
+      "displayReferenceRadiusMetres": 252100,
+      "datumShiftMetres": null,
+      "referenceEllipsoidMetres": "fit",
+      "fittedEllipsoidMetres": [
+        256200.0,
+        256200.0,
+        256200.1
+      ],
+      "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means",
+      "outputMinMaxMetres": [
+        -2.62869441791554,
+        2.2290811741841026
+      ],
+      "observedMinMaxMetres": [
+        -2.62869441791554,
+        2.2290811741841026
+      ],
+      "observedAreaShare": 0.9999018731769164,
+      "missingCellsAfterResampling": 0,
+      "missingFractionAfterResampling": 0.0,
+      "missingAreaShare": 9.812682308363296e-05,
+      "missingLatitudeBoundsDegrees": null,
+      "missingPolicy": "placeholder: harmonic (Laplace) surface continuing the observed edge heights; no invented craters, ridges or basins; hatched as 補完 in the viewer",
+      "resamplingEdgeCellsFilled": 0,
+      "observedField": "obs: share of valid source pixels per cell (0..1), shipped in stages/fields.bin"
     }
   },
   "globeTexture": "./worlds/enceladus/photo.jpg",
@@ -36,6 +108,15 @@
     "credit": "NASA/JPL/SSI（Cassini ISS）、USGS Astrogeology（Schenk & McKinnon 2024）、パブリックドメイン",
     "kind": "Cassini ISS global mosaic 100 m",
     "referenceRadiusMetres": "fromProduct",
-    "warning": "白黒の探査画像。明暗は地表の明るさで、高さではない。"
+    "warning": "白黒の探査画像。明暗は地表の明るさで、高さではない。",
+    "processing": {
+      "firstColumnEastLongitude": -180.0,
+      "longitudeRollColumns": 0,
+      "stretch": "1-99.5 percentile of observed pixels to 25-250; unobserved pixels black",
+      "size": [
+        2048,
+        1024
+      ]
+    }
   }
 }
