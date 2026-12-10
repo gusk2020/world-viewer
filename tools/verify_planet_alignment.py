@@ -40,6 +40,15 @@ LANDMARKS = {
     # 1000 m below the same latitudes 30 degrees to the east and to the west.
     "pluto": [("basin", 25.0, 180.0, 15, 1000.0, "Sputnik Planitia basin")],
     "titan": [],
+    # Saturn's moons (SPC shape models): large impact basins as box-mean
+    # depressions (centres from the USGS/IAU gazetteer, west longitudes
+    # written as negative east). Box half-width well inside each basin.
+    "tethys": [("basin", 32.8, -128.9, 12, 500.0, "Odysseus basin (445 km)")],
+    "mimas": [("basin", -1.5, -111.8, 8, 500.0, "Herschel crater (139 km)")],
+    "rhea": [("basin", 34.1, -151.5, 6, 300.0, "Tirawa basin (360 km)")],
+    "dione": [("basin", -57.4, -145.6, 7, 300.0, "Evander basin (350 km)")],
+    # Enceladus, Vesta, Charon, Phoebe: the image-to-terrain edge test only.
+    "enceladus": [], "vesta": [], "charon": [], "phoebe": [],
 }
 # Bodies whose viewing image is albedo that tells nothing about relief at
 # this scale (Titan: near-infrared through haze) skip the edge test.
