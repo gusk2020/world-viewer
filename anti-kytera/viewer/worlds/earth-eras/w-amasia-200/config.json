@@ -1,0 +1,69 @@
+{
+ "id": "earth-eras/w-amasia-200",
+ "name": "2億年後（アメイジア・公表地形）",
+ "antiKyTerraStages": true,
+ "globeTexture": "./worlds/earth-eras/w-amasia-200/relief.jpg",
+ "body": {
+  "radiusMetres": 6371000,
+  "axialTiltDegrees": 23.44,
+  "dayLengthHours": 23.9345,
+  "orbitPeriodDays": 365.256,
+  "rotationDirection": 1,
+  "assumption": "axial tilt, day length, solar brightness and atmosphere are present-day Earth values for every era (not reconstructed)"
+ },
+ "display": {
+  "verticalExaggeration": 30,
+  "seaLevel": {
+   "label": "海面",
+   "downToMetres": -6000,
+   "downStepMetres": 20,
+   "upToMetres": 200,
+   "upStepMetres": 2
+  },
+  "surfaceGamma": 1.0,
+  "reliefColourRangeMetres": [
+   -8000,
+   6000
+  ]
+ },
+ "terrain": {
+  "source": "https://osf.io/4yxnk",
+  "sourceProduct": "Way et al. (2021) Deep Future Climate on Earth, ROCKE-3D inputs",
+  "sourceLicence": "CC BY 4.0",
+  "encoding": {
+   "type": "rg16-metres",
+   "offsetMetres": 12000
+  },
+  "levels": [
+   {
+    "url": "./worlds/earth-eras/w-amasia-200/terrain.png",
+    "width": 1024,
+    "height": 512
+   }
+  ],
+  "processing": {
+   "method": "Way et al. (2021) zatmocean 4x5 degree grid, bilinear to 2048x1024, longitude shifted 0 degrees into the Davies frame (by land/sea agreement)",
+   "minMaxMetres": [
+    -4257.40576171875,
+    6106.16064453125
+   ],
+   "landShareAt0m": 0.2290362438641786
+  }
+ },
+ "era": {
+  "kind": "way",
+  "myr": 200,
+  "label": "2億年後（アメイジア・公表地形）",
+  "short": "2億年後・公表地形",
+  "scenario": "amasia",
+  "method": "Way et al. (2021) zatmocean 4x5 degree grid, bilinear to 2048x1024, longitude shifted 0 degrees into the Davies frame (by land/sea agreement)",
+  "estimate": "研究者が公表した粗い地形（4°×5°）。予測の選択肢の一つ",
+  "source": {
+   "name": "Way et al. (2021) Deep Future Climate on Earth, ROCKE-3D inputs",
+   "citation": "Way, M.J., Davies, H.S., Duarte, J.C. & Green, J.A.M. (2021) The climates of Earth's next supercontinent: effects of tectonics, rotation rate, and insolation. Geochemistry, Geophysics, Geosystems 22, e2021GC009983; data OSF doi:10.17605/OSF.IO/4YXNK",
+   "url": "https://osf.io/4yxnk",
+   "licence": "CC BY 4.0"
+  },
+  "standardNote": "標準：Way et al. (2021) の公表地形（4°×5°）を高さで色分けし陰影を付けた図（写真ではない）。CC BY 4.0。"
+ }
+}
