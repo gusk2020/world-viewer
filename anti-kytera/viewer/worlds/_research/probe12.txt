@@ -1,0 +1,15 @@
+# probe12 2026-12-10T18:35:00Z
+## Io_SphHarmCoef_Norm.txt expected 1118 got 6974 from https://datadryad.org/stash/downloads/file_stream/3057083
+## Io_SphHarmCoef_Norm.txt expected 1118 got 56 from https://datadryad.org/api/v2/files/3057083/download
+## README.md expected 2198 got 6974 from https://datadryad.org/stash/downloads/file_stream/3057134
+## README.md expected 2198 got 56 from https://datadryad.org/api/v2/files/3057134/download
+## ThomasLimbP.txt expected 232973 got 6974 from https://datadryad.org/stash/downloads/file_stream/3057084
+## ThomasLimbP.txt expected 232973 got 56 from https://datadryad.org/api/v2/files/3057084/download
+ds.zip: JSON text data
+Archive:  ds.zip
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of ds.zip or
+        ds.zip.zip, and cannot find ds.zip.ZIP, period.
