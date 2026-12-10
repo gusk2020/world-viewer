@@ -68,5 +68,12 @@ export function initMap2D(targetId, draw) {
   function setGraticule(mode) { gMode = mode; buildGraticule(); }
   function setGraticuleColor(hex) { gColor = hex; applyGraticuleStyle(); }
 
-  return { map, getView, setView, refresh: () => source.changed(), setGraticule, setGraticuleColor };
+  // For the scale bar: the centre and OpenLayers' units per pixel there.
+  function getScaleInfo() {
+    const view = map.getView();
+    const [lng, lat] = ol.proj.toLonLat(view.getCenter());
+    return { lng: ((lng + 540) % 360) - 180, lat, resolution: view.getResolution() };
+  }
+
+  return { map, getView, setView, getScaleInfo, refresh: () => source.changed(), setGraticule, setGraticuleColor };
 }

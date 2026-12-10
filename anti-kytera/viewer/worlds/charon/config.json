@@ -1,6 +1,7 @@
 {
   "id": "charon",
   "name": "カロン",
+  "globeTexture": "./worlds/charon/photo.jpg",
   "antiKyTerraStages": true,
   "body": {
     "radiusMetres": 606000,
@@ -208,6 +209,6 @@
         1024
       ]
     },
-    "withheld": "Not drawn (2026-12-10): the USGS Charon New Horizons global mosaic and the Charon DEM of the same release did not line up when checked here. The mosaic's sharp area matches the DEM's coverage, but individual features (chasmata, craters) look about 20-60 deg apart in longitude, and no correlation test (edge, band-pass texture, 2-D cross-correlation, mirrored) gave one clear answer. Rather than drape an image that may be misplaced over measured terrain, the globe shows the terrain colouring only. photo.jpg is kept in the repository for a later check."
+    "alignmentChecked": "2026-12-10: the mosaic and the DEM of the same USGS release (identical grid, 12693x6347, origin -180) line up. Band-passed mosaic brightness against the DEM's slopes peaks sharply at no shift (full resolution on the runner: r 0.24 at 0.06 deg, 16-17x the background, nothing for mirrored or 180-deg-rolled images; _research/probe9-charon.txt; committed 2048 assets: |r| 0.345 at 0 deg against 0.02 mirrored, tools/verify_planet_alignment.py). An earlier visual impression of a 20-60 deg offset, which had the photo withheld, compared albedo markings with relief and was wrong."
   }
 }
