@@ -1,79 +1,45 @@
 #!/usr/bin/env bash
-# Research probe 9 (GitHub runner): Io and other-moon topography routes,
-# gazetteer coordinates, Charon photo/DEM alignment. Output: _research/probe9*.txt
+# Research probe 10 (GitHub runner): the Io long-wavelength topography deposit
+# (Zenodo 10041958 / Dryad b8gtht7k6) and the Europa controlled DTMs' extent.
 set -u
 O=anti-kytera/viewer/worlds/_research
-g() { curl -sSL -m 180 --retry 2 -A "Mozilla/5.0 (research probe; world-viewer)" "$@"; }
-links() { grep -oiE 'href="[^"]+"' | sed 's/href="//;s/"$//' ; }
+g() { curl -sSL -m 600 --retry 2 -A "Mozilla/5.0 (research probe; world-viewer)" "$@"; }
+mkdir -p dl
 {
-echo "# probe9 $(date -u +%FT%TZ)"
-for p in jupiter saturn uranus neptune; do
-  echo "## FDP $p: rows with topography/DEM/elevation"
-  g "https://fdp.astrogeology.usgs.gov/fdp/$p/" > fdp-$p.html
-  python3 - fdp-$p.html <<'PY'
-import re,sys,html
-t=open(sys.argv[1],errors='ignore').read()
-for row in re.findall(r'<tr.*?</tr>',t,re.S):
-    txt=html.unescape(re.sub(r'<[^>]+>',' | ',row)); txt=re.sub(r'(\s*\|\s*)+',' | ',txt)
-    if re.search(r'topograph|DEM|DTM|elevation|shape',txt,re.I):
-        print(txt.strip()[:400]); print('   links:',' '.join(re.findall(r'href="([^"]+)"',row))[:600])
+echo "# probe10 $(date -u +%FT%TZ)"
+echo "## Zenodo 10041958"
+g "https://zenodo.org/api/records/10041958" > z.json
+python3 - <<'PY'
+import json
+d=json.load(open('z.json')); m=d['metadata']
+print('title:', m['title']); print('creators:', [c.get('name') for c in m.get('creators',[])])
+print('license:', m.get('license')); print('doi:', d.get('doi'), 'related:', m.get('related_identifiers'))
+import re; print('description:', re.sub('<[^>]+>',' ',m.get('description',''))[:3000])
+for f in d.get('files',[]): print('FILE', f['key'], f['size'], f['links']['self'])
 PY
+python3 -c "import json;[print(f['key'],f['links']['self'],f['size']) for f in json.load(open('z.json')).get('files',[])]" | while read k u s; do
+  if [ "$s" -lt 400000000 ]; then g -o "dl/$k" "$u"; echo "### $k ($s bytes): $(file -b "dl/$k")"; fi
 done
-echo "## Dryad b8gtht7k6"
-g "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.b8gtht7k6" | head -c 3000; echo
-g "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.b8gtht7k6/versions" | head -c 2000; echo
-echo "## Dryad search Io topography"
-g "https://datadryad.org/api/v2/search?q=Io%20topography%20Jupiter&per_page=10" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(x.get('identifier'),'|',x.get('title')) for x in d.get('_embedded',{}).get('stash:datasets',[])]" 2>&1
-echo "## Zenodo search"
-for q in "Io%20digital%20elevation%20model" "Io%20topography%20stereo" "Ganymede%20digital%20terrain" "Callisto%20topography" "Triton%20topography" "Europa%20global%20shape" "Iapetus%20shape%20model" "Miranda%20topography" "Ariel%20topography"; do
-  echo "### $q"; g "https://zenodo.org/api/records?q=$q&size=8" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(h['doi'] if 'doi' in h else h['id'],'|',h['metadata']['title'][:150]) for h in d['hits']['hits']]" 2>&1 | head -8
+cd dl
+for f in *; do
+  case "$f" in
+    *.zip) unzip -o -q "$f" -d "${f%.zip}" && find "${f%.zip}" -type f | head -50 | while read x; do echo "  $x $(stat -c%s "$x") $(file -b "$x" | cut -c1-80)"; done ;;
+  esac
 done
-echo "## STAC collections (all)"
-g "https://stac.astrogeology.usgs.gov/api/collections" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(c['id'],'|',c.get('title')) for c in d.get('collections',[])]" 2>&1
-echo "## ESA PSA DLR Ganymede listing"
-g "https://archives.esac.esa.int/psa/ftp/Guest-Storage-Facility/DLR_Ganymede_Voyager-Galileo_V1.0/" | links | head -60
-g -o pug.pdf "https://archives.esac.esa.int/psa/ftp/Guest-Storage-Facility/DLR_Ganymede_Voyager-Galileo_V1.0/PUG-DLR-Ganymede.pdf" && pdftotext pug.pdf - | grep -iE -B2 -A4 "stereo|anaglyph|elevation|DTM|DEM|height" | head -80
-echo "## SBN Cassini page: Iapetus / shape"
-g "https://sbn.psi.edu/pds/archive/cassini.html" | sed 's/<[^>]*>/ /g' | tr -s ' ' | grep -iE "iapetus|shape" | head -30
-g "https://sbnarchive.psi.edu/pds4/cassini/" | links | grep -i -E "satellite|shape" | head -40
-echo "## Mendeley Europa DTMs"
-g "https://data.mendeley.com/public-api/datasets/fdzhc3wywr/files?folder_id=root&version=1" | head -c 3000; echo
-echo "## AWS opendata Europa DTMs"
-g "https://registry.opendata.aws/nasa-usgs-europa-dtms/" | sed 's/<[^>]*>/ /g' | tr -s ' \n' | grep -iE "s3|arn|bucket|resource" | head -20
-echo "## MDPI Triton data availability"
-g "https://www.mdpi.com/2072-4292/13/17/3476/htm" | sed 's/<[^>]*>/ /g' | tr -s ' \n' | grep -iE -A3 "data availability|available at|PDS|archive" | head -30
-echo "## PDS img annex listing"
-g "https://pds-imaging.jpl.nasa.gov/data/" | links | head -80
-g "https://planetarydata.jpl.nasa.gov/img/data/" | links | grep -i -E "annex|io|europa|ganymede|callisto|triton|schenk|topo" | head -40
-} > $O/probe9.txt 2>&1
-
-{
-echo "# gazetteer $(date -u +%FT%TZ)"
-g "https://planetarynames.wr.usgs.gov/GIS_Downloads" | links | grep -iE "zip|kml|csv|shp" | head -80
-for T in DIONE RHEA CHARON TETHYS MIMAS; do
-  for url in "https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/${T}_nomenclature_center_pts.zip" "https://planetarynames.wr.usgs.gov/shapefiles/${T}_nomenclature_center_pts.zip"; do
-    if g -o $T.zip -w "%{http_code}" "$url" | grep -q 200 && unzip -o -q $T.zip -d $T; then
-      echo "## $T from $url"; f=$(ls $T/*.dbf | head -1)
-      python3 - "$f" <<'PY'
-import sys,struct
-f=open(sys.argv[1],'rb'); h=f.read(32); n,hl,rl=struct.unpack('<IHH',h[4:12])
-fields=[]
-while True:
-    d=f.read(32)
-    if d[0]==0x0d: break
-    fields.append((d[:11].split(b'\0')[0].decode(),d[16]))
-f.seek(hl)
-names=[x[0] for x in fields]; print('fields',names)
-for i in range(n):
-    r=f.read(rl)[1:]; o=0; rec={}
-    for nm,ln in fields: rec[nm]=r[o:o+ln].decode('latin1').strip(); o+=ln
-    keys=[k for k in names if k.lower() in ('name','clean_name','center_lat','center_lon','diameter','type','feature_ty','coord_sys','approval')]
-    print(' | '.join(rec[k] for k in keys))
-PY
-      break
-    fi
-  done
+find . -type f \( -iname '*.tif' -o -iname '*.cub' -o -iname '*.img' -o -iname '*.nc' -o -iname '*.grd' -o -iname '*.lbl' \) | head -20 | while read x; do echo "#### gdalinfo $x"; gdalinfo -stats "$x" 2>&1 | grep -E "Driver|Size is|Origin|Pixel Size|Minimum|NoData|Longitude|PROJCRS|ELLIPSOID|Type=" | head -15; done
+find . -type f \( -iname '*.txt' -o -iname '*.csv' -o -iname '*.m' -o -iname '*.py' -o -iname '*.md' -o -iname '*.dat' -o -iname 'README*' \) | head -30 | while read x; do echo "#### head $x ($(wc -l < "$x") lines)"; head -c 1500 "$x"; echo; done
+find . -type f -iname '*.mat' | head -10 | while read x; do echo "#### mat $x"; python3 -c "
+import scipy.io as s,sys
+try:
+  d=s.loadmat(sys.argv[1]); [print(' ',k,getattr(v,'shape',''),getattr(v,'dtype','')) for k,v in d.items() if not k.startswith('__')]
+except Exception as e: print(' ',e)" "$x"; done
+cd ..
+echo "## Dryad file list"
+g "https://datadryad.org/api/v2/versions/287665/files" | python3 -c "import json,sys;d=json.load(sys.stdin);[print(f.get('path'),f.get('size'),f.get('mimeType')) for f in d.get('_embedded',{}).get('stash:files',[])]" 2>&1
+echo "## Europa USGS controlled DTMs on S3"
+aws s3 ls --no-sign-request --recursive s3://astrogeo-ard/jupiter/europa/galileo_voyager/usgs_controlled_dtms/ 2>&1 | head -60
+for k in $(aws s3 ls --no-sign-request --recursive s3://astrogeo-ard/jupiter/europa/galileo_voyager/usgs_controlled_dtms/ 2>/dev/null | awk '{print $4}' | grep -iE '\.tif$' | grep -viE 'ortho|hillshade|error|_ER|_FOM' | head -12); do
+  echo "### $k"; gdalinfo "/vsis3/astrogeo-ard/$k" --config AWS_NO_SIGN_REQUEST YES 2>&1 | grep -E "Size is|Pixel Size|Upper Left|Lower Right|PROJCRS|Longitude of|latitude of" | head -8
 done
-} > $O/probe9-gazetteer.txt 2>&1
-python3 tools/probe/charon_align.py > $O/probe9-charon.txt 2>&1
+} > $O/probe10.txt 2>&1
 exit 0
