@@ -49,7 +49,14 @@ export function polarFootprint(a, w, h, out = new Float32Array(w * h)) {
 // the continuous fields that are drawn: every field but the hold-out ones
 export const DRAWN_KEYS = (S) => Object.keys(S.fields).filter((k) => !k.endsWith("_holdout"));
 
-export async function loadBin(path) { return (await fetch(path)).arrayBuffer(); }
+// A ".gz" file (Earth eras store their stages gzip-compressed; GitHub Pages
+// serves it as plain bytes) is inflated here; anything else is read as is.
+export async function loadBin(path) {
+  const r = await fetch(path);
+  if (!r.ok) throw Error(`Missing stage data: ${r.url}`);
+  if (!path.endsWith(".gz")) return r.arrayBuffer();
+  return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+}
 
 export async function loadStageData(base, planetary = false) {
   const results = planetary ? `${base}stages/` : `${base}results/`;
@@ -58,7 +65,7 @@ export async function loadStageData(base, planetary = false) {
     fetch(`${results}display.json`).then((r) => { if (!r.ok) throw Error(`Missing stage data: ${r.url}`); return r.json(); }),
     fetch(`${vegetation}veg_display.json`).then((r) => { if (!r.ok) throw Error(`Missing vegetation data: ${r.url}`); return r.json(); }),
   ]);
-  const [sb, vb] = await Promise.all([loadBin(`${results}fields.bin`), loadBin(`${vegetation}veg_fields.bin`)]);
+  const [sb, vb] = await Promise.all([loadBin(`${results}${S.binary || "fields.bin"}`), loadBin(`${vegetation}${V.binary || "veg_fields.bin"}`)]);
   const F = {}, D = {};   // F: committed arrays as stored (readout); D: drawing copies
   const view = (meta, buf, keys) => {
     for (const k of keys) {

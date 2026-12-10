@@ -10,6 +10,7 @@ import { loadStages } from "./stages.js";
 import { ramp } from "./stage-draw.js";
 import { gapShort, gapNote, centreText, obsText } from "./stage-panel.js";
 import { BASE_MEAN_C } from "./stage-respond.js";
+import { createEraControl } from "./earth-eras.js";
 
 const WORLD_INDEX_URL = "./worlds/index.json";
 const AK_BASE = "../";                 // anti-kytera/, where results/ and veg/results/ live
@@ -62,6 +63,12 @@ async function main() {
     for (const entry of entries) { const option = document.createElement("option"); option.value = entry.id; option.textContent = entry.label; group.appendChild(option); }
     worldSelect.appendChild(group);
   }
+  // Earth eras (earth-eras.js): a chosen era is loaded like any other body.
+  // Its entry carries selectId so the 天体 list keeps reading 地球.
+  const eras = createEraControl({
+    presentEntry: index.worlds.find((e) => e.id === "kasoku-sekai"),
+    onSelect: (entry) => requestAnimationFrame(() => loadWorld(entry)),
+  });
 
   // ------------------------------------------------ 3D / 2D
   function applyMode() {
@@ -178,7 +185,14 @@ async function main() {
       if (surface === "elevation")
         drawBar(Array.from({ length: 256 }, (_, i) => ramp("rock", i / 255)), stages.bedRange[0], stages.bedRange[1], "m");
       const gap = gapShort(world?.config.terrain.processing);
-      $("ak-score").textContent = (surface === "elevation" ? "標高色：地表の高さだけ（推定値ではない）" : "標準：探査画像・地球写真（推定値ではない）") + (gap ? `・${gap}` : "");
+      const era = world?.config.era;
+      $("ak-score").textContent = era ? (surface === "elevation" ? "標高色：その年代の地形の高さ" : "標準：その年代の地形の陰影図（写真ではない）") + `・${era.estimate}`
+        : (surface === "elevation" ? "標高色：地表の高さだけ（推定値ではない）" : "標準：探査画像・地球写真（推定値ではない）") + (gap ? `・${gap}` : "");
+      if (era) {
+        $("ak-note").textContent = (surface === "elevation" ? `標高色はこの年代の地形の高さを着色（色の両端は ${stages.bedRange[0]}〜${stages.bedRange[1]} m）。` : era.standardNote) +
+          ` 出典：${era.source.citation}（${era.source.licence}）。${era.estimate}。`;
+        return;
+      }
       if (surface === "elevation") $("ak-note").textContent = `標高色は地表の標高を着色（地球は現在の氷表面を含むGEBCO、他の天体は探査機の地形）。色の両端は ${stages.bedRange[0]}〜${stages.bedRange[1]} m。海面を変えても高さ自体は変わらない。` + (gap ? " " + gapNote(world.config.terrain.processing) : "");
       else if (world?.config.image && !/solarsystemscope/.test(world.config.image.source)) $("ak-note").textContent = (gap ? gapNote(world.config.terrain.processing) + " " : "") +
         `画像：${world.config.image.credit}。白黒の探査画像を2048×1024に縮小・明るさを調整（色は付けていない）。写っていない所は黒。画像の明暗は地表の明るさで、高さではない。`;
@@ -287,7 +301,8 @@ async function main() {
   function showLoadFailure(entry) {
     const back = Boolean(world);
     window.__akWorldId = world?.entry.id ?? null;
-    worldSelect.value = world?.entry.id || entry.id;
+    worldSelect.value = world?.entry.selectId || world?.entry.id || entry.selectId || entry.id;
+    eras.sync(world);
     loading.replaceChildren(
       Object.assign(document.createElement("div"), { textContent: `${entry.label}を読み込めませんでした。通信状況を確認してください。` }),
       Object.assign(document.createElement("button"), {
@@ -305,7 +320,12 @@ async function main() {
     window.__akWorldId = null;
     loading.classList.remove("hidden");
     loading.textContent = `${entry.label}を読み込み中…`;
-    if (mode !== "3d") { mode = "3d"; applyMode(); }
+    // Moving between Earth's eras keeps the view, the 2D/3D choice, the sea
+    // level and the chosen stage, so the same place can be compared across
+    // time. Any other switch starts from the defaults, as before.
+    const prevWorld = world, prevView = globe3d && mode === "3d" ? globe3d.getView() : map2d && mode === "2d" ? map2d.getView() : null;
+    const withinEarth = eras.isEarthFamily(prevWorld) && (entry.era || entry.id === "kasoku-sekai");
+    if (mode !== "3d" && !withinEarth) { mode = "3d"; applyMode(); }
     let config, next, nextStages;
     try {
       config = await (await fetch(entry.config)).json();
@@ -337,15 +357,16 @@ async function main() {
     seaLevelLabel.textContent = sea.label;
     seaLevelSlider.min = String(Math.round(sea.downToMetres / sea.downStepMetres));
     seaLevelSlider.max = String(Math.round(sea.upToMetres / sea.upStepMetres));
-    seaLevelSlider.value = "0";
+    if (!withinEarth) seaLevelSlider.value = "0";
+    if (withinEarth && prevView) globe3d.setView(prevView);
     const enabled = globe3d.supportsStages;
     surfaceRow.hidden = !enabled;
     tempRow.hidden = !enabled;
     toggleButton.hidden = !enabled;
-    virtualNote.hidden = isEarth();
-    surface = "standard";
+    virtualNote.hidden = isEarth() || Boolean(config.era);
+    if (!withinEarth) surface = "standard";
     src = "model";
-    worldSelect.value = entry.id;
+    worldSelect.value = entry.selectId || entry.id;
     applySeaLevel();
     clearTimeout(conditionTimer);   // this body starts at the sliders' current conditions, before its first frame
     if (stages) stages.setConditions(seaLevelMetres(), Number(tempSlider.value) - BASE_MEAN_C);
@@ -355,6 +376,8 @@ async function main() {
     applyLineColor();
     applySurface();
     applyMode();
+    if (withinEarth && mode === "2d" && map2d) { if (prevView) map2d.setView(prevView); map2d.refresh(); }
+    eras.sync(world);
     loading.classList.add("hidden");
     window.__akReady = true;
     window.__akWorldId = entry.id;
