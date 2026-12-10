@@ -279,3 +279,30 @@ Origin = (-334579.617607310006861,167289.808803660009289)
 Pixel Size = (1858.775653374000058,-1858.775653374000058)
 phoebe {"sourceDimensions": [2048, 1024], "sourceFirstColumnWestEdgeEastLongitude": -180.0, "sourceCentralMeridianDegrees": 0.0, "sourcePixelDegrees": [0.17578125, 0.17578125], "sourceValueScale": 1.0, "sourceValueOffsetMetres": 0.0, "sourceValueMeaning": "radius", "sourceReferenceRadiusMetres": 106500.0, "displayReferenceRadiusMetres": 106500, "datumShiftMetres": null, "referenceEllipsoidMetres": "fit", "fittedEllipsoidMetres": [107358.4, 111387.3, 100687.7], "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means", "o
 phoebe stage bytes 6804000 ice cells 53715 vegetation classes [11, 12, 13, 14, 16, 18, 19, 20, 21, 22, 23, 24, 25]
+# build 2026-12-10T10:14Z
+## enceladus OK
+        AXIS["easting",east,
+            ORDER[1],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]],
+        AXIS["northing",north,
+            ORDER[2],
+            LENGTHUNIT["metre",1,
+                ID["EPSG",9001]]]]
+Data axis to CRS axis mapping: 1,2
+Origin = (-805000.000000000000000,402600.000000000000000)
+Pixel Size = (200.000000000000000,-200.000000000000000)
+Metadata:
+  AREA_OR_POINT=Area
+Image Structure Metadata:
+  INTERLEAVE=BAND
+Corner Coordinates:
+Upper Left  ( -805000.000,  402600.000) (  0d 1'39.80"W, 90d 2'10.41"N)
+Lower Left  ( -805000.000, -402400.000) (  0d 1'39.80"W, 89d59'29.39"S)
+Upper Right (  804800.000,  402600.000) (  0d 1' 1.22"W, 90d 2'10.41"N)
+Lower Right (  804800.000, -402400.000) (  0d 1' 1.22"W, 89d59'29.39"S)
+Center      (    -100.000,     100.000) (179d58'39.49"E,  0d 1'20.51"N)
+Band 1 Block=8049x1 Type=Float32, ColorInterp=Gray
+  NoData Value=-3.4028227e+38
+enceladus {"sourceDimensions": [8049, 4025], "sourceFirstColumnWestEdgeEastLongitude": -0.027722513783260183, "sourceCentralMeridianDegrees": 180.0, "sourcePixelDegrees": [0.0447273844754741, 0.0447273844754741], "sourceValueScale": 1.0, "sourceValueOffsetMetres": 0.0, "sourceValueMeaning": "height", "sourceReferenceRadiusMetres": 256200.0, "displayReferenceRadiusMetres": 252100, "datumShiftMetres": null, "referenceEllipsoidMetres": "fit", "fittedEllipsoidMetres": [256210.7, 256167.7, 256250.3], "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude
+enceladus stage bytes 6804000 ice cells 14352 vegetation classes [11, 13, 14, 15, 16, 18, 19, 20, 21, 22, 23, 24, 25]

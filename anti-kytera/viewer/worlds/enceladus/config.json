@@ -18,16 +18,16 @@
     "autoScale": true,
     "surfaceGamma": 1.0,
     "reliefColourRangeMetres": [
-      -1000,
-      1000
+      -3000,
+      3000
     ],
-    "verticalExaggeration": 4152,
+    "verticalExaggeration": 4,
     "seaLevel": {
       "label": "仮想海面",
-      "downToMetres": -1000,
-      "downStepMetres": 10,
-      "upToMetres": 1000,
-      "upStepMetres": 10
+      "downToMetres": -3000,
+      "downStepMetres": 50,
+      "upToMetres": 3000,
+      "upStepMetres": 50
     }
   },
   "terrain": {
@@ -42,7 +42,6 @@
       "offsetMetres": 32000
     },
     "sourceReferenceRadiusMetresFromProduct": 256200.0,
-    "sourceValueMeaningDetected": "height (median value 0 m against reference radius 256200.0 m)",
     "levels": [
       {
         "url": "./worlds/enceladus/terrain/enceladus_512x256.png",
@@ -79,18 +78,18 @@
       "datumShiftMetres": null,
       "referenceEllipsoidMetres": "fit",
       "fittedEllipsoidMetres": [
-        256200.0,
-        256200.0,
-        256200.1
+        256210.7,
+        256167.7,
+        256250.3
       ],
       "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means",
       "outputMinMaxMetres": [
-        -2.62869441791554,
-        2.2290811741841026
+        -2627.470165419887,
+        2230.557390094589
       ],
       "observedMinMaxMetres": [
-        -2.62869441791554,
-        2.2290811741841026
+        -2627.470165419887,
+        2230.557390094589
       ],
       "observedAreaShare": 0.9999018731769164,
       "missingCellsAfterResampling": 0,
@@ -100,7 +99,9 @@
       "missingPolicy": "placeholder: harmonic (Laplace) surface continuing the observed edge heights; no invented craters, ridges or basins; hatched as 補完 in the viewer",
       "resamplingEdgeCellsFilled": 0,
       "observedField": "obs: share of valid source pixels per cell (0..1), shipped in stages/fields.bin"
-    }
+    },
+    "sourceValueMeaningDetected": "height (median value 0 m against reference radius 256200.0 m)",
+    "sourceValueUnitDetected": "km (converted to m): 0.1-99.9 % spread 2.63 in file units"
   },
   "globeTexture": "./worlds/enceladus/photo.jpg",
   "image": {
