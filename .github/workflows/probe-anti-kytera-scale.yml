@@ -1,0 +1,26 @@
+name: Probe Anti-KyTerra scale/bodies (research only)
+on:
+  push:
+    branches: [claude/anti-kytera-scale-more-bodies]
+    paths: ['.github/workflows/probe-anti-kytera-scale.yml', 'tools/probe/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq gdal-bin poppler-utils >/dev/null
+          python3 -m pip install --quiet --break-system-packages numpy scipy pillow
+      - run: bash tools/probe/probe9.sh
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add anti-kytera/viewer/worlds/_research
+          git diff --cached --quiet && exit 0
+          git commit -m 'Probe results [skip ci]'
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin HEAD:"${{ github.ref_name }}"
