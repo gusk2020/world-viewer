@@ -55,7 +55,7 @@ def georef(info, radius):
     return gt[0], gt[1], -gt[5], gt[3], 0.0
 
 
-DTYPES = {"Int16": "<i2", "Float32": "<f4"}
+DTYPES = {"Int16": "<i2", "Float32": "<f4", "UInt16": "<u2", "Byte": "u1", "Int32": "<i4", "Float64": "<f8"}
 
 
 def area_average(raw, shape, nodata, info, radius, scale=1.0, offset=0.0, dtype="<i2"):
@@ -153,7 +153,7 @@ def main():
     info = json.loads(a.dem_info.read_text())
     band = info["bands"][0]
     if band.get("type") not in DTYPES:
-        raise ValueError(f"Expected an Int16 or Float32 DEM, got {band.get('type')}")
+        raise ValueError(f"Unsupported DEM sample type {band.get('type')}")
     src_r = t["sourceReferenceRadiusMetres"]
     scale, off = float(band.get("scale", 1)), float(band.get("offset", 0))
     mean, obs, geo = area_average(a.dem_raw, (info["size"][1], info["size"][0]), band.get("noDataValue"),
@@ -162,30 +162,52 @@ def main():
     if published_fill:
         oi = json.loads(a.observed_info.read_text())
         ob = oi["bands"][0]
-        _, obs, _ = area_average(a.observed_raw, (oi["size"][1], oi["size"][0]), ob.get("noDataValue"),
+        # A count product (e.g. SPC numimg: images per pixel) marks a pixel
+        # unobserved by the value 0 rather than by no-data.
+        nod = 0 if t.get("observedFromCount") else ob.get("noDataValue")
+        _, obs, _ = area_average(a.observed_raw, (oi["size"][1], oi["size"][0]), nod,
                                  oi, src_r, 1.0, 0.0, DTYPES[ob["type"]])
     display_r = config["body"]["radiusMetres"]
     # One global datum conversion (data preprocessing, not a climate rule):
     # values are either radius or height above the product's sphere.
     lat_rows = 90 - (np.arange(H) + .5) * 180 / H
-    if t["sourceValueMeaning"] == "radius" and t.get("referenceEllipsoidMetres"):
-        # Height above the body's reference ellipsoid (a, c), so an oblate
-        # body's poles are not drowned by flattening alone (planetocentric
-        # latitude, as the product's label states).
-        ea, ec = t["referenceEllipsoidMetres"]
+    lon_cols = -180 + (np.arange(W) + .5) * 360 / W
+    ell = t.get("referenceEllipsoidMetres")
+    fitted = None
+    if t["sourceValueMeaning"] not in ("radius", "height"):
+        raise ValueError("terrain.sourceValueMeaning must be radius or height")
+    if ell:
+        # Height above the body's reference ellipsoid, so a flattened or
+        # elongated body is not flooded by its overall shape alone
+        # (planetocentric latitude; axes along the body-fixed x, y, z).
+        radius = mean if t["sourceValueMeaning"] == "radius" else mean + src_r
         phi = np.radians(lat_rows)[:, None]
-        height = mean - ea * ec / np.sqrt((ec * np.cos(phi)) ** 2 + (ea * np.sin(phi)) ** 2)
+        lam = np.radians(lon_cols)[None, :]
+        cx, sx = np.cos(phi) * np.cos(lam), np.cos(phi) * np.sin(lam)
+        sz = np.sin(phi) * np.ones_like(lam)
+        if ell == "fit":
+            # Least-squares triaxial ellipsoid of the product's own observed
+            # radii (1/r^2 is linear in 1/a^2, 1/b^2, 1/c^2), area weighted.
+            ok = np.isfinite(radius) & (obs >= .5)
+            wgt = np.repeat(np.cos(phi), W, 1)[ok]
+            M = np.stack([(cx ** 2)[ok], (sx ** 2)[ok], (sz ** 2)[ok]], 1) * wgt[:, None]
+            coef = np.linalg.lstsq(M, (1 / radius[ok] ** 2) * wgt, rcond=None)[0]
+            ea, eb, ec = (1 / np.sqrt(coef)).tolist()
+            fitted = [round(ea, 1), round(eb, 1), round(ec, 1)]
+        elif len(ell) == 2:
+            ea, eb, ec = ell[0], ell[0], ell[1]
+        else:
+            ea, eb, ec = ell
+        height = radius - 1 / np.sqrt(cx ** 2 / ea ** 2 + sx ** 2 / eb ** 2 + sz ** 2 / ec ** 2)
     elif t["sourceValueMeaning"] == "radius":
         height = mean - display_r
-    elif t["sourceValueMeaning"] == "height":
-        height = mean + src_r - display_r
     else:
-        raise ValueError("terrain.sourceValueMeaning must be radius or height")
+        height = mean + src_r - display_r
     missing = ~np.isfinite(height)
     observed_share = float((obs * np.cos(np.radians(90 - (np.arange(H) + .5) * 180 / H))[:, None]).sum()
                            / (np.cos(np.radians(90 - (np.arange(H) + .5) * 180 / H)).sum() * W))
-    if observed_share < t.get("minimumObservedAreaShare", 0.3):
-        raise ValueError(f"Only {observed_share:.1%} of the surface observed; not enough to support a globe")
+    # No cut-off on the observed share (owner's rule, 2026-12-10): any share is
+    # accepted, recorded, and the rest hatched as 補完 in the viewer.
     edge_filled = 0
     if published_fill:
         # Resampling the 0.25-degree grid onto 2048x1024 can leave the outermost
@@ -229,6 +251,7 @@ def main():
         "sourceReferenceRadiusMetres": src_r, "displayReferenceRadiusMetres": display_r,
         "datumShiftMetres": (src_r - display_r) if t["sourceValueMeaning"] == "height" else None,
         "referenceEllipsoidMetres": t.get("referenceEllipsoidMetres"),
+        "fittedEllipsoidMetres": fitted,
         "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means",
         "outputMinMaxMetres": [float(filled.min()), float(filled.max())],
         "observedMinMaxMetres": [float(np.nanmin(height)), float(np.nanmax(height))],
@@ -245,7 +268,8 @@ def main():
     config["display"]["reliefColourRangeMetres"] = [int(np.floor(lo / 1000) * 1000), int(np.ceil(hi / 1000) * 1000)]
     if a.image:
         ii = json.loads(a.image_info.read_text())
-        img = np.fromfile(a.image, dtype=np.uint8).reshape(H, W).astype(float)
+        nb = len(ii["bands"])
+        img = np.fromfile(a.image, dtype=np.uint8).reshape(nb, H, W).astype(float)[:3 if nb >= 3 else 1]
         # gdal_translate keeps the source georeferencing (rescaled); the first
         # column's longitude decides the roll, exactly as for any USGS map.
         lon0, *_ = georef(ii, config["image"]["referenceRadiusMetres"])
@@ -255,11 +279,12 @@ def main():
         b = ii["bands"][0]
         if b.get("noDataValue") is not None:
             img[img == float(b["noDataValue"])] = 0
-        img = np.roll(img, ishift, axis=1)
-        valid = img > 0
-        lo, hi = np.percentile(img[valid], [1, 99.5]) if valid.any() else (0, 255)
-        stretched = np.where(valid, np.clip((img - lo) / max(hi - lo, 1) * 225 + 25, 25, 250), 0)
-        Image.fromarray(stretched.astype(np.uint8)).convert("RGB").save(conf / "photo.jpg", quality=86, optimize=True)
+        img = np.roll(img, ishift, axis=2)
+        valid = img.max(axis=0) > 0
+        lo, hi = np.percentile(img[:, valid], [1, 99.5]) if valid.any() else (0, 255)
+        stretched = np.where(valid, np.clip((img - lo) / max(hi - lo, 1) * 225 + 25, 25, 250), 0).astype(np.uint8)
+        pic = Image.fromarray(np.moveaxis(stretched, 0, -1)) if stretched.shape[0] == 3 else Image.fromarray(stretched[0]).convert("RGB")
+        pic.save(conf / "photo.jpg", quality=86, optimize=True)
         config["image"]["processing"] = {
             "firstColumnEastLongitude": float(lon0), "longitudeRollColumns": ishift,
             "stretch": f"1-99.5 percentile of observed pixels to 25-250; unobserved pixels black",

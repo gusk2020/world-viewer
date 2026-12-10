@@ -69,6 +69,7 @@ const HATCH_PERIOD_PX = 10;
 const GLSL_MARK = /* glsl */`
 uniform sampler2D akObs;
 uniform bool akHatch;
+uniform int akHatchKind;   // 0 = our fill (diagonal stripes), 1 = researchers' estimate (dots)
 vec2 akLngLat(vec3 p) {
   vec3 d = normalize(p);
   float lat = degrees(asin(clamp(d.y, -1.0, 1.0)));
@@ -90,23 +91,29 @@ float akMarkF(vec2 ll) {
   if (!akHatch) return 1.0;
   float missing = 1.0 - clamp(akObsAt(ll), 0.0, 1.0);
   if (missing < 0.05) return 1.0;
-  float stripe = step(0.5, fract((gl_FragCoord.x + gl_FragCoord.y) / ${HATCH_PERIOD_PX.toFixed(1)}));
+  float stripe = akHatchKind == 1
+    ? step(0.55, fract(gl_FragCoord.x / ${(HATCH_PERIOD_PX * 0.7).toFixed(1)})) * step(0.55, fract(gl_FragCoord.y / ${(HATCH_PERIOD_PX * 0.7).toFixed(1)}))
+    : step(0.5, fract((gl_FragCoord.x + gl_FragCoord.y) / ${HATCH_PERIOD_PX.toFixed(1)}));
   return 1.0 - 0.5 * stripe * smoothstep(0.05, 0.5, missing);
 }
 `;
 let onesTex = null;
-function markUniforms(obsTex) {
+// Unobserved terrain is either a published estimate by the data's authors
+// ("published: ..." in terrain.processing.missingPolicy) or our own smooth
+// fill; the two get different marks.
+const hatchKind = (processing) => (String(processing?.missingPolicy).startsWith("published") ? 1 : 0);
+function markUniforms(obsTex, kind = 0) {
   if (!obsTex && !onesTex) {
     onesTex = new THREE.DataTexture(new Float32Array([1]), 1, 1, THREE.RedFormat, THREE.FloatType);
     onesTex.needsUpdate = true;
   }
-  return { akObs: { value: obsTex || onesTex }, akHatch: { value: Boolean(obsTex) } };
+  return { akObs: { value: obsTex || onesTex }, akHatch: { value: Boolean(obsTex) }, akHatchKind: { value: kind } };
 }
 // The photo (標準) mesh of a body with an obs field: the same stripes on v1s's
 // own Lambert material, applied in linear space after the map is read.
-function markPhotoMaterial(m, obsTex) {
+function markPhotoMaterial(m, obsTex, kind) {
   if (!obsTex) return m;
-  const U = markUniforms(obsTex);
+  const U = markUniforms(obsTex, kind);
   m.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, U);
     shader.vertexShader = shader.vertexShader
@@ -187,7 +194,7 @@ export function createStageDraw(ctx) {
     akStage: { value: 0 }, akSrc: { value: 0 }, akRampRow: { value: 0 }, akNRamps: { value: RAMP_ROWS.length },
     akLo: { value: 0 }, akHi: { value: 1 }, akLog: { value: false }, akSeaLevel: { value: 0 }, akVegSimple: { value: false },
     akBedLo: { value: ctx.bedRange[0] }, akBedHi: { value: ctx.bedRange[1] },
-    ...markUniforms(T.obs || null),
+    ...markUniforms(T.obs || null, hatchKind(ctx.processing)),
   };
 
   const GLSL = /* glsl */`${GLSL_MARK}
@@ -421,5 +428,5 @@ void main() {
   }
 
   return { createMaterial, createElevationMaterial, renderMercator, apply, refreshFields,
-    markPhotoMaterial: (m) => markPhotoMaterial(m, T.obs || null) };
+    markPhotoMaterial: (m) => markPhotoMaterial(m, T.obs || null, hatchKind(ctx.processing)) };
 }
