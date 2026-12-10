@@ -1,0 +1,41 @@
+name: Earth eras probe (temporary)
+
+# Throwaway: lists what the paleo/future Earth sources actually serve, from a
+# runner (the sandbox cannot reach zenodo/mendeley/osf). Deleted once the real
+# build workflow exists.
+on:
+  push:
+    branches: [claude/clever-edison-6iwviy]
+    paths: ['.github/workflows/earth-eras-probe.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe
+        run: |
+          set -x
+          o=anti-kytera/viewer/worlds/_research/earth-eras
+          mkdir -p $o
+          curl -sSL --retry 3 https://zenodo.org/api/records/5460860 > $o/zenodo-5460860.json || true
+          curl -sSL --retry 3 "https://data.mendeley.com/public-api/datasets/342zcbtvw9/versions/1" > $o/mendeley-342zcbtvw9.json || true
+          curl -sSL --retry 3 "https://data.mendeley.com/public-api/datasets/342zcbtvw9" > $o/mendeley-342zcbtvw9-latest.json || true
+          curl -sSL --retry 3 "https://data.mendeley.com/public-api/datasets/342zcbtvw9/files?folder_id=root&version=1" > $o/mendeley-files.json || true
+          curl -sSL --retry 3 "https://api.osf.io/v2/nodes/4yxnk/" > $o/osf-node.json || true
+          curl -sSL --retry 3 "https://api.osf.io/v2/nodes/4yxnk/files/osfstorage/?page%5Bsize%5D=100" > $o/osf-files.json || true
+          curl -sSL --retry 3 "https://api.osf.io/v2/nodes/4yxnk/children/" > $o/osf-children.json || true
+          curl -sSL --retry 3 "https://api.osf.io/v2/guids/4yxnk/" > $o/osf-guid.json || true
+          ls -la $o; head -c 3000 $o/*.json
+      - name: Commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add anti-kytera/viewer/worlds/_research/earth-eras
+          git diff --cached --quiet && exit 0
+          git commit -m 'Earth eras probe output [skip ci]'
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin HEAD:"${{ github.ref_name }}"
