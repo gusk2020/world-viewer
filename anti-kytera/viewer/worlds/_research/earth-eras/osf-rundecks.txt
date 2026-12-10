@@ -1,0 +1,198 @@
+01_F_AURICA_RAND_CTRL_01.R
+02_F_AURICA_RAND_PD_01.R
+03_F_AURICA_250f_01.R
+04_F_AMASIA_RAND_CTRL_04.R
+05_F_AMASIA_RAND_PD4_02.R
+06_F_AMASIA_200f_01.R
+07_F_Earth_NoAer_NoO3b.R
+08_F_Earth_NoAer_NoO3_Rotb.R
+09_F_Earth_NoAer_NoO3_Rot_Insb.R
+== w/osf/The_climates_of_Earths_next_supercontinent/RUNDECKS/01_F_AURICA_RAND_CTRL_01.R
+F_AURICA_RAND_CTRL_01.R ROCKE-3D/Planet_1.0 fully coupled bathtub ocean - Michael.J.Way@nasa.gov   2021/03/30
+F_AURICA_RAND_CTRL: ROCKE-3D/Planet_1.0 4x5x40 13 layer ocean
+F_AURICA_RAND_CTRL_01: Based upon P1SoM40 but using topography specific bathymetry and topography.
+#define CHECK_OCEAN                 ! needed to compile aux/file CMPE002
+ORES_5x4_L13                ! ocean horiz res 4x5deg, 13 vert layers
+SURFACE SURFACE_LANDICE FLUXES      ! surface calculation and fluxes
+GHY_COM GHY_DRV    ! + giss_LSM     ! land surface and soils + snow model
+LANDICE LANDICE_COM LANDICE_DRV     ! land ice modules
+OCN_DRV                             ! driver for ocean-grid components
+ODIAG_COM OCEAN_COM OGEOM  ! dynamic ocean modules
+OCNDYN_J1O OCNDYN2                            ! dynamic ocean routines
+OCN_Interp                 ! dynamic ocean routines
+OCNGM OCNKPP                     ! dynamic ocean routines
+OCEANR_DIM OFLUXES
+ODIAG_PRT                              ! ocean diagnostic print out
+OCNFUNTAB                              ! ocean function look up table
+OCN_Int_LATLON                ! dynamic ocean routines
+OFTAB=OFTABLE_NEW                    ! ocean function table
+KBASIN=KB4X513.OCN.gas1.nc           ! ocean basin designations
+! All topography files derived from Hannah Davies source data file aurica_rand_ctrl.nc
+== w/osf/The_climates_of_Earths_next_supercontinent/RUNDECKS/02_F_AURICA_RAND_PD_01.R
+F_AURICA_RAND_PD_01.R ROCKE-3D/Planet_1.0 fully coupled bathtub ocean - Michael.J.Way@nasa.gov   2021/03/30
+F_AURICA_RAND_PD_01: ROCKE-3D/Planet_1.0 4x5x40 13 layer ocean
+F_AURICA_RAND_PD_01: Based upon P1SoM40 but using topography specific bathymetry and topography.
+#define CHECK_OCEAN                 ! needed to compile aux/file CMPE002
+ORES_5x4_L13                ! ocean horiz res 4x5deg, 13 vert layers
+SURFACE SURFACE_LANDICE FLUXES      ! surface calculation and fluxes
+GHY_COM GHY_DRV    ! + giss_LSM     ! land surface and soils + snow model
+LANDICE LANDICE_COM LANDICE_DRV     ! land ice modules
+OCN_DRV                             ! driver for ocean-grid components
+ODIAG_COM OCEAN_COM OGEOM  ! dynamic ocean modules
+OCNDYN_J1O OCNDYN2                            ! dynamic ocean routines
+OCN_Interp                 ! dynamic ocean routines
+OCNGM OCNKPP                     ! dynamic ocean routines
+OCEANR_DIM OFLUXES
+ODIAG_PRT                              ! ocean diagnostic print out
+OCNFUNTAB                              ! ocean function look up table
+OCN_Int_LATLON                ! dynamic ocean routines
+OFTAB=OFTABLE_NEW                    ! ocean function table
+KBASIN=KB4X513.OCN.gas1.nc           ! ocean basin designations
+! All topography files derived from Hannah Davies source data file aurica_rand_PD.nc
+== w/osf/The_climates_of_Earths_next_supercontinent/RUNDECKS/03_F_AURICA_250f_01.R
+F_AURICA_250f_01.R ROCKE-3D/Planet_1.0 fully coupled bathtub ocean - Michael.J.Way@nasa.gov   2021/03/30
+F_AURICA_250f_01: ROCKE-3D/Planet_1.0 4x5x40 13 layer ocean
+F_AURICA_250f_01: Based upon P1SoM40 but using topography specific bathymetry and topography.
+#define CHECK_OCEAN                 ! needed to compile aux/file CMPE002
+ORES_5x4_L13                ! ocean horiz res 4x5deg, 13 vert layers
+SURFACE SURFACE_LANDICE FLUXES      ! surface calculation and fluxes
+GHY_COM GHY_DRV    ! + giss_LSM     ! land surface and soils + snow model
+LANDICE LANDICE_COM LANDICE_DRV     ! land ice modules
+OCN_DRV                             ! driver for ocean-grid components
+ODIAG_COM OCEAN_COM OGEOM  ! dynamic ocean modules
+OCNDYN_J1O OCNDYN2                            ! dynamic ocean routines
+OCN_Interp                 ! dynamic ocean routines
+OCNGM OCNKPP                     ! dynamic ocean routines
+OCEANR_DIM OFLUXES
+ODIAG_PRT                              ! ocean diagnostic print out
+OCNFUNTAB                              ! ocean function look up table
+OCN_Int_LATLON                ! dynamic ocean routines
+OFTAB=OFTABLE_NEW                    ! ocean function table
+KBASIN=KB4X513.OCN.gas1.nc           ! ocean basin designations
+! All topography files derived from Hannah Davies source data file aurica_250f.nc
+== w/osf/The_climates_of_Earths_next_supercontinent/RUNDECKS/04_F_AMASIA_RAND_CTRL_04.R
+F_AMASIA_RAND_CTRL_04.R ROCKE-3D/Planet_1.0 fully coupled bathtub ocean - Michael.J.Way@nasa.gov   2021/03/30
+F_AMASIA_RAND_CTRL_04: ROCKE-3D/Planet_1.0 4x5x40 13 layer ocean
+F_AMASIA_RAND_CTRL_04: Based upon P1SoM40 but using topography specific bathymetry and topography.
+#define CHECK_OCEAN                 ! needed to compile aux/file CMPE002
+ORES_5x4_L13                ! ocean horiz res 4x5deg, 13 vert layers
+SURFACE SURFACE_LANDICE FLUXES      ! surface calculation and fluxes
+GHY_COM GHY_DRV    ! + giss_LSM     ! land surface and soils + snow model
+LANDICE LANDICE_COM LANDICE_DRV     ! land ice modules
+OCN_DRV                             ! driver for ocean-grid components
+ODIAG_COM OCEAN_COM OGEOM  ! dynamic ocean modules
+OCNDYN_J1O OCNDYN2                            ! dynamic ocean routines
+OCN_Interp                 ! dynamic ocean routines
+OCNGM OCNKPP                     ! dynamic ocean routines
+OCEANR_DIM OFLUXES
+ODIAG_PRT                              ! ocean diagnostic print out
+OCNFUNTAB                              ! ocean function look up table
+OCN_Int_LATLON                ! dynamic ocean routines
+!AIC=/home/mway/planet10/decks/F_AMASIA_RAND_CTRL_01/1JAN2500.rsfF_AMASIA_RAND_CTRL_01.nc
+OFTAB=OFTABLE_NEW                    ! ocean function table
+KBASIN=KB4X513.OCN.gas1.nc           ! ocean basin designations
+== w/osf/The_climates_of_Earths_next_supercontinent/RUNDECKS/05_F_AMASIA_RAND_PD4_02.R
+F_AMASIA_RAND_PD4_02.R ROCKE-3D/Planet_1.0 fully coupled bathtub ocean - Michael.J.Way@nasa.gov   2021/03/30
+F_AMASIA_RAND_PD4_02: ROCKE-3D/Planet_1.0 4x5x40 13 layer ocean
+F_AMASIA_RAND_PD4_02: Based upon P1SoM40 but using topography specific bathymetry and topography.
+#define CHECK_OCEAN                 ! needed to compile aux/file CMPE002
+ORES_5x4_L13                ! ocean horiz res 4x5deg, 13 vert layers
+SURFACE SURFACE_LANDICE FLUXES      ! surface calculation and fluxes
+GHY_COM GHY_DRV    ! + giss_LSM     ! land surface and soils + snow model
+LANDICE LANDICE_COM LANDICE_DRV     ! land ice modules
+OCN_DRV                             ! driver for ocean-grid components
+ODIAG_COM OCEAN_COM OGEOM  ! dynamic ocean modules
+OCNDYN_J1O OCNDYN2_nosmallmo ! dynamic ocean routines, do not crash with small mo
+OCN_Interp                 ! dynamic ocean routines
+OCNGM OCNKPP                     ! dynamic ocean routines
+OCEANR_DIM OFLUXES
+ODIAG_PRT                              ! ocean diagnostic print out
+OCNFUNTAB                              ! ocean function look up table
+OCN_Int_LATLON                ! dynamic ocean routines
+OFTAB=OFTABLE_NEW                    ! ocean function table
+KBASIN=KB4X513.OCN.gas1.nc           ! ocean basin designations
+! All topography files derived from Hannah Davies source data file amasia_rand_PD4.nc
+== w/osf/The_climates_of_Earths_next_supercontinent/RUNDECKS/06_F_AMASIA_200f_01.R
+F_AMASIA_200f_01.R ROCKE-3D/Planet_1.0 fully coupled bathtub ocean - Michael.J.Way@nasa.gov   2021/03/30
+F_AMASIA_200f_01: ROCKE-3D/Planet_1.0 4x5x40 13 layer ocean
+F_AMASIA_200f_01: Based upon P1SoM40 but using topography specific bathymetry and topography.
+#define CHECK_OCEAN                 ! needed to compile aux/file CMPE002
+ORES_5x4_L13                ! ocean horiz res 4x5deg, 13 vert layers
+SURFACE SURFACE_LANDICE FLUXES      ! surface calculation and fluxes
+GHY_COM GHY_DRV    ! + giss_LSM     ! land surface and soils + snow model
+LANDICE LANDICE_COM LANDICE_DRV     ! land ice modules
+OCN_DRV                             ! driver for ocean-grid components
+ODIAG_COM OCEAN_COM OGEOM  ! dynamic ocean modules
+OCNDYN_J1O OCNDYN2                            ! dynamic ocean routines
+OCN_Interp                 ! dynamic ocean routines
+OCNGM OCNKPP                     ! dynamic ocean routines
+OCEANR_DIM OFLUXES
+ODIAG_PRT                              ! ocean diagnostic print out
+OCNFUNTAB                              ! ocean function look up table
+OCN_Int_LATLON                ! dynamic ocean routines
+!AIC=/discover/nobackup/projects/giss_ana/users/mway/F_AMASIA_200f_01/1JAN1030.rsfF_AMASIA_200f_01.nc
+OFTAB=OFTABLE_NEW                    ! ocean function table
+KBASIN=KB4X513.OCN.gas1.nc           ! ocean basin designations
+== w/osf/The_climates_of_Earths_next_supercontinent/RUNDECKS/07_F_Earth_NoAer_NoO3b.R
+F_Earth_NoAer_NoO3b.R ROCKE-3D/Planet_1.0 fully coupled bathtub ocean - Michael.J.Way@nasa.gov   2021/03/30
+F_Earth_NoAer_NoO3b: 4x5x40 layers modelE version, 1880 atm.; 13 layers in the ocean
+F_Earth_NoAer_NoO3b: Based upon P1SoM40 but using topography specific bathymetry and topography.
+ocean: coupled to GISS ocean model (Russell - Schmidt)                      ?
+#define CHECK_OCEAN                 ! needed to compile aux/file CMPE002
+ORES_5x4_L13                ! ocean horiz res 4x5deg, 13 vert layers
+SURFACE SURFACE_LANDICE FLUXES      ! surface calculation and fluxes
+GHY_COM GHY_DRV    ! + giss_LSM     ! land surface and soils + snow model
+LANDICE LANDICE_COM LANDICE_DRV     ! land ice modules
+OCN_DRV                             ! driver for ocean-grid components
+ODIAG_COM OCEAN_COM OGEOM  ! dynamic ocean modules
+OCNDYN OCNDYN2                            ! dynamic ocean routines
+OCN_Interp                 ! dynamic ocean routines
+OCNGM OCNKPP                     ! dynamic ocean routines
+OCEANR_DIM OFLUXES
+ODIAG_PRT                              ! ocean diagnostic print out
+OCNFUNTAB                              ! ocean function look up table
+OCN_Int_LATLON                ! dynamic ocean routines
+OFTAB=OFTABLE_NEW                    ! ocean function table
+KBASIN=KB4X513.OCN.gas1.nc           ! ocean basin designations
+== w/osf/The_climates_of_Earths_next_supercontinent/RUNDECKS/08_F_Earth_NoAer_NoO3_Rotb.R
+F_Earth_NoAer_NoO3_Rotb.R ROCKE-3D/Planet_1.0 fully coupled bathtub ocean - Michael.J.Way@nasa.gov   2021/03/30
+F_Earth_NoAer_NoO3_Rotb: 4x5x40 layers modelE version, 1880 atm.; 13 layers in the ocean
+F_Earth_NoAer_NoO3_Rotb: Based upon P1SoM40 but using topography specific bathymetry and topography.
+ocean: coupled to GISS ocean model (Russell - Schmidt)                      ?
+#define CHECK_OCEAN                 ! needed to compile aux/file CMPE002
+ORES_5x4_L13                ! ocean horiz res 4x5deg, 13 vert layers
+SURFACE SURFACE_LANDICE FLUXES      ! surface calculation and fluxes
+GHY_COM GHY_DRV    ! + giss_LSM     ! land surface and soils + snow model
+LANDICE LANDICE_COM LANDICE_DRV     ! land ice modules
+OCN_DRV                             ! driver for ocean-grid components
+ODIAG_COM OCEAN_COM OGEOM  ! dynamic ocean modules
+OCNDYN OCNDYN2                            ! dynamic ocean routines
+OCN_Interp                 ! dynamic ocean routines
+OCNGM OCNKPP                     ! dynamic ocean routines
+OCEANR_DIM OFLUXES
+ODIAG_PRT                              ! ocean diagnostic print out
+OCNFUNTAB                              ! ocean function look up table
+OCN_Int_LATLON                ! dynamic ocean routines
+OFTAB=OFTABLE_NEW                    ! ocean function table
+KBASIN=KB4X513.OCN.gas1.nc           ! ocean basin designations
+== w/osf/The_climates_of_Earths_next_supercontinent/RUNDECKS/09_F_Earth_NoAer_NoO3_Rot_Insb.R
+F_Earth_NoAer_NoO3_Rot_Insb.R ROCKE-3D/Planet_1.0 fully coupled bathtub ocean - Michael.J.Way@nasa.gov   2021/03/30
+F_Earth_NoAer_NoO3_Rot_Insb: 4x5x40 layers modelE version, 1880 atm.; 13 layers in the ocean
+F_Earth_NoAer_NoO3_Rot_Insb: Based upon P1SoM40 but using topography specific bathymetry and topography.
+ocean: coupled to GISS ocean model (Russell - Schmidt)                      ?
+#define CHECK_OCEAN                 ! needed to compile aux/file CMPE002
+ORES_5x4_L13                ! ocean horiz res 4x5deg, 13 vert layers
+SURFACE SURFACE_LANDICE FLUXES      ! surface calculation and fluxes
+GHY_COM GHY_DRV    ! + giss_LSM     ! land surface and soils + snow model
+LANDICE LANDICE_COM LANDICE_DRV     ! land ice modules
+OCN_DRV                             ! driver for ocean-grid components
+ODIAG_COM OCEAN_COM OGEOM  ! dynamic ocean modules
+OCNDYN OCNDYN2                            ! dynamic ocean routines
+OCN_Interp                 ! dynamic ocean routines
+OCNGM OCNKPP                     ! dynamic ocean routines
+OCEANR_DIM OFLUXES
+ODIAG_PRT                              ! ocean diagnostic print out
+OCNFUNTAB                              ! ocean function look up table
+OCN_Int_LATLON                ! dynamic ocean routines
+OFTAB=OFTABLE_NEW                    ! ocean function table
+KBASIN=KB4X513.OCN.gas1.nc           ! ocean basin designations
