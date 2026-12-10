@@ -1,0 +1,2696 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpml:FeatureCollection xmlns:gpml="http://www.gplates.org/gplates" xmlns:gml="http://www.opengis.net/gml" xmlns:xsi="http://www.w3.org/XMLSchema-instance" gpml:version="1.6.0336" xsi:schemaLocation="http://www.gplates.org/gplates ../xsd/gpml.xsd http://www.opengis.net/gml ../../../gml/current/base">
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-eec46ca9-9341-4160-baea-a18629d7efcb</gpml:identity>
+            <gpml:revision>GPlates-27bfea36-27bc-4f23-8a34-7724c071a2cd</gpml:revision>
+            <gml:name>Cascadia subduction zone</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">300</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">276</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>104</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:conjugatePlateId>101</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">50.531225435675935 -129.89778894055536 49.633666961260744 -128.64830830835632 48.798909977613924 -128.15296248166132 48.236350867458434 -127.45720026580601 47.533878215968898 -126.84441104346921 46.943577903191461 -126.66214802382025 46.442548495609508 -126.21981423266955 45.795245834799708 -126.13029451964442 44.931289296565922 -125.93406214719442 44.15646681070676 -125.64694981050189 43.476874772139659 -125.81818666409963 42.654066400852024 -125.51478209214241 41.790168674784979 -125.48416980268452 41.002026260210052 -125.32217020578544 40.522310299846652 -125.16708025232204 39.758536068404979 -125.21660551942217 39.184148216331259 -124.7462175372349 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-bf7170dd-460d-46b6-8263-6dd13809252a</gpml:identity>
+            <gpml:revision>GPlates-de31b47d-cc90-47fa-b7fe-1347e9d2bd8e</gpml:revision>
+            <gml:name>Central American trench</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">275</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">251</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>105</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:conjugatePlateId>101</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">4.5389161411447425 -80.477680547262594 4.5585319297705187 -81.988720888968828 4.3825403119979338 -83.612759935188478 4.9839649562778368 -85.4095372350464 5.8528019234895963 -86.903180490721425 6.6150399434309559 -88.399440257490866 7.1955230438881896 -89.125122041541815 7.9661716011620793 -89.725888743192513 8.7345348622039118 -90.84777720298041 9.5599279237797194 -92.067183397341893 9.8043067360629639 -93.083555464598021 10.531681224592909 -94.416634009431718 10.994150498202091 -95.671885501622597 11.701795851567386 -96.854946491858513 11.914958733614444 -98.229557274178504 11.829568923853643 -99.880994436828971 12.515550770343044 -101.83374387884096 13.424250295036648 -104.63840131375055 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-177da67b-2131-478f-b43e-b7267bf95281</gpml:identity>
+            <gpml:revision>GPlates-b9d2d6af-a0e4-401c-bb86-a4c67e1a9a93</gpml:revision>
+            <gml:name>Aleutian trench</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">300</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">276</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>103</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:conjugatePlateId>101</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">59.041960986721044 -145.78863897508472 58.586232367873663 -146.617451259284 58.012438318580173 -147.14867219489827 57.513895376199336 -147.87402501322111 57.013448675706776 -149.07794310715613 56.664711951696873 -150.22862182821174 56.388036743997347 -151.28876992801696 56.049869941258983 -152.25656922283548 55.588636127041227 -153.41290726632275 55.124764922694503 -154.5081369880017 54.561689685016972 -156.20100512395541 54.186877571885987 -157.93998488213688 53.776926831606488 -159.60044278694036 53.560389245187608 -161.16800474883826 53.226068400448277 -162.78960558655149 52.880178205204288 -164.14691083055359 52.575843121341428 -165.12591864777986 52.136403182882034 -166.74724407590489 51.787988691179038 -168.25051539561701 51.409455017532039 -170.05581941865572 51.235677253562955 -171.21154761886962 51.100250565322639 -172.76396829764485 50.856327951970606 -174.154975266218 50.670972020191655 -175.22481242118994 50.512416274496459 -176.6883659095798 50.450730424652278 -177.62893366938687 50.419951808513119 -179.30414102332995 50.390131360043 179.40757088332688 50.618897656976358 178.17454198660317 50.743400881705362 177.02600963685148 51.008010166600144 175.86669088585933 51.234995657538761 174.8420242873527 51.486859720313774 173.43904718214858 51.82886458349261 172.40221399011145 52.230668614024005 171.21602996321926 52.579254211858512 170.08995577254635 53.390513287554349 168.17495033398649 54.508469242008033 166.04336232340208 54.866889780336678 165.37321552007697 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-113834ce-9e3f-4112-942f-6f28fd009c6d</gpml:identity>
+            <gpml:revision>GPlates-7c3308c1-c1f3-4ce4-a68a-8363d3fcb80e</gpml:revision>
+            <gml:name>Hikurangi trench</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">300</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">276</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>806</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:conjugatePlateId>801</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">-36.783050214552574 -179.61656177961888 -35.881833120315335 -179.03948871410461 -34.75855692725753 -178.71081498859448 -33.731390891343359 -178.25115287320818 -32.757882359875524 -177.69367033863332 -31.711361028426143 -177.33495508175216 -30.506503122589422 -176.70296020141225 -29.335166356718279 -176.25496188161796 -27.918603081864436 -175.79976433234179 -26.630092840246629 -175.57999395483654 -25.445049034318409 -175.35040336531256 -24.458517246369457 -175.3596989537765 -23.699739278505092 -175.07885358572915 -22.896766627313372 -174.64175312499174 -21.953951731434632 -174.11362872450891 -21.093602017786832 -173.69650714284552 -19.78732100837237 -173.16499736369104 -18.756966645776046 -172.78429042744898 -17.780821141791368 -172.56318684834437 -16.654754174899715 -172.25848936576452 -15.903613773362693 -172.31411079937834 -15.366413369250306 -172.55270311324182 -14.84172680474002 -173.01982758177598 -14.539302550739203 -173.61380437104617 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-aed956f0-34cd-41b6-89f2-7c108a288537</gpml:identity>
+            <gpml:revision>GPlates-3bf7b06c-d6cc-460b-a881-1122ba02d1a7</gpml:revision>
+            <gml:name>Kurile trench</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">300</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">276</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>304</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:conjugatePlateId>301</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">53.688712465017723 164.32324034144614 52.945872635941015 163.4580134577516 52.480373174500095 162.66219385091364 52.136033978304098 161.86154427664823 51.718312806265864 160.88758061528242 51.214249764244919 160.29599790523943 50.901643445758474 159.90394154918809 50.450240913621265 159.51456057971325 49.931267521979187 158.83495445649265 48.964703930649087 157.41100138763815 48.350859769949999 156.53832869613629 47.732653175481374 155.70917621372899 47.190325140652 155.08060786541355 46.662301301852821 154.48438164226866 46.239325549847607 154.02908849224917 45.742862816602916 153.37819588944038 45.270468439545063 152.59983735985136 44.953579591501345 152.09529593988034 44.60689639967061 151.40829456274477 44.325019676825988 150.77389744783707 44.029580826099476 150.08373859106675 43.725382641322966 149.46657056788192 43.392160328326391 148.88503884014085 42.846394785176223 148.18842785756888 42.640211881344712 147.91732262629719 42.40061463785117 147.06454770182589 42.011775064615236 146.52498696183099 41.281260572440814 145.72578710808116 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-7ee95358-7323-43ad-ba8f-7d09227125f6</gpml:identity>
+            <gpml:revision>GPlates-9676ff19-18e8-4dc9-a3dc-a184532d497c</gpml:revision>
+            <gml:name>Japan Trench</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">300</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">276</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>305</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:conjugatePlateId>301</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">40.859772826389502 145.28346273591268 40.181669440764551 144.74163824847787 39.420037356075795 144.36707873798204 39.075790663259205 144.18584782224039 38.487057149990058 144.06533510217568 38.020140353401175 143.98599899561643 37.308216831085005 143.63384734362745 36.456665652300124 143.09031080232805 35.875169127265927 142.90863065860717 34.822689006880637 142.58121190703079 34.572530857226603 141.80505775440375 34.017003648720767 141.66816967283438 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-df6d4554-11b1-41f2-9f0c-44b31fd8d2fa</gpml:identity>
+            <gpml:revision>GPlates-d4cd9b05-f85b-4451-b5bd-b1178c80ac6b</gpml:revision>
+            <gml:name>Izu-Marianas Trench</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">300</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">276</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>306</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:conjugatePlateId>301</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">33.679993059347893 141.74671509921077 33.127919674264142 141.8692749761999 32.705106507360441 141.97009818013763 32.181336489687894 142.02688762927119 31.51554078680158 142.05500875427288 30.929895371838732 142.13278638636936 30.358746398655882 142.43840314329873 29.605962780146932 142.64635800599237 28.850733901886493 142.92843254122164 28.195659558281601 143.24932907037592 27.677384615635852 143.31960336696037 27.114457725814336 143.30350076405045 26.654459121713668 143.25395625170691 25.95845581830255 143.15805251077194 25.310198514097941 143.24416108756398 24.789163566623447 143.38714374092311 24.330522861466552 143.68076528762683 23.918644615056987 144.15290733611528 23.469911127657486 144.65746469383831 22.809547472142437 145.29567991448511 22.121745957982064 146.00519533035799 21.672684094354825 146.51908176539641 20.92369471709231 146.90069471896692 19.982022671678912 147.40470406594565 19.213984744795184 147.6176262151678 18.398843752208357 147.81810338971732 17.701942669634089 147.86834019767861 16.998708019154726 147.80406685164354 16.394496027647516 147.78275352449609 15.372739387493622 147.59731837512777 14.793402119937152 147.4090754066811 14.32309609079919 147.21535989795615 13.763041355438032 146.93260814409985 13.314770103202962 146.48394040526136 12.85848627375259 145.92503489496642 12.50604126106899 145.43008577975141 12.248477373661206 145.04626478042758 12.0011463650615 144.45534373933685 11.751044280578379 144.0249400935964 11.51329717445928 143.31839717252137 11.456326032946757 142.62862422598289 11.406242218408886 142.05017322631278 11.162824698490841 141.50445709761689 10.93610400365948 141.02244286369887 10.981266278561275 140.32335044944847 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-721186bd-2a7c-4798-b31c-ee1413c3041b</gpml:identity>
+            <gpml:revision>GPlates-adfd7c27-495f-4144-9a64-2cdd7f272477</gpml:revision>
+            <gml:name>Ryukyu subduction zone</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">300</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">276</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>307</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:conjugatePlateId>301</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">33.486297120115552 137.49862943451873 33.110287492129473 137.11431884941607 32.940072184210443 136.57817003505903 32.594380867728397 135.7776716154049 32.567066402813055 135.17781170267372 32.195621304699692 134.63994448355257 31.767880302281213 133.70554374923506 31.418611002481168 133.30703310447774 30.891780526480559 132.85685475142711 30.103131110062929 132.45916494537278 29.61578238547127 132.03807677208155 28.976052200138493 131.63677846618637 28.518860529115084 131.12868960471425 28.140960430799478 130.74280272564889 27.831109354226886 130.23926885016411 27.417958869157015 129.8814528363439 27.011745076024514 129.34897923354021 26.66004950683768 129.10188172467326 26.206758894335781 128.54861529808687 25.945245920334706 127.60528609695777 25.760792348029895 126.94495068825445 25.459106969668422 126.33346694615189 25.244290086014225 125.77695885815136 24.955946570301339 125.44553762432349 24.622888589750932 125.01506703043948 24.381473780104383 124.31444026280417 24.158982580220147 123.66581076564927 24.024035137437391 123.06885511431047 23.97560663287825 122.22404405063452 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-091cc9f2-e591-4489-b94f-94cf1b5eef5e</gpml:identity>
+            <gpml:revision>GPlates-2cf35f9f-5cec-4c6a-9acf-61da448e303d</gpml:revision>
+            <gml:name>Phillipine Trench</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">300</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">276</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>308</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:conjugatePlateId>301</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">15.320933911090535 124.13967916900215 14.687398843290424 124.86461099358127 13.780206625052092 125.39266303885422 13.075484082898841 125.79038829294298 12.25051943541119 126.29559417025841 11.550615147981446 126.63125142278986 10.778754023880722 126.91034584555388 9.8266377590347656 126.95127455787002 9.0008546878856208 127.081989965261 8.2470528017322611 127.39368336987968 6.9000288920321626 127.45136916480442 5.9124313083058473 127.59748618593837 5.0571789150273831 128.06912001545933 4.1120692043252971 128.50513746451853 3.333234530489928 128.81132738709047 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-1c112bee-bc88-4a23-b651-ad190e706a50</gpml:identity>
+            <gpml:revision>GPlates-beb09db3-2c13-434a-921f-f2d15ebdbed3</gpml:revision>
+            <gml:name>New Hebridies</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">300</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">276</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>309</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:conjugatePlateId>301</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">-7.258499805259949 148.92426962019857 -6.9778149773834004 149.45626122749147 -6.8334920299283333 150.265234303781 -6.5456386904168005 150.98974372205532 -6.1570603611468169 151.66818919268249 -5.8235588566869927 152.34996225505458 -5.8067401008770014 152.79677603261601 -6.0412555188383887 153.61267943301399 -6.8303230821849823 154.4607663721643 -7.2994748440773112 155.0481936358949 -8.0104982302082135 156.06424755586715 -8.6051721281038986 157.07114486301819 -9.0691114327548004 157.6627527765404 -9.3119296796584159 158.39390005896217 -9.8541516809684406 159.5072540979063 -10.390334684130435 160.54336163079878 -11.101415107988863 161.32569229564135 -11.261512617147796 162.31390181902893 -11.087665885588585 163.20388139520983 -10.756433021703719 164.42525900868307 -11.028578737051067 164.90659978549354 -11.470957823030828 165.57746482815273 -12.187907607472859 165.79434300144354 -12.904095022810887 165.93066426575146 -13.694493574692149 166.21064959069932 -14.781461981715285 166.33541433595821 -15.571758137802382 166.45493225784114 -16.478407464135454 166.84865459768022 -17.531965419423596 167.28485214288091 -18.396017694405419 167.47319424147011 -19.689119548124992 168.08969270539689 -20.515445541134579 168.42412411347956 -21.420749847353964 169.02237441365983 -22.244306398048405 169.62835973438422 -22.827815039044133 170.70151335649143 -23.026506594160089 171.38891164400019 -23.102293418815208 172.78684129905693 -22.815615891867452 173.86534464701441 -22.351177388453983 174.79263836276544 -21.809062083635197 175.73884495308261 -21.062733981301751 176.82719294375539 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-50c106c3-015c-4e2d-aa57-9f4f969205b3</gpml:identity>
+            <gpml:revision>GPlates-21b62590-e33f-45ab-9a2a-716605e03d86</gpml:revision>
+            <gml:name>Macquarie subduction zone</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">300</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">276</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>807</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:conjugatePlateId>801</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">-46.782482673082939 164.88071643621998 -47.168870813730102 164.90327508261731 -47.553417898039626 164.60499074356267 -48.257618780461371 164.27769305990043 -48.927245387340029 164.1274151797609 -49.323649088547157 163.76196475867698 -49.915551655243291 163.09634648470183 -50.583683848741799 162.40418796350966 -51.048034579813006 161.87312628096518 -51.636597455970225 161.28615852181079 -52.137543210692399 160.88139421285226 -52.930215658859701 160.01546414226229 -53.555288697602663 159.24654123528308 -54.321915349440935 158.57346982643671 -55.061304855107416 158.19138054777375 -55.913075679681739 157.79418574354239 -56.537268016079686 157.58719027181922 -57.320826054783026 157.53869881614258 -58.525846269834119 158.00367180832723 -59.251826803202732 158.62604352281895 -59.396195975178827 159.09695749412458 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-7b648f2d-06ca-4342-84df-e1c40474440c</gpml:identity>
+            <gpml:revision>GPlates-dcd9b02f-ecc2-45c3-8060-331d278c1190</gpml:revision>
+            <gml:name>Scotia Arc</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">275</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>808</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:conjugatePlateId>802</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">-52.50795796013486 -45.583374080991348 -53.107364427794302 -41.474182168413478 -53.622780236831773 -37.932025730432088 -54.109534562830959 -34.840618839625769 -54.717983694290425 -30.87738981524425 -55.421826731068961 -27.974612117148013 -56.300141041109661 -26.152043724000762 -57.47349190370403 -24.220708257047693 -60.587668800166796 -23.647696659727647 -62.767814254374613 -24.091140267706876 -65.100400932005783 -23.648481060915309 -66.487833736365729 -21.103745757140683 -68.140782613356365 -16.131405192975418 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-bed21a77-df8d-4fec-8971-f43104bf0fb2</gpml:identity>
+            <gpml:revision>GPlates-cd3437a1-f05c-4ef9-aed4-b8c6890f07da</gpml:revision>
+            <gml:name>Lesser Antilles arc</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">300</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">276</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>106</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:conjugatePlateId>101</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">20.40509580856931 -68.095560661698457 19.961591377241788 -67.337078882904862 19.857133276285367 -66.633902945956365 19.957184248214908 -65.593547205933717 19.967262018331361 -64.863139048565472 19.816994485575105 -63.578560759388303 19.612030940233815 -62.738764392477279 19.269952862937181 -61.7374041965899 18.64296667471584 -60.858967721858875 18.073098391194065 -60.203758535829394 17.375205313961473 -59.530145158578883 16.6741357236656 -59.064644790530153 15.913594770202785 -58.760795631134393 15.283799700170771 -58.247163126966946 14.852069592041119 -57.703588042472795 14.052322197585342 -57.634501232868104 13.062010573340862 -57.533647049546872 11.806313869324603 -57.455141487872034 11.024883292800794 -57.654245137512383 10.406423134323243 -58.044311885805257 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-f2719f8e-4dd3-4552-9770-5eddc30bd9af</gpml:identity>
+            <gpml:revision>GPlates-c53f8542-16e5-4c3a-8294-97c00d7270f2</gpml:revision>
+            <gml:name>Lesser Antilles arc</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">275</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">251</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>106</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:conjugatePlateId>101</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">18.255096875862964 -71.663642575699356 17.517141099617358 -69.49089313103697 17.120525727330314 -67.041301915095062 16.055926027646631 -66.236941707517389 15.023140129683361 -65.089240766416509 14.486975651662044 -63.216577834389362 14.356218527617363 -61.374228108795023 14.26773852775198 -59.972223154065738 13.18635218036755 -58.775625102896747 12.245049514491281 -58.159309152859507 11.024883292800794 -57.654245137512383 10.340278173561961 -56.198585758403929 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-59bb3c98-a3d1-40db-befd-648c72c997fc</gpml:identity>
+            <gpml:revision>GPlates-b31d4574-2668-4fd4-a95d-90a4f507d5ab</gpml:revision>
+            <gml:name>Central American trench</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">300</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">276</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>105</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:conjugatePlateId>101</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">7.1604735668434278 -78.124791454665925 7.3489650190831561 -78.476005930962714 7.5094097909350088 -78.839756041987883 7.4109409787904168 -79.218711895814522 7.1889154036912286 -79.618746004580743 7.0186491190795222 -80.061866800446296 6.9731708820695371 -80.716002817174868 7.0185133973830434 -81.429368687833943 7.2498274148403086 -82.193989114735061 7.68634139294418 -82.902568260542907 8.0615765285814707 -83.472156356941298 8.3665493843717869 -84.246180362314306 8.6520525465274538 -84.947338264819379 9.0054330118154216 -85.544469156896383 9.3987524645139615 -86.073403091797005 10.039334552167348 -86.512257922013248 10.796572539985963 -86.937009488845575 11.310133363493929 -87.387480452007381 11.739027061191434 -87.875173818811092 11.964344148028678 -88.349556164408384 12.424165231735733 -89.329633429226632 12.79647039540731 -90.348733665704231 13.148408696835418 -91.412276146246057 13.545240363899476 -92.189091433941144 14.076557004289993 -92.982095085141282 14.228234622299237 -93.727190438638033 14.792956996372338 -94.542947328260965 14.845922707226748 -95.145657131981011 14.928239400424316 -95.88940302221306 14.938876058291376 -96.805958197840042 15.002269688119714 -97.586913260300719 15.215597550624187 -98.226762601187332 15.386299877330554 -98.703292198646423 15.549702155894456 -99.366479990373804 15.749548776866689 -99.856436189670987 15.814878716086382 -100.22192491022284 15.866991575898167 -100.54173601734944 15.962961294832191 -100.98982355076159 16.175114945656805 -101.52247939022288 16.611068537477433 -102.2837413421004 17.309507317987357 -103.74231180989264 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-f785d95b-a52e-4c98-bd92-49f2eec20111</gpml:identity>
+            <gpml:revision>GPlates-7f1059b3-d2ef-4754-b688-7de5d833038c</gpml:revision>
+            <gml:name>Peru Chile Trench</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">300</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">276</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>202</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:conjugatePlateId>201</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">-46.603325472503847 -76.510174452565863 -46.073556657875621 -76.123841770125836 -45.505676936297931 -75.877215588726969 -44.773349408600204 -76.043364167382606 -44.102313173268449 -75.968509761389612 -43.530406030543617 -75.868831251122941 -42.960190564568656 -75.750012245843465 -42.357400895949944 -75.63013214508392 -41.646124083955982 -75.470139494663002 -41.204718007368825 -75.357085380677304 -40.58935934765443 -75.514458533915743 -40.013203504923005 -75.385877341140173 -39.374414151625096 -75.384077894464127 -38.650046874101847 -75.205257568758825 -38.08537256318764 -74.956900421265175 -37.424051060390966 -74.92686935677817 -36.719743398662558 -74.823741655213027 -36.150839804692311 -74.612871396890355 -35.519653605470779 -74.23946512430247 -34.748199659227275 -74.011897556886197 -34.16588876070233 -73.658378488681223 -33.61514705217251 -73.22212899093077 -32.632403498703177 -73.08135409005979 -31.975274456139349 -73.010449745642561 -31.446623161335388 -72.924840122473526 -30.814057936641667 -72.860244030121677 -29.802769158826887 -72.640748396775976 -28.848556169942107 -72.573118661406284 -27.922236905331367 -72.365575241514136 -27.199789403207962 -72.145627961781869 -26.346662218201079 -71.946566730134904 -25.563855952290879 -71.843376668288698 -24.625607702715879 -71.78473680199312 -23.847515615649868 -71.630946732060934 -23.012893709105519 -71.558565743770899 -22.195581395193347 -71.600106504819408 -21.463923486550673 -71.512097764714639 -20.570179995132502 -71.549540893053432 -19.751712650007288 -71.51936633990384 -19.080318182537042 -71.986033055688836 -18.475673228336881 -72.682466048545095 -17.725053336010529 -73.47380702048298 -17.081204104866369 -74.386473614566185 -16.371256632048809 -75.169211037617856 -15.657990491368686 -76.264792026452298 -14.904082150745058 -76.718229164234913 -14.361787483217823 -77.384791848314748 -13.506574089445431 -78.237238161711758 -12.475722243074532 -78.802662716906127 -11.925700803071571 -79.396132855601209 -11.19028746191862 -79.809409703677147 -10.542740673844643 -80.089369022375223 -9.7559797117612188 -80.641144627070233 -9.096225612785771 -80.942611354102368 -8.2762755156105801 -81.185126716761204 -7.5578035409744704 -81.610953242395638 -6.5751179911937854 -81.901684061881753 -5.6811092118269935 -82.100800641001058 -4.4182306866394496 -82.178694607609444 -3.5132398859100684 -82.044389876959201 -2.6953570461901668 -81.760912872871913 -1.7072410832578673 -81.861679144977899 -0.72668875506936337 -81.655520253121551 0.075341321875167802 -81.316094339427821 0.80130110853407499 -80.968783220685594 1.6722098386847304 -80.329056141803122 2.3447254940322355 -80.128937806730889 3.0562983811169286 -79.548083384289967 3.5703806219756009 -79.02307564813303 4.2708282538307287 -78.55398435881709 5.0665128327436486 -78.285444680537452 5.7635145371666274 -78.2375893503079 6.5192418495958862 -78.610514275969294 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-bd06c9a1-44e0-4322-9e4d-a7db85039ef1</gpml:identity>
+            <gpml:revision>GPlates-306fdfa6-7042-4d3a-9311-2771b1ad359f</gpml:revision>
+            <gml:name>Peru Chile Trench</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">275</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">251</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>202</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:conjugatePlateId>201</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">8.5651989289314052 -77.998386119064364 7.5432315540720003 -77.642838570438727 6.3895765484233253 -77.938258531955384 5.2837680637071838 -78.810158900146433 4.6319404309565853 -79.234813965382074 3.312702091382683 -80.043933634925665 1.9917323899846995 -80.661594355628409 0.72557690295725441 -80.974470520956061 -0.67034102084964919 -81.12311454309085 -1.3740981415229179 -81.241220461037045 -2.8610450895981918 -81.53778354395422 -4.487107927798144 -81.3397685095875 -5.9299350299034836 -80.892342082855777 -6.9661969973998836 -80.447155027249636 -8.1414995734428572 -79.701475502867652 -9.4649031739714875 -79.037010113652556 -10.401042903268893 -78.307077638343202 -11.271378262449376 -77.735901712755734 -12.280811649211813 -76.818599773351607 -13.353408172106668 -75.734659413758251 -14.482251929237208 -74.732156211492466 -15.289581158393188 -73.737977907948348 -16.016448583319612 -72.843619034764004 -17.303098086277775 -71.401994635206833 -18.585046533495124 -70.847051675425107 -19.811887619460013 -70.814645365903971 -20.968728056223505 -70.742985094589443 -22.226690697348765 -70.930825432567019 -23.4725499268908 -71.059657021440898 -24.784372665363051 -71.209394269389847 -26.008593435865802 -71.46838685007215 -27.462369237624486 -71.73082986327033 -28.787637942418094 -71.97485880687853 -30.107222460143305 -72.057995342112179 -31.749393810322587 -72.250911644046099 -33.131531121171385 -73.145302094916303 -34.766764598376454 -73.722191004080727 -36.011651903402033 -73.823938988242375 -37.399219221006817 -74.133970010862342 -38.429608794382602 -74.374380672537782 -39.72590016934943 -74.36964083283813 -41.042296344631737 -74.604596204143803 -41.994507674699328 -74.903697172156342 -43.396273517065396 -74.92030078746518 -44.604532093457031 -75.166408481096383 -45.920700539432332 -75.43671867329185 -47.391771432684834 -75.581905179709864 -48.853737739135418 -75.3505515804884 -49.733185844974287 -75.249000827691148 -50.799603526134121 -74.830215205584139 -52.042083092236588 -73.655002891570888 -52.891400059635146 -73.094879824733653 -54.291053791597463 -70.40832591235656 -55.096749153958051 -68.743538124789467 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-8ae83bfc-9775-4612-8af9-db7b22397bf4</gpml:identity>
+            <gpml:revision>GPlates-2b4347b0-962c-4a42-b24c-bb5108c215ab</gpml:revision>
+            <gml:name>Scotia Arc</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">300</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">276</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>808</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:conjugatePlateId>802</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">-54.778183443891891 -33.338062438741517 -54.827523125893904 -32.299773799680942 -54.905839241711313 -30.548515189590542 -55.114406641300313 -29.265183033722554 -55.328004056690212 -27.538973682722808 -55.681921958576694 -26.445105206590785 -56.308525639734796 -25.551193516510242 -56.833227948127458 -24.741755485867063 -57.717339721263173 -24.346544801030387 -58.482277274482861 -24.083372535841931 -59.279762924115062 -24.1005670070824 -60.01489034420883 -24.957569159745585 -60.491212832433739 -25.907763308832152 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-b44ef353-2cf7-46a7-a5b1-fa952fefc5f6</gpml:identity>
+            <gpml:revision>GPlates-4befdf7f-80f5-4749-a8b7-7ca228db6424</gpml:revision>
+            <gml:name>Sumatra Trench</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">300</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">276</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>303</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:conjugatePlateId>301</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">14.58937055324245 92.819605678825269 14.23571968613396 92.544181657349952 13.453103984543672 92.083323615994047 12.835688788241821 91.959626316230128 11.920333934869937 91.692362432824936 11.549861858564388 91.651024004304915 10.874043534326431 91.631299366686676 10.031454890164381 91.50857687668767 9.3402799763958289 91.489830298771835 8.8982333295392593 91.600525267880371 8.3269255280580161 91.761343303434288 7.6428936638437071 92.052284890772782 7.0144783236682002 92.222761375305595 6.2944906303608255 92.259466763054576 5.5799998632534287 92.330936971891177 5.1503296746036096 92.6146140177013 4.4317361217550619 92.903607018648671 4.002007986770951 93.347461589834481 3.3774481631429558 93.626744292889683 2.9071022760166283 94.072968029969786 2.5172599367704023 94.53009629342445 1.8480894436644828 95.01294693110566 1.3637813581096849 95.448029152666706 0.93121440570835579 95.7286924988762 0.38107220316883744 96.207493508489534 -0.030390065670046599 96.37442389967876 -0.50307070579755364 96.62226836804841 -1.0418552459637733 96.915069803091484 -1.4838939658512533 97.121249411609725 -1.9517206371625493 97.403333507210931 -2.3792146507154825 97.715949591688741 -2.9746416301441294 98.123635494456636 -3.4991936329410969 98.52141318454666 -3.9074770576789386 98.976132818072614 -4.5084687906605678 99.347510952452296 -4.8962527873636184 99.690358117428929 -5.3259403971773116 100.25720392201715 -5.8050526725155862 100.46702824202252 -6.327444913722525 101.15628269922414 -6.9451943269641818 101.42188251036762 -7.4168381408746962 101.95999634086273 -7.8382351729608928 102.60168345345213 -8.1057478242370369 103.04042379621754 -8.2510405888011835 103.57233374425728 -8.4321442293423328 104.10972494394264 -8.7207910016656758 104.66305768683678 -8.9577960042953677 105.06334690566378 -9.2058265030133057 105.64928148724745 -9.3096816306142891 106.4117433240847 -9.6074681556122812 107.18335990968887 -9.7160356545908506 107.53699161654799 -9.9669064323120651 108.2418249561528 -10.08012091341574 109.24625528724283 -10.352417783834515 110.00365935145918 -10.517440293802322 110.83999516944344 -10.730280720160325 111.83239400864187 -10.720565900199704 112.60606236288486 -10.922913764630877 113.41461402340418 -10.962269624129977 114.26487550711303 -11.078854633420391 115.24584707231307 -11.208886185182147 116.23065499662178 -11.300459415352977 116.93329454921604 -11.568789146445962 117.8306437072862 -11.550403726614185 118.83544302945197 -11.637389938080306 119.6376357668484 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-10bf14df-12fb-497f-8b49-7b476e1a714f</gpml:identity>
+            <gpml:revision>GPlates-29b56994-dfb7-40cd-aecf-b7d1a0b921aa</gpml:revision>
+            <gml:name>S. Aus sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">275</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">251</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>815</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:conjugatePlateId>801</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">-24.003606396512048 122.15368587742206 -25.057856481460089 124.27092800021906 -24.978788908072872 126.93176857784968 -23.72121921277979 130.41673454063164 -23.186683290117887 133.14561610993874 -22.939707798897889 135.61690640630326 -23.064903278110247 138.55011625121477 -23.807796219514294 140.57180671909688 -24.397793240229483 142.25766138363377 -25.861630801315393 144.48356354185856 -27.005310873234027 145.09452999228003 -28.894364616243273 146.63759788948303 -30.03083286412387 147.84990727740578 -31.861600294505852 148.22259520294861 -33.664314647335409 148.86649176397285 -35.184636529226424 149.44998148118952 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-fffb0abb-da45-45b9-a5e5-3bd7cdada8e4</gpml:identity>
+            <gpml:revision>GPlates-23bf3462-dacc-40f7-90b2-512abd2012a4</gpml:revision>
+            <gml:name>Sumatra Trench</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">275</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">251</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>303</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">275</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>301</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">-10.364022271838683 118.0748034387244 -9.7137567334121826 115.60669320877165 -9.1878199671178269 113.61814753042269 -8.0670769729640295 110.76569827931279 -6.431895797382146 107.67492620662739 -5.3372613928007091 105.01818515707376 -2.8356800147932653 103.19018602481241 -0.11645277541625963 101.29299100755307 2.1186961623183351 100.30669024600178 3.4016080890964457 99.425827907295115 4.1322043599239313 98.230832140823992 4.6497741065885139 95.730685916417627 4.9432309873032638 92.730286748028206 4.9326830138032243 89.940694039216467 5.1134821982989411 86.984457689573318 5.1106560782278248 83.362271639481378 5.7042665531419585 79.805496625366345 6.7528664276473513 75.839748256279037 7.9251390733118052 72.344875536605841 9.1434829243423508 69.73687177087254 10.782056960671095 65.917012632064385 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-9f4fbeb6-1ff4-4286-b96e-556d66a22835</gpml:identity>
+            <gpml:revision>GPlates-f39d109d-e4d2-4bd8-a438-ea27ddc9b0bb</gpml:revision>
+            <gml:name>New Japan sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">275</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">251</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>311</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">275</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>301</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">19.80718467904563 128.08068155557174 22.820251211524884 128.29532289134582 24.27518185635774 129.70865871727267 25.93478253002975 132.36867812459977 27.294151600052786 135.4393282670529 28.531116504260172 138.10457967944998 30.62222114166893 141.55888184819239 32.049095440169992 145.52148346073923 32.262049395204215 148.26673452736119 33.401672695332849 150.07263558415227 36.416473678441555 151.71902606910331 39.387258809466239 154.08599946101407 40.962132670009233 157.50626099112074 42.669109428620168 161.30423101512835 44.804692162914442 165.99654457927699 46.859379598656766 168.55660188897818 48.856713338324617 172.3301746915881 51.626127425212012 175.93113470335055 54.355366379878767 -179.37314184958575 54.67887687298478 -174.99890598549635 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-40516692-8079-4bc8-865f-dbf3b592aaf4</gpml:identity>
+            <gpml:revision>GPlates-74cace17-175c-4962-8631-61f13cf6df68</gpml:revision>
+            <gml:name>Aleutian sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">275</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">251</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>103</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">275</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>101</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">49.693364205795007 -169.01973219953641 50.068393605579132 -167.75178238798384 50.302773315138957 -166.05877397004349 50.498758346053634 -164.84597572691237 50.757704237757359 -162.91838572398643 50.925414618986778 -161.98256058542054 51.120064878568662 -160.83145770405037 51.246744881209082 -159.49371636406264 51.409382466701089 -158.28088120535639 51.813019223354495 -156.69810361154887 52.092196253438139 -155.39566338491952 52.526348238463008 -154.30519103605866 52.825825628075059 -153.20743532117402 53.41056171066483 -151.65871658241937 54.022756429905357 -150.58725860252568 54.401676198442473 -149.35147594659398 55.061597741873875 -148.22880299083414 55.522123395969416 -147.38237102869303 55.885124640678818 -145.99701122806675 55.878547212870309 -144.63919512657262 55.863518091489674 -143.93563389478868 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-88f2d11a-2d17-4d6c-829f-7e481eda2f20</gpml:identity>
+            <gpml:revision>GPlates-af909a45-99bf-47cb-b916-b1c4713080e9</gpml:revision>
+            <gml:name>Circum Ant sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">275</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">251</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>810</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">275</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>802</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">-66.473006798307296 -78.331419155297141 -66.931953056721738 -80.020533738145076 -67.437988685407262 -82.245005590006102 -67.935549440887797 -84.441914121167812 -68.534248384946068 -86.07822993154312 -68.968400402135671 -88.074002251941295 -69.287178261394942 -89.788337315370271 -69.344437964867637 -91.821210366341461 -69.522584443417358 -94.4112656098401 -69.63070727143554 -97.017291781980177 -70.053650783614074 -100.14803584896455 -69.767011917294383 -102.70300559449795 -69.725067578392 -105.3720171320259 -69.700193626768467 -107.84459785197213 -69.792272771448268 -110.30423363828336 -69.515023965795123 -112.81226717597508 -69.317488263276971 -115.62560523639029 -69.346483613945864 -118.06009662708232 -69.520625574982773 -119.98693755360932 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-115767ed-c344-4d33-8f27-f852419878c4</gpml:identity>
+            <gpml:revision>GPlates-17c0badd-b54b-4dc1-b43f-bb5d45ba6158</gpml:revision>
+            <gml:name>Iberian sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">201</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>316</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>301</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">50.706487599648547 -25.392897941392313 49.229042577097161 -22.623415583665519 47.893336947385919 -20.344784436769121 46.412839668535618 -17.74319418211514 44.987423668722073 -16.99847616540378 43.452449860312036 -17.458070211930266 42.070042593350166 -17.576350930038924 39.790365186622928 -17.026182815498 38.031008606064177 -16.46779292838735 36.577072817746007 -16.514295871054802 35.231703066387126 -17.119172438992337 34.224920776447192 -18.130844096461576 33.138709960892754 -18.71413988434972 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-d781e262-ab81-4b3c-a55c-9d2d3e0d4cd3</gpml:identity>
+            <gpml:revision>GPlates-10f16025-b1d1-4059-a5ea-7b9db213954c</gpml:revision>
+            <gml:name>E. N. Am sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">201</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>107</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>101</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">41.43177113518626 -78.586447100176926 40.223918743332604 -79.526327420211942 39.07184214689466 -80.01920655282791 37.859210066619106 -80.787480383169466 36.702387872862261 -81.771087445521701 35.605793458730417 -82.329772533057564 34.435362863932063 -82.326603816456085 33.12036064257866 -82.54936341073585 31.869346910847383 -82.506754371459124 30.53873945658362 -82.304036952204001 29.415962741303495 -81.285945001945962 28.323261630404417 -80.320599557158218 27.581538832001762 -78.999388241962492 26.785209111926747 -77.064892799300509 25.383938815254567 -75.616255051070013 23.759723958575876 -73.960296800344423 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-202b220d-16d9-40ad-9b6e-9ea33d1c7dae</gpml:identity>
+            <gpml:revision>GPlates-13088f20-c987-45fa-aa4d-bda6990625b7</gpml:revision>
+            <gml:name>E. S. Am sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">201</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>203</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>201</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">20.616004039784134 -70.579291167971576 18.310408414401621 -70.081464279525633 16.746423795101084 -68.423310716807293 15.676954369454599 -66.703358500669182 14.970744282061039 -65.811540154151317 13.5376021394673 -64.40102214200931 12.552279740900781 -62.468575106871725 13.256587189369339 -60.158299621892844 11.164535257753982 -57.349210191014627 8.6692507254535016 -56.576875780737936 7.1875653777756323 -55.178914145537895 5.713373588069774 -54.145119103218015 4.3841964722274485 -53.07721938131354 3.3700803352890238 -51.380747262747931 2.5606090342966707 -50.483047890588594 1.1814358049252762 -49.28328170049096 0.72686083462966666 -47.898049925603999 -0.1109010725206819 -45.895591678659287 -1.6932570859761056 -44.174011039247517 -2.4137304141420799 -43.494935414871073 -2.6013000038612106 -41.837685628775553 -3.6701841929289847 -41.434637303426634 -5.7127664541244014 -41.022170420053087 -7.2362153201259787 -40.595690735150562 -8.7934598464794913 -42.381723781916435 -10.213372538399447 -44.116367506060705 -11.949799919528328 -45.260552380417352 -13.465710092270394 -45.324084190794437 -15.358131736569373 -45.122790409523908 -17.502840484059963 -45.745863384296008 -20.633024278495661 -46.728552359199874 -23.507843657191369 -47.735804786947021 -26.173740170727232 -48.719190552387943 -26.212084319270989 -50.554094662300905 -26.226941887864651 -53.001525479175321 -26.726265166101307 -55.359310990428263 -28.365480408502943 -56.445759678082382 -30.050290357776433 -58.661946132771405 -31.608545562433601 -60.243201111987425 -33.124547398504852 -61.41544520014574 -34.949085477819935 -62.399804383578619 -36.587403216236758 -63.499610366320418 -38.457996715584869 -65.098623274949134 -39.759328457085822 -66.389396621949203 -41.402315446149935 -67.007502549279408 -43.956382118485685 -67.472935153544555 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-a014f1b1-21f2-4791-a438-725d62b30739</gpml:identity>
+            <gpml:revision>GPlates-2d58c09f-e871-41cc-84ec-10b15edaa6b6</gpml:revision>
+            <gml:name>S. Afr sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">201</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>705</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>701</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">11.646066017356132 9.4793347842618711 10.46427665656887 9.0416257349479885 8.2639278272035313 8.5385889786127827 6.4567374327711589 8.0684840334557819 4.9814293244789365 8.4802656430562102 3.7739764818185311 9.9755606661162446 1.9827507727328391 10.218900273876768 0.45264350906342099 10.904682765017245 -1.1425606760842477 11.39645273771821 -2.290089417774448 11.948205487608966 -3.8584561325833073 12.054058579983568 -5.6408179112723369 11.896371049854046 -7.8582522523041494 11.13355465449323 -10.289070946167897 11.311346820034951 -12.136648717579314 12.234528545004595 -14.485914245556117 12.832520399124078 -15.957676297222255 13.320123314864896 -18.150948951708674 13.759323925562345 -20.475779224804953 14.189304035057148 -22.483783720532767 14.877008526405076 -23.976763243181342 15.594659457901223 -25.974241781455571 16.753693814542896 -27.845587684767516 18.067472920740109 -28.650359073348845 20.017516695801447 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-fb4b12c2-d81f-4fc7-bfd7-f2f38b0685a9</gpml:identity>
+            <gpml:revision>GPlates-94cfd4e5-af69-4a16-be32-de17037d5ce5</gpml:revision>
+            <gml:name>Madagascan sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">201</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>711</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>701</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">-28.66585206769302 20.771283760549466 -28.08449136776197 22.561215812347147 -27.253551809880999 24.49518067340129 -26.069730799602009 25.759219401195423 -24.387866329037855 28.249605613365755 -23.16872645188975 29.61606034833974 -21.208006877885822 31.312007824903677 -20.247053449728867 32.878841594041198 -19.575139721009766 36.206694826446075 -19.316847843121451 38.70978482374727 -19.289399365529707 41.412787343415879 -19.109555151389333 43.27276992930792 -18.265021676786898 45.893119103962341 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-0662eae3-253f-47d6-8193-4c897e76fec3</gpml:identity>
+            <gpml:revision>GPlates-2b73a95c-1323-4568-9fd4-3e979eb46f5d</gpml:revision>
+            <gml:name>Pakistani sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">201</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>320</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>301</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">20.081575297041457 54.590327134115931 22.376606768696668 56.523889658373548 23.894835863003536 57.408686878829812 25.348701562631881 59.291721530140158 26.528472797064417 61.400650126426839 27.820242270831628 62.204663586619915 29.809635932973045 63.449802786812285 31.557403671870397 64.33151354877505 32.024847616656693 66.174778489558634 32.127316391899868 67.905046326828298 31.572199729579165 69.975481806479578 30.508851455610223 71.360019806598331 28.889799938274486 73.045606567945953 27.364769412257594 74.612410056913319 26.15301505154968 75.515752309977373 25.00447278369338 76.711870302258092 22.824501909217759 77.740884300035361 21.180288968451393 78.651467907246442 19.820133985934998 79.314785793259503 18.261005579879214 79.040999149961536 16.184988938064922 79.494569157852922 15.503439772665704 81.135772884910907 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-6252090e-81be-4d6d-9201-0bc65194b23e</gpml:identity>
+            <gpml:revision>GPlates-6a7665ac-b326-4f5f-a45d-21825ed839b1</gpml:revision>
+            <gml:name>Sumatra trench</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">201</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>303</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>301</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">14.976008295379826 84.882723011408743 14.601287177527771 86.330875364662376 15.142097313132783 88.339708348193611 15.151662015832947 91.307017246179143 15.132469790378098 94.258303863834541 14.516051503851882 96.938344664029458 12.052568802688391 98.597755159637217 10.36979768890156 100.08127596884489 8.5492474640167266 101.38656209047228 6.2126584490321859 102.38303771469384 4.332499897669905 103.73694198388453 2.9286937442724899 104.7783030744416 1.1887878847584927 106.25023732821791 -0.21360436252206105 108.88254662540277 -1.6704422439480591 111.44814898244725 -2.9383874470979805 114.42127833212768 -3.729042093693693 116.80190429731468 -4.572779411086791 119.93251081227308 -5.1052667282450015 122.66518673040594 -5.6638941872287791 124.2236203504832 -5.1789385836437605 126.26308244910916 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-4c1b286e-e396-4f25-8d16-08b2b5dd2300</gpml:identity>
+            <gpml:revision>GPlates-fb6cdf3e-7922-4dd9-8b62-79df2b943434</gpml:revision>
+            <gml:name>W. N. Am sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">201</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>108</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>101</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">32.379869945674265 -124.62672686876542 30.575120682838733 -122.69855918220813 28.97732292870387 -121.40889209177969 27.670097836290573 -119.9762987710002 26.132458882465333 -117.66940159262887 25.265833088339775 -115.5912677875796 24.03355961975052 -114.2462294416101 22.220884121047995 -112.36131608628564 21.25581054704146 -109.55568750243849 20.479283585372539 -107.47177464309874 19.586514382520825 -104.54285802592105 19.637170012749998 -102.81747518497012 18.905308543155879 -100.69285755618513 17.897848736555893 -98.777622131134692 16.985319129317883 -96.266588473807261 15.813298542253269 -94.829399990346261 14.364219349736343 -93.55298775388907 13.381560958203977 -92.213986148691561 12.516474327773544 -90.463965762211458 11.732572973783657 -88.704716642956441 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-8dee9638-c968-4cc0-9df7-065b731e3849</gpml:identity>
+            <gpml:revision>GPlates-a52e6a4b-6d54-4757-af91-99e6f3379658</gpml:revision>
+            <gml:name>Peru Chile Trench</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">201</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>202</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>202</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">11.41116843696347 -85.104971803093875 10.331117982709163 -84.936364317151302 9.293587668712977 -85.156033099379599 8.2655701975293212 -85.764440231412351 7.0561666236390668 -86.813766887207521 5.2961857027982653 -87.923368084260304 3.0240608936386217 -88.700614126518872 1.309084662438244 -89.180409896550046 -0.5223856421340175 -89.193850266766276 -2.0098429028536824 -89.140482544215999 -3.4638011185051751 -88.53680261017314 -4.9430807620312383 -88.035249231926215 -6.2559835489947293 -87.319842974259444 -8.4925153308459169 -86.06166633884159 -10.132879812235014 -84.857654563176922 -10.986206450102076 -83.863148096861437 -12.211372078281311 -82.833214118933071 -13.671194595921243 -81.13792608885062 -14.390063119945946 -80.124365000597294 -15.521856143170918 -79.526521660052865 -16.393263659709326 -79.390214787910665 -17.615557793518953 -79.51517944125051 -19.170993946210867 -79.711814282925715 -20.368280391746989 -79.978309768824303 -21.439979140227933 -80.199682137143583 -22.393200774460844 -80.304945717577084 -23.545182483801355 -80.68095854621906 -24.724845469291115 -81.104139566007532 -25.953652758741466 -81.364605879708563 -27.057661203085384 -81.576166712373862 -27.879048380518938 -81.71828836160546 -28.929771782412736 -81.82048178239549 -29.912503350231081 -82.585739671256704 -31.11838805304707 -83.063934805516183 -32.294999416947832 -83.777657221987866 -33.796239428819881 -84.178664066270272 -34.993915741578043 -84.423369703190971 -36.332341797322712 -84.581435900184516 -37.322356492043383 -84.720888661128058 -38.454942093050775 -84.976514827119502 -39.378442650387569 -85.366946048771183 -40.537385085963386 -85.691275636164164 -41.70934092913118 -85.935050178698361 -42.764421553776359 -86.308823354790718 -44.172369778954305 -86.468229475636861 -45.151413519026221 -86.456257671733113 -46.059144484958885 -86.494500998890757 -47.693532402123182 -86.272099783570397 -48.694706403181399 -85.875412048613057 -49.800795403938608 -85.288737553056393 -50.584163634157882 -84.394607820188213 -51.588865551851491 -82.825484092555868 -52.185230896494495 -81.823010128062975 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-30d2c300-c5da-439c-85c0-88b8cd8ab80b</gpml:identity>
+            <gpml:revision>GPlates-fcf1e844-ef90-463d-8d3f-d0312677c4ca</gpml:revision>
+            <gml:name>Circum Ant sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>810</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">250</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>802</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">-63.263462808641663 159.84575547108503 -64.645707379530961 163.35747220213852 -65.639921570734003 169.22783567472626 -66.505657704144809 173.62960761815467 -66.866600951387568 177.67691701101958 -66.87366573813658 -178.14324341068493 -68.078780266773649 -174.3819574802113 -69.31994228651098 -171.40939863716463 -70.940125007929396 -167.13556053702797 -71.850596794862213 -160.93864557293986 -71.69427357476107 -154.01927982005975 -70.883579669302421 -148.40797188088894 -68.719128888797684 -135.19507546923026 -69.129532348816184 -130.10281052391045 -69.049456465612806 -123.74684075480067 -69.147321828927261 -120.77709214202004 -69.021933874204635 -117.93723204078552 -69.149533812155852 -114.40477204927244 -69.466960760221525 -110.26782978848631 -69.535420086844368 -106.90597538610405 -69.547724810586502 -103.71224245720705 -69.593683501929561 -100.02624078459515 -69.208767222389312 -96.632967903875183 -69.036442302534525 -91.974502382427104 -69.014181736382383 -89.210871204110461 -68.473544935295294 -86.4238232117156 -68.029221947313999 -85.001458354874742 -67.263521182792289 -82.477896582913147 -66.639608592840375 -80.119471336159833 -65.78153549552313 -77.560520314603352 -64.734825308527689 -74.514128798891477 -64.341947487287968 -72.369373370799153 -63.807625725383446 -69.597135584212452 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-f05c9ccb-6d1e-4fe7-83ba-e67c5fcfc5d5</gpml:identity>
+            <gpml:revision>GPlates-d674f984-18e6-4dff-b945-4575387ec551</gpml:revision>
+            <gml:name>Circum Ant sz 2</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">151</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>810</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>802</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">-63.124460886969061 -44.918409897499195 -64.178205007568693 -43.341732749599608 -66.619431583874828 -38.123449138206176 -68.96937639230967 -31.346468920923076 -70.982317087711991 -23.491380469543241 -72.099774329768309 -12.935540311677881 -72.269243925266053 -3.7169592773898334 -72.346607607808195 4.0585915357226074 -71.668667764455236 13.334531350077475 -71.869231706876576 21.928247360128371 -70.989849282025517 27.944135606975578 -69.659460869483055 33.697450818652833 -67.048906873814801 38.784744579424682 -67.918137653521271 45.318690804664293 -65.506637465466056 54.732376825395463 -65.156219832348285 60.919518798379073 -64.787375246104872 65.188800757799271 -64.484124073430252 73.401879587128235 -63.947260279473454 82.732752954676158 -64.639275723974308 87.503661310671831 -64.688308137580961 92.734986237810233 -63.823042184087811 98.661089382538876 -61.60971015035372 102.40773450474309 -60.938788223928775 108.84019269059372 -61.398657041093557 116.37802825721036 -61.450322886325779 123.07371024758078 -61.043295996290531 128.52356475244594 -60.514883642079738 133.88127298533243 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-2f808fba-2449-4310-bb1a-b1d1221a26e9</gpml:identity>
+            <gpml:revision>GPlates-6e1b357a-ebb1-4c65-b916-533f8380736a</gpml:revision>
+            <gml:name>E. N. Am sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">151</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>107</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>101</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">52.083540758544316 -57.354930142820159 52.082920505553147 -59.366739929840008 51.87249690214238 -61.936310279467811 51.388051694286723 -64.183949151090729 50.519207175052237 -66.882849161185078 50.542198415108061 -69.378439249523026 49.6411692900557 -70.621987977178122 48.794822553971692 -72.55064698119736 48.597337633762621 -75.214002448754073 48.133252203855804 -77.865402087703814 47.12001618699724 -79.626261912957702 45.889119033123073 -80.910332133694396 44.160180776957986 -81.374534254000167 42.838330214522635 -82.614400135671957 41.644281387577678 -83.441831915900337 40.61627099113219 -84.35723414090522 39.432321921173745 -83.745188495101644 37.757239413273012 -84.009299448978382 35.953369534119716 -83.820228144815999 34.879078678055613 -83.179943660293532 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-81571a48-56dd-4f80-a4ea-637498368fe3</gpml:identity>
+            <gpml:revision>GPlates-de5b20e8-a49e-451b-92e2-f1109018e3d2</gpml:revision>
+            <gml:name>W. N. Am sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">151</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>108</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>101</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">35.793291942113193 -127.93114810998124 35.062556895573294 -127.02029613564525 33.251215669941082 -125.11443446387355 31.67702907099623 -123.49810104390778 30.70021105619783 -121.58928274686527 29.110838537541866 -118.21843652865429 27.84976801169892 -116.37216288567843 26.01077392931148 -114.16310163007721 25.137825791367121 -110.81051904338779 24.390044709519913 -108.61505903123013 24.044285632389684 -106.43549057023044 24.02359689280939 -104.36719244015404 23.240980661475323 -102.55475733409224 22.308603443829263 -100.41723157337792 21.638177757323813 -98.553421143435827 20.469649142387272 -96.426092211191403 18.713418530782089 -94.80985542105438 17.7174807257867 -92.897358185310864 16.366670059063274 -90.802719721681484 15.952111871059262 -89.163570716655983 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-a8ce5b92-f876-4bc8-b1b0-5dc1a1e86d67</gpml:identity>
+            <gpml:revision>GPlates-7bc11778-30d4-4778-8a3d-828a0bdb247e</gpml:revision>
+            <gml:name>Peru Chile trench</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">151</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>202</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>201</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">13.772043690551373 -86.127879376254057 12.171920411011557 -85.720148399393508 10.284069557003079 -85.540060735654677 8.5059864976192188 -84.715269699679595 6.1329593882260847 -83.952345929075761 4.7429011441136391 -84.016515051092142 2.7301324318853641 -85.295491231455358 1.0877725751081986 -86.77331661437276 -0.22637494984991788 -88.090930089848229 -2.13324311518726 -89.905227478076526 -3.3572065386047427 -91.069899321588011 -5.0128097878960194 -92.545749328833026 -6.1601752271364383 -94.095565894942055 -7.8978638744869922 -95.875984293943588 -9.7164703357614091 -97.726299833532067 -11.483410130635034 -98.675806634163763 -13.487432539235876 -100.62929135274601 -15.160967993559689 -101.90905706049068 -17.137934707044529 -103.32695038849002 -18.752461980529951 -104.41142869665367 -20.394278880113589 -105.2092064865739 -22.287932740690337 -105.83482815911134 -23.150140158160927 -105.61257216011622 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-06886684-ddc7-4027-9ce6-bdf67474e66b</gpml:identity>
+            <gpml:revision>GPlates-39fad5ab-fd52-4e4e-a0d1-5b9db4a84369</gpml:revision>
+            <gml:name>E. S. Am sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">151</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>203</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>201</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">-7.7873351994517845 -47.153310969610914 -9.3927997735663062 -47.534920476026429 -10.288515082781027 -48.397638067676411 -9.9386159035758119 -49.977828070775438 -9.9211621570530948 -51.568002294118912 -10.328444242338682 -53.346918378592001 -10.672589626912105 -54.432039869724768 -11.684413403090836 -55.222680454412867 -12.789454522068132 -55.916889992488585 -14.27649028923577 -56.664769372799597 -15.034961808801098 -58.162898854154719 -16.126183247585555 -59.909459147408697 -17.738096266608473 -61.678789820502793 -19.619989444589084 -65.11663523911723 -19.943380266107162 -66.701873141441155 -18.353341084582709 -68.246323176217004 -17.017430993683039 -70.065547886714739 -16.832685237980613 -71.424194216481908 -17.399043522717822 -73.158268361841422 -16.951615110417229 -75.439091953933925 -17.59969578667538 -77.009011291432856 -18.225912713723122 -78.541781465545412 -18.742608882333187 -80.119141139116692 -19.626069930287326 -81.710078615779963 -20.390131828074242 -83.197143236125626 -20.916553421332786 -85.097025398783813 -21.219889786104556 -86.225423341041662 -21.438367714055961 -87.629650409291898 -22.052168642148704 -89.018916309391571 -23.143751131418497 -89.972473431677898 -24.260453751346759 -91.534008170115001 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-78d99fe5-6c46-4cba-9e60-2a0460fb94f1</gpml:identity>
+            <gpml:revision>GPlates-0d6bd204-33d6-4587-a6ae-841eb718a398</gpml:revision>
+            <gml:name>Iberian sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">151</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>316</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>301</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">50.852145526965131 -27.57784335508055 50.063378094789947 -26.202983056965348 49.12208556871915 -24.245860357524951 48.10349374392414 -22.579128858008058 46.956826370233451 -20.879014833305984 45.765336131593152 -20.009699615005186 44.185260168186517 -20.062732940595247 42.863503976346657 -19.886504172939123 41.014755275757331 -19.26574593551258 39.380494532249173 -18.411073178853886 37.668138473754546 -18.188831784958367 36.3865647590222 -16.783859190504206 34.371678270567031 -15.586121438644003 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-5b303e0f-4e43-4f70-b2a2-e80ee01998b9</gpml:identity>
+            <gpml:revision>GPlates-2eeb3468-d99b-4f84-8952-ae995580b446</gpml:revision>
+            <gml:name>Pakistani sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">151</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>320</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>301</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">26.724212941707648 56.344941855320691 27.855320247937627 57.929361611183111 28.665780096156897 60.43865847562747 30.327662774603969 62.004410143735299 32.189553887348602 63.414891887321588 34.453540210923364 64.556222243276892 34.840893010846294 66.663291026990677 34.805193650134434 69.009941675252222 34.275929804642239 71.238004888668186 32.845913404584159 73.799339623386075 31.402926302076768 74.838441626673742 29.935057262789041 76.134616131533789 28.30997079120225 77.13613819538601 27.01864743101892 78.102675217642187 25.368213303841671 78.687476099955177 23.187946331722689 80.130501577821718 21.584225517703395 80.360416775423531 19.645126758441631 80.160248524739174 18.46617451096629 80.961077781432707 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-82cf2588-9235-41a0-a698-53207740144d</gpml:identity>
+            <gpml:revision>GPlates-0a92b86c-4ad9-44ff-9650-ff3148ab092e</gpml:revision>
+            <gml:name>Sumatra trench</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">151</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>303</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>301</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">17.583805141273263 87.624580335605259 17.405485529972886 88.984117378095078 17.14794170939772 91.805259292340153 16.871116149505212 94.590078093035373 16.176746273194709 98.30223653500822 14.672411611002952 99.885831686088537 12.910911869609187 101.06962875600101 10.734423610238538 102.45801832904415 8.34901443533969 103.39631954108513 6.174434807660929 104.65787689049122 4.3760460723582106 106.01770625843373 2.7689942683504314 107.62987471477936 1.3617523476827764 110.13887832013332 -0.14062107431948076 112.61124291334951 -1.2201331750937834 115.60382118088036 -2.2269729746565838 118.15591418167267 -2.9177993553191075 120.68247858451862 -3.5847419698149525 122.76735037273511 -4.2900287301316116 123.92629414080166 -4.2922967047863523 126.68267541402153 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-2ce46a82-d382-4c14-9d16-e49a6b8122e9</gpml:identity>
+            <gpml:revision>GPlates-a28d2a10-fd40-496d-99f7-8a07844e8292</gpml:revision>
+            <gml:name>S. Aus sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">151</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>815</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>801</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">8.0823083819053707 156.39947512425744 7.7440780141352699 158.68771349251875 8.5611981077766046 160.79129499391169 9.4756958930326896 161.88694007167183 10.327037311441414 163.04201287690506 10.99317647990925 164.4854831296401 11.818348429543292 166.05743339666469 12.557715716732744 167.4599293233787 12.798599814890316 169.02114593329853 12.750192770824318 170.51208213898212 12.434394025444664 172.03947271410132 12.127477646562181 173.83397821194006 11.283348996464857 175.79086538108481 10.001517078148968 177.05646466620212 8.7615372199156401 178.38336257860158 7.5178865010366209 179.67684061748992 6.0171926935971767 -179.45595881518298 4.8190204049875502 -179.17107072338223 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-0bf1a958-8e55-4c4b-bb74-75ae14b12dca</gpml:identity>
+            <gpml:revision>GPlates-ab42dd59-5f6c-4ab4-bb0f-d90ae083df62</gpml:revision>
+            <gml:name>S. Afr sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">151</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>707</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">200</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>701</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">2.0925427158878755 16.886509263837567 0.21342496474061884 16.787003043541468 -1.3728831604243725 16.365640340428104 -3.9150913176483302 15.800417608468431 -5.7136780038664154 16.100981873941269 -9.0274505660749149 17.051337126287567 -10.95307515684998 17.528392774711119 -12.613744526484874 17.702850640878566 -15.406351381074241 18.127047376685063 -17.431125730165352 18.895269611535365 -19.37452678572927 19.742583800244482 -21.63659743200709 20.903799923047583 -23.291333805960232 21.937376707402645 -24.185049548200517 24.182120027792418 -23.653741139437816 26.564189973052155 -22.541127463155508 28.901540664194769 -21.188666597185208 31.626617540813999 -19.050762620023644 34.266129862664556 -17.712814228108947 37.478851398087322 -17.011268560593354 42.482925578930434 -17.013322985890582 46.10910270187285 -15.544646668347845 49.23780811655088 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-da8a4081-520a-45f4-b351-934a63dd98d1</gpml:identity>
+            <gpml:revision>GPlates-7d7957b3-534a-45a7-a96d-5b70121d46be</gpml:revision>
+            <gml:name>Circum Ant sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">150</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">100</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>810</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">150</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>802</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">-63.727034154608589 -70.037111754483348 -63.577209785035301 -68.649926147915522 -63.037683454441897 -65.312365027956943 -62.822891770543677 -63.633013958693397 -62.386860166881171 -61.076003677980317 -62.29954249832582 -57.307530277648659 -62.329023852486372 -53.75660682548844 -62.429178996244183 -49.316753739401705 -62.989386956072018 -46.653442349168074 -63.610558878124614 -44.494275380960204 -65.166172681749003 -40.279946000678109 -67.049242503492863 -34.606117124307701 -68.75461412508723 -26.986938226170547 -70.136341513467229 -23.302508976163715 -71.155273679803585 -16.254136208294344 -71.675796452271399 -10.864899384795324 -72.243702649341458 -5.6336655277168433 -72.546562761266415 1.2682157416760662 -72.622782533644397 8.0754496755903951 -72.116788292790659 14.600912351810207 -71.921857278313766 21.28920730945935 -71.767167851895962 26.518173483994328 -70.920579546957043 32.263281513328124 -68.439641381096038 35.721040434129606 -66.883192354204482 38.970301522118156 -67.735044744752656 43.139109713921414 -66.832225768714054 48.039959598649311 -65.888270573757879 52.092846417175714 -65.104045648582115 56.639900985715897 -64.899012361220215 61.109276773370269 -64.493713682914574 65.929826528383941 -64.602572480308325 70.529626194648642 -64.446302911118963 75.488795693228113 -64.204649414640315 78.689561593522342 -63.952940118897075 81.487137241480497 -64.142884897716044 85.109042229614474 -64.50897910214951 87.024088991614335 -64.812044898282153 89.731290902487117 -64.601368603224969 92.733113129239484 -64.230386858380427 95.619994078277401 -63.587059539648578 99.24173929808336 -62.7570786189602 101.32917318374491 -61.672479686483058 102.60620783518752 -61.210226661884562 107.11902342599113 -61.037237190926305 109.55675652772884 -61.662086111351805 115.29535843780965 -61.619957655375863 118.36644661049644 -61.525852335219597 120.7094018961913 -61.401552542492851 123.53168813234045 -61.204656106567221 126.4691101710562 -60.967202026275217 129.4315355623217 -61.07509084452343 131.81900972311178 -60.543695096169166 134.49800054188006 -59.738336419673729 138.08333543042559 -59.247727777672715 140.49208506050255 -58.676036956176986 143.28533673420901 -59.490980202024502 147.20626801735779 -60.914091906589576 151.52410480082796 -62.327941882994033 156.64540208642447 -63.908688095299119 161.77420415352296 -65.227574392001031 164.36538183385898 -65.889969347223229 168.68483565467474 -66.857558493647616 171.86530262602989 -67.753456288450721 174.76267549041353 -68.405613123341212 177.3460693119444 -68.984918955986899 178.90299033205761 -69.670076352578278 -178.31969091274783 -70.409552334269023 -176.71142917481566 -70.965382233765041 -175.89821066864465 -71.680276828910181 -174.70491958060131 -72.184975347259879 -170.45173287336263 -72.505048463126215 -165.43022154039889 -72.536142307923967 -160.70065266252902 -72.168579533608835 -155.81967025488956 -71.474910340977104 -150.70677028706012 -71.012658994575943 -146.33879247092204 -70.098332768846802 -142.72747043861528 -68.657220722255119 -136.59813223908947 -69.22812974872528 -132.13280791985824 -69.211566501825104 -126.84853823433146 -69.255722534019384 -122.75915864501899 -69.203692978622328 -117.80163959041906 -69.325670547279827 -113.31122859035037 -69.3762991773024 -108.97351602591702 -69.656158746053649 -105.37975366970393 -69.771345542322706 -101.46981040060174 -69.445484064072446 -97.53024747906008 -69.189070711510453 -92.810908929162878 -68.872066291682458 -89.326278706160579 -67.93414315210353 -84.488612540777623 -66.796847257256644 -81.128166342357446 -65.921826979520958 -77.81106660295319 -64.782472622218592 -75.003787795277688 -64.285232453033657 -71.999510125222912 -63.711312393342048 -69.982731951026167 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-929d8a10-c7af-4db9-9a16-34f6e40901e6</gpml:identity>
+            <gpml:revision>GPlates-13d3e0aa-4500-402c-aaf5-891a1091eefc</gpml:revision>
+            <gml:name>Iberian sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">150</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">101</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>316</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">150</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>301</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">46.529129229118389 -22.257155363475864 46.730739032859454 -26.591831375053278 47.555235853456409 -29.296712500370955 47.60175855002133 -34.731735208146787 47.839037876301234 -39.267929679290056 47.816008263780375 -43.814879775254653 46.670570341583911 -48.829847726457459 45.418182652278055 -52.731136578480232 44.738044665610587 -54.591018858961121 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-b380f869-b955-4933-8580-087d80fd0437</gpml:identity>
+            <gpml:revision>GPlates-d2d41265-c9b2-462c-8185-1b4589d93a7b</gpml:revision>
+            <gml:name>W. N. Am sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">150</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">100</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>108</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">150</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>101</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">49.680300423107049 -138.74382610791164 48.646825091812261 -135.29070828330634 46.744618007092001 -132.08364369538609 44.49866682525014 -129.68125894118282 41.471811791288971 -126.31127593573673 39.479114401990479 -123.00344781100272 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-d556b3ee-eb2e-4838-a24e-030517bbe8eb</gpml:identity>
+            <gpml:revision>GPlates-80c04f29-1e4a-4b27-827b-af43e877daf8</gpml:revision>
+            <gml:name>E. S. Am sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">150</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">101</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>203</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">150</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>201</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">-1.0152585281609685 -64.995868400095929 -0.64403292341249962 -67.953045820950877 -0.45999926976209488 -72.829107197827426 -0.43905181751622629 -76.441044475565505 -1.3431325278046249 -80.385453260889648 -1.3043133249156649 -85.768629536144388 2.0644978901515967 -88.033485443666024 3.2675425203509256 -90.051427703473024 4.7509206003520728 -93.330622171642219 4.9524496927065433 -96.679473627287635 4.7567674675658491 -101.59397800984605 4.7668277595690158 -104.37423658365761 3.0166182056437632 -108.45331572510497 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-b57087c8-7591-4724-9bdd-efcce5b295da</gpml:identity>
+            <gpml:revision>GPlates-37fa4494-5d25-45ec-bc63-1ee573b69bf9</gpml:revision>
+            <gml:name>W. C. Afr sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">150</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">100</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>706</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">150</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>701</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">21.510062349689587 13.478463166275017 21.299175486351007 11.694603724567568 22.159362921445609 9.6513261228401017 22.450498914096958 7.81118979498771 22.449515838174438 5.8968791607811752 21.749664072670026 4.0734557918679659 21.014972480403454 1.761519049800323 21.019078754828019 0.01545333441734331 20.880720973496292 -2.745589665187222 21.175529451933205 -4.5228892167010555 21.90651276634286 -6.5775001882552084 22.665239412839639 -8.8203576852249306 23.535811287790882 -11.047661503504226 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-16d59dfd-968d-4b1e-81ae-92bc22c69136</gpml:identity>
+            <gpml:revision>GPlates-7e84c109-450b-44a2-810c-7c9c2d67d157</gpml:revision>
+            <gml:name>S. Afr sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">150</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">100</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>705</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">150</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>701</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">-8.795960612544425 18.417565769173677 -11.535364454975037 19.012018364350613 -14.53222110921639 20.042445720533173 -17.014954164131449 21.279856140879886 -19.289873576840414 23.16648100596213 -19.545136643735908 25.442760810141987 -18.770979206936506 27.978606797674765 -17.760772703852098 30.27721345121639 -16.194551394714214 32.45141551958698 -14.223735281168461 35.52807146741619 -13.384274563944734 40.604142087890729 -12.718330323951184 45.452966682503749 -11.350916950247843 48.56649311191142 -10.820787430354116 49.658344512713185 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-93274d53-53ac-4863-943d-616f74fb4d6e</gpml:identity>
+            <gpml:revision>GPlates-8e88cb12-d438-4772-8528-9cc746c27ce0</gpml:revision>
+            <gml:name>Sumatra sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">150</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">100</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>303</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">150</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>301</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">25.731104840165415 62.095493926341724 27.483969444451215 63.139447473377736 29.528445465818145 63.73998001059131 32.319850447730126 64.004098483636369 33.906900476015238 65.214053102822177 35.436829407072501 66.89128127627113 36.815430982028381 69.177121673105702 36.224898317492439 71.085972454212623 34.764667579581676 73.444013068807408 33.175458666815977 75.094863969105518 31.487406613949645 76.580752816457249 28.763683272753269 78.020227146264801 26.716356179887192 78.806787067905191 23.593551509992917 79.654750947218545 21.686423866662167 81.063532265799665 21.951171025760495 83.325662402291684 20.810232186973586 85.323150839527472 20.465876605328312 87.131365127205143 20.891565071682095 88.991049314829141 20.427637507431005 91.549451142360198 20.236626832258878 94.33075967962597 19.512423704771138 96.791645078474119 18.29666859202937 98.727659569683198 16.030944308445726 101.01271440427051 13.654328273694958 102.5800202162785 11.526439072598377 103.33512482943711 8.6579057982684464 104.66241444244535 6.5898110328066792 106.59893257879772 4.7020521807222826 108.84578986161083 2.5561759594845546 112.36698769208579 1.0282470780212314 115.84957155488266 -0.37654265125967051 119.44946059330016 -2.0783164339385105 122.80659890122811 -1.4626971243638811 125.90880558820123 -2.0446756665140158 129.88070437955318 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-0e1b2d2d-dcd1-4611-8cfa-a3bbfa011994</gpml:identity>
+            <gpml:revision>GPlates-3818d55e-ef67-44e3-89ea-ba17d4afac29</gpml:revision>
+            <gml:name>New Japan sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">150</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">100</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>311</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">150</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>301</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">28.307671946573887 133.89244953282872 30.164699854885313 134.32797448805627 31.841239374337238 135.16691779475445 33.073523564802542 137.65390908802451 34.141903739800306 140.15587856962807 35.257278058304991 143.96502074955052 36.437978684163333 146.70747325210982 37.453073717334235 148.74279093162514 37.597192661454997 150.8616083563125 37.937958676939246 154.23438101637885 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-316fb54d-6116-44ab-b47d-8fd5a5105fcd</gpml:identity>
+            <gpml:revision>GPlates-161d4b13-f6e1-49d1-a05a-3d174079bf1c</gpml:revision>
+            <gml:name>S. Aus sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">150</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">101</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>815</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">150</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>801</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">28.653452256971782 170.56181478156097 28.264684670691917 173.04466653294455 29.16976907010708 175.15307131062272 30.214550296976029 176.92371834798391 30.932188433581292 178.63230923836585 31.59628774486124 -179.62873325081159 32.706454010322432 -178.00565814884135 32.97388806494687 -176.200582573758 33.104644374825654 -174.60089347924088 32.841187191527617 -172.84613888738261 32.135481202250361 -170.28144251689315 31.331449001261213 -168.31147413254388 30.467136056996072 -166.87424613313584 29.10797221789317 -165.96100838724794 27.428405769864288 -164.66896553409137 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-a529fb96-e282-4d6a-a987-dae011d8f7b4</gpml:identity>
+            <gpml:revision>GPlates-434fa6fa-130b-4de2-9d91-1a3010bdb8c4</gpml:revision>
+            <gml:name>W. N. Am sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">150</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">101</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>108</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">150</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>101</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">49.680300423107049 -138.74382610791164 48.646825091812261 -135.29070828330634 46.744618007092001 -132.08364369538609 44.49866682525014 -129.68125894118282 41.471811791288971 -126.31127593573673 39.479114401990479 -123.00344781100272 37.730763099537349 -117.06319815670196 35.676768726007374 -114.14526820965207 34.393543251030614 -109.85577651719389 33.810821040159034 -106.16410643944928 33.16731054358862 -102.97275110098386 32.426024357327918 -100.14707965799968 31.152957758237942 -97.947937162432794 29.654399680680402 -94.739482485968296 28.409675654768275 -93.368661840238588 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-6f474315-6d36-4301-89bc-02af92552911</gpml:identity>
+            <gpml:revision>GPlates-2c158725-aa80-4825-863a-0b08a55c713a</gpml:revision>
+            <gml:name>S. Aus sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">100</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">0</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>815</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">100</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>801</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">33.778302907193293 166.55378483748891 33.673653617253194 169.19314838351508 34.882989558950278 171.49596470225961 35.834653412188572 173.20511805998729 36.923796967518712 174.5220161196049 37.559123480375007 176.06962507986134 38.105297746251431 177.37664989555958 39.110660210472396 179.08350452150469 39.536239614563378 -178.31644029977568 39.347955606489748 -176.60628922375017 39.074834572333842 -174.26909505144093 38.542314701996673 -171.83303794812008 37.555101120137877 -169.90999360738746 36.384424368502295 -168.48779236731954 35.26185851519584 -167.16211470221651 33.95476249973769 -166.05539671083449 32.432546384839767 -164.85299741003158 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-553daf81-0b66-4c78-87af-b17af38b2115</gpml:identity>
+            <gpml:revision>GPlates-6fd68b03-1204-423d-b62c-6e183aa27272</gpml:revision>
+            <gml:name>E. S. Am sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">100</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">1</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>203</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">100</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>201</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">25.360355799360523 -118.24791181753777 26.29189492586422 -114.57785674274595 25.2170795926721 -110.56970364379575 24.755207538241887 -107.26534150405205 24.357201910776261 -104.54827402204494 23.593316348818565 -101.77082775257911 22.276110298717608 -100.09986346713545 20.936051552139638 -98.602696025532339 19.526631895247668 -96.551199475822813 17.807464862059035 -95.855982667091013 15.278920878387467 -95.608984952640455 14.767037434604314 -93.040709208263479 13.783749330588096 -90.160824699846174 13.778450348735714 -87.811445362992302 12.985456527927909 -85.895138857186964 12.37111464295756 -84.181248701776127 13.323041637294697 -81.488663948793373 12.576742279761936 -79.668817704863343 10.633796381335241 -77.788366294096576 9.2660632563004359 -76.783568309306446 8.3741913219213995 -75.485666282405802 8.6464576769289057 -72.741155165854039 9.8305976342334045 -71.007798662121843 11.669852199601603 -69.747727537027771 13.737178615515074 -68.100357668022085 15.569235149583474 -67.661767198594845 17.079258043494416 -67.084936819293233 18.6969778247623 -64.834380559661099 20.197420683764381 -63.35005437771494 21.79162019071607 -61.312656760442991 22.838736080538247 -60.214865760505049 24.073728440829772 -58.516249259298348 24.145185423598321 -56.857789092537779 25.62640984432981 -55.035029170988714 27.250966698726568 -53.546780607289357 29.308907533344815 -54.537630955922452 30.681376662288418 -52.980471302673003 31.528713002853667 -50.772676005413608 32.228095377591117 -49.90625486112333 34.275151639340379 -48.792729255381431 35.498357197987403 -48.491122450538995 37.015472572998227 -47.497469329230888 37.735475563098994 -46.257181448921337 40.553986589433194 -43.445553214061547 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+    <gml:featureMember>
+        <gpml:SubductionZone>
+            <gpml:identity>GPlates-13f83c1a-d1f9-4724-8371-46c1e2f1145e</gpml:identity>
+            <gpml:revision>GPlates-3b4f592d-1635-4865-8667-fc6ad79f8a93</gpml:revision>
+            <gml:name>Iberian sz</gml:name>
+            <gml:validTime>
+                <gml:TimePeriod>
+                    <gml:begin>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">100</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:begin>
+                    <gml:end>
+                        <gml:TimeInstant>
+                            <gml:timePosition gml:frame="http://gplates.org/TRS/flat">1</gml:timePosition>
+                        </gml:TimeInstant>
+                    </gml:end>
+                </gml:TimePeriod>
+            </gml:validTime>
+            <gpml:reconstructionPlateId>
+                <gpml:ConstantValue>
+                    <gpml:value>316</gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gpml="http://www.gplates.org/gplates">gpml:plateId</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:reconstructionPlateId>
+            <gpml:geometryImportTime>
+                <gml:TimeInstant>
+                    <gml:timePosition gml:frame="http://gplates.org/TRS/flat">100</gml:timePosition>
+                </gml:TimeInstant>
+            </gpml:geometryImportTime>
+            <gpml:conjugatePlateId>301</gpml:conjugatePlateId>
+            <gpml:centerLineOf>
+                <gpml:ConstantValue>
+                    <gpml:value>
+                        <gml:OrientableCurve gml:orientation="+">
+                            <gml:baseCurve>
+                                <gml:LineString>
+                                    <gml:posList gml:dimension="2">44.947588114035867 -22.650772363699186 46.424074259747826 -23.598228767622938 47.32337514830548 -27.03049661374936 48.780123838497872 -29.125351986547127 48.982430841219504 -33.1937989354332 48.161227748488876 -37.664334356475344 46.781250982713971 -40.494428380682727 44.133640688342439 -42.458054441786729 </gml:posList>
+                                </gml:LineString>
+                            </gml:baseCurve>
+                        </gml:OrientableCurve>
+                    </gpml:value>
+                    <gml:description></gml:description>
+                    <gpml:valueType xmlns:gml="http://www.opengis.net/gml">gml:OrientableCurve</gpml:valueType>
+                </gpml:ConstantValue>
+            </gpml:centerLineOf>
+        </gpml:SubductionZone>
+    </gml:featureMember>
+</gpml:FeatureCollection>

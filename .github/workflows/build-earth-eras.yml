@@ -1,0 +1,100 @@
+name: Build Anti-KyTerra Earth eras
+
+# Past (PALEOMAP PaleoDEM, every map 5-540 Ma) and future (Davies et al. 2018
+# plate models, four scenarios; Way et al. 2021 published grids) Earth eras
+# for anti-kytera/viewer. The sandbox cannot reach zenodo, so the 207 MB
+# PaleoDEM download and the build run here; only the small per-era outputs
+# are committed. See anti-kytera/viewer/worlds/earth-eras/EARTH_ERAS.md.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/clever-edison-6iwviy]
+    paths:
+      - .github/workflows/build-earth-eras.yml
+      - tools/earth_eras/build_trigger.txt
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-earth-eras
+  cancel-in-progress: false
+
+env:
+  PALEODEM_URL: https://zenodo.org/api/records/5460860/files/Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc.zip/content
+  PALEODEM_MD5: 89eb50d8645707ab221b023078535bda
+  PIP: numpy==2.5.3 scipy==1.18.1 scikit-learn==1.10.0 pillow==13.0.0 netCDF4 pygplates==1.1.0
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python3 -m pip install --quiet $PIP || python3 -m pip install --quiet numpy scipy scikit-learn pillow netCDF4 pygplates
+      - name: Download PaleoDEM (0.1 degree)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/paleodem"
+          curl -sSL --retry 5 --retry-delay 20 -o "$RUNNER_TEMP/dem6.zip" "$PALEODEM_URL"
+          echo "$PALEODEM_MD5  $RUNNER_TEMP/dem6.zip" | md5sum -c -
+          unzip -q "$RUNNER_TEMP/dem6.zip" -d "$RUNNER_TEMP/paleodem"
+      - name: Build shard
+        run: |
+          rm -rf anti-kytera/viewer/worlds/earth-eras/[pfw]-* anti-kytera/viewer/worlds/earth-eras/p[0-9]*
+          python3 tools/earth_eras/build_eras.py --paleodem "$RUNNER_TEMP/paleodem" --shard ${{ matrix.shard }}/6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eras-${{ matrix.shard }}
+          path: anti-kytera/viewer/worlds/earth-eras/
+          retention-days: 3
+
+  commit:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python3 -m pip install --quiet $PIP || python3 -m pip install --quiet numpy scipy scikit-learn pillow netCDF4 pygplates
+      - name: Gather shards
+        run: |
+          rm -rf anti-kytera/viewer/worlds/earth-eras/[pfw]-* anti-kytera/viewer/worlds/earth-eras/p[0-9]*
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: eras-*
+          path: anti-kytera/viewer/worlds/earth-eras/
+          merge-multiple: true
+      - name: Download PaleoDEM for the orientation check
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/paleodem"
+          curl -sSL --retry 5 --retry-delay 20 -o "$RUNNER_TEMP/dem6.zip" "$PALEODEM_URL"
+          echo "$PALEODEM_MD5  $RUNNER_TEMP/dem6.zip" | md5sum -c -
+          unzip -q "$RUNNER_TEMP/dem6.zip" -d "$RUNNER_TEMP/paleodem" '*0Ma.nc'
+      - name: Index and verify
+        run: |
+          python3 tools/earth_eras/build_eras.py --index-only
+          python3 tools/earth_eras/verify_eras.py --paleodem "$RUNNER_TEMP/paleodem"
+      - name: Commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add anti-kytera/viewer/worlds/earth-eras
+          git commit -q -m "Earth eras: built by ${{ github.workflow }} run ${{ github.run_id }} [skip ci]"
+          for i in 1 2 3 4; do
+            git pull --rebase origin "${{ github.ref_name }}" && git push origin HEAD:"${{ github.ref_name }}" && break
+            sleep $((i * 15))
+          done

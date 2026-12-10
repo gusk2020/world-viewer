@@ -1,0 +1,2570 @@
+++ find w/osf -type f -iname '*.nc'
+++ head -12
++ for f in $(find w/osf -type f -iname '*.nc' | head -12)
++ echo '== w/osf/The_climates_of_Earths_next_supercontinent/RSF/09_1JAN3000.rsfF_Earth_NoAer_NoO3_Rot_Insb.nc'
+== w/osf/The_climates_of_Earths_next_supercontinent/RSF/09_1JAN3000.rsfF_Earth_NoAer_NoO3_Rot_Insb.nc
++ python3 -c $'\nimport netCDF4,sys\nd=netCDF4.Dataset(sys.argv[1])\nfor k,v in d.variables.items(): print(\' \',k,v.dimensions,v.shape,v.dtype,getattr(v,\'long_name\',\'\'),getattr(v,\'units\',\'\'))\n' w/osf/The_climates_of_Earths_next_supercontinent/RSF/09_1JAN3000.rsfF_Earth_NoAer_NoO3_Rot_Insb.nc
+  write_status () () int32  
+  itime () () int32  
+  itimee () () int32  
+  itime0 () () int32  
+  itimei () () int32  
+  iyear1 () () int32  
+  nday () () int32  
+  cputime ('ntimemax',) (12,) float64  
+  ntimeacc () () int32  
+  rparam () () int32  
+  iparam () () int32  
+  cparam () () int32  
+  u ('lm', 'jm', 'im') (40, 46, 72) float64  
+  v ('lm', 'jm', 'im') (40, 46, 72) float64  
+  t ('lm', 'jm', 'im') (40, 46, 72) float64  
+  q ('lm', 'jm', 'im') (40, 46, 72) float64  
+  qcl ('lm', 'jm', 'im') (40, 46, 72) float64  
+  qci ('lm', 'jm', 'im') (40, 46, 72) float64  
+  p ('jm', 'im') (46, 72) float64  
+  watmo ('jm', 'im') (46, 72) float64  
+  ekatmo ('jm', 'im') (46, 72) float64  
+  epatmo ('jm', 'im') (46, 72) float64  
+  ewatmo ('jm', 'im') (46, 72) float64  
+  mldlk ('jm', 'im') (46, 72) float64  
+  mwl ('jm', 'im') (46, 72) float64  
+  tlake ('jm', 'im') (46, 72) float64  
+  gml ('jm', 'im') (46, 72) float64  
+  flake ('jm', 'im') (46, 72) float64  
+  wliql ('jm', 'im') (46, 72) float64  
+  eliql ('jm', 'im') (46, 72) float64  
+  wlaki ('jm', 'im') (46, 72) float64  
+  elaki ('jm', 'im') (46, 72) float64  
+  rsi_atm ('jm', 'im') (46, 72) float64  
+  snowi_atm ('jm', 'im') (46, 72) float64  
+  msi_atm ('jm', 'im') (46, 72) float64  
+  pond_melt_atm ('jm', 'im') (46, 72) float64  
+  flag_dsws_atm ('jm', 'im') (46, 72) int32  
+  hsi_atm ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  ssi_atm ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  usi ('jmic', 'imic') (46, 72) float64  
+  vsi ('jmic', 'imic') (46, 72) float64  
+  uosurf_icdyn ('jmic', 'imic') (46, 72) float64  
+  vosurf_icdyn ('jmic', 'imic') (46, 72) float64  
+  tearth ('jm', 'im') (46, 72) float64  
+  snowe ('jm', 'im') (46, 72) float64  
+  wearth ('jm', 'im') (46, 72) float64  
+  aiearth ('jm', 'im') (46, 72) float64  
+  evap_max_ij ('jm', 'im') (46, 72) float64  
+  fr_sat_ij ('jm', 'im') (46, 72) float64  
+  qg_ij ('jm', 'im') (46, 72) float64  
+  tsns_ij ('jm', 'im') (46, 72) float64  
+  w_ij ('jm', 'im', 'ls_nfrac', 'zero_to_ngm') (46, 72, 3, 7) float64  
+  ht_ij ('jm', 'im', 'ls_nfrac', 'zero_to_ngm') (46, 72, 3, 7) float64  
+  snowbv ('jm', 'im', 'ls_nfrac') (46, 72, 3) float64  
+  wgrnd ('jm', 'im') (46, 72) float64  
+  egrnd ('jm', 'im') (46, 72) float64  
+  cint ('jm', 'im') (46, 72) float64  
+  qfol ('jm', 'im') (46, 72) float64  
+  cnc_ij ('jm', 'im') (46, 72) float64  
+  excess_C ('jm', 'im') (46, 72) float64  
+  ent_state ('jm', 'im', 'ent_io_maxbuf') (46, 72, 575) float64  
+  ci_ij ('jm', 'im') (46, 72) float64  
+  qf_ij ('jm', 'im') (46, 72) float64  
+  cnc_ij_veg_related ('jm', 'im') (46, 72) float64  
+  dzsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  wsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  hsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  nsn_ij ('jm', 'im', 'bv') (46, 72, 2) int32  
+  fr_snow_ij ('jm', 'im', 'bv') (46, 72, 2) float64  
+  fhc ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  elevhp ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  snowli ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  tlandi ('nhc', 'jm', 'im', 'd2') (1, 46, 72, 2) float64  
+  mdwnimp ('jm', 'im') (46, 72) float64  
+  edwnimp ('jm', 'im') (46, 72) float64  
+  accpda () () float64  
+  eaccpda () () float64  
+  accpdg () () float64  
+  eaccpdg () () float64  
+  micbimp ('two',) (2,) float64  
+  eicbimp ('two',) (2,) float64  
+  wlani ('jm', 'im') (46, 72) float64  
+  elani ('jm', 'im') (46, 72) float64  
+  wiceb ('jm', 'im') (46, 72) float64  
+  eiceb ('jm', 'im') (46, 72) float64  
+  dclev ('jm', 'im') (46, 72) float64  
+  pblht ('jm', 'im') (46, 72) float64  
+  pblptop ('jm', 'im') (46, 72) float64  
+  egcm ('jm', 'im', 'lm') (46, 72, 40) float64  
+  w2gcm ('jm', 'im', 'lm') (46, 72, 40) float64  
+  t1_after_aturb ('jm', 'im') (46, 72) float64  
+  u1_after_aturb ('jm', 'im') (46, 72) float64  
+  v1_after_aturb ('jm', 'im') (46, 72) float64  
+  ttold ('jm', 'im', 'lm') (46, 72, 40) float64  
+  qtold ('jm', 'im', 'lm') (46, 72, 40) float64  
+  svlhx ('jm', 'im', 'lm') (46, 72, 40) float64  
+  rhsav ('jm', 'im', 'lm') (46, 72, 40) float64  
+  cldsav ('jm', 'im', 'lm') (46, 72, 40) float64  
+  airx ('jm', 'im') (46, 72) float64  
+  lmc ('jm', 'im', 'two') (46, 72, 2) int32  
+  tmom ('lm', 'jm', 'im', 'nmom') (40, 46, 72, 9) float64  
+  qmom ('lm', 'jm', 'im', 'nmom') (40, 46, 72, 9) float64  
+  s0 () () float64  
+  rqt ('jm', 'im', 'lm_req') (46, 72, 3) float64  
+  kliq ('jm', 'im', 'four', 'lm') (46, 72, 4, 40) int32  
+  srhr ('jm', 'im', 'zero_to_lm') (46, 72, 41) float64  
+  trhr ('jm', 'im', 'zero_to_lm') (46, 72, 41) float64  
+  trsurf ('jm', 'im', 'nstype') (46, 72, 4) float64  
+  fsf ('jm', 'im', 'nstype') (46, 72, 4) float64  
+  fsrdir ('jm', 'im') (46, 72) float64  
+  srvissurf ('jm', 'im') (46, 72) float64  
+  srdn ('jm', 'im') (46, 72) float64  
+  cfrac ('jm', 'im') (46, 72) float64  
+  salb ('jm', 'im') (46, 72) float64  
+  fsrdif ('jm', 'im') (46, 72) float64  
+  dirnir ('jm', 'im') (46, 72) float64  
+  difnir ('jm', 'im') (46, 72) float64  
+  rcld ('jm', 'im', 'lm') (46, 72, 40) float64  
+  snoage ('jm', 'im', 'd3') (46, 72, 3) float64  
+  P_acc ('jm', 'im') (46, 72) float64  
+  PM_acc ('jm', 'im') (46, 72) float64  
+  asst ('jm', 'im') (46, 72) float64  
+  atempr ('jm', 'im') (46, 72) float64  
+  sss ('jm', 'im') (46, 72) float64  
+  ogeoza ('jm', 'im') (46, 72) float64  
+  uosurf ('jm', 'im') (46, 72) float64  
+  vosurf ('jm', 'im') (46, 72) float64  
+  mlhc ('jm', 'im') (46, 72) float64  
+  uabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_ocn01 ('jm', 'im') (46, 72) float64  
+  chgs_ocn01 ('jm', 'im') (46, 72) float64  
+  cqgs_ocn01 ('jm', 'im') (46, 72) float64  
+  ipbl_ocn01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_ocn01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_ocn01 ('jm', 'im') (46, 72) float64  
+  uabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_ice01 ('jm', 'im') (46, 72) float64  
+  chgs_ice01 ('jm', 'im') (46, 72) float64  
+  cqgs_ice01 ('jm', 'im') (46, 72) float64  
+  ipbl_ice01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_ice01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_ice01 ('jm', 'im') (46, 72) float64  
+  uabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_gla01 ('jm', 'im') (46, 72) float64  
+  chgs_gla01 ('jm', 'im') (46, 72) float64  
+  cqgs_gla01 ('jm', 'im') (46, 72) float64  
+  ipbl_gla01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_gla01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_gla01 ('jm', 'im') (46, 72) float64  
+  uabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_lnd01 ('jm', 'im') (46, 72) float64  
+  chgs_lnd01 ('jm', 'im') (46, 72) float64  
+  cqgs_lnd01 ('jm', 'im') (46, 72) float64  
+  ipbl_lnd01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_lnd01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_lnd01 ('jm', 'im') (46, 72) float64  
+  tsavg ('jm', 'im') (46, 72) float64  
+  qsavg ('jm', 'im') (46, 72) float64  
+  usavg ('jm', 'im') (46, 72) float64  
+  vsavg ('jm', 'im') (46, 72) float64  
+  wsavg ('jm', 'im') (46, 72) float64  
+  tauavg ('jm', 'im') (46, 72) float64  
+  tgvavg ('jm', 'im') (46, 72) float64  
+  qgavg ('jm', 'im') (46, 72) float64  
+  ustar_pbl ('jm', 'im') (46, 72) float64  
+  lmonin_pbl ('jm', 'im') (46, 72) float64  
+  mo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  uo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  vo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  uod ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  vod ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  g0m ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gxmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gymo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gzmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  s0m ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  sxmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  symo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  szmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  ogeoz ('jmo', 'imo') (46, 72) float64  
+  ogeoz_sv ('jmo', 'imo') (46, 72) float64  
+  kpl ('jmo', 'imo') (46, 72) int32  
+  must ('nmst', 'lmo') (1, 13) float64  
+  g0mst ('nmst', 'lmo') (1, 13) float64  
+  gxmst ('nmst', 'lmo') (1, 13) float64  
+  gzmst ('nmst', 'lmo') (1, 13) float64  
+  s0mst ('nmst', 'lmo') (1, 13) float64  
+  sxmst ('nmst', 'lmo') (1, 13) float64  
+  szmst ('nmst', 'lmo') (1, 13) float64  
+  rsist ('nmst',) (1,) float64  
+  rsixst ('nmst',) (1,) float64  
+  msist ('nmst', 'two') (1, 2) float64  
+  hsist ('nmst', 'lmi') (1, 4) float64  
+  ssist ('nmst', 'lmi') (1, 4) float64  
+  wliqo ('jmo', 'imo') (46, 72) float64  
+  ekliqo ('jmo', 'imo') (46, 72) float64  
+  epliqo ('jmo', 'imo') (46, 72) float64  
+  sliqo ('jmo', 'imo') (46, 72) float64  
+  rsi ('jm', 'im') (46, 72) float64  
+  snowi ('jm', 'im') (46, 72) float64  
+  msi ('jm', 'im') (46, 72) float64  
+  pond_melt ('jm', 'im') (46, 72) float64  
+  flag_dsws ('jm', 'im') (46, 72) int32  
+  hsi ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  ssi ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  rsix ('jm', 'im') (46, 72) float64  
+  rsiy ('jm', 'im') (46, 72) float64  
+  dhsi ('jm', 'im', 'two') (46, 72, 2) float64  
+  dmsi ('jm', 'im', 'two') (46, 72, 2) float64  
+  dssi ('jm', 'im', 'two') (46, 72, 2) float64  
+  wseai ('jm', 'im') (46, 72) float64  
+  eseai ('jm', 'im') (46, 72) float64  
+  sseai ('jm', 'im') (46, 72) float64  
+  keyct () () int32  
+  keynr ('nkeymo', 'nkeynr') (50, 43) int32  
+  tsfrez ('ktsf', 'jm', 'im') (4, 46, 72) float64  
++ for f in $(find w/osf -type f -iname '*.nc' | head -12)
++ echo '== w/osf/The_climates_of_Earths_next_supercontinent/RSF/02_1JAN2500.rsfF_AURICA_RAND_PD_01.nc'
+== w/osf/The_climates_of_Earths_next_supercontinent/RSF/02_1JAN2500.rsfF_AURICA_RAND_PD_01.nc
++ python3 -c $'\nimport netCDF4,sys\nd=netCDF4.Dataset(sys.argv[1])\nfor k,v in d.variables.items(): print(\' \',k,v.dimensions,v.shape,v.dtype,getattr(v,\'long_name\',\'\'),getattr(v,\'units\',\'\'))\n' w/osf/The_climates_of_Earths_next_supercontinent/RSF/02_1JAN2500.rsfF_AURICA_RAND_PD_01.nc
+  write_status () () int32  
+  itime () () int32  
+  itimee () () int32  
+  itime0 () () int32  
+  itimei () () int32  
+  iyear1 () () int32  
+  nday () () int32  
+  cputime ('ntimemax',) (12,) float64  
+  ntimeacc () () int32  
+  rparam () () int32  
+  iparam () () int32  
+  cparam () () int32  
+  u ('lm', 'jm', 'im') (40, 46, 72) float64  
+  v ('lm', 'jm', 'im') (40, 46, 72) float64  
+  t ('lm', 'jm', 'im') (40, 46, 72) float64  
+  q ('lm', 'jm', 'im') (40, 46, 72) float64  
+  qcl ('lm', 'jm', 'im') (40, 46, 72) float64  
+  qci ('lm', 'jm', 'im') (40, 46, 72) float64  
+  p ('jm', 'im') (46, 72) float64  
+  watmo ('jm', 'im') (46, 72) float64  
+  ekatmo ('jm', 'im') (46, 72) float64  
+  epatmo ('jm', 'im') (46, 72) float64  
+  ewatmo ('jm', 'im') (46, 72) float64  
+  mldlk ('jm', 'im') (46, 72) float64  
+  mwl ('jm', 'im') (46, 72) float64  
+  tlake ('jm', 'im') (46, 72) float64  
+  gml ('jm', 'im') (46, 72) float64  
+  flake ('jm', 'im') (46, 72) float64  
+  wliql ('jm', 'im') (46, 72) float64  
+  eliql ('jm', 'im') (46, 72) float64  
+  wlaki ('jm', 'im') (46, 72) float64  
+  elaki ('jm', 'im') (46, 72) float64  
+  rsi_atm ('jm', 'im') (46, 72) float64  
+  snowi_atm ('jm', 'im') (46, 72) float64  
+  msi_atm ('jm', 'im') (46, 72) float64  
+  pond_melt_atm ('jm', 'im') (46, 72) float64  
+  flag_dsws_atm ('jm', 'im') (46, 72) int32  
+  hsi_atm ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  ssi_atm ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  usi ('jmic', 'imic') (46, 72) float64  
+  vsi ('jmic', 'imic') (46, 72) float64  
+  uosurf_icdyn ('jmic', 'imic') (46, 72) float64  
+  vosurf_icdyn ('jmic', 'imic') (46, 72) float64  
+  tearth ('jm', 'im') (46, 72) float64  
+  snowe ('jm', 'im') (46, 72) float64  
+  wearth ('jm', 'im') (46, 72) float64  
+  aiearth ('jm', 'im') (46, 72) float64  
+  evap_max_ij ('jm', 'im') (46, 72) float64  
+  fr_sat_ij ('jm', 'im') (46, 72) float64  
+  qg_ij ('jm', 'im') (46, 72) float64  
+  tsns_ij ('jm', 'im') (46, 72) float64  
+  w_ij ('jm', 'im', 'ls_nfrac', 'zero_to_ngm') (46, 72, 3, 7) float64  
+  ht_ij ('jm', 'im', 'ls_nfrac', 'zero_to_ngm') (46, 72, 3, 7) float64  
+  snowbv ('jm', 'im', 'ls_nfrac') (46, 72, 3) float64  
+  wgrnd ('jm', 'im') (46, 72) float64  
+  egrnd ('jm', 'im') (46, 72) float64  
+  cint ('jm', 'im') (46, 72) float64  
+  qfol ('jm', 'im') (46, 72) float64  
+  cnc_ij ('jm', 'im') (46, 72) float64  
+  excess_C ('jm', 'im') (46, 72) float64  
+  ent_state ('jm', 'im', 'ent_io_maxbuf') (46, 72, 575) float64  
+  ci_ij ('jm', 'im') (46, 72) float64  
+  qf_ij ('jm', 'im') (46, 72) float64  
+  cnc_ij_veg_related ('jm', 'im') (46, 72) float64  
+  dzsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  wsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  hsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  nsn_ij ('jm', 'im', 'bv') (46, 72, 2) int32  
+  fr_snow_ij ('jm', 'im', 'bv') (46, 72, 2) float64  
+  fhc ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  elevhp ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  snowli ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  tlandi ('nhc', 'jm', 'im', 'd2') (1, 46, 72, 2) float64  
+  mdwnimp ('jm', 'im') (46, 72) float64  
+  edwnimp ('jm', 'im') (46, 72) float64  
+  accpda () () float64  
+  eaccpda () () float64  
+  accpdg () () float64  
+  eaccpdg () () float64  
+  micbimp ('two',) (2,) float64  
+  eicbimp ('two',) (2,) float64  
+  wlani ('jm', 'im') (46, 72) float64  
+  elani ('jm', 'im') (46, 72) float64  
+  wiceb ('jm', 'im') (46, 72) float64  
+  eiceb ('jm', 'im') (46, 72) float64  
+  dclev ('jm', 'im') (46, 72) float64  
+  pblht ('jm', 'im') (46, 72) float64  
+  pblptop ('jm', 'im') (46, 72) float64  
+  egcm ('jm', 'im', 'lm') (46, 72, 40) float64  
+  w2gcm ('jm', 'im', 'lm') (46, 72, 40) float64  
+  t1_after_aturb ('jm', 'im') (46, 72) float64  
+  u1_after_aturb ('jm', 'im') (46, 72) float64  
+  v1_after_aturb ('jm', 'im') (46, 72) float64  
+  ttold ('jm', 'im', 'lm') (46, 72, 40) float64  
+  qtold ('jm', 'im', 'lm') (46, 72, 40) float64  
+  svlhx ('jm', 'im', 'lm') (46, 72, 40) float64  
+  rhsav ('jm', 'im', 'lm') (46, 72, 40) float64  
+  cldsav ('jm', 'im', 'lm') (46, 72, 40) float64  
+  airx ('jm', 'im') (46, 72) float64  
+  lmc ('jm', 'im', 'two') (46, 72, 2) int32  
+  tmom ('lm', 'jm', 'im', 'nmom') (40, 46, 72, 9) float64  
+  qmom ('lm', 'jm', 'im', 'nmom') (40, 46, 72, 9) float64  
+  s0 () () float64  
+  rqt ('jm', 'im', 'lm_req') (46, 72, 3) float64  
+  kliq ('jm', 'im', 'four', 'lm') (46, 72, 4, 40) int32  
+  srhr ('jm', 'im', 'zero_to_lm') (46, 72, 41) float64  
+  trhr ('jm', 'im', 'zero_to_lm') (46, 72, 41) float64  
+  trsurf ('jm', 'im', 'nstype') (46, 72, 4) float64  
+  fsf ('jm', 'im', 'nstype') (46, 72, 4) float64  
+  fsrdir ('jm', 'im') (46, 72) float64  
+  srvissurf ('jm', 'im') (46, 72) float64  
+  srdn ('jm', 'im') (46, 72) float64  
+  cfrac ('jm', 'im') (46, 72) float64  
+  salb ('jm', 'im') (46, 72) float64  
+  fsrdif ('jm', 'im') (46, 72) float64  
+  dirnir ('jm', 'im') (46, 72) float64  
+  difnir ('jm', 'im') (46, 72) float64  
+  rcld ('jm', 'im', 'lm') (46, 72, 40) float64  
+  snoage ('jm', 'im', 'd3') (46, 72, 3) float64  
+  P_acc ('jm', 'im') (46, 72) float64  
+  PM_acc ('jm', 'im') (46, 72) float64  
+  asst ('jm', 'im') (46, 72) float64  
+  atempr ('jm', 'im') (46, 72) float64  
+  sss ('jm', 'im') (46, 72) float64  
+  ogeoza ('jm', 'im') (46, 72) float64  
+  uosurf ('jm', 'im') (46, 72) float64  
+  vosurf ('jm', 'im') (46, 72) float64  
+  mlhc ('jm', 'im') (46, 72) float64  
+  uabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_ocn01 ('jm', 'im') (46, 72) float64  
+  chgs_ocn01 ('jm', 'im') (46, 72) float64  
+  cqgs_ocn01 ('jm', 'im') (46, 72) float64  
+  ipbl_ocn01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_ocn01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_ocn01 ('jm', 'im') (46, 72) float64  
+  uabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_ice01 ('jm', 'im') (46, 72) float64  
+  chgs_ice01 ('jm', 'im') (46, 72) float64  
+  cqgs_ice01 ('jm', 'im') (46, 72) float64  
+  ipbl_ice01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_ice01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_ice01 ('jm', 'im') (46, 72) float64  
+  uabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_gla01 ('jm', 'im') (46, 72) float64  
+  chgs_gla01 ('jm', 'im') (46, 72) float64  
+  cqgs_gla01 ('jm', 'im') (46, 72) float64  
+  ipbl_gla01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_gla01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_gla01 ('jm', 'im') (46, 72) float64  
+  uabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_lnd01 ('jm', 'im') (46, 72) float64  
+  chgs_lnd01 ('jm', 'im') (46, 72) float64  
+  cqgs_lnd01 ('jm', 'im') (46, 72) float64  
+  ipbl_lnd01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_lnd01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_lnd01 ('jm', 'im') (46, 72) float64  
+  tsavg ('jm', 'im') (46, 72) float64  
+  qsavg ('jm', 'im') (46, 72) float64  
+  usavg ('jm', 'im') (46, 72) float64  
+  vsavg ('jm', 'im') (46, 72) float64  
+  wsavg ('jm', 'im') (46, 72) float64  
+  tauavg ('jm', 'im') (46, 72) float64  
+  tgvavg ('jm', 'im') (46, 72) float64  
+  qgavg ('jm', 'im') (46, 72) float64  
+  ustar_pbl ('jm', 'im') (46, 72) float64  
+  lmonin_pbl ('jm', 'im') (46, 72) float64  
+  mo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  uo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  vo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  uod ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  vod ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  g0m ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gxmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gymo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gzmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  s0m ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  sxmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  symo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  szmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  ogeoz ('jmo', 'imo') (46, 72) float64  
+  ogeoz_sv ('jmo', 'imo') (46, 72) float64  
+  kpl ('jmo', 'imo') (46, 72) int32  
+  must ('nmst', 'lmo') (1, 13) float64  
+  g0mst ('nmst', 'lmo') (1, 13) float64  
+  gxmst ('nmst', 'lmo') (1, 13) float64  
+  gzmst ('nmst', 'lmo') (1, 13) float64  
+  s0mst ('nmst', 'lmo') (1, 13) float64  
+  sxmst ('nmst', 'lmo') (1, 13) float64  
+  szmst ('nmst', 'lmo') (1, 13) float64  
+  rsist ('nmst',) (1,) float64  
+  rsixst ('nmst',) (1,) float64  
+  msist ('nmst', 'two') (1, 2) float64  
+  hsist ('nmst', 'lmi') (1, 4) float64  
+  ssist ('nmst', 'lmi') (1, 4) float64  
+  wliqo ('jmo', 'imo') (46, 72) float64  
+  ekliqo ('jmo', 'imo') (46, 72) float64  
+  epliqo ('jmo', 'imo') (46, 72) float64  
+  sliqo ('jmo', 'imo') (46, 72) float64  
+  rsi ('jm', 'im') (46, 72) float64  
+  snowi ('jm', 'im') (46, 72) float64  
+  msi ('jm', 'im') (46, 72) float64  
+  pond_melt ('jm', 'im') (46, 72) float64  
+  flag_dsws ('jm', 'im') (46, 72) int32  
+  hsi ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  ssi ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  rsix ('jm', 'im') (46, 72) float64  
+  rsiy ('jm', 'im') (46, 72) float64  
+  dhsi ('jm', 'im', 'two') (46, 72, 2) float64  
+  dmsi ('jm', 'im', 'two') (46, 72, 2) float64  
+  dssi ('jm', 'im', 'two') (46, 72, 2) float64  
+  wseai ('jm', 'im') (46, 72) float64  
+  eseai ('jm', 'im') (46, 72) float64  
+  sseai ('jm', 'im') (46, 72) float64  
+  keyct () () int32  
+  keynr ('nkeymo', 'nkeynr') (50, 43) int32  
+  tsfrez ('ktsf', 'jm', 'im') (4, 46, 72) float64  
++ for f in $(find w/osf -type f -iname '*.nc' | head -12)
++ echo '== w/osf/The_climates_of_Earths_next_supercontinent/RSF/04_1JAN3150.rsfF_AMASIA_RAND_CTRL_04.nc'
+== w/osf/The_climates_of_Earths_next_supercontinent/RSF/04_1JAN3150.rsfF_AMASIA_RAND_CTRL_04.nc
++ python3 -c $'\nimport netCDF4,sys\nd=netCDF4.Dataset(sys.argv[1])\nfor k,v in d.variables.items(): print(\' \',k,v.dimensions,v.shape,v.dtype,getattr(v,\'long_name\',\'\'),getattr(v,\'units\',\'\'))\n' w/osf/The_climates_of_Earths_next_supercontinent/RSF/04_1JAN3150.rsfF_AMASIA_RAND_CTRL_04.nc
+  write_status () () int32  
+  itime () () int32  
+  itimee () () int32  
+  itime0 () () int32  
+  itimei () () int32  
+  iyear1 () () int32  
+  nday () () int32  
+  cputime ('ntimemax',) (12,) float64  
+  ntimeacc () () int32  
+  rparam () () int32  
+  iparam () () int32  
+  cparam () () int32  
+  u ('lm', 'jm', 'im') (40, 46, 72) float64  
+  v ('lm', 'jm', 'im') (40, 46, 72) float64  
+  t ('lm', 'jm', 'im') (40, 46, 72) float64  
+  q ('lm', 'jm', 'im') (40, 46, 72) float64  
+  qcl ('lm', 'jm', 'im') (40, 46, 72) float64  
+  qci ('lm', 'jm', 'im') (40, 46, 72) float64  
+  p ('jm', 'im') (46, 72) float64  
+  watmo ('jm', 'im') (46, 72) float64  
+  ekatmo ('jm', 'im') (46, 72) float64  
+  epatmo ('jm', 'im') (46, 72) float64  
+  ewatmo ('jm', 'im') (46, 72) float64  
+  mldlk ('jm', 'im') (46, 72) float64  
+  mwl ('jm', 'im') (46, 72) float64  
+  tlake ('jm', 'im') (46, 72) float64  
+  gml ('jm', 'im') (46, 72) float64  
+  flake ('jm', 'im') (46, 72) float64  
+  wliql ('jm', 'im') (46, 72) float64  
+  eliql ('jm', 'im') (46, 72) float64  
+  wlaki ('jm', 'im') (46, 72) float64  
+  elaki ('jm', 'im') (46, 72) float64  
+  rsi_atm ('jm', 'im') (46, 72) float64  
+  snowi_atm ('jm', 'im') (46, 72) float64  
+  msi_atm ('jm', 'im') (46, 72) float64  
+  pond_melt_atm ('jm', 'im') (46, 72) float64  
+  flag_dsws_atm ('jm', 'im') (46, 72) int32  
+  hsi_atm ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  ssi_atm ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  usi ('jmic', 'imic') (46, 72) float64  
+  vsi ('jmic', 'imic') (46, 72) float64  
+  uosurf_icdyn ('jmic', 'imic') (46, 72) float64  
+  vosurf_icdyn ('jmic', 'imic') (46, 72) float64  
+  tearth ('jm', 'im') (46, 72) float64  
+  snowe ('jm', 'im') (46, 72) float64  
+  wearth ('jm', 'im') (46, 72) float64  
+  aiearth ('jm', 'im') (46, 72) float64  
+  evap_max_ij ('jm', 'im') (46, 72) float64  
+  fr_sat_ij ('jm', 'im') (46, 72) float64  
+  qg_ij ('jm', 'im') (46, 72) float64  
+  tsns_ij ('jm', 'im') (46, 72) float64  
+  w_ij ('jm', 'im', 'ls_nfrac', 'zero_to_ngm') (46, 72, 3, 7) float64  
+  ht_ij ('jm', 'im', 'ls_nfrac', 'zero_to_ngm') (46, 72, 3, 7) float64  
+  snowbv ('jm', 'im', 'ls_nfrac') (46, 72, 3) float64  
+  wgrnd ('jm', 'im') (46, 72) float64  
+  egrnd ('jm', 'im') (46, 72) float64  
+  cint ('jm', 'im') (46, 72) float64  
+  qfol ('jm', 'im') (46, 72) float64  
+  cnc_ij ('jm', 'im') (46, 72) float64  
+  excess_C ('jm', 'im') (46, 72) float64  
+  ent_state ('jm', 'im', 'ent_io_maxbuf') (46, 72, 575) float64  
+  ci_ij ('jm', 'im') (46, 72) float64  
+  qf_ij ('jm', 'im') (46, 72) float64  
+  cnc_ij_veg_related ('jm', 'im') (46, 72) float64  
+  dzsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  wsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  hsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  nsn_ij ('jm', 'im', 'bv') (46, 72, 2) int32  
+  fr_snow_ij ('jm', 'im', 'bv') (46, 72, 2) float64  
+  fhc ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  elevhp ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  snowli ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  tlandi ('nhc', 'jm', 'im', 'd2') (1, 46, 72, 2) float64  
+  mdwnimp ('jm', 'im') (46, 72) float64  
+  edwnimp ('jm', 'im') (46, 72) float64  
+  accpda () () float64  
+  eaccpda () () float64  
+  accpdg () () float64  
+  eaccpdg () () float64  
+  micbimp ('two',) (2,) float64  
+  eicbimp ('two',) (2,) float64  
+  wlani ('jm', 'im') (46, 72) float64  
+  elani ('jm', 'im') (46, 72) float64  
+  wiceb ('jm', 'im') (46, 72) float64  
+  eiceb ('jm', 'im') (46, 72) float64  
+  dclev ('jm', 'im') (46, 72) float64  
+  pblht ('jm', 'im') (46, 72) float64  
+  pblptop ('jm', 'im') (46, 72) float64  
+  egcm ('jm', 'im', 'lm') (46, 72, 40) float64  
+  w2gcm ('jm', 'im', 'lm') (46, 72, 40) float64  
+  t1_after_aturb ('jm', 'im') (46, 72) float64  
+  u1_after_aturb ('jm', 'im') (46, 72) float64  
+  v1_after_aturb ('jm', 'im') (46, 72) float64  
+  ttold ('jm', 'im', 'lm') (46, 72, 40) float64  
+  qtold ('jm', 'im', 'lm') (46, 72, 40) float64  
+  svlhx ('jm', 'im', 'lm') (46, 72, 40) float64  
+  rhsav ('jm', 'im', 'lm') (46, 72, 40) float64  
+  cldsav ('jm', 'im', 'lm') (46, 72, 40) float64  
+  airx ('jm', 'im') (46, 72) float64  
+  lmc ('jm', 'im', 'two') (46, 72, 2) int32  
+  tmom ('lm', 'jm', 'im', 'nmom') (40, 46, 72, 9) float64  
+  qmom ('lm', 'jm', 'im', 'nmom') (40, 46, 72, 9) float64  
+  s0 () () float64  
+  rqt ('jm', 'im', 'lm_req') (46, 72, 3) float64  
+  kliq ('jm', 'im', 'four', 'lm') (46, 72, 4, 40) int32  
+  srhr ('jm', 'im', 'zero_to_lm') (46, 72, 41) float64  
+  trhr ('jm', 'im', 'zero_to_lm') (46, 72, 41) float64  
+  trsurf ('jm', 'im', 'nstype') (46, 72, 4) float64  
+  fsf ('jm', 'im', 'nstype') (46, 72, 4) float64  
+  fsrdir ('jm', 'im') (46, 72) float64  
+  srvissurf ('jm', 'im') (46, 72) float64  
+  srdn ('jm', 'im') (46, 72) float64  
+  cfrac ('jm', 'im') (46, 72) float64  
+  salb ('jm', 'im') (46, 72) float64  
+  fsrdif ('jm', 'im') (46, 72) float64  
+  dirnir ('jm', 'im') (46, 72) float64  
+  difnir ('jm', 'im') (46, 72) float64  
+  rcld ('jm', 'im', 'lm') (46, 72, 40) float64  
+  snoage ('jm', 'im', 'd3') (46, 72, 3) float64  
+  P_acc ('jm', 'im') (46, 72) float64  
+  PM_acc ('jm', 'im') (46, 72) float64  
+  asst ('jm', 'im') (46, 72) float64  
+  atempr ('jm', 'im') (46, 72) float64  
+  sss ('jm', 'im') (46, 72) float64  
+  ogeoza ('jm', 'im') (46, 72) float64  
+  uosurf ('jm', 'im') (46, 72) float64  
+  vosurf ('jm', 'im') (46, 72) float64  
+  mlhc ('jm', 'im') (46, 72) float64  
+  uabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_ocn01 ('jm', 'im') (46, 72) float64  
+  chgs_ocn01 ('jm', 'im') (46, 72) float64  
+  cqgs_ocn01 ('jm', 'im') (46, 72) float64  
+  ipbl_ocn01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_ocn01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_ocn01 ('jm', 'im') (46, 72) float64  
+  uabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_ice01 ('jm', 'im') (46, 72) float64  
+  chgs_ice01 ('jm', 'im') (46, 72) float64  
+  cqgs_ice01 ('jm', 'im') (46, 72) float64  
+  ipbl_ice01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_ice01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_ice01 ('jm', 'im') (46, 72) float64  
+  uabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_gla01 ('jm', 'im') (46, 72) float64  
+  chgs_gla01 ('jm', 'im') (46, 72) float64  
+  cqgs_gla01 ('jm', 'im') (46, 72) float64  
+  ipbl_gla01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_gla01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_gla01 ('jm', 'im') (46, 72) float64  
+  uabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_lnd01 ('jm', 'im') (46, 72) float64  
+  chgs_lnd01 ('jm', 'im') (46, 72) float64  
+  cqgs_lnd01 ('jm', 'im') (46, 72) float64  
+  ipbl_lnd01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_lnd01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_lnd01 ('jm', 'im') (46, 72) float64  
+  tsavg ('jm', 'im') (46, 72) float64  
+  qsavg ('jm', 'im') (46, 72) float64  
+  usavg ('jm', 'im') (46, 72) float64  
+  vsavg ('jm', 'im') (46, 72) float64  
+  wsavg ('jm', 'im') (46, 72) float64  
+  tauavg ('jm', 'im') (46, 72) float64  
+  tgvavg ('jm', 'im') (46, 72) float64  
+  qgavg ('jm', 'im') (46, 72) float64  
+  ustar_pbl ('jm', 'im') (46, 72) float64  
+  lmonin_pbl ('jm', 'im') (46, 72) float64  
+  mo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  uo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  vo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  uod ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  vod ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  g0m ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gxmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gymo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gzmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  s0m ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  sxmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  symo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  szmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  ogeoz ('jmo', 'imo') (46, 72) float64  
+  ogeoz_sv ('jmo', 'imo') (46, 72) float64  
+  kpl ('jmo', 'imo') (46, 72) int32  
+  must ('nmst', 'lmo') (1, 13) float64  
+  g0mst ('nmst', 'lmo') (1, 13) float64  
+  gxmst ('nmst', 'lmo') (1, 13) float64  
+  gzmst ('nmst', 'lmo') (1, 13) float64  
+  s0mst ('nmst', 'lmo') (1, 13) float64  
+  sxmst ('nmst', 'lmo') (1, 13) float64  
+  szmst ('nmst', 'lmo') (1, 13) float64  
+  rsist ('nmst',) (1,) float64  
+  rsixst ('nmst',) (1,) float64  
+  msist ('nmst', 'two') (1, 2) float64  
+  hsist ('nmst', 'lmi') (1, 4) float64  
+  ssist ('nmst', 'lmi') (1, 4) float64  
+  wliqo ('jmo', 'imo') (46, 72) float64  
+  ekliqo ('jmo', 'imo') (46, 72) float64  
+  epliqo ('jmo', 'imo') (46, 72) float64  
+  sliqo ('jmo', 'imo') (46, 72) float64  
+  rsi ('jm', 'im') (46, 72) float64  
+  snowi ('jm', 'im') (46, 72) float64  
+  msi ('jm', 'im') (46, 72) float64  
+  pond_melt ('jm', 'im') (46, 72) float64  
+  flag_dsws ('jm', 'im') (46, 72) int32  
+  hsi ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  ssi ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  rsix ('jm', 'im') (46, 72) float64  
+  rsiy ('jm', 'im') (46, 72) float64  
+  dhsi ('jm', 'im', 'two') (46, 72, 2) float64  
+  dmsi ('jm', 'im', 'two') (46, 72, 2) float64  
+  dssi ('jm', 'im', 'two') (46, 72, 2) float64  
+  wseai ('jm', 'im') (46, 72) float64  
+  eseai ('jm', 'im') (46, 72) float64  
+  sseai ('jm', 'im') (46, 72) float64  
+  keyct () () int32  
+  keynr ('nkeymo', 'nkeynr') (50, 43) int32  
+  tsfrez ('ktsf', 'jm', 'im') (4, 46, 72) float64  
++ for f in $(find w/osf -type f -iname '*.nc' | head -12)
++ echo '== w/osf/The_climates_of_Earths_next_supercontinent/RSF/06_1JAN3000.rsfF_AMASIA_200f_01.nc'
+== w/osf/The_climates_of_Earths_next_supercontinent/RSF/06_1JAN3000.rsfF_AMASIA_200f_01.nc
++ python3 -c $'\nimport netCDF4,sys\nd=netCDF4.Dataset(sys.argv[1])\nfor k,v in d.variables.items(): print(\' \',k,v.dimensions,v.shape,v.dtype,getattr(v,\'long_name\',\'\'),getattr(v,\'units\',\'\'))\n' w/osf/The_climates_of_Earths_next_supercontinent/RSF/06_1JAN3000.rsfF_AMASIA_200f_01.nc
+  write_status () () int32  
+  itime () () int32  
+  itimee () () int32  
+  itime0 () () int32  
+  itimei () () int32  
+  iyear1 () () int32  
+  nday () () int32  
+  cputime ('ntimemax',) (12,) float64  
+  ntimeacc () () int32  
+  rparam () () int32  
+  iparam () () int32  
+  cparam () () int32  
+  u ('lm', 'jm', 'im') (40, 46, 72) float64  
+  v ('lm', 'jm', 'im') (40, 46, 72) float64  
+  t ('lm', 'jm', 'im') (40, 46, 72) float64  
+  q ('lm', 'jm', 'im') (40, 46, 72) float64  
+  qcl ('lm', 'jm', 'im') (40, 46, 72) float64  
+  qci ('lm', 'jm', 'im') (40, 46, 72) float64  
+  p ('jm', 'im') (46, 72) float64  
+  watmo ('jm', 'im') (46, 72) float64  
+  ekatmo ('jm', 'im') (46, 72) float64  
+  epatmo ('jm', 'im') (46, 72) float64  
+  ewatmo ('jm', 'im') (46, 72) float64  
+  mldlk ('jm', 'im') (46, 72) float64  
+  mwl ('jm', 'im') (46, 72) float64  
+  tlake ('jm', 'im') (46, 72) float64  
+  gml ('jm', 'im') (46, 72) float64  
+  flake ('jm', 'im') (46, 72) float64  
+  wliql ('jm', 'im') (46, 72) float64  
+  eliql ('jm', 'im') (46, 72) float64  
+  wlaki ('jm', 'im') (46, 72) float64  
+  elaki ('jm', 'im') (46, 72) float64  
+  rsi_atm ('jm', 'im') (46, 72) float64  
+  snowi_atm ('jm', 'im') (46, 72) float64  
+  msi_atm ('jm', 'im') (46, 72) float64  
+  pond_melt_atm ('jm', 'im') (46, 72) float64  
+  flag_dsws_atm ('jm', 'im') (46, 72) int32  
+  hsi_atm ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  ssi_atm ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  usi ('jmic', 'imic') (46, 72) float64  
+  vsi ('jmic', 'imic') (46, 72) float64  
+  uosurf_icdyn ('jmic', 'imic') (46, 72) float64  
+  vosurf_icdyn ('jmic', 'imic') (46, 72) float64  
+  tearth ('jm', 'im') (46, 72) float64  
+  snowe ('jm', 'im') (46, 72) float64  
+  wearth ('jm', 'im') (46, 72) float64  
+  aiearth ('jm', 'im') (46, 72) float64  
+  evap_max_ij ('jm', 'im') (46, 72) float64  
+  fr_sat_ij ('jm', 'im') (46, 72) float64  
+  qg_ij ('jm', 'im') (46, 72) float64  
+  tsns_ij ('jm', 'im') (46, 72) float64  
+  w_ij ('jm', 'im', 'ls_nfrac', 'zero_to_ngm') (46, 72, 3, 7) float64  
+  ht_ij ('jm', 'im', 'ls_nfrac', 'zero_to_ngm') (46, 72, 3, 7) float64  
+  snowbv ('jm', 'im', 'ls_nfrac') (46, 72, 3) float64  
+  wgrnd ('jm', 'im') (46, 72) float64  
+  egrnd ('jm', 'im') (46, 72) float64  
+  cint ('jm', 'im') (46, 72) float64  
+  qfol ('jm', 'im') (46, 72) float64  
+  cnc_ij ('jm', 'im') (46, 72) float64  
+  excess_C ('jm', 'im') (46, 72) float64  
+  ent_state ('jm', 'im', 'ent_io_maxbuf') (46, 72, 575) float64  
+  ci_ij ('jm', 'im') (46, 72) float64  
+  qf_ij ('jm', 'im') (46, 72) float64  
+  cnc_ij_veg_related ('jm', 'im') (46, 72) float64  
+  dzsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  wsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  hsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  nsn_ij ('jm', 'im', 'bv') (46, 72, 2) int32  
+  fr_snow_ij ('jm', 'im', 'bv') (46, 72, 2) float64  
+  fhc ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  elevhp ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  snowli ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  tlandi ('nhc', 'jm', 'im', 'd2') (1, 46, 72, 2) float64  
+  mdwnimp ('jm', 'im') (46, 72) float64  
+  edwnimp ('jm', 'im') (46, 72) float64  
+  accpda () () float64  
+  eaccpda () () float64  
+  accpdg () () float64  
+  eaccpdg () () float64  
+  micbimp ('two',) (2,) float64  
+  eicbimp ('two',) (2,) float64  
+  wlani ('jm', 'im') (46, 72) float64  
+  elani ('jm', 'im') (46, 72) float64  
+  wiceb ('jm', 'im') (46, 72) float64  
+  eiceb ('jm', 'im') (46, 72) float64  
+  dclev ('jm', 'im') (46, 72) float64  
+  pblht ('jm', 'im') (46, 72) float64  
+  pblptop ('jm', 'im') (46, 72) float64  
+  egcm ('jm', 'im', 'lm') (46, 72, 40) float64  
+  w2gcm ('jm', 'im', 'lm') (46, 72, 40) float64  
+  t1_after_aturb ('jm', 'im') (46, 72) float64  
+  u1_after_aturb ('jm', 'im') (46, 72) float64  
+  v1_after_aturb ('jm', 'im') (46, 72) float64  
+  ttold ('jm', 'im', 'lm') (46, 72, 40) float64  
+  qtold ('jm', 'im', 'lm') (46, 72, 40) float64  
+  svlhx ('jm', 'im', 'lm') (46, 72, 40) float64  
+  rhsav ('jm', 'im', 'lm') (46, 72, 40) float64  
+  cldsav ('jm', 'im', 'lm') (46, 72, 40) float64  
+  airx ('jm', 'im') (46, 72) float64  
+  lmc ('jm', 'im', 'two') (46, 72, 2) int32  
+  tmom ('lm', 'jm', 'im', 'nmom') (40, 46, 72, 9) float64  
+  qmom ('lm', 'jm', 'im', 'nmom') (40, 46, 72, 9) float64  
+  s0 () () float64  
+  rqt ('jm', 'im', 'lm_req') (46, 72, 3) float64  
+  kliq ('jm', 'im', 'four', 'lm') (46, 72, 4, 40) int32  
+  srhr ('jm', 'im', 'zero_to_lm') (46, 72, 41) float64  
+  trhr ('jm', 'im', 'zero_to_lm') (46, 72, 41) float64  
+  trsurf ('jm', 'im', 'nstype') (46, 72, 4) float64  
+  fsf ('jm', 'im', 'nstype') (46, 72, 4) float64  
+  fsrdir ('jm', 'im') (46, 72) float64  
+  srvissurf ('jm', 'im') (46, 72) float64  
+  srdn ('jm', 'im') (46, 72) float64  
+  cfrac ('jm', 'im') (46, 72) float64  
+  salb ('jm', 'im') (46, 72) float64  
+  fsrdif ('jm', 'im') (46, 72) float64  
+  dirnir ('jm', 'im') (46, 72) float64  
+  difnir ('jm', 'im') (46, 72) float64  
+  rcld ('jm', 'im', 'lm') (46, 72, 40) float64  
+  snoage ('jm', 'im', 'd3') (46, 72, 3) float64  
+  P_acc ('jm', 'im') (46, 72) float64  
+  PM_acc ('jm', 'im') (46, 72) float64  
+  asst ('jm', 'im') (46, 72) float64  
+  atempr ('jm', 'im') (46, 72) float64  
+  sss ('jm', 'im') (46, 72) float64  
+  ogeoza ('jm', 'im') (46, 72) float64  
+  uosurf ('jm', 'im') (46, 72) float64  
+  vosurf ('jm', 'im') (46, 72) float64  
+  mlhc ('jm', 'im') (46, 72) float64  
+  uabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_ocn01 ('jm', 'im') (46, 72) float64  
+  chgs_ocn01 ('jm', 'im') (46, 72) float64  
+  cqgs_ocn01 ('jm', 'im') (46, 72) float64  
+  ipbl_ocn01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_ocn01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_ocn01 ('jm', 'im') (46, 72) float64  
+  uabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_ice01 ('jm', 'im') (46, 72) float64  
+  chgs_ice01 ('jm', 'im') (46, 72) float64  
+  cqgs_ice01 ('jm', 'im') (46, 72) float64  
+  ipbl_ice01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_ice01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_ice01 ('jm', 'im') (46, 72) float64  
+  uabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_gla01 ('jm', 'im') (46, 72) float64  
+  chgs_gla01 ('jm', 'im') (46, 72) float64  
+  cqgs_gla01 ('jm', 'im') (46, 72) float64  
+  ipbl_gla01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_gla01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_gla01 ('jm', 'im') (46, 72) float64  
+  uabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_lnd01 ('jm', 'im') (46, 72) float64  
+  chgs_lnd01 ('jm', 'im') (46, 72) float64  
+  cqgs_lnd01 ('jm', 'im') (46, 72) float64  
+  ipbl_lnd01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_lnd01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_lnd01 ('jm', 'im') (46, 72) float64  
+  tsavg ('jm', 'im') (46, 72) float64  
+  qsavg ('jm', 'im') (46, 72) float64  
+  usavg ('jm', 'im') (46, 72) float64  
+  vsavg ('jm', 'im') (46, 72) float64  
+  wsavg ('jm', 'im') (46, 72) float64  
+  tauavg ('jm', 'im') (46, 72) float64  
+  tgvavg ('jm', 'im') (46, 72) float64  
+  qgavg ('jm', 'im') (46, 72) float64  
+  ustar_pbl ('jm', 'im') (46, 72) float64  
+  lmonin_pbl ('jm', 'im') (46, 72) float64  
+  mo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  uo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  vo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  uod ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  vod ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  g0m ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gxmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gymo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gzmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  s0m ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  sxmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  symo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  szmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  ogeoz ('jmo', 'imo') (46, 72) float64  
+  ogeoz_sv ('jmo', 'imo') (46, 72) float64  
+  kpl ('jmo', 'imo') (46, 72) int32  
+  must ('nmst', 'lmo') (1, 13) float64  
+  g0mst ('nmst', 'lmo') (1, 13) float64  
+  gxmst ('nmst', 'lmo') (1, 13) float64  
+  gzmst ('nmst', 'lmo') (1, 13) float64  
+  s0mst ('nmst', 'lmo') (1, 13) float64  
+  sxmst ('nmst', 'lmo') (1, 13) float64  
+  szmst ('nmst', 'lmo') (1, 13) float64  
+  rsist ('nmst',) (1,) float64  
+  rsixst ('nmst',) (1,) float64  
+  msist ('nmst', 'two') (1, 2) float64  
+  hsist ('nmst', 'lmi') (1, 4) float64  
+  ssist ('nmst', 'lmi') (1, 4) float64  
+  wliqo ('jmo', 'imo') (46, 72) float64  
+  ekliqo ('jmo', 'imo') (46, 72) float64  
+  epliqo ('jmo', 'imo') (46, 72) float64  
+  sliqo ('jmo', 'imo') (46, 72) float64  
+  rsi ('jm', 'im') (46, 72) float64  
+  snowi ('jm', 'im') (46, 72) float64  
+  msi ('jm', 'im') (46, 72) float64  
+  pond_melt ('jm', 'im') (46, 72) float64  
+  flag_dsws ('jm', 'im') (46, 72) int32  
+  hsi ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  ssi ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  rsix ('jm', 'im') (46, 72) float64  
+  rsiy ('jm', 'im') (46, 72) float64  
+  dhsi ('jm', 'im', 'two') (46, 72, 2) float64  
+  dmsi ('jm', 'im', 'two') (46, 72, 2) float64  
+  dssi ('jm', 'im', 'two') (46, 72, 2) float64  
+  wseai ('jm', 'im') (46, 72) float64  
+  eseai ('jm', 'im') (46, 72) float64  
+  sseai ('jm', 'im') (46, 72) float64  
+  keyct () () int32  
+  keynr ('nkeymo', 'nkeynr') (50, 43) int32  
+  tsfrez ('ktsf', 'jm', 'im') (4, 46, 72) float64  
++ for f in $(find w/osf -type f -iname '*.nc' | head -12)
++ echo '== w/osf/The_climates_of_Earths_next_supercontinent/RSF/08_1JAN3000.rsfF_Earth_NoAer_NoO3_Rotb.nc'
+== w/osf/The_climates_of_Earths_next_supercontinent/RSF/08_1JAN3000.rsfF_Earth_NoAer_NoO3_Rotb.nc
++ python3 -c $'\nimport netCDF4,sys\nd=netCDF4.Dataset(sys.argv[1])\nfor k,v in d.variables.items(): print(\' \',k,v.dimensions,v.shape,v.dtype,getattr(v,\'long_name\',\'\'),getattr(v,\'units\',\'\'))\n' w/osf/The_climates_of_Earths_next_supercontinent/RSF/08_1JAN3000.rsfF_Earth_NoAer_NoO3_Rotb.nc
+  write_status () () int32  
+  itime () () int32  
+  itimee () () int32  
+  itime0 () () int32  
+  itimei () () int32  
+  iyear1 () () int32  
+  nday () () int32  
+  cputime ('ntimemax',) (12,) float64  
+  ntimeacc () () int32  
+  rparam () () int32  
+  iparam () () int32  
+  cparam () () int32  
+  u ('lm', 'jm', 'im') (40, 46, 72) float64  
+  v ('lm', 'jm', 'im') (40, 46, 72) float64  
+  t ('lm', 'jm', 'im') (40, 46, 72) float64  
+  q ('lm', 'jm', 'im') (40, 46, 72) float64  
+  qcl ('lm', 'jm', 'im') (40, 46, 72) float64  
+  qci ('lm', 'jm', 'im') (40, 46, 72) float64  
+  p ('jm', 'im') (46, 72) float64  
+  watmo ('jm', 'im') (46, 72) float64  
+  ekatmo ('jm', 'im') (46, 72) float64  
+  epatmo ('jm', 'im') (46, 72) float64  
+  ewatmo ('jm', 'im') (46, 72) float64  
+  mldlk ('jm', 'im') (46, 72) float64  
+  mwl ('jm', 'im') (46, 72) float64  
+  tlake ('jm', 'im') (46, 72) float64  
+  gml ('jm', 'im') (46, 72) float64  
+  flake ('jm', 'im') (46, 72) float64  
+  wliql ('jm', 'im') (46, 72) float64  
+  eliql ('jm', 'im') (46, 72) float64  
+  wlaki ('jm', 'im') (46, 72) float64  
+  elaki ('jm', 'im') (46, 72) float64  
+  rsi_atm ('jm', 'im') (46, 72) float64  
+  snowi_atm ('jm', 'im') (46, 72) float64  
+  msi_atm ('jm', 'im') (46, 72) float64  
+  pond_melt_atm ('jm', 'im') (46, 72) float64  
+  flag_dsws_atm ('jm', 'im') (46, 72) int32  
+  hsi_atm ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  ssi_atm ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  usi ('jmic', 'imic') (46, 72) float64  
+  vsi ('jmic', 'imic') (46, 72) float64  
+  uosurf_icdyn ('jmic', 'imic') (46, 72) float64  
+  vosurf_icdyn ('jmic', 'imic') (46, 72) float64  
+  tearth ('jm', 'im') (46, 72) float64  
+  snowe ('jm', 'im') (46, 72) float64  
+  wearth ('jm', 'im') (46, 72) float64  
+  aiearth ('jm', 'im') (46, 72) float64  
+  evap_max_ij ('jm', 'im') (46, 72) float64  
+  fr_sat_ij ('jm', 'im') (46, 72) float64  
+  qg_ij ('jm', 'im') (46, 72) float64  
+  tsns_ij ('jm', 'im') (46, 72) float64  
+  w_ij ('jm', 'im', 'ls_nfrac', 'zero_to_ngm') (46, 72, 3, 7) float64  
+  ht_ij ('jm', 'im', 'ls_nfrac', 'zero_to_ngm') (46, 72, 3, 7) float64  
+  snowbv ('jm', 'im', 'ls_nfrac') (46, 72, 3) float64  
+  wgrnd ('jm', 'im') (46, 72) float64  
+  egrnd ('jm', 'im') (46, 72) float64  
+  cint ('jm', 'im') (46, 72) float64  
+  qfol ('jm', 'im') (46, 72) float64  
+  cnc_ij ('jm', 'im') (46, 72) float64  
+  excess_C ('jm', 'im') (46, 72) float64  
+  ent_state ('jm', 'im', 'ent_io_maxbuf') (46, 72, 575) float64  
+  ci_ij ('jm', 'im') (46, 72) float64  
+  qf_ij ('jm', 'im') (46, 72) float64  
+  cnc_ij_veg_related ('jm', 'im') (46, 72) float64  
+  dzsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  wsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  hsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  nsn_ij ('jm', 'im', 'bv') (46, 72, 2) int32  
+  fr_snow_ij ('jm', 'im', 'bv') (46, 72, 2) float64  
+  fhc ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  elevhp ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  snowli ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  tlandi ('nhc', 'jm', 'im', 'd2') (1, 46, 72, 2) float64  
+  mdwnimp ('jm', 'im') (46, 72) float64  
+  edwnimp ('jm', 'im') (46, 72) float64  
+  accpda () () float64  
+  eaccpda () () float64  
+  accpdg () () float64  
+  eaccpdg () () float64  
+  micbimp ('two',) (2,) float64  
+  eicbimp ('two',) (2,) float64  
+  wlani ('jm', 'im') (46, 72) float64  
+  elani ('jm', 'im') (46, 72) float64  
+  wiceb ('jm', 'im') (46, 72) float64  
+  eiceb ('jm', 'im') (46, 72) float64  
+  dclev ('jm', 'im') (46, 72) float64  
+  pblht ('jm', 'im') (46, 72) float64  
+  pblptop ('jm', 'im') (46, 72) float64  
+  egcm ('jm', 'im', 'lm') (46, 72, 40) float64  
+  w2gcm ('jm', 'im', 'lm') (46, 72, 40) float64  
+  t1_after_aturb ('jm', 'im') (46, 72) float64  
+  u1_after_aturb ('jm', 'im') (46, 72) float64  
+  v1_after_aturb ('jm', 'im') (46, 72) float64  
+  ttold ('jm', 'im', 'lm') (46, 72, 40) float64  
+  qtold ('jm', 'im', 'lm') (46, 72, 40) float64  
+  svlhx ('jm', 'im', 'lm') (46, 72, 40) float64  
+  rhsav ('jm', 'im', 'lm') (46, 72, 40) float64  
+  cldsav ('jm', 'im', 'lm') (46, 72, 40) float64  
+  airx ('jm', 'im') (46, 72) float64  
+  lmc ('jm', 'im', 'two') (46, 72, 2) int32  
+  tmom ('lm', 'jm', 'im', 'nmom') (40, 46, 72, 9) float64  
+  qmom ('lm', 'jm', 'im', 'nmom') (40, 46, 72, 9) float64  
+  s0 () () float64  
+  rqt ('jm', 'im', 'lm_req') (46, 72, 3) float64  
+  kliq ('jm', 'im', 'four', 'lm') (46, 72, 4, 40) int32  
+  srhr ('jm', 'im', 'zero_to_lm') (46, 72, 41) float64  
+  trhr ('jm', 'im', 'zero_to_lm') (46, 72, 41) float64  
+  trsurf ('jm', 'im', 'nstype') (46, 72, 4) float64  
+  fsf ('jm', 'im', 'nstype') (46, 72, 4) float64  
+  fsrdir ('jm', 'im') (46, 72) float64  
+  srvissurf ('jm', 'im') (46, 72) float64  
+  srdn ('jm', 'im') (46, 72) float64  
+  cfrac ('jm', 'im') (46, 72) float64  
+  salb ('jm', 'im') (46, 72) float64  
+  fsrdif ('jm', 'im') (46, 72) float64  
+  dirnir ('jm', 'im') (46, 72) float64  
+  difnir ('jm', 'im') (46, 72) float64  
+  rcld ('jm', 'im', 'lm') (46, 72, 40) float64  
+  snoage ('jm', 'im', 'd3') (46, 72, 3) float64  
+  P_acc ('jm', 'im') (46, 72) float64  
+  PM_acc ('jm', 'im') (46, 72) float64  
+  asst ('jm', 'im') (46, 72) float64  
+  atempr ('jm', 'im') (46, 72) float64  
+  sss ('jm', 'im') (46, 72) float64  
+  ogeoza ('jm', 'im') (46, 72) float64  
+  uosurf ('jm', 'im') (46, 72) float64  
+  vosurf ('jm', 'im') (46, 72) float64  
+  mlhc ('jm', 'im') (46, 72) float64  
+  uabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_ocn01 ('jm', 'im') (46, 72) float64  
+  chgs_ocn01 ('jm', 'im') (46, 72) float64  
+  cqgs_ocn01 ('jm', 'im') (46, 72) float64  
+  ipbl_ocn01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_ocn01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_ocn01 ('jm', 'im') (46, 72) float64  
+  uabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_ice01 ('jm', 'im') (46, 72) float64  
+  chgs_ice01 ('jm', 'im') (46, 72) float64  
+  cqgs_ice01 ('jm', 'im') (46, 72) float64  
+  ipbl_ice01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_ice01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_ice01 ('jm', 'im') (46, 72) float64  
+  uabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_gla01 ('jm', 'im') (46, 72) float64  
+  chgs_gla01 ('jm', 'im') (46, 72) float64  
+  cqgs_gla01 ('jm', 'im') (46, 72) float64  
+  ipbl_gla01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_gla01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_gla01 ('jm', 'im') (46, 72) float64  
+  uabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_lnd01 ('jm', 'im') (46, 72) float64  
+  chgs_lnd01 ('jm', 'im') (46, 72) float64  
+  cqgs_lnd01 ('jm', 'im') (46, 72) float64  
+  ipbl_lnd01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_lnd01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_lnd01 ('jm', 'im') (46, 72) float64  
+  tsavg ('jm', 'im') (46, 72) float64  
+  qsavg ('jm', 'im') (46, 72) float64  
+  usavg ('jm', 'im') (46, 72) float64  
+  vsavg ('jm', 'im') (46, 72) float64  
+  wsavg ('jm', 'im') (46, 72) float64  
+  tauavg ('jm', 'im') (46, 72) float64  
+  tgvavg ('jm', 'im') (46, 72) float64  
+  qgavg ('jm', 'im') (46, 72) float64  
+  ustar_pbl ('jm', 'im') (46, 72) float64  
+  lmonin_pbl ('jm', 'im') (46, 72) float64  
+  mo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  uo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  vo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  uod ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  vod ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  g0m ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gxmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gymo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gzmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  s0m ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  sxmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  symo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  szmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  ogeoz ('jmo', 'imo') (46, 72) float64  
+  ogeoz_sv ('jmo', 'imo') (46, 72) float64  
+  kpl ('jmo', 'imo') (46, 72) int32  
+  must ('nmst', 'lmo') (1, 13) float64  
+  g0mst ('nmst', 'lmo') (1, 13) float64  
+  gxmst ('nmst', 'lmo') (1, 13) float64  
+  gzmst ('nmst', 'lmo') (1, 13) float64  
+  s0mst ('nmst', 'lmo') (1, 13) float64  
+  sxmst ('nmst', 'lmo') (1, 13) float64  
+  szmst ('nmst', 'lmo') (1, 13) float64  
+  rsist ('nmst',) (1,) float64  
+  rsixst ('nmst',) (1,) float64  
+  msist ('nmst', 'two') (1, 2) float64  
+  hsist ('nmst', 'lmi') (1, 4) float64  
+  ssist ('nmst', 'lmi') (1, 4) float64  
+  wliqo ('jmo', 'imo') (46, 72) float64  
+  ekliqo ('jmo', 'imo') (46, 72) float64  
+  epliqo ('jmo', 'imo') (46, 72) float64  
+  sliqo ('jmo', 'imo') (46, 72) float64  
+  rsi ('jm', 'im') (46, 72) float64  
+  snowi ('jm', 'im') (46, 72) float64  
+  msi ('jm', 'im') (46, 72) float64  
+  pond_melt ('jm', 'im') (46, 72) float64  
+  flag_dsws ('jm', 'im') (46, 72) int32  
+  hsi ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  ssi ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  rsix ('jm', 'im') (46, 72) float64  
+  rsiy ('jm', 'im') (46, 72) float64  
+  dhsi ('jm', 'im', 'two') (46, 72, 2) float64  
+  dmsi ('jm', 'im', 'two') (46, 72, 2) float64  
+  dssi ('jm', 'im', 'two') (46, 72, 2) float64  
+  wseai ('jm', 'im') (46, 72) float64  
+  eseai ('jm', 'im') (46, 72) float64  
+  sseai ('jm', 'im') (46, 72) float64  
+  keyct () () int32  
+  keynr ('nkeymo', 'nkeynr') (50, 43) int32  
+  tsfrez ('ktsf', 'jm', 'im') (4, 46, 72) float64  
++ for f in $(find w/osf -type f -iname '*.nc' | head -12)
++ echo '== w/osf/The_climates_of_Earths_next_supercontinent/RSF/01_1JAN2000.rsfF_AURICA_RAND_CTRL_01.nc'
+== w/osf/The_climates_of_Earths_next_supercontinent/RSF/01_1JAN2000.rsfF_AURICA_RAND_CTRL_01.nc
++ python3 -c $'\nimport netCDF4,sys\nd=netCDF4.Dataset(sys.argv[1])\nfor k,v in d.variables.items(): print(\' \',k,v.dimensions,v.shape,v.dtype,getattr(v,\'long_name\',\'\'),getattr(v,\'units\',\'\'))\n' w/osf/The_climates_of_Earths_next_supercontinent/RSF/01_1JAN2000.rsfF_AURICA_RAND_CTRL_01.nc
+  write_status () () int32  
+  itime () () int32  
+  itimee () () int32  
+  itime0 () () int32  
+  itimei () () int32  
+  iyear1 () () int32  
+  nday () () int32  
+  cputime ('ntimemax',) (12,) float64  
+  ntimeacc () () int32  
+  rparam () () int32  
+  iparam () () int32  
+  cparam () () int32  
+  u ('lm', 'jm', 'im') (40, 46, 72) float64  
+  v ('lm', 'jm', 'im') (40, 46, 72) float64  
+  t ('lm', 'jm', 'im') (40, 46, 72) float64  
+  q ('lm', 'jm', 'im') (40, 46, 72) float64  
+  qcl ('lm', 'jm', 'im') (40, 46, 72) float64  
+  qci ('lm', 'jm', 'im') (40, 46, 72) float64  
+  p ('jm', 'im') (46, 72) float64  
+  watmo ('jm', 'im') (46, 72) float64  
+  ekatmo ('jm', 'im') (46, 72) float64  
+  epatmo ('jm', 'im') (46, 72) float64  
+  ewatmo ('jm', 'im') (46, 72) float64  
+  mldlk ('jm', 'im') (46, 72) float64  
+  mwl ('jm', 'im') (46, 72) float64  
+  tlake ('jm', 'im') (46, 72) float64  
+  gml ('jm', 'im') (46, 72) float64  
+  flake ('jm', 'im') (46, 72) float64  
+  wliql ('jm', 'im') (46, 72) float64  
+  eliql ('jm', 'im') (46, 72) float64  
+  wlaki ('jm', 'im') (46, 72) float64  
+  elaki ('jm', 'im') (46, 72) float64  
+  rsi_atm ('jm', 'im') (46, 72) float64  
+  snowi_atm ('jm', 'im') (46, 72) float64  
+  msi_atm ('jm', 'im') (46, 72) float64  
+  pond_melt_atm ('jm', 'im') (46, 72) float64  
+  flag_dsws_atm ('jm', 'im') (46, 72) int32  
+  hsi_atm ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  ssi_atm ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  usi ('jmic', 'imic') (46, 72) float64  
+  vsi ('jmic', 'imic') (46, 72) float64  
+  uosurf_icdyn ('jmic', 'imic') (46, 72) float64  
+  vosurf_icdyn ('jmic', 'imic') (46, 72) float64  
+  tearth ('jm', 'im') (46, 72) float64  
+  snowe ('jm', 'im') (46, 72) float64  
+  wearth ('jm', 'im') (46, 72) float64  
+  aiearth ('jm', 'im') (46, 72) float64  
+  evap_max_ij ('jm', 'im') (46, 72) float64  
+  fr_sat_ij ('jm', 'im') (46, 72) float64  
+  qg_ij ('jm', 'im') (46, 72) float64  
+  tsns_ij ('jm', 'im') (46, 72) float64  
+  w_ij ('jm', 'im', 'ls_nfrac', 'zero_to_ngm') (46, 72, 3, 7) float64  
+  ht_ij ('jm', 'im', 'ls_nfrac', 'zero_to_ngm') (46, 72, 3, 7) float64  
+  snowbv ('jm', 'im', 'ls_nfrac') (46, 72, 3) float64  
+  wgrnd ('jm', 'im') (46, 72) float64  
+  egrnd ('jm', 'im') (46, 72) float64  
+  cint ('jm', 'im') (46, 72) float64  
+  qfol ('jm', 'im') (46, 72) float64  
+  cnc_ij ('jm', 'im') (46, 72) float64  
+  excess_C ('jm', 'im') (46, 72) float64  
+  ent_state ('jm', 'im', 'ent_io_maxbuf') (46, 72, 575) float64  
+  ci_ij ('jm', 'im') (46, 72) float64  
+  qf_ij ('jm', 'im') (46, 72) float64  
+  cnc_ij_veg_related ('jm', 'im') (46, 72) float64  
+  dzsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  wsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  hsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  nsn_ij ('jm', 'im', 'bv') (46, 72, 2) int32  
+  fr_snow_ij ('jm', 'im', 'bv') (46, 72, 2) float64  
+  fhc ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  elevhp ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  snowli ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  tlandi ('nhc', 'jm', 'im', 'd2') (1, 46, 72, 2) float64  
+  mdwnimp ('jm', 'im') (46, 72) float64  
+  edwnimp ('jm', 'im') (46, 72) float64  
+  accpda () () float64  
+  eaccpda () () float64  
+  accpdg () () float64  
+  eaccpdg () () float64  
+  micbimp ('two',) (2,) float64  
+  eicbimp ('two',) (2,) float64  
+  wlani ('jm', 'im') (46, 72) float64  
+  elani ('jm', 'im') (46, 72) float64  
+  wiceb ('jm', 'im') (46, 72) float64  
+  eiceb ('jm', 'im') (46, 72) float64  
+  dclev ('jm', 'im') (46, 72) float64  
+  pblht ('jm', 'im') (46, 72) float64  
+  pblptop ('jm', 'im') (46, 72) float64  
+  egcm ('jm', 'im', 'lm') (46, 72, 40) float64  
+  w2gcm ('jm', 'im', 'lm') (46, 72, 40) float64  
+  t1_after_aturb ('jm', 'im') (46, 72) float64  
+  u1_after_aturb ('jm', 'im') (46, 72) float64  
+  v1_after_aturb ('jm', 'im') (46, 72) float64  
+  ttold ('jm', 'im', 'lm') (46, 72, 40) float64  
+  qtold ('jm', 'im', 'lm') (46, 72, 40) float64  
+  svlhx ('jm', 'im', 'lm') (46, 72, 40) float64  
+  rhsav ('jm', 'im', 'lm') (46, 72, 40) float64  
+  cldsav ('jm', 'im', 'lm') (46, 72, 40) float64  
+  airx ('jm', 'im') (46, 72) float64  
+  lmc ('jm', 'im', 'two') (46, 72, 2) int32  
+  tmom ('lm', 'jm', 'im', 'nmom') (40, 46, 72, 9) float64  
+  qmom ('lm', 'jm', 'im', 'nmom') (40, 46, 72, 9) float64  
+  s0 () () float64  
+  rqt ('jm', 'im', 'lm_req') (46, 72, 3) float64  
+  kliq ('jm', 'im', 'four', 'lm') (46, 72, 4, 40) int32  
+  srhr ('jm', 'im', 'zero_to_lm') (46, 72, 41) float64  
+  trhr ('jm', 'im', 'zero_to_lm') (46, 72, 41) float64  
+  trsurf ('jm', 'im', 'nstype') (46, 72, 4) float64  
+  fsf ('jm', 'im', 'nstype') (46, 72, 4) float64  
+  fsrdir ('jm', 'im') (46, 72) float64  
+  srvissurf ('jm', 'im') (46, 72) float64  
+  srdn ('jm', 'im') (46, 72) float64  
+  cfrac ('jm', 'im') (46, 72) float64  
+  salb ('jm', 'im') (46, 72) float64  
+  fsrdif ('jm', 'im') (46, 72) float64  
+  dirnir ('jm', 'im') (46, 72) float64  
+  difnir ('jm', 'im') (46, 72) float64  
+  rcld ('jm', 'im', 'lm') (46, 72, 40) float64  
+  snoage ('jm', 'im', 'd3') (46, 72, 3) float64  
+  P_acc ('jm', 'im') (46, 72) float64  
+  PM_acc ('jm', 'im') (46, 72) float64  
+  asst ('jm', 'im') (46, 72) float64  
+  atempr ('jm', 'im') (46, 72) float64  
+  sss ('jm', 'im') (46, 72) float64  
+  ogeoza ('jm', 'im') (46, 72) float64  
+  uosurf ('jm', 'im') (46, 72) float64  
+  vosurf ('jm', 'im') (46, 72) float64  
+  mlhc ('jm', 'im') (46, 72) float64  
+  uabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_ocn01 ('jm', 'im') (46, 72) float64  
+  chgs_ocn01 ('jm', 'im') (46, 72) float64  
+  cqgs_ocn01 ('jm', 'im') (46, 72) float64  
+  ipbl_ocn01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_ocn01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_ocn01 ('jm', 'im') (46, 72) float64  
+  uabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_ice01 ('jm', 'im') (46, 72) float64  
+  chgs_ice01 ('jm', 'im') (46, 72) float64  
+  cqgs_ice01 ('jm', 'im') (46, 72) float64  
+  ipbl_ice01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_ice01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_ice01 ('jm', 'im') (46, 72) float64  
+  uabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_gla01 ('jm', 'im') (46, 72) float64  
+  chgs_gla01 ('jm', 'im') (46, 72) float64  
+  cqgs_gla01 ('jm', 'im') (46, 72) float64  
+  ipbl_gla01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_gla01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_gla01 ('jm', 'im') (46, 72) float64  
+  uabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_lnd01 ('jm', 'im') (46, 72) float64  
+  chgs_lnd01 ('jm', 'im') (46, 72) float64  
+  cqgs_lnd01 ('jm', 'im') (46, 72) float64  
+  ipbl_lnd01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_lnd01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_lnd01 ('jm', 'im') (46, 72) float64  
+  tsavg ('jm', 'im') (46, 72) float64  
+  qsavg ('jm', 'im') (46, 72) float64  
+  usavg ('jm', 'im') (46, 72) float64  
+  vsavg ('jm', 'im') (46, 72) float64  
+  wsavg ('jm', 'im') (46, 72) float64  
+  tauavg ('jm', 'im') (46, 72) float64  
+  tgvavg ('jm', 'im') (46, 72) float64  
+  qgavg ('jm', 'im') (46, 72) float64  
+  ustar_pbl ('jm', 'im') (46, 72) float64  
+  lmonin_pbl ('jm', 'im') (46, 72) float64  
+  mo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  uo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  vo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  uod ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  vod ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  g0m ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gxmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gymo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gzmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  s0m ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  sxmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  symo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  szmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  ogeoz ('jmo', 'imo') (46, 72) float64  
+  ogeoz_sv ('jmo', 'imo') (46, 72) float64  
+  kpl ('jmo', 'imo') (46, 72) int32  
+  must ('nmst', 'lmo') (3, 13) float64  
+  g0mst ('nmst', 'lmo') (3, 13) float64  
+  gxmst ('nmst', 'lmo') (3, 13) float64  
+  gzmst ('nmst', 'lmo') (3, 13) float64  
+  s0mst ('nmst', 'lmo') (3, 13) float64  
+  sxmst ('nmst', 'lmo') (3, 13) float64  
+  szmst ('nmst', 'lmo') (3, 13) float64  
+  rsist ('nmst',) (3,) float64  
+  rsixst ('nmst',) (3,) float64  
+  msist ('nmst', 'two') (3, 2) float64  
+  hsist ('nmst', 'lmi') (3, 4) float64  
+  ssist ('nmst', 'lmi') (3, 4) float64  
+  wliqo ('jmo', 'imo') (46, 72) float64  
+  ekliqo ('jmo', 'imo') (46, 72) float64  
+  epliqo ('jmo', 'imo') (46, 72) float64  
+  sliqo ('jmo', 'imo') (46, 72) float64  
+  rsi ('jm', 'im') (46, 72) float64  
+  snowi ('jm', 'im') (46, 72) float64  
+  msi ('jm', 'im') (46, 72) float64  
+  pond_melt ('jm', 'im') (46, 72) float64  
+  flag_dsws ('jm', 'im') (46, 72) int32  
+  hsi ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  ssi ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  rsix ('jm', 'im') (46, 72) float64  
+  rsiy ('jm', 'im') (46, 72) float64  
+  dhsi ('jm', 'im', 'two') (46, 72, 2) float64  
+  dmsi ('jm', 'im', 'two') (46, 72, 2) float64  
+  dssi ('jm', 'im', 'two') (46, 72, 2) float64  
+  wseai ('jm', 'im') (46, 72) float64  
+  eseai ('jm', 'im') (46, 72) float64  
+  sseai ('jm', 'im') (46, 72) float64  
+  keyct () () int32  
+  keynr ('nkeymo', 'nkeynr') (50, 43) int32  
+  tsfrez ('ktsf', 'jm', 'im') (4, 46, 72) float64  
++ for f in $(find w/osf -type f -iname '*.nc' | head -12)
++ echo '== w/osf/The_climates_of_Earths_next_supercontinent/RSF/05_1JAN3000.rsfF_AMASIA_RAND_PD4_02.nc'
+== w/osf/The_climates_of_Earths_next_supercontinent/RSF/05_1JAN3000.rsfF_AMASIA_RAND_PD4_02.nc
++ python3 -c $'\nimport netCDF4,sys\nd=netCDF4.Dataset(sys.argv[1])\nfor k,v in d.variables.items(): print(\' \',k,v.dimensions,v.shape,v.dtype,getattr(v,\'long_name\',\'\'),getattr(v,\'units\',\'\'))\n' w/osf/The_climates_of_Earths_next_supercontinent/RSF/05_1JAN3000.rsfF_AMASIA_RAND_PD4_02.nc
+  write_status () () int32  
+  itime () () int32  
+  itimee () () int32  
+  itime0 () () int32  
+  itimei () () int32  
+  iyear1 () () int32  
+  nday () () int32  
+  cputime ('ntimemax',) (12,) float64  
+  ntimeacc () () int32  
+  rparam () () int32  
+  iparam () () int32  
+  cparam () () int32  
+  u ('lm', 'jm', 'im') (40, 46, 72) float64  
+  v ('lm', 'jm', 'im') (40, 46, 72) float64  
+  t ('lm', 'jm', 'im') (40, 46, 72) float64  
+  q ('lm', 'jm', 'im') (40, 46, 72) float64  
+  qcl ('lm', 'jm', 'im') (40, 46, 72) float64  
+  qci ('lm', 'jm', 'im') (40, 46, 72) float64  
+  p ('jm', 'im') (46, 72) float64  
+  watmo ('jm', 'im') (46, 72) float64  
+  ekatmo ('jm', 'im') (46, 72) float64  
+  epatmo ('jm', 'im') (46, 72) float64  
+  ewatmo ('jm', 'im') (46, 72) float64  
+  mldlk ('jm', 'im') (46, 72) float64  
+  mwl ('jm', 'im') (46, 72) float64  
+  tlake ('jm', 'im') (46, 72) float64  
+  gml ('jm', 'im') (46, 72) float64  
+  flake ('jm', 'im') (46, 72) float64  
+  wliql ('jm', 'im') (46, 72) float64  
+  eliql ('jm', 'im') (46, 72) float64  
+  wlaki ('jm', 'im') (46, 72) float64  
+  elaki ('jm', 'im') (46, 72) float64  
+  rsi_atm ('jm', 'im') (46, 72) float64  
+  snowi_atm ('jm', 'im') (46, 72) float64  
+  msi_atm ('jm', 'im') (46, 72) float64  
+  pond_melt_atm ('jm', 'im') (46, 72) float64  
+  flag_dsws_atm ('jm', 'im') (46, 72) int32  
+  hsi_atm ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  ssi_atm ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  usi ('jmic', 'imic') (46, 72) float64  
+  vsi ('jmic', 'imic') (46, 72) float64  
+  uosurf_icdyn ('jmic', 'imic') (46, 72) float64  
+  vosurf_icdyn ('jmic', 'imic') (46, 72) float64  
+  tearth ('jm', 'im') (46, 72) float64  
+  snowe ('jm', 'im') (46, 72) float64  
+  wearth ('jm', 'im') (46, 72) float64  
+  aiearth ('jm', 'im') (46, 72) float64  
+  evap_max_ij ('jm', 'im') (46, 72) float64  
+  fr_sat_ij ('jm', 'im') (46, 72) float64  
+  qg_ij ('jm', 'im') (46, 72) float64  
+  tsns_ij ('jm', 'im') (46, 72) float64  
+  w_ij ('jm', 'im', 'ls_nfrac', 'zero_to_ngm') (46, 72, 3, 7) float64  
+  ht_ij ('jm', 'im', 'ls_nfrac', 'zero_to_ngm') (46, 72, 3, 7) float64  
+  snowbv ('jm', 'im', 'ls_nfrac') (46, 72, 3) float64  
+  wgrnd ('jm', 'im') (46, 72) float64  
+  egrnd ('jm', 'im') (46, 72) float64  
+  cint ('jm', 'im') (46, 72) float64  
+  qfol ('jm', 'im') (46, 72) float64  
+  cnc_ij ('jm', 'im') (46, 72) float64  
+  excess_C ('jm', 'im') (46, 72) float64  
+  ent_state ('jm', 'im', 'ent_io_maxbuf') (46, 72, 575) float64  
+  ci_ij ('jm', 'im') (46, 72) float64  
+  qf_ij ('jm', 'im') (46, 72) float64  
+  cnc_ij_veg_related ('jm', 'im') (46, 72) float64  
+  dzsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  wsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  hsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  nsn_ij ('jm', 'im', 'bv') (46, 72, 2) int32  
+  fr_snow_ij ('jm', 'im', 'bv') (46, 72, 2) float64  
+  fhc ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  elevhp ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  snowli ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  tlandi ('nhc', 'jm', 'im', 'd2') (1, 46, 72, 2) float64  
+  mdwnimp ('jm', 'im') (46, 72) float64  
+  edwnimp ('jm', 'im') (46, 72) float64  
+  accpda () () float64  
+  eaccpda () () float64  
+  accpdg () () float64  
+  eaccpdg () () float64  
+  micbimp ('two',) (2,) float64  
+  eicbimp ('two',) (2,) float64  
+  wlani ('jm', 'im') (46, 72) float64  
+  elani ('jm', 'im') (46, 72) float64  
+  wiceb ('jm', 'im') (46, 72) float64  
+  eiceb ('jm', 'im') (46, 72) float64  
+  dclev ('jm', 'im') (46, 72) float64  
+  pblht ('jm', 'im') (46, 72) float64  
+  pblptop ('jm', 'im') (46, 72) float64  
+  egcm ('jm', 'im', 'lm') (46, 72, 40) float64  
+  w2gcm ('jm', 'im', 'lm') (46, 72, 40) float64  
+  t1_after_aturb ('jm', 'im') (46, 72) float64  
+  u1_after_aturb ('jm', 'im') (46, 72) float64  
+  v1_after_aturb ('jm', 'im') (46, 72) float64  
+  ttold ('jm', 'im', 'lm') (46, 72, 40) float64  
+  qtold ('jm', 'im', 'lm') (46, 72, 40) float64  
+  svlhx ('jm', 'im', 'lm') (46, 72, 40) float64  
+  rhsav ('jm', 'im', 'lm') (46, 72, 40) float64  
+  cldsav ('jm', 'im', 'lm') (46, 72, 40) float64  
+  airx ('jm', 'im') (46, 72) float64  
+  lmc ('jm', 'im', 'two') (46, 72, 2) int32  
+  tmom ('lm', 'jm', 'im', 'nmom') (40, 46, 72, 9) float64  
+  qmom ('lm', 'jm', 'im', 'nmom') (40, 46, 72, 9) float64  
+  s0 () () float64  
+  rqt ('jm', 'im', 'lm_req') (46, 72, 3) float64  
+  kliq ('jm', 'im', 'four', 'lm') (46, 72, 4, 40) int32  
+  srhr ('jm', 'im', 'zero_to_lm') (46, 72, 41) float64  
+  trhr ('jm', 'im', 'zero_to_lm') (46, 72, 41) float64  
+  trsurf ('jm', 'im', 'nstype') (46, 72, 4) float64  
+  fsf ('jm', 'im', 'nstype') (46, 72, 4) float64  
+  fsrdir ('jm', 'im') (46, 72) float64  
+  srvissurf ('jm', 'im') (46, 72) float64  
+  srdn ('jm', 'im') (46, 72) float64  
+  cfrac ('jm', 'im') (46, 72) float64  
+  salb ('jm', 'im') (46, 72) float64  
+  fsrdif ('jm', 'im') (46, 72) float64  
+  dirnir ('jm', 'im') (46, 72) float64  
+  difnir ('jm', 'im') (46, 72) float64  
+  rcld ('jm', 'im', 'lm') (46, 72, 40) float64  
+  snoage ('jm', 'im', 'd3') (46, 72, 3) float64  
+  P_acc ('jm', 'im') (46, 72) float64  
+  PM_acc ('jm', 'im') (46, 72) float64  
+  asst ('jm', 'im') (46, 72) float64  
+  atempr ('jm', 'im') (46, 72) float64  
+  sss ('jm', 'im') (46, 72) float64  
+  ogeoza ('jm', 'im') (46, 72) float64  
+  uosurf ('jm', 'im') (46, 72) float64  
+  vosurf ('jm', 'im') (46, 72) float64  
+  mlhc ('jm', 'im') (46, 72) float64  
+  uabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_ocn01 ('jm', 'im') (46, 72) float64  
+  chgs_ocn01 ('jm', 'im') (46, 72) float64  
+  cqgs_ocn01 ('jm', 'im') (46, 72) float64  
+  ipbl_ocn01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_ocn01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_ocn01 ('jm', 'im') (46, 72) float64  
+  uabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_ice01 ('jm', 'im') (46, 72) float64  
+  chgs_ice01 ('jm', 'im') (46, 72) float64  
+  cqgs_ice01 ('jm', 'im') (46, 72) float64  
+  ipbl_ice01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_ice01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_ice01 ('jm', 'im') (46, 72) float64  
+  uabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_gla01 ('jm', 'im') (46, 72) float64  
+  chgs_gla01 ('jm', 'im') (46, 72) float64  
+  cqgs_gla01 ('jm', 'im') (46, 72) float64  
+  ipbl_gla01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_gla01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_gla01 ('jm', 'im') (46, 72) float64  
+  uabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_lnd01 ('jm', 'im') (46, 72) float64  
+  chgs_lnd01 ('jm', 'im') (46, 72) float64  
+  cqgs_lnd01 ('jm', 'im') (46, 72) float64  
+  ipbl_lnd01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_lnd01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_lnd01 ('jm', 'im') (46, 72) float64  
+  tsavg ('jm', 'im') (46, 72) float64  
+  qsavg ('jm', 'im') (46, 72) float64  
+  usavg ('jm', 'im') (46, 72) float64  
+  vsavg ('jm', 'im') (46, 72) float64  
+  wsavg ('jm', 'im') (46, 72) float64  
+  tauavg ('jm', 'im') (46, 72) float64  
+  tgvavg ('jm', 'im') (46, 72) float64  
+  qgavg ('jm', 'im') (46, 72) float64  
+  ustar_pbl ('jm', 'im') (46, 72) float64  
+  lmonin_pbl ('jm', 'im') (46, 72) float64  
+  mo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  uo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  vo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  uod ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  vod ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  g0m ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gxmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gymo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gzmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  s0m ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  sxmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  symo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  szmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  ogeoz ('jmo', 'imo') (46, 72) float64  
+  ogeoz_sv ('jmo', 'imo') (46, 72) float64  
+  kpl ('jmo', 'imo') (46, 72) int32  
+  must ('nmst', 'lmo') (1, 13) float64  
+  g0mst ('nmst', 'lmo') (1, 13) float64  
+  gxmst ('nmst', 'lmo') (1, 13) float64  
+  gzmst ('nmst', 'lmo') (1, 13) float64  
+  s0mst ('nmst', 'lmo') (1, 13) float64  
+  sxmst ('nmst', 'lmo') (1, 13) float64  
+  szmst ('nmst', 'lmo') (1, 13) float64  
+  rsist ('nmst',) (1,) float64  
+  rsixst ('nmst',) (1,) float64  
+  msist ('nmst', 'two') (1, 2) float64  
+  hsist ('nmst', 'lmi') (1, 4) float64  
+  ssist ('nmst', 'lmi') (1, 4) float64  
+  wliqo ('jmo', 'imo') (46, 72) float64  
+  ekliqo ('jmo', 'imo') (46, 72) float64  
+  epliqo ('jmo', 'imo') (46, 72) float64  
+  sliqo ('jmo', 'imo') (46, 72) float64  
+  rsi ('jm', 'im') (46, 72) float64  
+  snowi ('jm', 'im') (46, 72) float64  
+  msi ('jm', 'im') (46, 72) float64  
+  pond_melt ('jm', 'im') (46, 72) float64  
+  flag_dsws ('jm', 'im') (46, 72) int32  
+  hsi ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  ssi ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  rsix ('jm', 'im') (46, 72) float64  
+  rsiy ('jm', 'im') (46, 72) float64  
+  dhsi ('jm', 'im', 'two') (46, 72, 2) float64  
+  dmsi ('jm', 'im', 'two') (46, 72, 2) float64  
+  dssi ('jm', 'im', 'two') (46, 72, 2) float64  
+  wseai ('jm', 'im') (46, 72) float64  
+  eseai ('jm', 'im') (46, 72) float64  
+  sseai ('jm', 'im') (46, 72) float64  
+  keyct () () int32  
+  keynr ('nkeymo', 'nkeynr') (50, 43) int32  
+  tsfrez ('ktsf', 'jm', 'im') (4, 46, 72) float64  
++ for f in $(find w/osf -type f -iname '*.nc' | head -12)
++ echo '== w/osf/The_climates_of_Earths_next_supercontinent/RSF/03_1JAN2000.rsfF_AURICA_250f_01.nc'
+== w/osf/The_climates_of_Earths_next_supercontinent/RSF/03_1JAN2000.rsfF_AURICA_250f_01.nc
++ python3 -c $'\nimport netCDF4,sys\nd=netCDF4.Dataset(sys.argv[1])\nfor k,v in d.variables.items(): print(\' \',k,v.dimensions,v.shape,v.dtype,getattr(v,\'long_name\',\'\'),getattr(v,\'units\',\'\'))\n' w/osf/The_climates_of_Earths_next_supercontinent/RSF/03_1JAN2000.rsfF_AURICA_250f_01.nc
+  write_status () () int32  
+  itime () () int32  
+  itimee () () int32  
+  itime0 () () int32  
+  itimei () () int32  
+  iyear1 () () int32  
+  nday () () int32  
+  cputime ('ntimemax',) (12,) float64  
+  ntimeacc () () int32  
+  rparam () () int32  
+  iparam () () int32  
+  cparam () () int32  
+  u ('lm', 'jm', 'im') (40, 46, 72) float64  
+  v ('lm', 'jm', 'im') (40, 46, 72) float64  
+  t ('lm', 'jm', 'im') (40, 46, 72) float64  
+  q ('lm', 'jm', 'im') (40, 46, 72) float64  
+  qcl ('lm', 'jm', 'im') (40, 46, 72) float64  
+  qci ('lm', 'jm', 'im') (40, 46, 72) float64  
+  p ('jm', 'im') (46, 72) float64  
+  watmo ('jm', 'im') (46, 72) float64  
+  ekatmo ('jm', 'im') (46, 72) float64  
+  epatmo ('jm', 'im') (46, 72) float64  
+  ewatmo ('jm', 'im') (46, 72) float64  
+  mldlk ('jm', 'im') (46, 72) float64  
+  mwl ('jm', 'im') (46, 72) float64  
+  tlake ('jm', 'im') (46, 72) float64  
+  gml ('jm', 'im') (46, 72) float64  
+  flake ('jm', 'im') (46, 72) float64  
+  wliql ('jm', 'im') (46, 72) float64  
+  eliql ('jm', 'im') (46, 72) float64  
+  wlaki ('jm', 'im') (46, 72) float64  
+  elaki ('jm', 'im') (46, 72) float64  
+  rsi_atm ('jm', 'im') (46, 72) float64  
+  snowi_atm ('jm', 'im') (46, 72) float64  
+  msi_atm ('jm', 'im') (46, 72) float64  
+  pond_melt_atm ('jm', 'im') (46, 72) float64  
+  flag_dsws_atm ('jm', 'im') (46, 72) int32  
+  hsi_atm ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  ssi_atm ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  usi ('jmic', 'imic') (46, 72) float64  
+  vsi ('jmic', 'imic') (46, 72) float64  
+  uosurf_icdyn ('jmic', 'imic') (46, 72) float64  
+  vosurf_icdyn ('jmic', 'imic') (46, 72) float64  
+  tearth ('jm', 'im') (46, 72) float64  
+  snowe ('jm', 'im') (46, 72) float64  
+  wearth ('jm', 'im') (46, 72) float64  
+  aiearth ('jm', 'im') (46, 72) float64  
+  evap_max_ij ('jm', 'im') (46, 72) float64  
+  fr_sat_ij ('jm', 'im') (46, 72) float64  
+  qg_ij ('jm', 'im') (46, 72) float64  
+  tsns_ij ('jm', 'im') (46, 72) float64  
+  w_ij ('jm', 'im', 'ls_nfrac', 'zero_to_ngm') (46, 72, 3, 7) float64  
+  ht_ij ('jm', 'im', 'ls_nfrac', 'zero_to_ngm') (46, 72, 3, 7) float64  
+  snowbv ('jm', 'im', 'ls_nfrac') (46, 72, 3) float64  
+  wgrnd ('jm', 'im') (46, 72) float64  
+  egrnd ('jm', 'im') (46, 72) float64  
+  cint ('jm', 'im') (46, 72) float64  
+  qfol ('jm', 'im') (46, 72) float64  
+  cnc_ij ('jm', 'im') (46, 72) float64  
+  excess_C ('jm', 'im') (46, 72) float64  
+  ent_state ('jm', 'im', 'ent_io_maxbuf') (46, 72, 575) float64  
+  ci_ij ('jm', 'im') (46, 72) float64  
+  qf_ij ('jm', 'im') (46, 72) float64  
+  cnc_ij_veg_related ('jm', 'im') (46, 72) float64  
+  dzsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  wsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  hsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  nsn_ij ('jm', 'im', 'bv') (46, 72, 2) int32  
+  fr_snow_ij ('jm', 'im', 'bv') (46, 72, 2) float64  
+  fhc ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  elevhp ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  snowli ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  tlandi ('nhc', 'jm', 'im', 'd2') (1, 46, 72, 2) float64  
+  mdwnimp ('jm', 'im') (46, 72) float64  
+  edwnimp ('jm', 'im') (46, 72) float64  
+  accpda () () float64  
+  eaccpda () () float64  
+  accpdg () () float64  
+  eaccpdg () () float64  
+  micbimp ('two',) (2,) float64  
+  eicbimp ('two',) (2,) float64  
+  wlani ('jm', 'im') (46, 72) float64  
+  elani ('jm', 'im') (46, 72) float64  
+  wiceb ('jm', 'im') (46, 72) float64  
+  eiceb ('jm', 'im') (46, 72) float64  
+  dclev ('jm', 'im') (46, 72) float64  
+  pblht ('jm', 'im') (46, 72) float64  
+  pblptop ('jm', 'im') (46, 72) float64  
+  egcm ('jm', 'im', 'lm') (46, 72, 40) float64  
+  w2gcm ('jm', 'im', 'lm') (46, 72, 40) float64  
+  t1_after_aturb ('jm', 'im') (46, 72) float64  
+  u1_after_aturb ('jm', 'im') (46, 72) float64  
+  v1_after_aturb ('jm', 'im') (46, 72) float64  
+  ttold ('jm', 'im', 'lm') (46, 72, 40) float64  
+  qtold ('jm', 'im', 'lm') (46, 72, 40) float64  
+  svlhx ('jm', 'im', 'lm') (46, 72, 40) float64  
+  rhsav ('jm', 'im', 'lm') (46, 72, 40) float64  
+  cldsav ('jm', 'im', 'lm') (46, 72, 40) float64  
+  airx ('jm', 'im') (46, 72) float64  
+  lmc ('jm', 'im', 'two') (46, 72, 2) int32  
+  tmom ('lm', 'jm', 'im', 'nmom') (40, 46, 72, 9) float64  
+  qmom ('lm', 'jm', 'im', 'nmom') (40, 46, 72, 9) float64  
+  s0 () () float64  
+  rqt ('jm', 'im', 'lm_req') (46, 72, 3) float64  
+  kliq ('jm', 'im', 'four', 'lm') (46, 72, 4, 40) int32  
+  srhr ('jm', 'im', 'zero_to_lm') (46, 72, 41) float64  
+  trhr ('jm', 'im', 'zero_to_lm') (46, 72, 41) float64  
+  trsurf ('jm', 'im', 'nstype') (46, 72, 4) float64  
+  fsf ('jm', 'im', 'nstype') (46, 72, 4) float64  
+  fsrdir ('jm', 'im') (46, 72) float64  
+  srvissurf ('jm', 'im') (46, 72) float64  
+  srdn ('jm', 'im') (46, 72) float64  
+  cfrac ('jm', 'im') (46, 72) float64  
+  salb ('jm', 'im') (46, 72) float64  
+  fsrdif ('jm', 'im') (46, 72) float64  
+  dirnir ('jm', 'im') (46, 72) float64  
+  difnir ('jm', 'im') (46, 72) float64  
+  rcld ('jm', 'im', 'lm') (46, 72, 40) float64  
+  snoage ('jm', 'im', 'd3') (46, 72, 3) float64  
+  P_acc ('jm', 'im') (46, 72) float64  
+  PM_acc ('jm', 'im') (46, 72) float64  
+  asst ('jm', 'im') (46, 72) float64  
+  atempr ('jm', 'im') (46, 72) float64  
+  sss ('jm', 'im') (46, 72) float64  
+  ogeoza ('jm', 'im') (46, 72) float64  
+  uosurf ('jm', 'im') (46, 72) float64  
+  vosurf ('jm', 'im') (46, 72) float64  
+  mlhc ('jm', 'im') (46, 72) float64  
+  uabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_ocn01 ('jm', 'im') (46, 72) float64  
+  chgs_ocn01 ('jm', 'im') (46, 72) float64  
+  cqgs_ocn01 ('jm', 'im') (46, 72) float64  
+  ipbl_ocn01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_ocn01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_ocn01 ('jm', 'im') (46, 72) float64  
+  uabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_ice01 ('jm', 'im') (46, 72) float64  
+  chgs_ice01 ('jm', 'im') (46, 72) float64  
+  cqgs_ice01 ('jm', 'im') (46, 72) float64  
+  ipbl_ice01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_ice01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_ice01 ('jm', 'im') (46, 72) float64  
+  uabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_gla01 ('jm', 'im') (46, 72) float64  
+  chgs_gla01 ('jm', 'im') (46, 72) float64  
+  cqgs_gla01 ('jm', 'im') (46, 72) float64  
+  ipbl_gla01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_gla01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_gla01 ('jm', 'im') (46, 72) float64  
+  uabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_lnd01 ('jm', 'im') (46, 72) float64  
+  chgs_lnd01 ('jm', 'im') (46, 72) float64  
+  cqgs_lnd01 ('jm', 'im') (46, 72) float64  
+  ipbl_lnd01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_lnd01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_lnd01 ('jm', 'im') (46, 72) float64  
+  tsavg ('jm', 'im') (46, 72) float64  
+  qsavg ('jm', 'im') (46, 72) float64  
+  usavg ('jm', 'im') (46, 72) float64  
+  vsavg ('jm', 'im') (46, 72) float64  
+  wsavg ('jm', 'im') (46, 72) float64  
+  tauavg ('jm', 'im') (46, 72) float64  
+  tgvavg ('jm', 'im') (46, 72) float64  
+  qgavg ('jm', 'im') (46, 72) float64  
+  ustar_pbl ('jm', 'im') (46, 72) float64  
+  lmonin_pbl ('jm', 'im') (46, 72) float64  
+  mo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  uo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  vo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  uod ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  vod ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  g0m ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gxmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gymo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gzmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  s0m ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  sxmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  symo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  szmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  ogeoz ('jmo', 'imo') (46, 72) float64  
+  ogeoz_sv ('jmo', 'imo') (46, 72) float64  
+  kpl ('jmo', 'imo') (46, 72) int32  
+  must ('nmst', 'lmo') (2, 13) float64  
+  g0mst ('nmst', 'lmo') (2, 13) float64  
+  gxmst ('nmst', 'lmo') (2, 13) float64  
+  gzmst ('nmst', 'lmo') (2, 13) float64  
+  s0mst ('nmst', 'lmo') (2, 13) float64  
+  sxmst ('nmst', 'lmo') (2, 13) float64  
+  szmst ('nmst', 'lmo') (2, 13) float64  
+  rsist ('nmst',) (2,) float64  
+  rsixst ('nmst',) (2,) float64  
+  msist ('nmst', 'two') (2, 2) float64  
+  hsist ('nmst', 'lmi') (2, 4) float64  
+  ssist ('nmst', 'lmi') (2, 4) float64  
+  wliqo ('jmo', 'imo') (46, 72) float64  
+  ekliqo ('jmo', 'imo') (46, 72) float64  
+  epliqo ('jmo', 'imo') (46, 72) float64  
+  sliqo ('jmo', 'imo') (46, 72) float64  
+  rsi ('jm', 'im') (46, 72) float64  
+  snowi ('jm', 'im') (46, 72) float64  
+  msi ('jm', 'im') (46, 72) float64  
+  pond_melt ('jm', 'im') (46, 72) float64  
+  flag_dsws ('jm', 'im') (46, 72) int32  
+  hsi ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  ssi ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  rsix ('jm', 'im') (46, 72) float64  
+  rsiy ('jm', 'im') (46, 72) float64  
+  dhsi ('jm', 'im', 'two') (46, 72, 2) float64  
+  dmsi ('jm', 'im', 'two') (46, 72, 2) float64  
+  dssi ('jm', 'im', 'two') (46, 72, 2) float64  
+  wseai ('jm', 'im') (46, 72) float64  
+  eseai ('jm', 'im') (46, 72) float64  
+  sseai ('jm', 'im') (46, 72) float64  
+  keyct () () int32  
+  keynr ('nkeymo', 'nkeynr') (50, 43) int32  
+  tsfrez ('ktsf', 'jm', 'im') (4, 46, 72) float64  
++ for f in $(find w/osf -type f -iname '*.nc' | head -12)
++ echo '== w/osf/The_climates_of_Earths_next_supercontinent/RSF/07_1JAN3000.rsfF_Earth_NoAer_NoO3b.nc'
+== w/osf/The_climates_of_Earths_next_supercontinent/RSF/07_1JAN3000.rsfF_Earth_NoAer_NoO3b.nc
++ python3 -c $'\nimport netCDF4,sys\nd=netCDF4.Dataset(sys.argv[1])\nfor k,v in d.variables.items(): print(\' \',k,v.dimensions,v.shape,v.dtype,getattr(v,\'long_name\',\'\'),getattr(v,\'units\',\'\'))\n' w/osf/The_climates_of_Earths_next_supercontinent/RSF/07_1JAN3000.rsfF_Earth_NoAer_NoO3b.nc
+  write_status () () int32  
+  itime () () int32  
+  itimee () () int32  
+  itime0 () () int32  
+  itimei () () int32  
+  iyear1 () () int32  
+  nday () () int32  
+  cputime ('ntimemax',) (12,) float64  
+  ntimeacc () () int32  
+  rparam () () int32  
+  iparam () () int32  
+  cparam () () int32  
+  u ('lm', 'jm', 'im') (40, 46, 72) float64  
+  v ('lm', 'jm', 'im') (40, 46, 72) float64  
+  t ('lm', 'jm', 'im') (40, 46, 72) float64  
+  q ('lm', 'jm', 'im') (40, 46, 72) float64  
+  qcl ('lm', 'jm', 'im') (40, 46, 72) float64  
+  qci ('lm', 'jm', 'im') (40, 46, 72) float64  
+  p ('jm', 'im') (46, 72) float64  
+  watmo ('jm', 'im') (46, 72) float64  
+  ekatmo ('jm', 'im') (46, 72) float64  
+  epatmo ('jm', 'im') (46, 72) float64  
+  ewatmo ('jm', 'im') (46, 72) float64  
+  mldlk ('jm', 'im') (46, 72) float64  
+  mwl ('jm', 'im') (46, 72) float64  
+  tlake ('jm', 'im') (46, 72) float64  
+  gml ('jm', 'im') (46, 72) float64  
+  flake ('jm', 'im') (46, 72) float64  
+  wliql ('jm', 'im') (46, 72) float64  
+  eliql ('jm', 'im') (46, 72) float64  
+  wlaki ('jm', 'im') (46, 72) float64  
+  elaki ('jm', 'im') (46, 72) float64  
+  rsi_atm ('jm', 'im') (46, 72) float64  
+  snowi_atm ('jm', 'im') (46, 72) float64  
+  msi_atm ('jm', 'im') (46, 72) float64  
+  pond_melt_atm ('jm', 'im') (46, 72) float64  
+  flag_dsws_atm ('jm', 'im') (46, 72) int32  
+  hsi_atm ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  ssi_atm ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  usi ('jmic', 'imic') (46, 72) float64  
+  vsi ('jmic', 'imic') (46, 72) float64  
+  uosurf_icdyn ('jmic', 'imic') (46, 72) float64  
+  vosurf_icdyn ('jmic', 'imic') (46, 72) float64  
+  tearth ('jm', 'im') (46, 72) float64  
+  snowe ('jm', 'im') (46, 72) float64  
+  wearth ('jm', 'im') (46, 72) float64  
+  aiearth ('jm', 'im') (46, 72) float64  
+  evap_max_ij ('jm', 'im') (46, 72) float64  
+  fr_sat_ij ('jm', 'im') (46, 72) float64  
+  qg_ij ('jm', 'im') (46, 72) float64  
+  tsns_ij ('jm', 'im') (46, 72) float64  
+  w_ij ('jm', 'im', 'ls_nfrac', 'zero_to_ngm') (46, 72, 3, 7) float64  
+  ht_ij ('jm', 'im', 'ls_nfrac', 'zero_to_ngm') (46, 72, 3, 7) float64  
+  snowbv ('jm', 'im', 'ls_nfrac') (46, 72, 3) float64  
+  wgrnd ('jm', 'im') (46, 72) float64  
+  egrnd ('jm', 'im') (46, 72) float64  
+  cint ('jm', 'im') (46, 72) float64  
+  qfol ('jm', 'im') (46, 72) float64  
+  cnc_ij ('jm', 'im') (46, 72) float64  
+  excess_C ('jm', 'im') (46, 72) float64  
+  ent_state ('jm', 'im', 'ent_io_maxbuf') (46, 72, 575) float64  
+  ci_ij ('jm', 'im') (46, 72) float64  
+  qf_ij ('jm', 'im') (46, 72) float64  
+  cnc_ij_veg_related ('jm', 'im') (46, 72) float64  
+  dzsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  wsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  hsn_ij ('jm', 'im', 'bv', 'nlsn') (46, 72, 2, 3) float64  
+  nsn_ij ('jm', 'im', 'bv') (46, 72, 2) int32  
+  fr_snow_ij ('jm', 'im', 'bv') (46, 72, 2) float64  
+  fhc ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  elevhp ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  snowli ('nhc', 'jm', 'im') (1, 46, 72) float64  
+  tlandi ('nhc', 'jm', 'im', 'd2') (1, 46, 72, 2) float64  
+  mdwnimp ('jm', 'im') (46, 72) float64  
+  edwnimp ('jm', 'im') (46, 72) float64  
+  accpda () () float64  
+  eaccpda () () float64  
+  accpdg () () float64  
+  eaccpdg () () float64  
+  micbimp ('two',) (2,) float64  
+  eicbimp ('two',) (2,) float64  
+  wlani ('jm', 'im') (46, 72) float64  
+  elani ('jm', 'im') (46, 72) float64  
+  wiceb ('jm', 'im') (46, 72) float64  
+  eiceb ('jm', 'im') (46, 72) float64  
+  dclev ('jm', 'im') (46, 72) float64  
+  pblht ('jm', 'im') (46, 72) float64  
+  pblptop ('jm', 'im') (46, 72) float64  
+  egcm ('jm', 'im', 'lm') (46, 72, 40) float64  
+  w2gcm ('jm', 'im', 'lm') (46, 72, 40) float64  
+  t1_after_aturb ('jm', 'im') (46, 72) float64  
+  u1_after_aturb ('jm', 'im') (46, 72) float64  
+  v1_after_aturb ('jm', 'im') (46, 72) float64  
+  ttold ('jm', 'im', 'lm') (46, 72, 40) float64  
+  qtold ('jm', 'im', 'lm') (46, 72, 40) float64  
+  svlhx ('jm', 'im', 'lm') (46, 72, 40) float64  
+  rhsav ('jm', 'im', 'lm') (46, 72, 40) float64  
+  cldsav ('jm', 'im', 'lm') (46, 72, 40) float64  
+  airx ('jm', 'im') (46, 72) float64  
+  lmc ('jm', 'im', 'two') (46, 72, 2) int32  
+  tmom ('lm', 'jm', 'im', 'nmom') (40, 46, 72, 9) float64  
+  qmom ('lm', 'jm', 'im', 'nmom') (40, 46, 72, 9) float64  
+  s0 () () float64  
+  rqt ('jm', 'im', 'lm_req') (46, 72, 3) float64  
+  kliq ('jm', 'im', 'four', 'lm') (46, 72, 4, 40) int32  
+  srhr ('jm', 'im', 'zero_to_lm') (46, 72, 41) float64  
+  trhr ('jm', 'im', 'zero_to_lm') (46, 72, 41) float64  
+  trsurf ('jm', 'im', 'nstype') (46, 72, 4) float64  
+  fsf ('jm', 'im', 'nstype') (46, 72, 4) float64  
+  fsrdir ('jm', 'im') (46, 72) float64  
+  srvissurf ('jm', 'im') (46, 72) float64  
+  srdn ('jm', 'im') (46, 72) float64  
+  cfrac ('jm', 'im') (46, 72) float64  
+  salb ('jm', 'im') (46, 72) float64  
+  fsrdif ('jm', 'im') (46, 72) float64  
+  dirnir ('jm', 'im') (46, 72) float64  
+  difnir ('jm', 'im') (46, 72) float64  
+  rcld ('jm', 'im', 'lm') (46, 72, 40) float64  
+  snoage ('jm', 'im', 'd3') (46, 72, 3) float64  
+  P_acc ('jm', 'im') (46, 72) float64  
+  PM_acc ('jm', 'im') (46, 72) float64  
+  asst ('jm', 'im') (46, 72) float64  
+  atempr ('jm', 'im') (46, 72) float64  
+  sss ('jm', 'im') (46, 72) float64  
+  ogeoza ('jm', 'im') (46, 72) float64  
+  uosurf ('jm', 'im') (46, 72) float64  
+  vosurf ('jm', 'im') (46, 72) float64  
+  mlhc ('jm', 'im') (46, 72) float64  
+  uabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_ocn01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_ocn01 ('jm', 'im') (46, 72) float64  
+  chgs_ocn01 ('jm', 'im') (46, 72) float64  
+  cqgs_ocn01 ('jm', 'im') (46, 72) float64  
+  ipbl_ocn01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_ocn01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_ocn01 ('jm', 'im') (46, 72) float64  
+  uabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_ice01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_ice01 ('jm', 'im') (46, 72) float64  
+  chgs_ice01 ('jm', 'im') (46, 72) float64  
+  cqgs_ice01 ('jm', 'im') (46, 72) float64  
+  ipbl_ice01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_ice01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_ice01 ('jm', 'im') (46, 72) float64  
+  uabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_gla01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_gla01 ('jm', 'im') (46, 72) float64  
+  chgs_gla01 ('jm', 'im') (46, 72) float64  
+  cqgs_gla01 ('jm', 'im') (46, 72) float64  
+  ipbl_gla01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_gla01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_gla01 ('jm', 'im') (46, 72) float64  
+  uabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  vabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  tabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  qabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  eabl_lnd01 ('jm', 'im', 'npbl') (46, 72, 8) float64  
+  cmgs_lnd01 ('jm', 'im') (46, 72) float64  
+  chgs_lnd01 ('jm', 'im') (46, 72) float64  
+  cqgs_lnd01 ('jm', 'im') (46, 72) float64  
+  ipbl_lnd01 ('jm', 'im') (46, 72) int32  
+  ustar_pbl_lnd01 ('jm', 'im') (46, 72) float64  
+  lmonin_pbl_lnd01 ('jm', 'im') (46, 72) float64  
+  tsavg ('jm', 'im') (46, 72) float64  
+  qsavg ('jm', 'im') (46, 72) float64  
+  usavg ('jm', 'im') (46, 72) float64  
+  vsavg ('jm', 'im') (46, 72) float64  
+  wsavg ('jm', 'im') (46, 72) float64  
+  tauavg ('jm', 'im') (46, 72) float64  
+  tgvavg ('jm', 'im') (46, 72) float64  
+  qgavg ('jm', 'im') (46, 72) float64  
+  ustar_pbl ('jm', 'im') (46, 72) float64  
+  lmonin_pbl ('jm', 'im') (46, 72) float64  
+  mo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  uo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  vo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  uod ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  vod ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  g0m ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gxmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gymo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  gzmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  s0m ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  sxmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  symo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  szmo ('lmo', 'jmo', 'imo') (13, 46, 72) float64  
+  ogeoz ('jmo', 'imo') (46, 72) float64  
+  ogeoz_sv ('jmo', 'imo') (46, 72) float64  
+  kpl ('jmo', 'imo') (46, 72) int32  
+  must ('nmst', 'lmo') (1, 13) float64  
+  g0mst ('nmst', 'lmo') (1, 13) float64  
+  gxmst ('nmst', 'lmo') (1, 13) float64  
+  gzmst ('nmst', 'lmo') (1, 13) float64  
+  s0mst ('nmst', 'lmo') (1, 13) float64  
+  sxmst ('nmst', 'lmo') (1, 13) float64  
+  szmst ('nmst', 'lmo') (1, 13) float64  
+  rsist ('nmst',) (1,) float64  
+  rsixst ('nmst',) (1,) float64  
+  msist ('nmst', 'two') (1, 2) float64  
+  hsist ('nmst', 'lmi') (1, 4) float64  
+  ssist ('nmst', 'lmi') (1, 4) float64  
+  wliqo ('jmo', 'imo') (46, 72) float64  
+  ekliqo ('jmo', 'imo') (46, 72) float64  
+  epliqo ('jmo', 'imo') (46, 72) float64  
+  sliqo ('jmo', 'imo') (46, 72) float64  
+  rsi ('jm', 'im') (46, 72) float64  
+  snowi ('jm', 'im') (46, 72) float64  
+  msi ('jm', 'im') (46, 72) float64  
+  pond_melt ('jm', 'im') (46, 72) float64  
+  flag_dsws ('jm', 'im') (46, 72) int32  
+  hsi ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  ssi ('jm', 'im', 'lmi') (46, 72, 4) float64  
+  rsix ('jm', 'im') (46, 72) float64  
+  rsiy ('jm', 'im') (46, 72) float64  
+  dhsi ('jm', 'im', 'two') (46, 72, 2) float64  
+  dmsi ('jm', 'im', 'two') (46, 72, 2) float64  
+  dssi ('jm', 'im', 'two') (46, 72, 2) float64  
+  wseai ('jm', 'im') (46, 72) float64  
+  eseai ('jm', 'im') (46, 72) float64  
+  sseai ('jm', 'im') (46, 72) float64  
+  keyct () () int32  
+  keynr ('nkeymo', 'nkeynr') (50, 43) int32  
+  tsfrez ('ktsf', 'jm', 'im') (4, 46, 72) float64  
++ for f in $(find w/osf -type f -iname '*.nc' | head -12)
++ echo '== w/osf/The_climates_of_Earths_next_supercontinent/ACC/09_ANN2990-2999.accFEarthNoAerNoO3RotInsb.nc'
+== w/osf/The_climates_of_Earths_next_supercontinent/ACC/09_ANN2990-2999.accFEarthNoAerNoO3RotInsb.nc
++ python3 -c $'\nimport netCDF4,sys\nd=netCDF4.Dataset(sys.argv[1])\nfor k,v in d.variables.items(): print(\' \',k,v.dimensions,v.shape,v.dtype,getattr(v,\'long_name\',\'\'),getattr(v,\'units\',\'\'))\n' w/osf/The_climates_of_Earths_next_supercontinent/ACC/09_ANN2990-2999.accFEarthNoAerNoO3RotInsb.nc
+  write_status () () int32  
+  itime () () int32  
+  itimee () () int32  
+  itime0 () () int32  
+  itimei () () int32  
+  iyear1 () () int32  
+  nday () () int32  
+  cputime ('ntimemax',) (12,) float64  
+  ntimeacc () () int32  
+  rparam () () int32  
+  iparam () () int32  
+  cparam () () int32  
+  monacc ('twelve',) (12,) int32  
+  idacc ('nsampl',) (12,) int32  
+  tdiurn ('ktd', 'jm', 'im') (9, 46, 72) float32  
+  oa ('koa', 'jm', 'im') (13, 46, 72) float32  
+  aij ('kaij', 'jm', 'im') (1325, 46, 72) float32  
+  aijmm ('kaijmm', 'jm', 'im') (10, 46, 72) float32  
+  aijl ('kaijl', 'lm', 'jm', 'im') (20, 40, 46, 72) float32  
+  aijk ('kaijk', 'lm', 'jm', 'im') (15, 40, 46, 72) float32  
+  aj ('ntype', 'kaj', 'jm_budg') (9, 85, 46) float32  
+  ajl ('kajl', 'lm', 'jm_budg') (77, 40, 46) float32  
+  asjl ('kasjl', 'lm_req', 'jm_budg') (5, 3, 46) float32  
+  consrv ('kcon', 'jm_budg') (170, 46) float32  
+  areg ('kaj', 'nreg') (85, 24) float32  
+  aisccp ('nisccp', 'npres', 'ntau') (5, 7, 7) float32  
+  adiurn ('hr_in_day', 'ndiupt', 'ndiuvar') (24, 4, 60) float32  
+  hdiurn ('hr_in_month', 'ndiupt', 'ndiuvar') (744, 4, 60) float32  
+  agc ('kagc', 'lm', 'jmlat') (82, 40, 46) float32  
+  energy ('hist_days', 'nehist') (100, 40) float32  
+  speca ('nspher', 'kspeca', 'imlonh_plus_1') (16, 20, 37) float32  
+  atpe ('nhemi', 'ktpe') (2, 8) float32  
+  wave ('kwp', 'nwav_dag', 'max12hr_sequ', 're_and_im') (12, 9, 62, 2) float32  
+  ijhc ('kijhc', 'nhc', 'jm', 'im') (15, 1, 46, 72) float32  
+  oij ('koij', 'jmo', 'imo') (71, 46, 72) float32  
+  oijmm ('koijmm', 'jmo', 'imo') (11, 46, 72) float32  
+  oijl ('koijl', 'lmo', 'jmo', 'imo') (42, 13, 46, 72) float32  
+  ol ('kol', 'lmo') (6, 13) float32  
+  olnst ('kolnst', 'nmst', 'lmo') (14, 1, 13) float32  
+  icij ('kicij', 'jmic', 'imic') (6, 46, 72) float32  
+  keyct () () int32  
+  keynr ('nkeymo', 'nkeynr') (50, 43) int32  
+  tsfrez ('ktsf', 'jm', 'im') (4, 46, 72) float32  
+  axyp ('jm', 'im') (46, 72) float64  
+  time () () float64  
+  hemis_aj ('ntype', 'kaj', 'shnhgm') (9, 85, 3) float32  
+  ia_aj ('kaj',) (85,) int32  
+  scale_aj ('kaj',) (85,) float64  
+  denom_aj ('kaj',) (85,) int32  
+  sname_aj ('kaj', 'sname_strlen') (85, 30) |S1  
+  cdl_aj ('kcdl_aj', 'cdl_strlen') (623, 100) |S1  
+  ia_areg ('kaj',) (85,) int32  
+  scale_areg ('kaj',) (85,) float64  
+  denom_areg ('kaj',) (85,) int32  
+  sname_areg ('kaj', 'sname_strlen') (85, 30) |S1  
+  cdl_areg ('kcdl_areg', 'cdl_strlen') (389, 100) |S1  
+  hemis_consrv ('kcon', 'shnhgm') (170, 3) float32  
+  ia_consrv ('kcon',) (170,) int32  
+  scale_consrv ('kcon',) (170,) float64  
+  sname_consrv ('kcon', 'sname_strlen') (170, 30) |S1  
+  cdl_consrv ('kcdl_consrv', 'cdl_strlen') (507, 100) |S1  
+  hemis_ajl ('kajl', 'lm', 'shnhgm') (77, 40, 3) float32  
+  vmean_ajl ('kajl', 'one', 'jm_budg_plus3') (77, 1, 49) float32  
+  ia_ajl ('kajl',) (77,) int32  
+  scale_ajl ('kajl',) (77,) float64  
+  denom_ajl ('kajl',) (77,) int32  
+  sname_ajl ('kajl', 'sname_strlen') (77, 30) |S1  
+  cdl_ajl ('kcdl_ajl', 'cdl_strlen') (380, 100) |S1  
+  hemis_agc ('kagc', 'lm', 'shnhgm') (82, 40, 3) float32  
+  vmean_agc ('kagc', 'one', 'jmlat_plus3') (82, 1, 49) float32  
+  ia_agc ('kagc',) (82,) int32  
+  scale_agc ('kagc',) (82,) float64  
+  denom_agc ('kagc',) (82,) int32  
+  sname_agc ('kagc', 'sname_strlen') (82, 30) |S1  
+  cdl_agc ('kcdl_agc', 'cdl_strlen') (562, 100) |S1  
+  ia_aij ('kaij',) (1325,) int32  
+  scale_aij ('kaij',) (1325,) float64  
+  denom_aij ('kaij',) (1325,) int32  
+  sname_aij ('kaij', 'sname_strlen') (1325, 30) |S1  
+  cdl_aij ('kcdl_aij', 'cdl_strlen') (1850, 100) |S1  
+  hemis_aij ('kaij', 'shnhgm', 'one') (1325, 3, 1) float32  
+  scale_aijmm ('kaijmm',) (10,) float64  
+  sname_aijmm ('kaijmm', 'sname_strlen') (10, 30) |S1  
+  cdl_aijmm ('kcdl_aijmm', 'cdl_strlen') (43, 100) |S1  
+  ia_aijl ('kaijl',) (20,) int32  
+  scale_aijl ('kaijl',) (20,) float64  
+  denom_aijl ('kaijl',) (20,) int32  
+  sname_aijl ('kaijl', 'sname_strlen') (20, 30) |S1  
+  cdl_aijl ('kcdl_aijl', 'cdl_strlen') (104, 100) |S1  
+  ia_aijk ('kaijk',) (15,) int32  
+  scale_aijk ('kaijk',) (15,) float64  
+  denom_aijk ('kaijk',) (15,) int32  
+  sname_aijk ('kaijk', 'sname_strlen') (15, 30) |S1  
+  cdl_aijk ('kcdl_aijk', 'cdl_strlen') (149, 100) |S1  
+  ntime_adiurn () () int32  
+  denom_adiurn ('ndiuvar',) (60,) int32  
+  scale_adiurn ('ndiuvar',) (60,) float64  
+  sname_adiurn ('ndiuvar', 'sname_strlen') (60, 30) |S1  
+  cdl_adiurn ('kcdl_adiurn', 'cdl_strlen') (196, 100) |S1  
+  ntime_hdiurn () () int32  
+  denom_hdiurn ('ndiuvar',) (60,) int32  
+  scale_hdiurn ('ndiuvar',) (60,) float64  
+  sname_hdiurn ('ndiuvar', 'sname_strlen') (60, 30) |S1  
+  cdl_hdiurn ('kcdl_hdiurn', 'cdl_strlen') (316, 100) |S1  
+  rvr ('nrvr',) (41,) float64  
+  namervr ('nrvr', 'rvr_strlen') (41, 8) |S1  
+  ia_ijhc ('kijhc',) (15,) int32  
+  scale_ijhc ('kijhc',) (15,) float64  
+  denom_ijhc ('kijhc',) (15,) int32  
+  sname_ijhc ('kijhc', 'sname_strlen') (15, 30) |S1  
+  cdl_ijhc ('kcdl_ijhc', 'cdl_strlen') (85, 100) |S1  
+  oxyp ('jmo', 'imo') (46, 72) float64  
+  ia_oij ('koij',) (71,) int32  
+  scale_oij ('koij',) (71,) float64  
+  sname_oij ('koij', 'sname_strlen') (71, 30) |S1  
+  cdl_oij ('kcdl_oij', 'cdl_strlen') (118, 100) |S1  
+  scale_oijmm ('koijmm',) (11,) float64  
+  sname_oijmm ('koijmm', 'sname_strlen') (11, 30) |S1  
+  cdl_oijmm ('kcdl_oijmm', 'cdl_strlen') (70, 100) |S1  
+  ia_oijl ('koijl',) (42,) int32  
+  denom_oijl ('koijl',) (42,) int32  
+  scale_oijl ('koijl',) (42,) float64  
+  sname_oijl ('koijl', 'sname_strlen') (42, 30) |S1  
+  cdl_oijl ('kcdl_oijl', 'cdl_strlen') (178, 100) |S1  
+  ia_olnst ('kolnst',) (14,) int32  
+  scale_olnst ('kolnst',) (14,) float64  
+  sname_olnst ('kolnst', 'sname_strlen') (14, 30) |S1  
+  cdl_olnst ('kcdl_olnst', 'cdl_strlen') (41, 100) |S1  
+  ojl ('kojl', 'lmo', 'jmo') (20, 13, 46) float32  
+  ia_ojl ('kojl',) (20,) int32  
+  denom_ojl ('kojl',) (20,) int32  
+  scale_ojl ('kojl',) (20,) float64  
+  sname_ojl ('kojl', 'sname_strlen') (20, 30) |S1  
+  cdl_ojl ('kcdl_ojl', 'cdl_strlen') (101, 100) |S1  
+  otj ('kotj', 'jmo') (48, 46) float32  
+  ia_otj ('kotj',) (48,) int32  
+  scale_otj ('kotj',) (48,) float64  
+  sname_otj ('kotj', 'sname_strlen') (48, 30) |S1  
+  cdl_otj ('kcdl_otj', 'cdl_strlen') (173, 100) |S1  
+  ia_icij ('kicij',) (6,) int32  
+  denom_icij ('kicij',) (6,) int32  
+  scale_icij ('kicij',) (6,) float64  
+  sname_icij ('kicij', 'sname_strlen') (6, 30) |S1  
+  cdl_icij ('kcdl_icij', 'cdl_strlen') (80, 100) |S1  
++ for f in $(find w/osf -type f -iname '*.nc' | head -12)
++ echo '== w/osf/The_climates_of_Earths_next_supercontinent/ACC/05_ANN2990-2999.accFAMASIARANDPD402.nc'
+== w/osf/The_climates_of_Earths_next_supercontinent/ACC/05_ANN2990-2999.accFAMASIARANDPD402.nc
++ python3 -c $'\nimport netCDF4,sys\nd=netCDF4.Dataset(sys.argv[1])\nfor k,v in d.variables.items(): print(\' \',k,v.dimensions,v.shape,v.dtype,getattr(v,\'long_name\',\'\'),getattr(v,\'units\',\'\'))\n' w/osf/The_climates_of_Earths_next_supercontinent/ACC/05_ANN2990-2999.accFAMASIARANDPD402.nc
+  write_status () () int32  
+  itime () () int32  
+  itimee () () int32  
+  itime0 () () int32  
+  itimei () () int32  
+  iyear1 () () int32  
+  nday () () int32  
+  cputime ('ntimemax',) (12,) float64  
+  ntimeacc () () int32  
+  rparam () () int32  
+  iparam () () int32  
+  cparam () () int32  
+  monacc ('twelve',) (12,) int32  
+  idacc ('nsampl',) (12,) int32  
+  tdiurn ('ktd', 'jm', 'im') (9, 46, 72) float32  
+  oa ('koa', 'jm', 'im') (13, 46, 72) float32  
+  aij ('kaij', 'jm', 'im') (1325, 46, 72) float32  
+  aijmm ('kaijmm', 'jm', 'im') (10, 46, 72) float32  
+  aijl ('kaijl', 'lm', 'jm', 'im') (20, 40, 46, 72) float32  
+  aijk ('kaijk', 'lm', 'jm', 'im') (15, 40, 46, 72) float32  
+  aj ('ntype', 'kaj', 'jm_budg') (9, 85, 46) float32  
+  ajl ('kajl', 'lm', 'jm_budg') (77, 40, 46) float32  
+  asjl ('kasjl', 'lm_req', 'jm_budg') (5, 3, 46) float32  
+  consrv ('kcon', 'jm_budg') (170, 46) float32  
+  areg ('kaj', 'nreg') (85, 24) float32  
+  aisccp ('nisccp', 'npres', 'ntau') (5, 7, 7) float32  
+  adiurn ('hr_in_day', 'ndiupt', 'ndiuvar') (24, 4, 60) float32  
+  hdiurn ('hr_in_month', 'ndiupt', 'ndiuvar') (744, 4, 60) float32  
+  agc ('kagc', 'lm', 'jmlat') (82, 40, 46) float32  
+  energy ('hist_days', 'nehist') (100, 40) float32  
+  speca ('nspher', 'kspeca', 'imlonh_plus_1') (16, 20, 37) float32  
+  atpe ('nhemi', 'ktpe') (2, 8) float32  
+  wave ('kwp', 'nwav_dag', 'max12hr_sequ', 're_and_im') (12, 9, 62, 2) float32  
+  ijhc ('kijhc', 'nhc', 'jm', 'im') (15, 1, 46, 72) float32  
+  oij ('koij', 'jmo', 'imo') (71, 46, 72) float32  
+  oijmm ('koijmm', 'jmo', 'imo') (11, 46, 72) float32  
+  oijl ('koijl', 'lmo', 'jmo', 'imo') (42, 13, 46, 72) float32  
+  ol ('kol', 'lmo') (6, 13) float32  
+  olnst ('kolnst', 'nmst', 'lmo') (14, 1, 13) float32  
+  icij ('kicij', 'jmic', 'imic') (6, 46, 72) float32  
+  keyct () () int32  
+  keynr ('nkeymo', 'nkeynr') (50, 43) int32  
+  tsfrez ('ktsf', 'jm', 'im') (4, 46, 72) float32  
+  axyp ('jm', 'im') (46, 72) float64  
+  time () () float64  
+  hemis_aj ('ntype', 'kaj', 'shnhgm') (9, 85, 3) float32  
+  ia_aj ('kaj',) (85,) int32  
+  scale_aj ('kaj',) (85,) float64  
+  denom_aj ('kaj',) (85,) int32  
+  sname_aj ('kaj', 'sname_strlen') (85, 30) |S1  
+  cdl_aj ('kcdl_aj', 'cdl_strlen') (623, 100) |S1  
+  ia_areg ('kaj',) (85,) int32  
+  scale_areg ('kaj',) (85,) float64  
+  denom_areg ('kaj',) (85,) int32  
+  sname_areg ('kaj', 'sname_strlen') (85, 30) |S1  
+  cdl_areg ('kcdl_areg', 'cdl_strlen') (389, 100) |S1  
+  hemis_consrv ('kcon', 'shnhgm') (170, 3) float32  
+  ia_consrv ('kcon',) (170,) int32  
+  scale_consrv ('kcon',) (170,) float64  
+  sname_consrv ('kcon', 'sname_strlen') (170, 30) |S1  
+  cdl_consrv ('kcdl_consrv', 'cdl_strlen') (507, 100) |S1  
+  hemis_ajl ('kajl', 'lm', 'shnhgm') (77, 40, 3) float32  
+  vmean_ajl ('kajl', 'one', 'jm_budg_plus3') (77, 1, 49) float32  
+  ia_ajl ('kajl',) (77,) int32  
+  scale_ajl ('kajl',) (77,) float64  
+  denom_ajl ('kajl',) (77,) int32  
+  sname_ajl ('kajl', 'sname_strlen') (77, 30) |S1  
+  cdl_ajl ('kcdl_ajl', 'cdl_strlen') (380, 100) |S1  
+  hemis_agc ('kagc', 'lm', 'shnhgm') (82, 40, 3) float32  
+  vmean_agc ('kagc', 'one', 'jmlat_plus3') (82, 1, 49) float32  
+  ia_agc ('kagc',) (82,) int32  
+  scale_agc ('kagc',) (82,) float64  
+  denom_agc ('kagc',) (82,) int32  
+  sname_agc ('kagc', 'sname_strlen') (82, 30) |S1  
+  cdl_agc ('kcdl_agc', 'cdl_strlen') (562, 100) |S1  
+  ia_aij ('kaij',) (1325,) int32  
+  scale_aij ('kaij',) (1325,) float64  
+  denom_aij ('kaij',) (1325,) int32  
+  sname_aij ('kaij', 'sname_strlen') (1325, 30) |S1  
+  cdl_aij ('kcdl_aij', 'cdl_strlen') (1846, 100) |S1  
+  hemis_aij ('kaij', 'shnhgm', 'one') (1325, 3, 1) float32  
+  scale_aijmm ('kaijmm',) (10,) float64  
+  sname_aijmm ('kaijmm', 'sname_strlen') (10, 30) |S1  
+  cdl_aijmm ('kcdl_aijmm', 'cdl_strlen') (43, 100) |S1  
+  ia_aijl ('kaijl',) (20,) int32  
+  scale_aijl ('kaijl',) (20,) float64  
+  denom_aijl ('kaijl',) (20,) int32  
+  sname_aijl ('kaijl', 'sname_strlen') (20, 30) |S1  
+  cdl_aijl ('kcdl_aijl', 'cdl_strlen') (104, 100) |S1  
+  ia_aijk ('kaijk',) (15,) int32  
+  scale_aijk ('kaijk',) (15,) float64  
+  denom_aijk ('kaijk',) (15,) int32  
+  sname_aijk ('kaijk', 'sname_strlen') (15, 30) |S1  
+  cdl_aijk ('kcdl_aijk', 'cdl_strlen') (149, 100) |S1  
+  ntime_adiurn () () int32  
+  denom_adiurn ('ndiuvar',) (60,) int32  
+  scale_adiurn ('ndiuvar',) (60,) float64  
+  sname_adiurn ('ndiuvar', 'sname_strlen') (60, 30) |S1  
+  cdl_adiurn ('kcdl_adiurn', 'cdl_strlen') (196, 100) |S1  
+  ntime_hdiurn () () int32  
+  denom_hdiurn ('ndiuvar',) (60,) int32  
+  scale_hdiurn ('ndiuvar',) (60,) float64  
+  sname_hdiurn ('ndiuvar', 'sname_strlen') (60, 30) |S1  
+  cdl_hdiurn ('kcdl_hdiurn', 'cdl_strlen') (316, 100) |S1  
+  rvr ('nrvr',) (1,) float64  
+  namervr ('nrvr', 'rvr_strlen') (1, 8) |S1  
+  ia_ijhc ('kijhc',) (15,) int32  
+  scale_ijhc ('kijhc',) (15,) float64  
+  denom_ijhc ('kijhc',) (15,) int32  
+  sname_ijhc ('kijhc', 'sname_strlen') (15, 30) |S1  
+  cdl_ijhc ('kcdl_ijhc', 'cdl_strlen') (85, 100) |S1  
+  oxyp ('jmo', 'imo') (46, 72) float64  
+  ia_oij ('koij',) (71,) int32  
+  scale_oij ('koij',) (71,) float64  
+  sname_oij ('koij', 'sname_strlen') (71, 30) |S1  
+  cdl_oij ('kcdl_oij', 'cdl_strlen') (118, 100) |S1  
+  scale_oijmm ('koijmm',) (11,) float64  
+  sname_oijmm ('koijmm', 'sname_strlen') (11, 30) |S1  
+  cdl_oijmm ('kcdl_oijmm', 'cdl_strlen') (70, 100) |S1  
+  ia_oijl ('koijl',) (42,) int32  
+  denom_oijl ('koijl',) (42,) int32  
+  scale_oijl ('koijl',) (42,) float64  
+  sname_oijl ('koijl', 'sname_strlen') (42, 30) |S1  
+  cdl_oijl ('kcdl_oijl', 'cdl_strlen') (178, 100) |S1  
+  ia_olnst ('kolnst',) (14,) int32  
+  scale_olnst ('kolnst',) (14,) float64  
+  sname_olnst ('kolnst', 'sname_strlen') (14, 30) |S1  
+  cdl_olnst ('kcdl_olnst', 'cdl_strlen') (41, 100) |S1  
+  ojl ('kojl', 'lmo', 'jmo') (20, 13, 46) float32  
+  ia_ojl ('kojl',) (20,) int32  
+  denom_ojl ('kojl',) (20,) int32  
+  scale_ojl ('kojl',) (20,) float64  
+  sname_ojl ('kojl', 'sname_strlen') (20, 30) |S1  
+  cdl_ojl ('kcdl_ojl', 'cdl_strlen') (101, 100) |S1  
+  otj ('kotj', 'jmo') (48, 46) float32  
+  ia_otj ('kotj',) (48,) int32  
+  scale_otj ('kotj',) (48,) float64  
+  sname_otj ('kotj', 'sname_strlen') (48, 30) |S1  
+  cdl_otj ('kcdl_otj', 'cdl_strlen') (173, 100) |S1  
+  ia_icij ('kicij',) (6,) int32  
+  denom_icij ('kicij',) (6,) int32  
+  scale_icij ('kicij',) (6,) float64  
+  sname_icij ('kicij', 'sname_strlen') (6, 30) |S1  
+  cdl_icij ('kcdl_icij', 'cdl_strlen') (80, 100) |S1  
++ for f in $(find w/osf -type f -iname '*.nc' | head -12)
++ echo '== w/osf/The_climates_of_Earths_next_supercontinent/ACC/08_ANN2990-2999.accFEarthNoAerNoO3Rotb.nc'
+== w/osf/The_climates_of_Earths_next_supercontinent/ACC/08_ANN2990-2999.accFEarthNoAerNoO3Rotb.nc
++ python3 -c $'\nimport netCDF4,sys\nd=netCDF4.Dataset(sys.argv[1])\nfor k,v in d.variables.items(): print(\' \',k,v.dimensions,v.shape,v.dtype,getattr(v,\'long_name\',\'\'),getattr(v,\'units\',\'\'))\n' w/osf/The_climates_of_Earths_next_supercontinent/ACC/08_ANN2990-2999.accFEarthNoAerNoO3Rotb.nc
+  write_status () () int32  
+  itime () () int32  
+  itimee () () int32  
+  itime0 () () int32  
+  itimei () () int32  
+  iyear1 () () int32  
+  nday () () int32  
+  cputime ('ntimemax',) (12,) float64  
+  ntimeacc () () int32  
+  rparam () () int32  
+  iparam () () int32  
+  cparam () () int32  
+  monacc ('twelve',) (12,) int32  
+  idacc ('nsampl',) (12,) int32  
+  tdiurn ('ktd', 'jm', 'im') (9, 46, 72) float32  
+  oa ('koa', 'jm', 'im') (13, 46, 72) float32  
+  aij ('kaij', 'jm', 'im') (1325, 46, 72) float32  
+  aijmm ('kaijmm', 'jm', 'im') (10, 46, 72) float32  
+  aijl ('kaijl', 'lm', 'jm', 'im') (20, 40, 46, 72) float32  
+  aijk ('kaijk', 'lm', 'jm', 'im') (15, 40, 46, 72) float32  
+  aj ('ntype', 'kaj', 'jm_budg') (9, 85, 46) float32  
+  ajl ('kajl', 'lm', 'jm_budg') (77, 40, 46) float32  
+  asjl ('kasjl', 'lm_req', 'jm_budg') (5, 3, 46) float32  
+  consrv ('kcon', 'jm_budg') (170, 46) float32  
+  areg ('kaj', 'nreg') (85, 24) float32  
+  aisccp ('nisccp', 'npres', 'ntau') (5, 7, 7) float32  
+  adiurn ('hr_in_day', 'ndiupt', 'ndiuvar') (24, 4, 60) float32  
+  hdiurn ('hr_in_month', 'ndiupt', 'ndiuvar') (744, 4, 60) float32  
+  agc ('kagc', 'lm', 'jmlat') (82, 40, 46) float32  
+  energy ('hist_days', 'nehist') (100, 40) float32  
+  speca ('nspher', 'kspeca', 'imlonh_plus_1') (16, 20, 37) float32  
+  atpe ('nhemi', 'ktpe') (2, 8) float32  
+  wave ('kwp', 'nwav_dag', 'max12hr_sequ', 're_and_im') (12, 9, 62, 2) float32  
+  ijhc ('kijhc', 'nhc', 'jm', 'im') (15, 1, 46, 72) float32  
+  oij ('koij', 'jmo', 'imo') (71, 46, 72) float32  
+  oijmm ('koijmm', 'jmo', 'imo') (11, 46, 72) float32  
+  oijl ('koijl', 'lmo', 'jmo', 'imo') (42, 13, 46, 72) float32  
+  ol ('kol', 'lmo') (6, 13) float32  
+  olnst ('kolnst', 'nmst', 'lmo') (14, 1, 13) float32  
+  icij ('kicij', 'jmic', 'imic') (6, 46, 72) float32  
+  keyct () () int32  
+  keynr ('nkeymo', 'nkeynr') (50, 43) int32  
+  tsfrez ('ktsf', 'jm', 'im') (4, 46, 72) float32  
+  axyp ('jm', 'im') (46, 72) float64  
+  time () () float64  
+  hemis_aj ('ntype', 'kaj', 'shnhgm') (9, 85, 3) float32  
+  ia_aj ('kaj',) (85,) int32  
+  scale_aj ('kaj',) (85,) float64  
+  denom_aj ('kaj',) (85,) int32  
+  sname_aj ('kaj', 'sname_strlen') (85, 30) |S1  
+  cdl_aj ('kcdl_aj', 'cdl_strlen') (623, 100) |S1  
+  ia_areg ('kaj',) (85,) int32  
+  scale_areg ('kaj',) (85,) float64  
+  denom_areg ('kaj',) (85,) int32  
+  sname_areg ('kaj', 'sname_strlen') (85, 30) |S1  
+  cdl_areg ('kcdl_areg', 'cdl_strlen') (389, 100) |S1  
+  hemis_consrv ('kcon', 'shnhgm') (170, 3) float32  
+  ia_consrv ('kcon',) (170,) int32  
+  scale_consrv ('kcon',) (170,) float64  
+  sname_consrv ('kcon', 'sname_strlen') (170, 30) |S1  
+  cdl_consrv ('kcdl_consrv', 'cdl_strlen') (507, 100) |S1  
+  hemis_ajl ('kajl', 'lm', 'shnhgm') (77, 40, 3) float32  
+  vmean_ajl ('kajl', 'one', 'jm_budg_plus3') (77, 1, 49) float32  
+  ia_ajl ('kajl',) (77,) int32  
+  scale_ajl ('kajl',) (77,) float64  
+  denom_ajl ('kajl',) (77,) int32  
+  sname_ajl ('kajl', 'sname_strlen') (77, 30) |S1  
+  cdl_ajl ('kcdl_ajl', 'cdl_strlen') (380, 100) |S1  
+  hemis_agc ('kagc', 'lm', 'shnhgm') (82, 40, 3) float32  
+  vmean_agc ('kagc', 'one', 'jmlat_plus3') (82, 1, 49) float32  
+  ia_agc ('kagc',) (82,) int32  
+  scale_agc ('kagc',) (82,) float64  
+  denom_agc ('kagc',) (82,) int32  
+  sname_agc ('kagc', 'sname_strlen') (82, 30) |S1  
+  cdl_agc ('kcdl_agc', 'cdl_strlen') (562, 100) |S1  
+  ia_aij ('kaij',) (1325,) int32  
+  scale_aij ('kaij',) (1325,) float64  
+  denom_aij ('kaij',) (1325,) int32  
+  sname_aij ('kaij', 'sname_strlen') (1325, 30) |S1  
+  cdl_aij ('kcdl_aij', 'cdl_strlen') (1850, 100) |S1  
+  hemis_aij ('kaij', 'shnhgm', 'one') (1325, 3, 1) float32  
+  scale_aijmm ('kaijmm',) (10,) float64  
+  sname_aijmm ('kaijmm', 'sname_strlen') (10, 30) |S1  
+  cdl_aijmm ('kcdl_aijmm', 'cdl_strlen') (43, 100) |S1  
+  ia_aijl ('kaijl',) (20,) int32  
+  scale_aijl ('kaijl',) (20,) float64  
+  denom_aijl ('kaijl',) (20,) int32  
+  sname_aijl ('kaijl', 'sname_strlen') (20, 30) |S1  
+  cdl_aijl ('kcdl_aijl', 'cdl_strlen') (104, 100) |S1  
+  ia_aijk ('kaijk',) (15,) int32  
+  scale_aijk ('kaijk',) (15,) float64  
+  denom_aijk ('kaijk',) (15,) int32  
+  sname_aijk ('kaijk', 'sname_strlen') (15, 30) |S1  
+  cdl_aijk ('kcdl_aijk', 'cdl_strlen') (149, 100) |S1  
+  ntime_adiurn () () int32  
+  denom_adiurn ('ndiuvar',) (60,) int32  
+  scale_adiurn ('ndiuvar',) (60,) float64  
+  sname_adiurn ('ndiuvar', 'sname_strlen') (60, 30) |S1  
+  cdl_adiurn ('kcdl_adiurn', 'cdl_strlen') (196, 100) |S1  
+  ntime_hdiurn () () int32  
+  denom_hdiurn ('ndiuvar',) (60,) int32  
+  scale_hdiurn ('ndiuvar',) (60,) float64  
+  sname_hdiurn ('ndiuvar', 'sname_strlen') (60, 30) |S1  
+  cdl_hdiurn ('kcdl_hdiurn', 'cdl_strlen') (316, 100) |S1  
+  rvr ('nrvr',) (41,) float64  
+  namervr ('nrvr', 'rvr_strlen') (41, 8) |S1  
+  ia_ijhc ('kijhc',) (15,) int32  
+  scale_ijhc ('kijhc',) (15,) float64  
+  denom_ijhc ('kijhc',) (15,) int32  
+  sname_ijhc ('kijhc', 'sname_strlen') (15, 30) |S1  
+  cdl_ijhc ('kcdl_ijhc', 'cdl_strlen') (85, 100) |S1  
+  oxyp ('jmo', 'imo') (46, 72) float64  
+  ia_oij ('koij',) (71,) int32  
+  scale_oij ('koij',) (71,) float64  
+  sname_oij ('koij', 'sname_strlen') (71, 30) |S1  
+  cdl_oij ('kcdl_oij', 'cdl_strlen') (118, 100) |S1  
+  scale_oijmm ('koijmm',) (11,) float64  
+  sname_oijmm ('koijmm', 'sname_strlen') (11, 30) |S1  
+  cdl_oijmm ('kcdl_oijmm', 'cdl_strlen') (70, 100) |S1  
+  ia_oijl ('koijl',) (42,) int32  
+  denom_oijl ('koijl',) (42,) int32  
+  scale_oijl ('koijl',) (42,) float64  
+  sname_oijl ('koijl', 'sname_strlen') (42, 30) |S1  
+  cdl_oijl ('kcdl_oijl', 'cdl_strlen') (178, 100) |S1  
+  ia_olnst ('kolnst',) (14,) int32  
+  scale_olnst ('kolnst',) (14,) float64  
+  sname_olnst ('kolnst', 'sname_strlen') (14, 30) |S1  
+  cdl_olnst ('kcdl_olnst', 'cdl_strlen') (41, 100) |S1  
+  ojl ('kojl', 'lmo', 'jmo') (20, 13, 46) float32  
+  ia_ojl ('kojl',) (20,) int32  
+  denom_ojl ('kojl',) (20,) int32  
+  scale_ojl ('kojl',) (20,) float64  
+  sname_ojl ('kojl', 'sname_strlen') (20, 30) |S1  
+  cdl_ojl ('kcdl_ojl', 'cdl_strlen') (101, 100) |S1  
+  otj ('kotj', 'jmo') (48, 46) float32  
+  ia_otj ('kotj',) (48,) int32  
+  scale_otj ('kotj',) (48,) float64  
+  sname_otj ('kotj', 'sname_strlen') (48, 30) |S1  
+  cdl_otj ('kcdl_otj', 'cdl_strlen') (173, 100) |S1  
+  ia_icij ('kicij',) (6,) int32  
+  denom_icij ('kicij',) (6,) int32  
+  scale_icij ('kicij',) (6,) float64  
+  sname_icij ('kicij', 'sname_strlen') (6, 30) |S1  
+  cdl_icij ('kcdl_icij', 'cdl_strlen') (80, 100) |S1  

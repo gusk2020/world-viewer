@@ -329,6 +329,20 @@ login; Europa <1% regional DTMs; Ganymede/Callisto none public; Iapetus/Uranian 
 unreleased. Likely conflicts with line B: `anti-kytera/viewer/js/main.js`, `globe3d.js`,
 `map2d.js`, `tools/verify_planet_alignment.py`.
 
+**Past and future Earth (branch `claude/clever-edison-6iwviy`, own Draft PR on top
+of #31's head `65b50dc`; developed in parallel with another body-addition branch
+from #31, never merged by Claude).** Read
+`anti-kytera/viewer/worlds/earth-eras/EARTH_ERAS.md` first. Earth gets a 年代 row
+(過去/現在/未来, `js/earth-eras.js`); each era is a world under
+`worlds/earth-eras/<id>/` loaded like any body. Past = all 108 PALEOMAP PaleoDEM
+maps 5-540 Ma (CC BY 4.0, a reconstruction). Future = Davies et al. 2018 plate
+rotations every 25 Myr for 4 scenarios (CC BY-NC 3.0; heights are this app's
+stated rules in `tools/earth_eras/future_terrain.py`) + Way et al. 2021's two
+published 4x5-degree grids. Built on a runner by `build-earth-eras.yml`; preview
+by `publish-anti-kytera-earth-eras.yml` (writes only
+`previews/anti-kyterra-earth-eras/`). The common-code changes and the merge plan
+are listed in EARTH_ERAS.md ("Integration").
+
 ## Architecture (Three.js for 3D, OpenLayers for 2D, one page, toggle button)
 
 **Three.js** for the 3D globe, **OpenLayers** for the 2D map, both mounted

@@ -1,0 +1,69 @@
+{
+ "id": "earth-eras/f-pangaea-ultima-200",
+ "name": "2億年後（パンゲア・ウルティマ）",
+ "antiKyTerraStages": true,
+ "globeTexture": "./worlds/earth-eras/f-pangaea-ultima-200/relief.jpg",
+ "body": {
+  "radiusMetres": 6371000,
+  "axialTiltDegrees": 23.44,
+  "dayLengthHours": 23.9345,
+  "orbitPeriodDays": 365.256,
+  "rotationDirection": 1,
+  "assumption": "axial tilt, day length, solar brightness and atmosphere are present-day Earth values for every era (not reconstructed)"
+ },
+ "display": {
+  "verticalExaggeration": 30,
+  "seaLevel": {
+   "label": "海面",
+   "downToMetres": -6000,
+   "downStepMetres": 20,
+   "upToMetres": 200,
+   "upStepMetres": 2
+  },
+  "surfaceGamma": 1.0,
+  "reliefColourRangeMetres": [
+   -8000,
+   6000
+  ]
+ },
+ "terrain": {
+  "source": "https://data.mendeley.com/datasets/342zcbtvw9/1",
+  "sourceProduct": "Davies, Green & Duarte (2018) future supercontinent plate models",
+  "sourceLicence": "CC BY-NC 3.0 (non-commercial; the derived terrain here inherits it)",
+  "encoding": {
+   "type": "rg16-metres",
+   "offsetMetres": 12000
+  },
+  "levels": [
+   {
+    "url": "./worlds/earth-eras/f-pangaea-ultima-200/terrain.png",
+    "width": 1024,
+    "height": 512
+   }
+  ],
+  "processing": {
+   "method": "Davies et al. (2018) plate rotations of the present Anti-KyTerra bedrock; heights, ocean depth, orogens, arcs and trenches from the stated rules in tools/earth_eras/future_terrain.py; continental share 0.297, collision share 0.024",
+   "minMaxMetres": [
+    -8650.71875,
+    7643.6484375
+   ],
+   "landShareAt0m": 0.28046767071315004
+  }
+ },
+ "era": {
+  "kind": "future",
+  "myr": 200,
+  "label": "2億年後（パンゲア・ウルティマ）",
+  "short": "2億年後",
+  "scenario": "pangaea-ultima",
+  "method": "Davies et al. (2018) plate rotations of the present Anti-KyTerra bedrock; heights, ocean depth, orogens, arcs and trenches from the stated rules in tools/earth_eras/future_terrain.py; continental share 0.297, collision share 0.024",
+  "estimate": "推定（予測の選択肢の一つ。研究の公表地形ではない）",
+  "source": {
+   "name": "Davies, Green & Duarte (2018) future supercontinent plate models",
+   "citation": "Davies, H.S., Green, J.A.M. & Duarte, J.C. (2018) Back to the future: Testing different scenarios for the next supercontinent gathering. Global and Planetary Change 169, 133-144, doi:10.1016/j.gloplacha.2018.07.015; data Mendeley Data doi:10.17632/342zcbtvw9.1",
+   "url": "https://data.mendeley.com/datasets/342zcbtvw9/1",
+   "licence": "CC BY-NC 3.0 (non-commercial; the derived terrain here inherits it)"
+  },
+  "standardNote": "標準：推定地形を高さで色分けし陰影を付けた図（写真ではない）。大陸配置は Davies et al. (2018)、CC BY-NC 3.0（非営利）。"
+ }
+}
