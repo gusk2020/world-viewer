@@ -77,7 +77,8 @@ All assumptions, recorded in every future era's `config.json`:
    up to −3000 m within ~80 km of a subduction line.
 
 Check: at T = 1 Myr the rebuilt surface correlates 0.93 with the present
-bedrock over the continental polygons (land/sea agreement 96.5%); at the
+bedrock over the continental polygons (land/sea agreement 97.5%, area-weighted;
+the difference is the new ocean-floor rule replacing real shelves); at the
 published end times the land/sea pattern agrees with Way et al.'s published
 grids 92.7% (Aurica +250) and 93.1% (Amasia +200), area-weighted.
 
@@ -128,3 +129,31 @@ before):
 `worlds/index.json` (the body list) is **not** changed: eras are reached only
 through Earth, so new bodies from the other branch merge without touching
 this. Nothing under Great Journey / two-population / ship-designer was touched.
+
+## Results (2026-12-10)
+
+- **Built**: 146 eras -- 108 past (p005..p540) and 38 future (36 Davies-based,
+  2 Way grids) -- by run 48526453518 (6 shards, all green); `verify_eras.py`:
+  0 failures. 229 MB in all, 0.8-3.0 MB per era.
+- **Orientation**: PaleoDEM 0 Ma against the present Anti-KyTerra bedrock:
+  r = 0.995 with no shift (best shift 0 columns), r = −0.06 upside down, land/sea
+  agreement 98.4%.
+- **Land share at 0 m** across all eras: 14.5%..36.8% (present 27.7%).
+- **Local phone-width tests** (Chromium, software WebGL, 393×851; not a
+  Pixel 7a): `smoke_earth_eras.mjs` PASS -- past first/250/100/540 Ma and
+  ▶×3 settle into one load; all 4 scenarios and both published grids; every
+  stage; sea −120 m and 6 °C; 2D kept across an era switch with the sea level
+  kept; one canvas after 8 switches; Mars hides the rows. One era loads in
+  3-4.5 s locally. `smoke_expanded.mjs` (the eight bodies) PASS. Screenshots of
+  Mars, Moon, Titan, Pluto (標準/植生/気温) are **pixel-identical** to the PR #31
+  head; Earth differs only in the bottom panel (the new 年代 row).
+- **Memory**: 20 successive past-era switches, heap after GC 101-102 MB
+  throughout (present Earth alone 80 MB): the previous era is released.
+- **Not verified**: on a real Pixel 7a (frame rate, touch feel, load time on a
+  mobile connection).
+
+Model behaviour worth knowing before reading the colours: every era uses the
+present Sun, atmosphere and obliquity, so e.g. the Paleocene (60 Ma) grows
+polar ice where Antarctica stood high near the pole, although the real
+Paleocene was ice-free. That is the stated assumption, not a reconstruction;
+the mean-temperature slider is the way to explore warmer worlds.
