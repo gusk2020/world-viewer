@@ -2,8 +2,11 @@
 // globe -- but the picture is not OpenStreetMap: it is the same display the
 // globe shows (標準 photo or an Anti-KyTerra stage), drawn per pixel in Web
 // Mercator by a callback, so 2D and 3D show the same conditions.
-const NEAR_POLE_LATITUDE = 80;
-const NEAR_POLE_MIN_ZOOM = 6;
+// The square Web Mercator world reaches |lat| 85.05; the centre may go up to
+// its edge (constrainOnlyCenter), and beyond it the shader paints black. The
+// map wraps sideways for ever (the shader takes longitude modulo 360) and
+// never repeats vertically.
+const HALF = 20037508.342789244;
 const MAX_PIXELS = 4.2e6;   // cap on one rendered frame (a Pixel 7a screen at ratio 2 is ~3.9e6)
 
 export function initMap2D(targetId, draw) {
@@ -21,7 +24,15 @@ export function initMap2D(targetId, draw) {
   const map = new ol.Map({
     target: targetId,
     layers: [new ol.layer.Image({ source }), graticuleLayer],
-    view: new ol.View({ center: [0, 0], zoom: 2 }),
+    view: new ol.View({ center: [0, 0], zoom: 2, minZoom: 0.5, maxZoom: 11,
+      extent: [-1e12, -HALF, 1e12, HALF], constrainOnlyCenter: true, smoothExtentConstraint: false }),
+    controls: ol.control.defaults.defaults({ rotate: false, attribution: false }),
+  });
+  // Keep the centre's x near the first world copy after long sideways drags
+  // (the picture is identical one world width away, so nothing visibly moves).
+  map.on("moveend", () => {
+    const v = map.getView(), c = v.getCenter();
+    if (c && Math.abs(c[0]) > 3 * HALF) v.setCenter([((c[0] + HALF) % (2 * HALF) + 2 * HALF) % (2 * HALF) - HALF, c[1]]);
   });
 
   function getView() {
@@ -31,9 +42,8 @@ export function initMap2D(targetId, draw) {
   }
   function setView({ lng, lat, zoom }) {
     const view = map.getView();
-    const effectiveZoom = Math.abs(lat) > NEAR_POLE_LATITUDE ? Math.max(zoom, NEAR_POLE_MIN_ZOOM) : zoom;
-    view.setCenter(ol.proj.fromLonLat([lng, lat]));
-    view.setZoom(effectiveZoom);
+    view.setCenter(ol.proj.fromLonLat([lng, Math.max(-85.0511, Math.min(85.0511, lat))]));
+    view.setZoom(zoom);
   }
 
   // Graticule: the same four states and colours as the globe's.

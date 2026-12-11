@@ -1,0 +1,26 @@
+live check 2026-12-10T11:23:01Z source 399e621ceb08033db79d04cac836c3f78f095e45
+url https://gusk2020.github.io/world-viewer/previews/anti-kyterra-earth-eras/anti-kytera/viewer/index.html
+earth eras smoke exit 0
+Earth: era row visible, present selected
+past first load 3345 ms
+past 250 Ma 6727 ms
+past 100 Ma 6667 ms
+past 540 Ma 5732 ms
+past ▶×3 ->  | 5億3000万年前（カンブリア紀前期）・復元モデル（観測ではない）
+全108件 5億4000万年前〜500万年前・500
+future pangaea-ultima -> earth-eras/f-pangaea-ultima-250 8634 ms
+future novopangaea -> earth-eras/f-novopangaea-200 2219 ms
+future aurica -> earth-eras/f-aurica-250 6668 ms
+future earth-eras/w-aurica-250 -> earth-eras/w-aurica-250 7525 ms
+future amasia -> earth-eras/f-amasia-200 30135 ms
+future earth-eras/w-amasia-200 -> earth-eras/w-amasia-200 6636 ms
+sea -120 m: 陸の面積 24.2%（海面 -120 m）・教師なし | base: 地球で学習した規則による試験的な塗り分け・教師なし
+6 C ice: 陸の面積 24.2%（海面 -120 m）・教師なし
+2D kept across era switch, sea level kept
+after 8 switches: canvases 1 heap MB 195
+Mars hides the era rows; Earth shows them again
+PASS
+eight bodies smoke exit 0
+Switching to kasoku-sekai
+Ready kasoku-sekai
+Phone-width preview passed: eight bodies, image/elevation, seven stages, simple vegetation, 2D/3D, sliders.

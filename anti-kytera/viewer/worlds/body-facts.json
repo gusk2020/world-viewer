@@ -1,0 +1,32 @@
+{
+  "_note": "Sizes and orbital distances used only to SORT the body menu (名前順/大きさ順/距離順). Every number is copied from the fetched reference pages in worlds/_research/reference-facts/ (fetched on a GitHub runner by .github/workflows/probe-unified-facts.yml); nothing is estimated here. Planets and dwarf planets/asteroids: semimajor axis about the Sun. Moons: semimajor axis about their parent. Radius: mean radius in km.",
+  "sources": {
+    "nssdc-planets": "NASA NSSDCA Planetary Fact Sheet - Metric (D. R. Williams), planet-factsheet-metric.txt: diameter and distance from Sun (10^6 km)",
+    "nssdc-pluto": "NASA NSSDCA Pluto Fact Sheet, pluto-factsheet.txt: semimajor axis 39.48168677 AU",
+    "jpl-phys": "JPL Solar System Dynamics, Planetary Satellite Physical Parameters, jpl-sat-phys-par.txt: mean radius (km)",
+    "jpl-elem": "JPL Solar System Dynamics, Planetary Satellite Mean Elements, jpl-sat-elem-sep.txt: semimajor axis (km)",
+    "jpl-sbdb": "JPL Small-Body Database API, sbdb-ceres.json / sbdb-vesta.json: a (AU) and diameter (km)"
+  },
+  "auKm": 149597870.7,
+  "bodies": {
+    "mercury":      { "kind": "planet", "radiusKm": 2439.5, "aKm": 57.9e6,  "src": "nssdc-planets (diameter 4879 km)" },
+    "venus":        { "kind": "planet", "radiusKm": 6052,   "aKm": 108.2e6, "src": "nssdc-planets (diameter 12104 km)" },
+    "kasoku-sekai": { "kind": "planet", "radiusKm": 6378,   "aKm": 149.6e6, "src": "nssdc-planets (diameter 12756 km)" },
+    "mars":         { "kind": "planet", "radiusKm": 3396,   "aKm": 228.0e6, "src": "nssdc-planets (diameter 6792 km)" },
+    "ceres":        { "kind": "dwarf",  "radiusKm": 469.7,  "aKm": 414386102, "src": "jpl-sbdb (a 2.77 AU, diameter 939.4 km)" },
+    "vesta":        { "kind": "asteroid", "radiusKm": 261.4, "aKm": 353051975, "src": "jpl-sbdb (a 2.36 AU, diameter 522.77 km)" },
+    "pluto":        { "kind": "dwarf",  "radiusKm": 1188,   "aKm": 5906.4e6, "src": "nssdc-planets (diameter 2376 km, distance 5906.4e6 km)" },
+    "moon":         { "kind": "moon", "parent": "kasoku-sekai", "radiusKm": 1737.4, "aKm": 384400,  "src": "jpl-phys / jpl-elem" },
+    "mimas":        { "kind": "moon", "parent": "saturn", "radiusKm": 198.2,  "aKm": 186000,   "src": "jpl-phys / jpl-elem" },
+    "enceladus":    { "kind": "moon", "parent": "saturn", "radiusKm": 252.1,  "aKm": 238400,   "src": "jpl-phys / jpl-elem" },
+    "tethys":       { "kind": "moon", "parent": "saturn", "radiusKm": 531.1,  "aKm": 295000,   "src": "jpl-phys / jpl-elem" },
+    "dione":        { "kind": "moon", "parent": "saturn", "radiusKm": 561.4,  "aKm": 377700,   "src": "jpl-phys / jpl-elem" },
+    "rhea":         { "kind": "moon", "parent": "saturn", "radiusKm": 763.5,  "aKm": 527200,   "src": "jpl-phys / jpl-elem" },
+    "titan":        { "kind": "moon", "parent": "saturn", "radiusKm": 2574.76, "aKm": 1221900, "src": "jpl-phys / jpl-elem" },
+    "phoebe":       { "kind": "moon", "parent": "saturn", "radiusKm": 106.5,  "aKm": 12929400, "src": "jpl-phys / jpl-elem" },
+    "charon":       { "kind": "moon", "parent": "pluto",  "radiusKm": 606.0,  "aKm": 19600,    "src": "jpl-phys / jpl-elem" }
+  },
+  "containers": {
+    "saturn": { "label": "土星", "kind": "planet", "radiusKm": 60268, "aKm": 1432.0e6, "selectable": false, "src": "nssdc-planets (diameter 120536 km)", "note": "地形データがないため選べない（衛星をまとめるだけ）" }
+  }
+}

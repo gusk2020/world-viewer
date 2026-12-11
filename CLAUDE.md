@@ -329,6 +329,37 @@ login; Europa <1% regional DTMs; Ganymede/Callisto none public; Iapetus/Uranian 
 unreleased. Likely conflicts with line B: `anti-kytera/viewer/js/main.js`, `globe3d.js`,
 `map2d.js`, `tools/verify_planet_alignment.py`.
 
+**Past and future Earth (branch `claude/clever-edison-6iwviy`, own Draft PR on top
+of #31's head `65b50dc`; developed in parallel with another body-addition branch
+from #31, never merged by Claude).** Read
+`anti-kytera/viewer/worlds/earth-eras/EARTH_ERAS.md` first. Earth gets a 年代 row
+(過去/現在/未来, `js/earth-eras.js`); each era is a world under
+`worlds/earth-eras/<id>/` loaded like any body. Past = all 108 PALEOMAP PaleoDEM
+maps 5-540 Ma (CC BY 4.0, a reconstruction). Future = Davies et al. 2018 plate
+rotations every 25 Myr for 4 scenarios (CC BY-NC 3.0; heights are this app's
+stated rules in `tools/earth_eras/future_terrain.py`) + Way et al. 2021's two
+published 4x5-degree grids. Built on a runner by `build-earth-eras.yml`; preview
+by `publish-anti-kytera-earth-eras.yml` (writes only
+`previews/anti-kyterra-earth-eras/`). The common-code changes and the merge plan
+are listed in EARTH_ERAS.md ("Integration").
+
+**Unified build (branch `claude/anti-kytera-unified`, own Draft PR on top of #34;
+merges #33 into #34, never merged by Claude).** Read `anti-kytera/viewer/UNIFIED.md`
+and `anti-kytera/viewer/EVOLVE.md` first. Restore point right after the plain merge:
+`cf81423` (tag pushes are refused here). Adds long-term change (coast erosion/deposition
+and ice-sheet/sea-ice growth in a Web Worker, `js/evolve-*.js`, OFF by default, always
+computed from the original bedrock, OFF restores it exactly, cleared on a world switch),
+the filer body menu (`js/filer.js`; eras in ICS v2024/12 periods, sizes/distances from
+`worlds/body-facts.json`, fetched NASA/JPL pages in `worlds/_research/reference-facts/`),
+the 16-colour temperature x precipitation map (`climate16` stage), sea/temperature reset
+buttons, 2D black beyond the poles + endless sideways wrap, and the compact phone UI
+(map area 64% -> 77% portrait). `js/earth-eras.js` is gone (the filer replaced it); tests
+pick bodies/eras with `window.__ak.go(id)`. Preview: `publish-anti-kytera-unified.yml`
+writes only `previews/anti-kyterra-unified/` and reads Earth-era data from the
+earth-eras preview (`tools/unified/share_era_data.py` verifies it is identical) to stay
+under the 1 GB Pages limit. Tests: `tools/unified/test_evolve.mjs` (node),
+`tools/unified/smoke_unified.mjs`, `tools/smoke_expanded.mjs`, `tools/smoke_earth_eras.mjs`.
+
 ## Architecture (Three.js for 3D, OpenLayers for 2D, one page, toggle button)
 
 **Three.js** for the 3D globe, **OpenLayers** for the 2D map, both mounted

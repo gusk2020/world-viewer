@@ -1,0 +1,18 @@
+Rivername Lat Lon
+(a8,1x,f8.3,1x,f8.3)
+Caspian    42.000  -52.500
+Rivername Lat Lon
+(a8,1x,f8.3,1x,f8.3)
+BritColu   58.000  -67.500
+Rivername Lat Lon
+(a8,1x,f8.3,1x,f8.3)
+Africa     30.000   52.500
+Rivername Lat Lon
+(a8,1x,f8.3,1x,f8.3)
+France     42.000    7.500
+Rivername Lat Lon
+(a8,1x,f8.3,1x,f8.3)
+Colombi     6.000  -72.500
+Rivername Lat Lon
+(a8,1x,f8.3,1x,f8.3)
+SAtlant   -26.000  -32.500

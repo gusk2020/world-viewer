@@ -219,6 +219,7 @@ export async function initGlobe3D(containerId, worldConfig, onFrame = null) {
   let stageMesh = null;
   let stageApi = null;
   let showingStage = false;
+  let stageShapeKey = null;
   function setStage(api, hideSea = false) {
     if (!supportsStages) return false;
     if (api && !stageMesh) {
@@ -230,6 +231,19 @@ export async function initGlobe3D(containerId, worldConfig, onFrame = null) {
       body3d.add(stageMesh);
     }
     showingStage = Boolean(api);
+    if (api) {
+      // long-term change: the bedrock or the ice surface may have changed
+      const want = hideSea || !(api.hasIceSurface && api.hasIceSurface()) ? "bed" : "surface", key = `${want}|${api.shapeVersion ? api.shapeVersion() : 0}`;
+      if (stageShapeKey !== key) {
+        if (stageShapeKey !== null) {
+          const old = stageMesh.geometry;
+          stageMesh.geometry = buildCubeSphere(FACE_SEGMENTS, { metresAt: want === "bed" ? api.bedMetresAt : api.surfaceMetresAt, radiusForMetres });
+          old.dispose();
+          if (graticule) { graticule.group.parent?.remove(graticule.group); graticule.dispose(); graticule = null; graticuleKind = null; setGraticule(graticuleMode); }
+        }
+        stageShapeKey = key;
+      }
+    }
     globe.visible = !showingStage;
     if (stageMesh) stageMesh.visible = showingStage;
     seaSphere.visible = !(showingStage && hideSea);

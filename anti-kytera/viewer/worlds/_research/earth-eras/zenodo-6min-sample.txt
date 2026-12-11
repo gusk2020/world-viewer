@@ -1,0 +1,20 @@
+<class 'netCDF4.Dataset'>
+root group (NETCDF4_CLASSIC data model, file format HDF5):
+    description: PALEOMAP:Holocene, 0.0 Ma
+    history: Created Wed Nov 22 16:19:14 2017
+    dimensions(sizes): latitude(1801), longitude(3601)
+    variables(dimensions): float64 latitude(latitude), float64 longitude(longitude), float32 z(latitude, longitude)
+    groups: 
+latitude ('latitude',) (1801,) float64 {'units': 'degrees_north'}
+longitude ('longitude',) (3601,) float64 {'units': 'degrees_east'}
+z ('latitude', 'longitude') (1801, 3601) float32 {'units': 'm', 'actual_range': array([-9000., 10500.])}
+min max -9000.0 10500.0 masked 0
+first vars [('latitude', masked_array(data=[90. , 89.9, 89.8],
+             mask=False,
+       fill_value=1e+20), masked_array(data=[-89.8, -89.9, -90. ],
+             mask=False,
+       fill_value=1e+20)), ('longitude', masked_array(data=[-180. , -179.9, -179.8],
+             mask=False,
+       fill_value=1e+20), masked_array(data=[179.8, 179.9, 180. ],
+             mask=False,
+       fill_value=1e+20))]

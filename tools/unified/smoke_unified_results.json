@@ -1,0 +1,88 @@
+{
+ "filerDistOrder": [
+  "mercury",
+  "venus",
+  "kasoku-sekai",
+  "mars",
+  "vesta",
+  "ceres",
+  "saturn",
+  "pluto"
+ ],
+ "filer size asc": [
+  "vesta",
+  "ceres",
+  "pluto",
+  "mercury",
+  "mars",
+  "venus",
+  "kasoku-sekai",
+  "saturn"
+ ],
+ "filer size desc": [
+  "saturn",
+  "kasoku-sekai",
+  "venus",
+  "mars",
+  "mercury",
+  "pluto",
+  "ceres",
+  "vesta"
+ ],
+ "filer name asc": [
+  "ceres",
+  "vesta",
+  "mars",
+  "venus",
+  "mercury",
+  "kasoku-sekai",
+  "saturn",
+  "pluto"
+ ],
+ "filer name desc": [
+  "pluto",
+  "saturn",
+  "kasoku-sekai",
+  "mercury",
+  "venus",
+  "mars",
+  "vesta",
+  "ceres"
+ ],
+ "filer dist asc": [
+  "mercury",
+  "venus",
+  "kasoku-sekai",
+  "mars",
+  "vesta",
+  "ceres",
+  "saturn",
+  "pluto"
+ ],
+ "filer dist desc": [
+  "pluto",
+  "saturn",
+  "ceres",
+  "vesta",
+  "mars",
+  "kasoku-sekai",
+  "venus",
+  "mercury"
+ ],
+ "periods": [
+  "エディアカラ紀",
+  "カンブリア紀",
+  "オルドビス紀",
+  "シルル紀",
+  "デボン紀",
+  "石炭紀",
+  "ペルム紀",
+  "三畳紀",
+  "ジュラ紀",
+  "白亜紀",
+  "古第三紀",
+  "新第三紀"
+ ],
+ "browserRunMs": 6602,
+ "cachedMs": 2806
+}

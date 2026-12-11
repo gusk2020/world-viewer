@@ -92,14 +92,14 @@ export function createStagePanel(ctx) {
           " " + S.modeNote.fit;
       }
     }
-    if (!hasTeacher) out.note = "探査機の地形に地球で学習した規則を当てた試験表示。実際の天体環境ではない。教師なし。" + (gapNote(ctx.processing) ? " " + gapNote(ctx.processing) : "");
+    if (!hasTeacher) out.note = (S.panelNote || "探査機の地形に地球で学習した規則を当てた試験表示。実際の天体環境ではない。教師なし。") + (gapNote(ctx.processing) ? " " + gapNote(ctx.processing) : "");
     if ((state.v === "ice" || veg) && state.src === "model")
       out.note += " 陸氷（氷床・氷河、厚さあり）と、季節の積雪（陸の上、灰白）・海氷（海の上、水色）は別物。積雪と海氷は1年のうち覆われる割合で濃さを変えた通年の代表的な姿で、共通の簡易規則による推定（教師なし）。";
     if (moved()) out.note = RESPONSE_NOTE + " " + out.note;
     if (gapNote(ctx.processing)) out.score += `・${gapShort(ctx.processing)}`;
     out.note += " 画面の色：緯度60°より極側は、極付近の細いセルの筋を抑えるため東西に平均した値で描く（描画だけ）。" +
       "海岸線・氷の縁は隣のセルとの間を補間した線。中央の数値は常に平均前の元データのセルの値。" +
-      (hasTeacher ? " 形は Anti-KyTerra の岩盤（GEBCO_2026 氷床下地形）、光と海面は v1s と同じ。" : " 地形は探査機の地形図、海面は仮想。日射は地球と同じ強さ、重力1G、大気組成は地球と同じ、放射線は無視。");
+      (hasTeacher ? " 形は Anti-KyTerra の岩盤（GEBCO_2026 氷床下地形）、光と海面は v1s と同じ。" : S.panelTail || " 地形は探査機の地形図、海面は仮想。日射は地球と同じ強さ、重力1G、大気組成は地球と同じ、放射線は無視。");
     return out;
   }
 
@@ -126,7 +126,7 @@ export function createStagePanel(ctx) {
       const sl = state.seaLevel, none = `　<b class="t">教師なし</b>`;
       const ground = hasTeacher ? "岩盤" : "地形";
       if (state.v === "bed" || state.v === "sea")
-        return `${head}<br><b class="m">${ground}</b> ${z.toFixed(0)} m${state.v === "sea" ? `・${z < sl ? (hasTeacher ? "海" : "仮想海") : "陸"}（海面 ${signedMetres(sl)}）` : ""}${none}`;
+        return `${head}<br><b class="m">${ground}</b> ${z.toFixed(0)} m${state.v === "sea" ? `・${z < sl ? (hasTeacher ? "海" : S.seaWord || "仮想海") : "陸"}（海面 ${signedMetres(sl)}）` : ""}${none}`;
       if (state.v === "veg") {
         const c = rawComposite("fit", lng, lat, sl);
         return `${head}<br><b class="m">モデル値</b> ${state.vegStyle === "simple" ? simpleVeg(c)?.ja || vlab[c] : vlab[c] || "推定なし"}${none}${cryo(lng, lat)}`;

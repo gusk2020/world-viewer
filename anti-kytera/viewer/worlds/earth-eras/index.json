@@ -1,0 +1,1259 @@
+{
+ "note": "Earth eras for Anti-KyTerra (see anti-kytera/viewer/worlds/earth-eras/EARTH_ERAS.md)",
+ "present": {
+  "id": "kasoku-sekai",
+  "label": "現在"
+ },
+ "past": [
+  {
+   "id": "earth-eras/p540",
+   "kind": "past",
+   "myr": -540.0,
+   "label": "5億4000万年前（先カンブリア時代・カンブリア紀の境界）",
+   "short": "5億4000万年前",
+   "config": "./worlds/earth-eras/p540/config.json"
+  },
+  {
+   "id": "earth-eras/p535",
+   "kind": "past",
+   "myr": -535.0,
+   "label": "5億3500万年前（カンブリア紀前期）",
+   "short": "5億3500万年前",
+   "config": "./worlds/earth-eras/p535/config.json"
+  },
+  {
+   "id": "earth-eras/p530",
+   "kind": "past",
+   "myr": -530.0,
+   "label": "5億3000万年前（カンブリア紀前期）",
+   "short": "5億3000万年前",
+   "config": "./worlds/earth-eras/p530/config.json"
+  },
+  {
+   "id": "earth-eras/p525",
+   "kind": "past",
+   "myr": -525.0,
+   "label": "5億2500万年前（カンブリア紀前期）",
+   "short": "5億2500万年前",
+   "config": "./worlds/earth-eras/p525/config.json"
+  },
+  {
+   "id": "earth-eras/p520",
+   "kind": "past",
+   "myr": -520.0,
+   "label": "5億2000万年前（カンブリア紀前期・中期の境界）",
+   "short": "5億2000万年前",
+   "config": "./worlds/earth-eras/p520/config.json"
+  },
+  {
+   "id": "earth-eras/p515",
+   "kind": "past",
+   "myr": -515.0,
+   "label": "5億1500万年前（カンブリア紀中期の前半）",
+   "short": "5億1500万年前",
+   "config": "./worlds/earth-eras/p515/config.json"
+  },
+  {
+   "id": "earth-eras/p510",
+   "kind": "past",
+   "myr": -510.0,
+   "label": "5億1000万年前（カンブリア紀中期の前半）",
+   "short": "5億1000万年前",
+   "config": "./worlds/earth-eras/p510/config.json"
+  },
+  {
+   "id": "earth-eras/p505",
+   "kind": "past",
+   "myr": -505.0,
+   "label": "5億500万年前（カンブリア紀中期の後半）",
+   "short": "5億500万年前",
+   "config": "./worlds/earth-eras/p505/config.json"
+  },
+  {
+   "id": "earth-eras/p500",
+   "kind": "past",
+   "myr": -500.0,
+   "label": "5億年前（カンブリア紀中期の後半）",
+   "short": "5億年前",
+   "config": "./worlds/earth-eras/p500/config.json"
+  },
+  {
+   "id": "earth-eras/p495",
+   "kind": "past",
+   "myr": -495.0,
+   "label": "4億9500万年前（カンブリア紀後期）",
+   "short": "4億9500万年前",
+   "config": "./worlds/earth-eras/p495/config.json"
+  },
+  {
+   "id": "earth-eras/p490",
+   "kind": "past",
+   "myr": -490.0,
+   "label": "4億9000万年前（カンブリア紀後期）",
+   "short": "4億9000万年前",
+   "config": "./worlds/earth-eras/p490/config.json"
+  },
+  {
+   "id": "earth-eras/p485",
+   "kind": "past",
+   "myr": -485.0,
+   "label": "4億8500万年前（カンブリア紀・オルドビス紀の境界）",
+   "short": "4億8500万年前",
+   "config": "./worlds/earth-eras/p485/config.json"
+  },
+  {
+   "id": "earth-eras/p480",
+   "kind": "past",
+   "myr": -480.0,
+   "label": "4億8000万年前（オルドビス紀前期）",
+   "short": "4億8000万年前",
+   "config": "./worlds/earth-eras/p480/config.json"
+  },
+  {
+   "id": "earth-eras/p475",
+   "kind": "past",
+   "myr": -475.0,
+   "label": "4億7500万年前（オルドビス紀前期）",
+   "short": "4億7500万年前",
+   "config": "./worlds/earth-eras/p475/config.json"
+  },
+  {
+   "id": "earth-eras/p470",
+   "kind": "past",
+   "myr": -470.0,
+   "label": "4億7000万年前（オルドビス紀前期）",
+   "short": "4億7000万年前",
+   "config": "./worlds/earth-eras/p470/config.json"
+  },
+  {
+   "id": "earth-eras/p465",
+   "kind": "past",
+   "myr": -465.0,
+   "label": "4億6500万年前（オルドビス紀中期）",
+   "short": "4億6500万年前",
+   "config": "./worlds/earth-eras/p465/config.json"
+  },
+  {
+   "id": "earth-eras/p460",
+   "kind": "past",
+   "myr": -460.0,
+   "label": "4億6000万年前（オルドビス紀中期）",
+   "short": "4億6000万年前",
+   "config": "./worlds/earth-eras/p460/config.json"
+  },
+  {
+   "id": "earth-eras/p455",
+   "kind": "past",
+   "myr": -455.0,
+   "label": "4億5500万年前（オルドビス紀後期）",
+   "short": "4億5500万年前",
+   "config": "./worlds/earth-eras/p455/config.json"
+  },
+  {
+   "id": "earth-eras/p450",
+   "kind": "past",
+   "myr": -450.0,
+   "label": "4億5000万年前（オルドビス紀後期）",
+   "short": "4億5000万年前",
+   "config": "./worlds/earth-eras/p450/config.json"
+  },
+  {
+   "id": "earth-eras/p445",
+   "kind": "past",
+   "myr": -445.0,
+   "label": "4億4500万年前（オルドビス紀後期）",
+   "short": "4億4500万年前",
+   "config": "./worlds/earth-eras/p445/config.json"
+  },
+  {
+   "id": "earth-eras/p440",
+   "kind": "past",
+   "myr": -440.0,
+   "label": "4億4000万年前（シルル紀前期）",
+   "short": "4億4000万年前",
+   "config": "./worlds/earth-eras/p440/config.json"
+  },
+  {
+   "id": "earth-eras/p435",
+   "kind": "past",
+   "myr": -435.0,
+   "label": "4億3500万年前（シルル紀前期）",
+   "short": "4億3500万年前",
+   "config": "./worlds/earth-eras/p435/config.json"
+  },
+  {
+   "id": "earth-eras/p430",
+   "kind": "past",
+   "myr": -430.0,
+   "label": "4億3000万年前（シルル紀中期）",
+   "short": "4億3000万年前",
+   "config": "./worlds/earth-eras/p430/config.json"
+  },
+  {
+   "id": "earth-eras/p425",
+   "kind": "past",
+   "myr": -425.0,
+   "label": "4億2500万年前（シルル紀後期）",
+   "short": "4億2500万年前",
+   "config": "./worlds/earth-eras/p425/config.json"
+  },
+  {
+   "id": "earth-eras/p420",
+   "kind": "past",
+   "myr": -420.0,
+   "label": "4億2000万年前（シルル紀後期）",
+   "short": "4億2000万年前",
+   "config": "./worlds/earth-eras/p420/config.json"
+  },
+  {
+   "id": "earth-eras/p415",
+   "kind": "past",
+   "myr": -415.0,
+   "label": "4億1500万年前（デボン紀前期）",
+   "short": "4億1500万年前",
+   "config": "./worlds/earth-eras/p415/config.json"
+  },
+  {
+   "id": "earth-eras/p410",
+   "kind": "past",
+   "myr": -410.0,
+   "label": "4億1000万年前（デボン紀前期）",
+   "short": "4億1000万年前",
+   "config": "./worlds/earth-eras/p410/config.json"
+  },
+  {
+   "id": "earth-eras/p405",
+   "kind": "past",
+   "myr": -405.0,
+   "label": "4億500万年前（デボン紀前期）",
+   "short": "4億500万年前",
+   "config": "./worlds/earth-eras/p405/config.json"
+  },
+  {
+   "id": "earth-eras/p400",
+   "kind": "past",
+   "myr": -400.0,
+   "label": "4億年前（デボン紀前期）",
+   "short": "4億年前",
+   "config": "./worlds/earth-eras/p400/config.json"
+  },
+  {
+   "id": "earth-eras/p395",
+   "kind": "past",
+   "myr": -395.0,
+   "label": "3億9500万年前（デボン紀前期）",
+   "short": "3億9500万年前",
+   "config": "./worlds/earth-eras/p395/config.json"
+  },
+  {
+   "id": "earth-eras/p390",
+   "kind": "past",
+   "myr": -390.0,
+   "label": "3億9000万年前（デボン紀中期）",
+   "short": "3億9000万年前",
+   "config": "./worlds/earth-eras/p390/config.json"
+  },
+  {
+   "id": "earth-eras/p385",
+   "kind": "past",
+   "myr": -385.0,
+   "label": "3億8500万年前（デボン紀中期）",
+   "short": "3億8500万年前",
+   "config": "./worlds/earth-eras/p385/config.json"
+  },
+  {
+   "id": "earth-eras/p380",
+   "kind": "past",
+   "myr": -380.0,
+   "label": "3億8000万年前（デボン紀後期）",
+   "short": "3億8000万年前",
+   "config": "./worlds/earth-eras/p380/config.json"
+  },
+  {
+   "id": "earth-eras/p375",
+   "kind": "past",
+   "myr": -375.0,
+   "label": "3億7500万年前（デボン紀後期）",
+   "short": "3億7500万年前",
+   "config": "./worlds/earth-eras/p375/config.json"
+  },
+  {
+   "id": "earth-eras/p370",
+   "kind": "past",
+   "myr": -370.0,
+   "label": "3億7000万年前（デボン紀後期）",
+   "short": "3億7000万年前",
+   "config": "./worlds/earth-eras/p370/config.json"
+  },
+  {
+   "id": "earth-eras/p365",
+   "kind": "past",
+   "myr": -365.0,
+   "label": "3億6500万年前（デボン紀後期）",
+   "short": "3億6500万年前",
+   "config": "./worlds/earth-eras/p365/config.json"
+  },
+  {
+   "id": "earth-eras/p360",
+   "kind": "past",
+   "myr": -360.0,
+   "label": "3億6000万年前（デボン紀・石炭紀の境界）",
+   "short": "3億6000万年前",
+   "config": "./worlds/earth-eras/p360/config.json"
+  },
+  {
+   "id": "earth-eras/p355",
+   "kind": "past",
+   "myr": -355.0,
+   "label": "3億5500万年前（石炭紀前期）",
+   "short": "3億5500万年前",
+   "config": "./worlds/earth-eras/p355/config.json"
+  },
+  {
+   "id": "earth-eras/p350",
+   "kind": "past",
+   "myr": -350.0,
+   "label": "3億5000万年前（石炭紀前期）",
+   "short": "3億5000万年前",
+   "config": "./worlds/earth-eras/p350/config.json"
+  },
+  {
+   "id": "earth-eras/p345",
+   "kind": "past",
+   "myr": -345.0,
+   "label": "3億4500万年前（石炭紀中期）",
+   "short": "3億4500万年前",
+   "config": "./worlds/earth-eras/p345/config.json"
+  },
+  {
+   "id": "earth-eras/p340",
+   "kind": "past",
+   "myr": -340.0,
+   "label": "3億4000万年前（石炭紀中期）",
+   "short": "3億4000万年前",
+   "config": "./worlds/earth-eras/p340/config.json"
+  },
+  {
+   "id": "earth-eras/p335",
+   "kind": "past",
+   "myr": -335.0,
+   "label": "3億3500万年前（石炭紀中期）",
+   "short": "3億3500万年前",
+   "config": "./worlds/earth-eras/p335/config.json"
+  },
+  {
+   "id": "earth-eras/p330",
+   "kind": "past",
+   "myr": -330.0,
+   "label": "3億3000万年前（石炭紀後期）",
+   "short": "3億3000万年前",
+   "config": "./worlds/earth-eras/p330/config.json"
+  },
+  {
+   "id": "earth-eras/p325",
+   "kind": "past",
+   "myr": -325.0,
+   "label": "3億2500万年前（石炭紀後期）",
+   "short": "3億2500万年前",
+   "config": "./worlds/earth-eras/p325/config.json"
+  },
+  {
+   "id": "earth-eras/p320",
+   "kind": "past",
+   "myr": -320.0,
+   "label": "3億2000万年前（石炭紀前期）",
+   "short": "3億2000万年前",
+   "config": "./worlds/earth-eras/p320/config.json"
+  },
+  {
+   "id": "earth-eras/p315",
+   "kind": "past",
+   "myr": -315.0,
+   "label": "3億1500万年前（石炭紀）",
+   "short": "3億1500万年前",
+   "config": "./worlds/earth-eras/p315/config.json"
+  },
+  {
+   "id": "earth-eras/p310",
+   "kind": "past",
+   "myr": -310.0,
+   "label": "3億1000万年前（石炭紀中期）",
+   "short": "3億1000万年前",
+   "config": "./worlds/earth-eras/p310/config.json"
+  },
+  {
+   "id": "earth-eras/p305",
+   "kind": "past",
+   "myr": -305.0,
+   "label": "3億500万年前（石炭紀後期）",
+   "short": "3億500万年前",
+   "config": "./worlds/earth-eras/p305/config.json"
+  },
+  {
+   "id": "earth-eras/p300",
+   "kind": "past",
+   "myr": -300.0,
+   "label": "3億年前（石炭紀後期）",
+   "short": "3億年前",
+   "config": "./worlds/earth-eras/p300/config.json"
+  },
+  {
+   "id": "earth-eras/p295",
+   "kind": "past",
+   "myr": -295.0,
+   "label": "2億9500万年前（ペルム紀前期）",
+   "short": "2億9500万年前",
+   "config": "./worlds/earth-eras/p295/config.json"
+  },
+  {
+   "id": "earth-eras/p290",
+   "kind": "past",
+   "myr": -290.0,
+   "label": "2億9000万年前（ペルム紀前期）",
+   "short": "2億9000万年前",
+   "config": "./worlds/earth-eras/p290/config.json"
+  },
+  {
+   "id": "earth-eras/p285",
+   "kind": "past",
+   "myr": -285.0,
+   "label": "2億8500万年前（ペルム紀前期）",
+   "short": "2億8500万年前",
+   "config": "./worlds/earth-eras/p285/config.json"
+  },
+  {
+   "id": "earth-eras/p280",
+   "kind": "past",
+   "myr": -280.0,
+   "label": "2億8000万年前（ペルム紀前期）",
+   "short": "2億8000万年前",
+   "config": "./worlds/earth-eras/p280/config.json"
+  },
+  {
+   "id": "earth-eras/p275",
+   "kind": "past",
+   "myr": -275.0,
+   "label": "2億7500万年前（ペルム紀前期）",
+   "short": "2億7500万年前",
+   "config": "./worlds/earth-eras/p275/config.json"
+  },
+  {
+   "id": "earth-eras/p270",
+   "kind": "past",
+   "myr": -270.0,
+   "label": "2億7000万年前（ペルム紀中期）",
+   "short": "2億7000万年前",
+   "config": "./worlds/earth-eras/p270/config.json"
+  },
+  {
+   "id": "earth-eras/p265",
+   "kind": "past",
+   "myr": -265.0,
+   "label": "2億6500万年前（ペルム紀中期）",
+   "short": "2億6500万年前",
+   "config": "./worlds/earth-eras/p265/config.json"
+  },
+  {
+   "id": "earth-eras/p260",
+   "kind": "past",
+   "myr": -260.0,
+   "label": "2億6000万年前（ペルム紀中期）",
+   "short": "2億6000万年前",
+   "config": "./worlds/earth-eras/p260/config.json"
+  },
+  {
+   "id": "earth-eras/p255",
+   "kind": "past",
+   "myr": -255.0,
+   "label": "2億5500万年前（ペルム紀後期）",
+   "short": "2億5500万年前",
+   "config": "./worlds/earth-eras/p255/config.json"
+  },
+  {
+   "id": "earth-eras/p250",
+   "kind": "past",
+   "myr": -250.0,
+   "label": "2億5000万年前（ペルム紀・三畳紀の境界）",
+   "short": "2億5000万年前",
+   "config": "./worlds/earth-eras/p250/config.json"
+  },
+  {
+   "id": "earth-eras/p245",
+   "kind": "past",
+   "myr": -245.0,
+   "label": "2億4500万年前（三畳紀中期）",
+   "short": "2億4500万年前",
+   "config": "./worlds/earth-eras/p245/config.json"
+  },
+  {
+   "id": "earth-eras/p240",
+   "kind": "past",
+   "myr": -240.0,
+   "label": "2億4000万年前（三畳紀中期）",
+   "short": "2億4000万年前",
+   "config": "./worlds/earth-eras/p240/config.json"
+  },
+  {
+   "id": "earth-eras/p235",
+   "kind": "past",
+   "myr": -235.0,
+   "label": "2億3500万年前（三畳紀後期）",
+   "short": "2億3500万年前",
+   "config": "./worlds/earth-eras/p235/config.json"
+  },
+  {
+   "id": "earth-eras/p230",
+   "kind": "past",
+   "myr": -230.0,
+   "label": "2億3000万年前（三畳紀後期）",
+   "short": "2億3000万年前",
+   "config": "./worlds/earth-eras/p230/config.json"
+  },
+  {
+   "id": "earth-eras/p225",
+   "kind": "past",
+   "myr": -225.0,
+   "label": "2億2500万年前（三畳紀後期）",
+   "short": "2億2500万年前",
+   "config": "./worlds/earth-eras/p225/config.json"
+  },
+  {
+   "id": "earth-eras/p220",
+   "kind": "past",
+   "myr": -220.0,
+   "label": "2億2000万年前（三畳紀後期）",
+   "short": "2億2000万年前",
+   "config": "./worlds/earth-eras/p220/config.json"
+  },
+  {
+   "id": "earth-eras/p215",
+   "kind": "past",
+   "myr": -215.0,
+   "label": "2億1500万年前（三畳紀後期）",
+   "short": "2億1500万年前",
+   "config": "./worlds/earth-eras/p215/config.json"
+  },
+  {
+   "id": "earth-eras/p210",
+   "kind": "past",
+   "myr": -210.0,
+   "label": "2億1000万年前（三畳紀後期）",
+   "short": "2億1000万年前",
+   "config": "./worlds/earth-eras/p210/config.json"
+  },
+  {
+   "id": "earth-eras/p205",
+   "kind": "past",
+   "myr": -205.0,
+   "label": "2億500万年前（三畳紀後期）",
+   "short": "2億500万年前",
+   "config": "./worlds/earth-eras/p205/config.json"
+  },
+  {
+   "id": "earth-eras/p200",
+   "kind": "past",
+   "myr": -200.0,
+   "label": "2億年前（三畳紀後期）",
+   "short": "2億年前",
+   "config": "./worlds/earth-eras/p200/config.json"
+  },
+  {
+   "id": "earth-eras/p195",
+   "kind": "past",
+   "myr": -195.0,
+   "label": "1億9500万年前（ジュラ紀前期）",
+   "short": "1億9500万年前",
+   "config": "./worlds/earth-eras/p195/config.json"
+  },
+  {
+   "id": "earth-eras/p190",
+   "kind": "past",
+   "myr": -190.0,
+   "label": "1億9000万年前（ジュラ紀前期）",
+   "short": "1億9000万年前",
+   "config": "./worlds/earth-eras/p190/config.json"
+  },
+  {
+   "id": "earth-eras/p185",
+   "kind": "past",
+   "myr": -185.0,
+   "label": "1億8500万年前（ジュラ紀前期）",
+   "short": "1億8500万年前",
+   "config": "./worlds/earth-eras/p185/config.json"
+  },
+  {
+   "id": "earth-eras/p180",
+   "kind": "past",
+   "myr": -180.0,
+   "label": "1億8000万年前（ジュラ紀前期）",
+   "short": "1億8000万年前",
+   "config": "./worlds/earth-eras/p180/config.json"
+  },
+  {
+   "id": "earth-eras/p175",
+   "kind": "past",
+   "myr": -175.0,
+   "label": "1億7500万年前（ジュラ紀中期）",
+   "short": "1億7500万年前",
+   "config": "./worlds/earth-eras/p175/config.json"
+  },
+  {
+   "id": "earth-eras/p170",
+   "kind": "past",
+   "myr": -170.0,
+   "label": "1億7000万年前（ジュラ紀中期）",
+   "short": "1億7000万年前",
+   "config": "./worlds/earth-eras/p170/config.json"
+  },
+  {
+   "id": "earth-eras/p165",
+   "kind": "past",
+   "myr": -165.0,
+   "label": "1億6500万年前（ジュラ紀中期）",
+   "short": "1億6500万年前",
+   "config": "./worlds/earth-eras/p165/config.json"
+  },
+  {
+   "id": "earth-eras/p160",
+   "kind": "past",
+   "myr": -160.0,
+   "label": "1億6000万年前（ジュラ紀後期）",
+   "short": "1億6000万年前",
+   "config": "./worlds/earth-eras/p160/config.json"
+  },
+  {
+   "id": "earth-eras/p155",
+   "kind": "past",
+   "myr": -155.0,
+   "label": "1億5500万年前（ジュラ紀後期）",
+   "short": "1億5500万年前",
+   "config": "./worlds/earth-eras/p155/config.json"
+  },
+  {
+   "id": "earth-eras/p150",
+   "kind": "past",
+   "myr": -150.0,
+   "label": "1億5000万年前（ジュラ紀後期）",
+   "short": "1億5000万年前",
+   "config": "./worlds/earth-eras/p150/config.json"
+  },
+  {
+   "id": "earth-eras/p145",
+   "kind": "past",
+   "myr": -145.0,
+   "label": "1億4500万年前（ジュラ紀・白亜紀の境界）",
+   "short": "1億4500万年前",
+   "config": "./worlds/earth-eras/p145/config.json"
+  },
+  {
+   "id": "earth-eras/p140",
+   "kind": "past",
+   "myr": -140.0,
+   "label": "1億4000万年前（白亜紀前期）",
+   "short": "1億4000万年前",
+   "config": "./worlds/earth-eras/p140/config.json"
+  },
+  {
+   "id": "earth-eras/p135",
+   "kind": "past",
+   "myr": -135.0,
+   "label": "1億3500万年前（白亜紀前期）",
+   "short": "1億3500万年前",
+   "config": "./worlds/earth-eras/p135/config.json"
+  },
+  {
+   "id": "earth-eras/p130",
+   "kind": "past",
+   "myr": -130.0,
+   "label": "1億3000万年前（白亜紀前期）",
+   "short": "1億3000万年前",
+   "config": "./worlds/earth-eras/p130/config.json"
+  },
+  {
+   "id": "earth-eras/p125",
+   "kind": "past",
+   "myr": -125.0,
+   "label": "1億2500万年前（白亜紀前期）",
+   "short": "1億2500万年前",
+   "config": "./worlds/earth-eras/p125/config.json"
+  },
+  {
+   "id": "earth-eras/p120",
+   "kind": "past",
+   "myr": -120.0,
+   "label": "1億2000万年前（白亜紀前期）",
+   "short": "1億2000万年前",
+   "config": "./worlds/earth-eras/p120/config.json"
+  },
+  {
+   "id": "earth-eras/p115",
+   "kind": "past",
+   "myr": -115.0,
+   "label": "1億1500万年前（白亜紀前期）",
+   "short": "1億1500万年前",
+   "config": "./worlds/earth-eras/p115/config.json"
+  },
+  {
+   "id": "earth-eras/p110",
+   "kind": "past",
+   "myr": -110.0,
+   "label": "1億1000万年前（白亜紀前期）",
+   "short": "1億1000万年前",
+   "config": "./worlds/earth-eras/p110/config.json"
+  },
+  {
+   "id": "earth-eras/p105",
+   "kind": "past",
+   "myr": -105.0,
+   "label": "1億500万年前（白亜紀前期）",
+   "short": "1億500万年前",
+   "config": "./worlds/earth-eras/p105/config.json"
+  },
+  {
+   "id": "earth-eras/p100",
+   "kind": "past",
+   "myr": -100.0,
+   "label": "1億年前（白亜紀前期）",
+   "short": "1億年前",
+   "config": "./worlds/earth-eras/p100/config.json"
+  },
+  {
+   "id": "earth-eras/p095",
+   "kind": "past",
+   "myr": -95.0,
+   "label": "9500万年前（白亜紀中期）",
+   "short": "9500万年前",
+   "config": "./worlds/earth-eras/p095/config.json"
+  },
+  {
+   "id": "earth-eras/p090",
+   "kind": "past",
+   "myr": -90.0,
+   "label": "9000万年前（白亜紀中期）",
+   "short": "9000万年前",
+   "config": "./worlds/earth-eras/p090/config.json"
+  },
+  {
+   "id": "earth-eras/p085",
+   "kind": "past",
+   "myr": -85.0,
+   "label": "8500万年前（白亜紀後期）",
+   "short": "8500万年前",
+   "config": "./worlds/earth-eras/p085/config.json"
+  },
+  {
+   "id": "earth-eras/p080",
+   "kind": "past",
+   "myr": -80.0,
+   "label": "8000万年前（白亜紀後期）",
+   "short": "8000万年前",
+   "config": "./worlds/earth-eras/p080/config.json"
+  },
+  {
+   "id": "earth-eras/p075",
+   "kind": "past",
+   "myr": -75.0,
+   "label": "7500万年前（白亜紀後期）",
+   "short": "7500万年前",
+   "config": "./worlds/earth-eras/p075/config.json"
+  },
+  {
+   "id": "earth-eras/p070",
+   "kind": "past",
+   "myr": -70.0,
+   "label": "7000万年前（白亜紀後期）",
+   "short": "7000万年前",
+   "config": "./worlds/earth-eras/p070/config.json"
+  },
+  {
+   "id": "earth-eras/p065",
+   "kind": "past",
+   "myr": -65.0,
+   "label": "6500万年前（白亜紀・古第三紀の境界）",
+   "short": "6500万年前",
+   "config": "./worlds/earth-eras/p065/config.json"
+  },
+  {
+   "id": "earth-eras/p060",
+   "kind": "past",
+   "myr": -60.0,
+   "label": "6000万年前（暁新世）",
+   "short": "6000万年前",
+   "config": "./worlds/earth-eras/p060/config.json"
+  },
+  {
+   "id": "earth-eras/p055",
+   "kind": "past",
+   "myr": -55.0,
+   "label": "5500万年前（暁新世・始新世の境界）",
+   "short": "5500万年前",
+   "config": "./worlds/earth-eras/p055/config.json"
+  },
+  {
+   "id": "earth-eras/p050",
+   "kind": "past",
+   "myr": -50.0,
+   "label": "5000万年前（始新世前期）",
+   "short": "5000万年前",
+   "config": "./worlds/earth-eras/p050/config.json"
+  },
+  {
+   "id": "earth-eras/p045",
+   "kind": "past",
+   "myr": -45.0,
+   "label": "4500万年前（始新世中期の前半）",
+   "short": "4500万年前",
+   "config": "./worlds/earth-eras/p045/config.json"
+  },
+  {
+   "id": "earth-eras/p040",
+   "kind": "past",
+   "myr": -40.0,
+   "label": "4000万年前（始新世中期の後半）",
+   "short": "4000万年前",
+   "config": "./worlds/earth-eras/p040/config.json"
+  },
+  {
+   "id": "earth-eras/p035",
+   "kind": "past",
+   "myr": -35.0,
+   "label": "3500万年前（始新世後期）",
+   "short": "3500万年前",
+   "config": "./worlds/earth-eras/p035/config.json"
+  },
+  {
+   "id": "earth-eras/p030",
+   "kind": "past",
+   "myr": -30.0,
+   "label": "3000万年前（漸新世前期）",
+   "short": "3000万年前",
+   "config": "./worlds/earth-eras/p030/config.json"
+  },
+  {
+   "id": "earth-eras/p025",
+   "kind": "past",
+   "myr": -25.0,
+   "label": "2500万年前（漸新世後期）",
+   "short": "2500万年前",
+   "config": "./worlds/earth-eras/p025/config.json"
+  },
+  {
+   "id": "earth-eras/p020",
+   "kind": "past",
+   "myr": -20.0,
+   "label": "2000万年前（中新世前期）",
+   "short": "2000万年前",
+   "config": "./worlds/earth-eras/p020/config.json"
+  },
+  {
+   "id": "earth-eras/p015",
+   "kind": "past",
+   "myr": -15.0,
+   "label": "1500万年前（中新世中期）",
+   "short": "1500万年前",
+   "config": "./worlds/earth-eras/p015/config.json"
+  },
+  {
+   "id": "earth-eras/p010",
+   "kind": "past",
+   "myr": -10.0,
+   "label": "1000万年前（中新世後期の前半）",
+   "short": "1000万年前",
+   "config": "./worlds/earth-eras/p010/config.json"
+  },
+  {
+   "id": "earth-eras/p005",
+   "kind": "past",
+   "myr": -5.0,
+   "label": "500万年前（鮮新世）",
+   "short": "500万年前",
+   "config": "./worlds/earth-eras/p005/config.json"
+  }
+ ],
+ "future": [
+  {
+   "id": "pangaea-ultima",
+   "ja": "パンゲア・ウルティマ",
+   "en": "Pangaea Ultima / Proxima",
+   "endMyr": 250,
+   "eras": [
+    {
+     "id": "earth-eras/f-pangaea-ultima-025",
+     "kind": "future",
+     "myr": 25,
+     "label": "2500万年後（パンゲア・ウルティマ）",
+     "short": "2500万年後",
+     "scenario": "pangaea-ultima",
+     "config": "./worlds/earth-eras/f-pangaea-ultima-025/config.json"
+    },
+    {
+     "id": "earth-eras/f-pangaea-ultima-050",
+     "kind": "future",
+     "myr": 50,
+     "label": "5000万年後（パンゲア・ウルティマ）",
+     "short": "5000万年後",
+     "scenario": "pangaea-ultima",
+     "config": "./worlds/earth-eras/f-pangaea-ultima-050/config.json"
+    },
+    {
+     "id": "earth-eras/f-pangaea-ultima-075",
+     "kind": "future",
+     "myr": 75,
+     "label": "7500万年後（パンゲア・ウルティマ）",
+     "short": "7500万年後",
+     "scenario": "pangaea-ultima",
+     "config": "./worlds/earth-eras/f-pangaea-ultima-075/config.json"
+    },
+    {
+     "id": "earth-eras/f-pangaea-ultima-100",
+     "kind": "future",
+     "myr": 100,
+     "label": "1億年後（パンゲア・ウルティマ）",
+     "short": "1億年後",
+     "scenario": "pangaea-ultima",
+     "config": "./worlds/earth-eras/f-pangaea-ultima-100/config.json"
+    },
+    {
+     "id": "earth-eras/f-pangaea-ultima-125",
+     "kind": "future",
+     "myr": 125,
+     "label": "1億2500万年後（パンゲア・ウルティマ）",
+     "short": "1億2500万年後",
+     "scenario": "pangaea-ultima",
+     "config": "./worlds/earth-eras/f-pangaea-ultima-125/config.json"
+    },
+    {
+     "id": "earth-eras/f-pangaea-ultima-150",
+     "kind": "future",
+     "myr": 150,
+     "label": "1億5000万年後（パンゲア・ウルティマ）",
+     "short": "1億5000万年後",
+     "scenario": "pangaea-ultima",
+     "config": "./worlds/earth-eras/f-pangaea-ultima-150/config.json"
+    },
+    {
+     "id": "earth-eras/f-pangaea-ultima-175",
+     "kind": "future",
+     "myr": 175,
+     "label": "1億7500万年後（パンゲア・ウルティマ）",
+     "short": "1億7500万年後",
+     "scenario": "pangaea-ultima",
+     "config": "./worlds/earth-eras/f-pangaea-ultima-175/config.json"
+    },
+    {
+     "id": "earth-eras/f-pangaea-ultima-200",
+     "kind": "future",
+     "myr": 200,
+     "label": "2億年後（パンゲア・ウルティマ）",
+     "short": "2億年後",
+     "scenario": "pangaea-ultima",
+     "config": "./worlds/earth-eras/f-pangaea-ultima-200/config.json"
+    },
+    {
+     "id": "earth-eras/f-pangaea-ultima-225",
+     "kind": "future",
+     "myr": 225,
+     "label": "2億2500万年後（パンゲア・ウルティマ）",
+     "short": "2億2500万年後",
+     "scenario": "pangaea-ultima",
+     "config": "./worlds/earth-eras/f-pangaea-ultima-225/config.json"
+    },
+    {
+     "id": "earth-eras/f-pangaea-ultima-250",
+     "kind": "future",
+     "myr": 250,
+     "label": "2億5000万年後（パンゲア・ウルティマ）",
+     "short": "2億5000万年後",
+     "scenario": "pangaea-ultima",
+     "config": "./worlds/earth-eras/f-pangaea-ultima-250/config.json"
+    }
+   ],
+   "published": []
+  },
+  {
+   "id": "novopangaea",
+   "ja": "ノヴォパンゲア",
+   "en": "Novopangaea",
+   "endMyr": 200,
+   "eras": [
+    {
+     "id": "earth-eras/f-novopangaea-025",
+     "kind": "future",
+     "myr": 25,
+     "label": "2500万年後（ノヴォパンゲア）",
+     "short": "2500万年後",
+     "scenario": "novopangaea",
+     "config": "./worlds/earth-eras/f-novopangaea-025/config.json"
+    },
+    {
+     "id": "earth-eras/f-novopangaea-050",
+     "kind": "future",
+     "myr": 50,
+     "label": "5000万年後（ノヴォパンゲア）",
+     "short": "5000万年後",
+     "scenario": "novopangaea",
+     "config": "./worlds/earth-eras/f-novopangaea-050/config.json"
+    },
+    {
+     "id": "earth-eras/f-novopangaea-075",
+     "kind": "future",
+     "myr": 75,
+     "label": "7500万年後（ノヴォパンゲア）",
+     "short": "7500万年後",
+     "scenario": "novopangaea",
+     "config": "./worlds/earth-eras/f-novopangaea-075/config.json"
+    },
+    {
+     "id": "earth-eras/f-novopangaea-100",
+     "kind": "future",
+     "myr": 100,
+     "label": "1億年後（ノヴォパンゲア）",
+     "short": "1億年後",
+     "scenario": "novopangaea",
+     "config": "./worlds/earth-eras/f-novopangaea-100/config.json"
+    },
+    {
+     "id": "earth-eras/f-novopangaea-125",
+     "kind": "future",
+     "myr": 125,
+     "label": "1億2500万年後（ノヴォパンゲア）",
+     "short": "1億2500万年後",
+     "scenario": "novopangaea",
+     "config": "./worlds/earth-eras/f-novopangaea-125/config.json"
+    },
+    {
+     "id": "earth-eras/f-novopangaea-150",
+     "kind": "future",
+     "myr": 150,
+     "label": "1億5000万年後（ノヴォパンゲア）",
+     "short": "1億5000万年後",
+     "scenario": "novopangaea",
+     "config": "./worlds/earth-eras/f-novopangaea-150/config.json"
+    },
+    {
+     "id": "earth-eras/f-novopangaea-175",
+     "kind": "future",
+     "myr": 175,
+     "label": "1億7500万年後（ノヴォパンゲア）",
+     "short": "1億7500万年後",
+     "scenario": "novopangaea",
+     "config": "./worlds/earth-eras/f-novopangaea-175/config.json"
+    },
+    {
+     "id": "earth-eras/f-novopangaea-200",
+     "kind": "future",
+     "myr": 200,
+     "label": "2億年後（ノヴォパンゲア）",
+     "short": "2億年後",
+     "scenario": "novopangaea",
+     "config": "./worlds/earth-eras/f-novopangaea-200/config.json"
+    }
+   ],
+   "published": []
+  },
+  {
+   "id": "aurica",
+   "ja": "オーリカ",
+   "en": "Aurica",
+   "endMyr": 250,
+   "eras": [
+    {
+     "id": "earth-eras/f-aurica-025",
+     "kind": "future",
+     "myr": 25,
+     "label": "2500万年後（オーリカ）",
+     "short": "2500万年後",
+     "scenario": "aurica",
+     "config": "./worlds/earth-eras/f-aurica-025/config.json"
+    },
+    {
+     "id": "earth-eras/f-aurica-050",
+     "kind": "future",
+     "myr": 50,
+     "label": "5000万年後（オーリカ）",
+     "short": "5000万年後",
+     "scenario": "aurica",
+     "config": "./worlds/earth-eras/f-aurica-050/config.json"
+    },
+    {
+     "id": "earth-eras/f-aurica-075",
+     "kind": "future",
+     "myr": 75,
+     "label": "7500万年後（オーリカ）",
+     "short": "7500万年後",
+     "scenario": "aurica",
+     "config": "./worlds/earth-eras/f-aurica-075/config.json"
+    },
+    {
+     "id": "earth-eras/f-aurica-100",
+     "kind": "future",
+     "myr": 100,
+     "label": "1億年後（オーリカ）",
+     "short": "1億年後",
+     "scenario": "aurica",
+     "config": "./worlds/earth-eras/f-aurica-100/config.json"
+    },
+    {
+     "id": "earth-eras/f-aurica-125",
+     "kind": "future",
+     "myr": 125,
+     "label": "1億2500万年後（オーリカ）",
+     "short": "1億2500万年後",
+     "scenario": "aurica",
+     "config": "./worlds/earth-eras/f-aurica-125/config.json"
+    },
+    {
+     "id": "earth-eras/f-aurica-150",
+     "kind": "future",
+     "myr": 150,
+     "label": "1億5000万年後（オーリカ）",
+     "short": "1億5000万年後",
+     "scenario": "aurica",
+     "config": "./worlds/earth-eras/f-aurica-150/config.json"
+    },
+    {
+     "id": "earth-eras/f-aurica-175",
+     "kind": "future",
+     "myr": 175,
+     "label": "1億7500万年後（オーリカ）",
+     "short": "1億7500万年後",
+     "scenario": "aurica",
+     "config": "./worlds/earth-eras/f-aurica-175/config.json"
+    },
+    {
+     "id": "earth-eras/f-aurica-200",
+     "kind": "future",
+     "myr": 200,
+     "label": "2億年後（オーリカ）",
+     "short": "2億年後",
+     "scenario": "aurica",
+     "config": "./worlds/earth-eras/f-aurica-200/config.json"
+    },
+    {
+     "id": "earth-eras/f-aurica-225",
+     "kind": "future",
+     "myr": 225,
+     "label": "2億2500万年後（オーリカ）",
+     "short": "2億2500万年後",
+     "scenario": "aurica",
+     "config": "./worlds/earth-eras/f-aurica-225/config.json"
+    },
+    {
+     "id": "earth-eras/f-aurica-250",
+     "kind": "future",
+     "myr": 250,
+     "label": "2億5000万年後（オーリカ）",
+     "short": "2億5000万年後",
+     "scenario": "aurica",
+     "config": "./worlds/earth-eras/f-aurica-250/config.json"
+    }
+   ],
+   "published": [
+    {
+     "id": "earth-eras/w-aurica-250",
+     "kind": "way",
+     "myr": 250,
+     "label": "2億5000万年後（オーリカ・公表地形）",
+     "short": "2億5000万年後・公表地形",
+     "scenario": "aurica",
+     "config": "./worlds/earth-eras/w-aurica-250/config.json"
+    }
+   ]
+  },
+  {
+   "id": "amasia",
+   "ja": "アメイジア",
+   "en": "Amasia",
+   "endMyr": 200,
+   "eras": [
+    {
+     "id": "earth-eras/f-amasia-025",
+     "kind": "future",
+     "myr": 25,
+     "label": "2500万年後（アメイジア）",
+     "short": "2500万年後",
+     "scenario": "amasia",
+     "config": "./worlds/earth-eras/f-amasia-025/config.json"
+    },
+    {
+     "id": "earth-eras/f-amasia-050",
+     "kind": "future",
+     "myr": 50,
+     "label": "5000万年後（アメイジア）",
+     "short": "5000万年後",
+     "scenario": "amasia",
+     "config": "./worlds/earth-eras/f-amasia-050/config.json"
+    },
+    {
+     "id": "earth-eras/f-amasia-075",
+     "kind": "future",
+     "myr": 75,
+     "label": "7500万年後（アメイジア）",
+     "short": "7500万年後",
+     "scenario": "amasia",
+     "config": "./worlds/earth-eras/f-amasia-075/config.json"
+    },
+    {
+     "id": "earth-eras/f-amasia-100",
+     "kind": "future",
+     "myr": 100,
+     "label": "1億年後（アメイジア）",
+     "short": "1億年後",
+     "scenario": "amasia",
+     "config": "./worlds/earth-eras/f-amasia-100/config.json"
+    },
+    {
+     "id": "earth-eras/f-amasia-125",
+     "kind": "future",
+     "myr": 125,
+     "label": "1億2500万年後（アメイジア）",
+     "short": "1億2500万年後",
+     "scenario": "amasia",
+     "config": "./worlds/earth-eras/f-amasia-125/config.json"
+    },
+    {
+     "id": "earth-eras/f-amasia-150",
+     "kind": "future",
+     "myr": 150,
+     "label": "1億5000万年後（アメイジア）",
+     "short": "1億5000万年後",
+     "scenario": "amasia",
+     "config": "./worlds/earth-eras/f-amasia-150/config.json"
+    },
+    {
+     "id": "earth-eras/f-amasia-175",
+     "kind": "future",
+     "myr": 175,
+     "label": "1億7500万年後（アメイジア）",
+     "short": "1億7500万年後",
+     "scenario": "amasia",
+     "config": "./worlds/earth-eras/f-amasia-175/config.json"
+    },
+    {
+     "id": "earth-eras/f-amasia-200",
+     "kind": "future",
+     "myr": 200,
+     "label": "2億年後（アメイジア）",
+     "short": "2億年後",
+     "scenario": "amasia",
+     "config": "./worlds/earth-eras/f-amasia-200/config.json"
+    }
+   ],
+   "published": [
+    {
+     "id": "earth-eras/w-amasia-200",
+     "kind": "way",
+     "myr": 200,
+     "label": "2億年後（アメイジア・公表地形）",
+     "short": "2億年後・公表地形",
+     "scenario": "amasia",
+     "config": "./worlds/earth-eras/w-amasia-200/config.json"
+    }
+   ]
+  }
+ ],
+ "stepMyr": {
+  "past": 5,
+  "future": 25
+ }
+}

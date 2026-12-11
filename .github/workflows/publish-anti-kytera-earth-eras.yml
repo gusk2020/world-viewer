@@ -1,0 +1,95 @@
+name: Publish and verify Anti-KyTerra Earth eras preview
+
+# An isolated preview for the past/future Earth branch. Writes only
+# previews/anti-kyterra-earth-eras/ on the Pages source branch (refuses any
+# other path), waits for GitHub Pages to serve this exact commit, runs the
+# phone-width smoke tests against the live URL, and records the result on the
+# development branch (anti-kytera/viewer/worlds/earth-eras/live-check.txt).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/clever-edison-6iwviy]
+    paths:
+      - '.github/workflows/publish-anti-kytera-earth-eras.yml'
+      - 'tools/earth_eras/publish_trigger.txt'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: anti-kyterra-earth-eras-pages
+  cancel-in-progress: false
+
+env:
+  LIVE: https://gusk2020.github.io/world-viewer/previews/anti-kyterra-earth-eras
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish under an isolated Pages preview folder
+        run: |
+          set -euo pipefail
+          git fetch origin climate-v1-stable-ui
+          git worktree add -b preview-publish ../pages origin/climate-v1-stable-ui
+          dest='../pages/previews/anti-kyterra-earth-eras'
+          mkdir -p "$dest/anti-kytera/viewer" "$dest/anti-kytera/results" "$dest/anti-kytera/veg/results" "$dest/worlds"
+          rsync -a --delete --exclude 'worlds/_research/' anti-kytera/viewer/ "$dest/anti-kytera/viewer/"
+          rsync -a --delete anti-kytera/results/ "$dest/anti-kytera/results/"
+          rsync -a --delete anti-kytera/veg/results/ "$dest/anti-kytera/veg/results/"
+          rsync -a --delete worlds/ "$dest/worlds/"
+          printf 'Preview source: %s\n' "$GITHUB_SHA" > "$dest/PREVIEW_SOURCE.txt"
+          cd ../pages
+          git add -A previews/anti-kyterra-earth-eras
+          changed=$(git diff --cached --name-only | grep -v '^previews/anti-kyterra-earth-eras/' || true)
+          if [ -n "$changed" ]; then echo "Unexpected paths: $changed" >&2; exit 1; fi
+          if git diff --cached --quiet; then echo 'Preview already current'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m 'Publish isolated Anti-KyTerra Earth eras preview'
+          for i in 1 2 3 4; do git push origin HEAD:climate-v1-stable-ui && break; git pull --rebase origin climate-v1-stable-ui; sleep $((i * 10)); done
+          du -sh previews/anti-kyterra-earth-eras
+      - name: Wait for Pages to serve this commit
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS "$LIVE/PREVIEW_SOURCE.txt?n=$i" | grep -q "$GITHUB_SHA"; then echo "live after $i checks"; exit 0; fi
+            sleep 20
+          done
+          echo "Pages did not serve $GITHUB_SHA in 20 minutes" >&2; exit 1
+      - name: Install phone-width browser
+        run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Smoke tests against the live preview
+        env:
+          SHOT_DIR: /tmp/shots
+        run: |
+          mkdir -p /tmp/shots
+          set +e
+          PREVIEW_URL="$LIVE/anti-kytera/viewer/index.html" RESULT_FILE=/tmp/eras.txt node tools/smoke_earth_eras.mjs; a=$?
+          PREVIEW_URL="$LIVE/anti-kytera/viewer/index.html" node tools/smoke_expanded.mjs > /tmp/bodies.txt 2>&1; b=$?
+          tail -5 /tmp/bodies.txt
+          { echo "live check $(date -u +%FT%TZ) source $GITHUB_SHA"; echo "url $LIVE/anti-kytera/viewer/index.html";
+            echo "earth eras smoke exit $a"; cat /tmp/eras.txt; echo "eight bodies smoke exit $b"; tail -3 /tmp/bodies.txt; } > /tmp/live-check.txt
+          echo "A=$a" >> "$GITHUB_ENV"; echo "B=$b" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: earth-eras-phone-screens
+          path: /tmp/shots
+          if-no-files-found: ignore
+      - name: Record the live check on the development branch
+        if: always()
+        run: |
+          [ -f /tmp/live-check.txt ] || exit 0
+          git checkout -q "${{ github.ref_name }}" && git pull -q --rebase origin "${{ github.ref_name }}"
+          cp /tmp/live-check.txt anti-kytera/viewer/worlds/earth-eras/live-check.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add anti-kytera/viewer/worlds/earth-eras/live-check.txt
+          git commit -q -m "Earth eras: live preview check [skip ci]" || exit 0
+          for i in 1 2 3; do git push origin HEAD:"${{ github.ref_name }}" && break; git pull -q --rebase origin "${{ github.ref_name }}"; done
+          [ "$A" = 0 ] && [ "$B" = 0 ]

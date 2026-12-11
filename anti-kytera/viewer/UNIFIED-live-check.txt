@@ -1,0 +1,35 @@
+live check 2026-12-11T04:21:46Z source b90c407b37aada0f888a9f09b7c324f532f289f9
+url https://gusk2020.github.io/world-viewer/previews/anti-kyterra-unified/anti-kytera/viewer/index.html
+node tests exit 0
+
+all passed
+unified smoke exit 0
+readout 25 23 中央 23.0°N 25.0°Eモデル値 気温 21.8℃・降水 11 mm/年 → 20℃以上×250mm未満岩盤 626 m・陸
+readout -60 -3 中央 3.0°S 60.0°Wモデル値 気温 28.1℃・降水 2638 mm/年 → 20℃以上×1000mm以上岩盤 53 m・陸
+cancel: OFF：元の地形・気候のまま。強さを選んで「適用」で計算します（強さは実際の年数ではありません）。
+run 9423 ms (worker 5030 ms): dSea -179.4 dTfb -4.95
+status: 表示中：海岸 弱・氷床 中（海面 ±0 m・平均気温 6℃ で計算） | 氷床：海面 −179.4 m（氷にたまった水の分、手動の海面とは別）・氷の反射で気温 −4.9℃ → 実効 1.1℃（設定 6℃） | 陸氷 38.2・海底接地 22.7・浮氷 90.0 百万km²・最大厚 3818 m | 海の 31% が氷に覆われ、底まで凍った（浅い海で接地）のは 6%。 | 海岸：侵食 77.9 千km³（うち川 29.4）＝ 沿岸に堆積 22.8＋沖へ 55.0（収支の誤差 3e-11%） | 陸地 +830千 / −350千 km²・海岸線 592→597 千km | 計算 5.0 秒
+cached re-apply 727 ms
+restored bed equals original: true
+2D view {"lng":170,"lat":60.00000000000003,"zoom":2.000000000000001}
+2D pixel near top [ 0, 0, 0, 255 ] middle [ 105, 94, 77, 255 ]
+after dragging east {"lng":38.13981043295496,"lat":80.00000000000003,"zoom":1} [ 148, 134, 107, 255 ]
+2D m/px zoom3 19531 zoom5 4883 zoom5 at 60N 2443
+unified smoke passed
+earth eras smoke exit 0
+sea -120 m: 陸の面積 24.2%（海面 -120 m）・教師なし | base: 地球で学習した規則による試験的な塗り分け・教師なし
+6 C ice: 条件変更後の推定（海面 -120 m・平均気温 6℃）・教師なし
+2D kept across era switch, sea level kept
+after 8 switches: canvases 1 heap MB 133
+Mars hides the era step; Earth shows it again
+PASS
+16 bodies smoke exit 0
+Ready kasoku-sekai
+Phone-width preview passed: 16 bodies, image/elevation, seven stages, simple vegetation, 2D/3D, sliders.
+layout exit 0
+portrait standard map visible 77.1% | #sea-level-control 398x87 @y6 ; #bottom-controls 380x126 @y783 ; #scale-bar 94x36 @y729 ; #ak-info 380x58 @y783
+portrait veg map visible 60.9% | #sea-level-control 398x141 @y6 ; #bottom-controls 380x231 @y678 ; #scale-bar 94x36 @y624 ; #ak-info 380x163 @y678
+portrait climate16 map visible 67.0% | #sea-level-control 398x87 @y6 ; #bottom-controls 380x225 @y684 ; #scale-bar 94x36 @y630 ; #ak-info 380x157 @y684 ; #legend16 230x83 @y754
+landscape standard map visible 80.2% | #sea-level-control 348x87 @y6 ; #bottom-controls 330x126 @y280 ; #scale-bar 87x36 @y226 ; #ak-info 330x58 @y280
+landscape veg map visible 66.5% | #sea-level-control 348x141 @y6 ; #bottom-controls 330x231 @y175 ; #scale-bar 87x36 @y121 ; #ak-info 330x163 @y175
+landscape climate16 map visible 71.4% | #sea-level-control 348x87 @y6 ; #bottom-controls 330x225 @y181 ; #scale-bar 87x36 @y111 ; #ak-info 330x157 @y181 ; #legend16 230x83 @y251

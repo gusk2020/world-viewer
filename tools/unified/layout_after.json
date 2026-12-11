@@ -1,0 +1,58 @@
+{
+ "portrait/standard": {
+  "boxes": [
+   "#sea-level-control 398x87 @y6",
+   "#bottom-controls 380x126 @y783",
+   "#scale-bar 94x36 @y729",
+   "#ak-info 380x58 @y783"
+  ],
+  "mapShare": 0.7711072205422038
+ },
+ "portrait/veg": {
+  "boxes": [
+   "#sea-level-control 398x141 @y6",
+   "#bottom-controls 380x246 @y663",
+   "#scale-bar 94x36 @y609",
+   "#ak-info 380x178 @y663"
+  ],
+  "mapShare": 0.5931349143190621
+ },
+ "portrait/climate16": {
+  "boxes": [
+   "#sea-level-control 398x87 @y6",
+   "#bottom-controls 380x241 @y668",
+   "#scale-bar 94x36 @y614",
+   "#ak-info 380x173 @y668",
+   "#legend16 230x83 @y754"
+  ],
+  "mapShare": 0.6561939625444321
+ },
+ "landscape/standard": {
+  "boxes": [
+   "#sea-level-control 348x87 @y6",
+   "#bottom-controls 330x126 @y280",
+   "#scale-bar 87x36 @y226",
+   "#ak-info 330x58 @y280"
+  ],
+  "mapShare": 0.8018144198631227
+ },
+ "landscape/veg": {
+  "boxes": [
+   "#sea-level-control 348x141 @y6",
+   "#bottom-controls 330x241 @y165",
+   "#scale-bar 87x36 @y111",
+   "#ak-info 330x173 @y165"
+  ],
+  "mapShare": 0.6588254018780837
+ },
+ "landscape/climate16": {
+  "boxes": [
+   "#sea-level-control 348x87 @y6",
+   "#bottom-controls 330x241 @y165",
+   "#scale-bar 87x36 @y111",
+   "#ak-info 330x173 @y165",
+   "#legend16 230x83 @y251"
+  ],
+  "mapShare": 0.7002705713830972
+ }
+}
