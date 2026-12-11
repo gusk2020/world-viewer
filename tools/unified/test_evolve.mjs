@@ -10,12 +10,12 @@ const rules = JSON.parse(fs.readFileSync(`${VIEWER}/rules/response_rules.json`, 
 const fails = [], results = {};
 const check = (ok, msg) => { if (!ok) fails.push(msg); console.log(ok ? "  ok  " : "  FAIL", msg); };
 const hash = (a) => { if (!a) return "null"; let h = 2166136261; const u = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); for (let i = 0; i < u.length; i++) h = Math.imul(h ^ u[i], 16777619); return (h >>> 0).toString(16); };
-function input(id, { coast = 0, ice = 0, dT = 0, sea = 0, complexity = 1, bridge = 1 } = {}) {
+function input(id, { coast = 0, ice = 0, dT = 0, sea = 0 } = {}) {
   const { cfg, F } = loadBody(id), b = cfg.body;
   return { bed: F.bed, baseTemp: F.T_fit, basePrecip: F.P_fit, baseIce: F.H_fit, dT, sea, radius: b.radiusMetres,
     gravity: b.assumedGravityMps2 || 9.80665, obliquity: b.axialTiltDegrees ?? 0, spin: b.rotationDirection ?? 1,
     cryo: rules.cryo, precipPerK: rules.physics.precipPerK, polarAmplification: rules.cryo.polarAmplification,
-    coast: { level: coast, complexity, bridge }, ice: { level: ice }, seed: seedOf(id) };
+    coast: { level: coast }, ice: { level: ice }, seed: seedOf(id) };
 }
 const run = (id, o) => { const t = performance.now(); const r = runEnvironment(input(id, o)); r.wall = performance.now() - t; return r; };
 const f = (x, d = 1) => (+x).toFixed(d);
@@ -23,59 +23,62 @@ const f = (x, d = 1) => (+x).toFixed(d);
 console.log("1. OFF changes nothing");
 { const r = run("kasoku-sekai", {}); check(r.bed === null && r.iceH === null && r.dSea === 0 && r.dTfb === 0, "OFF returns no field and no offsets"); }
 
-console.log("2. coast levels (Earth): mass balance, reproducibility, deterministic, strength order");
-// the change the previous build's strongest level (old 極 = new 中) made on
-// Earth: land gained 3.977 / lost 0.773 million km2 (EVOLVE.md "Strength")
-const OLD_MAX = { gained: 3.977e6, lost: 0.773e6 };
-const changed = {};
-for (const L of [1, 3, 4, 5]) {
-  const r = run("kasoku-sekai", { coast: L }), k = r.stats.coast;
-  changed[L] = k.landGainedKm2 + k.landLostKm2;
-  results[`earth coast ${L}`] = { ms: Math.round(r.wall), gainedKm2: Math.round(k.landGainedKm2), lostKm2: Math.round(k.landLostKm2), coastKm: [Math.round(k.coastLengthBeforeKm), Math.round(k.coastLengthAfterKm)], erodedKm3: Math.round(k.erodedM3 / 1e9), balance: k.balanceRelative };
-  console.log(`   L${L} ${f(r.wall / 1000)} s  +${f(k.landGainedKm2 / 1e6, 2)} / -${f(k.landLostKm2 / 1e6, 2)} M km2  coast ${Math.round(k.coastLengthBeforeKm)} -> ${Math.round(k.coastLengthAfterKm)} km  eroded ${f(k.erodedM3 / 1e15, 2)} M km3  balance ${k.balanceRelative.toExponential(1)}`);
-  check(Math.abs(k.balanceRelative) < 1e-6, `L${L} eroded = deposited (relative error ${k.balanceRelative.toExponential(1)})`);
-  check(k.erodedM3 > 0 && k.landLostKm2 > 0 && k.landGainedKm2 > 0, `L${L} both erosion and deposition happen`);
-  if (L === 3) check(Math.abs(k.landGainedKm2 - OLD_MAX.gained) / OLD_MAX.gained < 0.03 && Math.abs(k.landLostKm2 - OLD_MAX.lost) / OLD_MAX.lost < 0.03,
-    `中 matches the previous 極 (gained ${f(k.landGainedKm2 / 1e6, 3)} vs 3.977, lost ${f(k.landLostKm2 / 1e6, 3)} vs 0.773 M km2, within 3 %)`);
-  const { F } = loadBody("kasoku-sekai");
-  if (L === 5) {
-    const again = run("kasoku-sekai", { coast: L });
-    check(hash(again.bed) === hash(r.bed), "極 twice gives the identical bed (no accumulation, deterministic)");
-    // the extra change is wave erosion, not land built out of nothing
-    check(k.landLostKm2 > 4 * OLD_MAX.lost && k.landGainedKm2 < 2.5 * OLD_MAX.gained, `極: land lost ${f(k.landLostKm2 / OLD_MAX.lost)}x, gained ${f(k.landGainedKm2 / OLD_MAX.gained)}x the previous 極`);
-  }
-  // high ground (> 2000 m) is never built up and most of it is untouched;
-  // valleys are cut near the coast only
-  const d = [];
-  for (let i = 0; i < F.bed.length; i++) if (F.bed[i] > 2000) d.push(r.bed[i] - F.bed[i]);
-  d.sort((a, b) => a - b);
-  if (L >= 3) {
-    console.log(`   L${L} high ground: deepest cut ${f(d[0])} m, 0.1 % ${f(d[Math.floor(d.length / 1000)])} m, median ${f(d[d.length >> 1], 2)} m, highest rise ${f(d.at(-1), 2)} m`);
-    check(d.at(-1) <= 0.01 && d[d.length >> 1] === 0, `L${L} high ground: no build-up, most untouched`);
-  }
-  // new land is attached to the shore: hardly any one-cell islets
-  if (L >= 3) {
-    let gained = 0, lone = 0;
-    for (let j = 1; j < 719; j++) for (let i = 0; i < 1440; i++) {
-      const q = j * 1440 + i;
-      if (!(r.bed[q] >= 0 && F.bed[q] < 0)) continue;
-      gained++;
-      let nb = 0;
-      for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) if ((a || b) && r.bed[(j + b) * 1440 + ((i + a + 1440) % 1440)] >= 0) nb++;
-      if (!nb) lone++;
-    }
-    check(lone < 0.005 * gained, `L${L} new land attached to the shore (${lone} lone cells of ${gained})`);
-  }
+console.log("2. coast + land smoothing (Earth, Mercury): mass balance, reproducibility, smoothing, strength order");
+// Mean height change over the original land, and the remaining small-scale
+// relief (height minus its 5x5 mean, rms, against the original's)
+function smoothing(bed0, bed1) {
+  const W = 1440, H = 720; let A = 0, sd = 0, r0 = 0, r1 = 0;
+  const hp = (z, k, j, i) => { let t = 0; for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) t += z[(j + y) * W + ((i + x + W) % W)]; return z[k] - t / 25; };
+  for (let j = 2; j < H - 2; j++) { const a = Math.cos(((j + 0.5) / H - 0.5) * Math.PI);
+    for (let i = 0; i < W; i++) { const k = j * W + i; if (bed0[k] < 0) continue; A += a; sd += a * Math.abs(bed1[k] - bed0[k]);
+      if ((i + j) % 3 === 0) { const h0 = hp(bed0, k, j, i), h1 = hp(bed1, k, j, i); r0 += a * h0 * h0; r1 += a * h1 * h1; } } }
+  return { meanAbsDz: sd / A, rough: Math.sqrt(r1 / r0) };
 }
-check(changed[1] < changed[3] && changed[3] < changed[4] && changed[4] < changed[5], `stronger levels change more (${[1, 3, 4, 5].map((L) => f(changed[L] / 1e6, 2)).join(" < ")} M km2)`);
-check(changed[4] > 1.4 * changed[3] && changed[5] > 2.2 * changed[3], `強 / 極 change ${f(changed[4] / changed[3], 2)}x / ${f(changed[5] / changed[3], 2)}x the area 中 (= the previous 極) changes`);
-{ const lo = run("kasoku-sekai", { coast: 3, bridge: 0.6 }).stats.coast, hi = run("kasoku-sekai", { coast: 3, bridge: 1.4 }).stats.coast;
-  console.log(`   陸橋傾向 0.6 -> 1.4: land gained ${f(lo.landGainedKm2 / 1e6, 2)} -> ${f(hi.landGainedKm2 / 1e6, 2)} M km2`);
-  check(hi.landGainedKm2 > lo.landGainedKm2, "stronger 陸橋傾向 builds more new land (spits, bridges, infill)");
-  const c0 = run("kasoku-sekai", { coast: 3, complexity: 0.6 }).stats.coast, c1 = run("kasoku-sekai", { coast: 3, complexity: 1.4 }).stats.coast;
-  console.log(`   入り組み 0.6 -> 1.4: coast length ${Math.round(c0.coastLengthAfterKm)} -> ${Math.round(c1.coastLengthAfterKm)} km`);
-  check(c1.coastLengthAfterKm > c0.coastLengthAfterKm, "more 入り組み gives a longer (more indented) coastline");
-  results["bridge/complexity"] = { gainedLow: lo.landGainedKm2, gainedHigh: hi.landGainedKm2, coastLow: c0.coastLengthAfterKm, coastHigh: c1.coastLengthAfterKm }; }
+// the previous engine's 極 changed the land by this much on average (m)
+// (EVOLVE.md section 6): the yardstick for the strength factors
+const OLD_MAX_DZ = { "kasoku-sekai": 3.62, mercury: 4.93 };
+const changed = {}, sm = {};
+for (const id of ["kasoku-sekai", "mercury"]) {
+  const { F } = loadBody(id);
+  let maxBefore = -Infinity; for (const v of F.bed) if (v > maxBefore) maxBefore = v;
+  sm[id] = {};
+  for (const L of [1, 2, 3, 4, 5]) {
+    const r = run(id, { coast: L }), k = r.stats.coast, m = smoothing(F.bed, r.bed);
+    sm[id][L] = m;
+    if (id === "kasoku-sekai") changed[L] = k.landGainedKm2 + k.landLostKm2;
+    const x = m.meanAbsDz / OLD_MAX_DZ[id];
+    results[`${id} coast ${L}`] = { ms: Math.round(r.wall), factor: +f(x), meanAbsDzM: +f(m.meanAbsDz), roughness: +f(m.rough, 3), gainedKm2: Math.round(k.landGainedKm2), lostKm2: Math.round(k.landLostKm2), erodedKm3: Math.round(k.erodedM3 / 1e9), creptKm3: Math.round(k.creptM3 / 1e9), balance: k.balanceRelative };
+    console.log(`   ${id} L${L} ${f(r.wall / 1000)} s  x${f(x)} (mean |dz| ${f(m.meanAbsDz)} m)  roughness ${f(m.rough, 3)}  +${f(k.landGainedKm2 / 1e6, 2)} / -${f(k.landLostKm2 / 1e6, 2)} M km2  balance ${k.balanceRelative.toExponential(1)}`);
+    check(Math.abs(k.balanceRelative) < 1e-6, `${id} L${L} eroded = deposited (relative error ${k.balanceRelative.toExponential(1)})`);
+    check(k.erodedM3 > 0 && k.landLostKm2 > 0 && k.landGainedKm2 > 0 && k.creptM3 > 0, `${id} L${L} erosion, deposition and smoothing all happen`);
+    let maxAfter = -Infinity; for (const v of r.bed) if (v > maxAfter) maxAfter = v;
+    check(maxAfter <= maxBefore + 1e-3, `${id} L${L} nothing is raised above the highest original peak (${f(maxAfter)} <= ${f(maxBefore)} m)`);
+    if (L === 5 && id === "mercury") {
+      const again = run(id, { coast: L });
+      check(hash(again.bed) === hash(r.bed), "極 twice gives the identical bed (no accumulation, deterministic)");
+      check(x > 15 && x < 30, `Mercury 極 is about 20x the previous 極 (x${f(x)})`);
+    }
+    if (L === 3 && id === "mercury") check(x > 7 && x < 14, `Mercury 中 is about 10x the previous 極 (x${f(x)})`);
+    // new land is attached to the shore: hardly any one-cell islets
+    if (L >= 3) {
+      let gained = 0, lone = 0;
+      for (let j = 1; j < 719; j++) for (let i = 0; i < 1440; i++) {
+        const q = j * 1440 + i;
+        if (!(r.bed[q] >= 0 && F.bed[q] < 0)) continue;
+        gained++;
+        let nb = 0;
+        for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) if ((a || b) && r.bed[(j + b) * 1440 + ((i + a + 1440) % 1440)] >= 0) nb++;
+        if (!nb) lone++;
+      }
+      check(lone < 0.005 * gained, `${id} L${L} new land attached to the shore (${lone} lone cells of ${gained})`);
+    }
+  }
+  const L5 = [1, 2, 3, 4, 5];
+  check(L5.every((L, n) => !n || (sm[id][L].meanAbsDz > sm[id][L - 1].meanAbsDz && sm[id][L].rough <= sm[id][L - 1].rough + 0.01)),
+    `${id}: stronger levels change more and smooth more (x ${L5.map((L) => f(sm[id][L].meanAbsDz / OLD_MAX_DZ[id])).join(" < ")}; roughness ${L5.map((L) => f(sm[id][L].rough, 2)).join(" / ")})`);
+}
+check(changed[5] > 2 * changed[3], `Earth 極 moves the coast more than 中 (${f(changed[5] / 1e6, 2)} vs ${f(changed[3] / 1e6, 2)} M km2)`);
+check(sm.mercury[5].rough < 0.65, `Mercury 極 removes over a third of the small-scale relief (roughness ${f(sm.mercury[5].rough, 3)})`);
 
 console.log("3. ice (Earth): warm, cold, very cold, snowball, rewarm, water, strength order");
 const ice = {};

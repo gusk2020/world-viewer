@@ -1,6 +1,6 @@
 // Browser (Web Worker) time of each long-term-change strength, phone-sized
 // page. PREVIEW_URL for the published preview, VENDOR_DIR for local runs.
-// Earth and the Moon; coast 中/強/極 alone, ice 中/強/極 alone at 6 C.
+// Earth, the Moon and Mercury (BODIES); coast 中/強/極 alone, ice 中/強/極 alone at 6 C.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 const URL = process.env.PREVIEW_URL || 'http://127.0.0.1:8765/anti-kytera/viewer/';
@@ -18,7 +18,7 @@ let code = 0;
 try {
   for (let n = 0; n < 20; n++) { const r = await page.goto(URL, { waitUntil: 'domcontentloaded' }); if (r?.ok()) break; await page.waitForTimeout(10000); }
   await ready('kasoku-sekai');
-  for (const id of ['kasoku-sekai', 'moon']) {
+  for (const id of (process.env.BODIES || 'kasoku-sekai,moon,mercury').split(',')) {
     if (id !== 'kasoku-sekai') { await page.evaluate((x) => window.__ak.go(x), id); await ready(id); }
     await page.locator('#evolve-open').click();
     for (const [kind, temp] of [['coast', null], ['ice', '6']]) {

@@ -17,18 +17,20 @@
 // Nothing here knows any body, place, longitude or era name.
 
 export const LEVEL_NAMES = ["OFF", "微", "弱", "中", "強", "極"];
-// coastline: iterations of erode -> transport -> deposit, how much wave attack
-// and river incision each iteration carries (rate), and how often the shore is
-// re-found (every; refresh = full wave-exposure and river pass). 中 reproduces
-// the previous 極 (within 0.5 %); 強 / 極 change about 1.6x / 2.5-5x the area
-// 中 changes, by stronger wave attack and river cutting, never by smoothing or
-// noise (measured in EVOLVE.md "Strength").
+// coastline and land smoothing ("ならし"): iterations of erode -> transport ->
+// deposit, how much wave attack and river incision each iteration carries
+// (rate), how often the shore is re-found (every; refresh = full wave-exposure
+// and river pass), how far from the shore rivers cut (riverBand, cells) and
+// how many land-smoothing sweeps (diffuse, at kappa) run spread over the
+// iterations. Strength is measured on Mercury as the mean height change over
+// the land against the previous engine's 極 (EVOLVE.md section 6): about
+// 3x / 5x / 10x / 16x / 20x. Material is only moved, never made.
 export const COAST_LEVELS = [null,
-  { iterations: 20, rate: 1, every: 10 },
-  { iterations: 90, rate: 1, every: 10 },
-  { iterations: 160, rate: 1, every: 10 },
-  { iterations: 240, rate: 4, every: 4, refresh: 20 },
-  { iterations: 320, rate: 30, every: 3, refresh: 20 }];
+  { iterations: 40, rate: 1, every: 10, diffuse: 1, kappa: 0.02 },
+  { iterations: 90, rate: 1, every: 10, diffuse: 3, kappa: 0.02 },
+  { iterations: 160, rate: 1, every: 10, diffuse: 7, kappa: 0.02 },
+  { iterations: 240, rate: 4, every: 4, refresh: 20, diffuse: 13, kappa: 0.02 },
+  { iterations: 320, rate: 30, every: 3, refresh: 20, river: 2, diffuse: 20, kappa: 0.02 }];
 // ice: model years of growth / melt / flow (50-year steps) and the ice grid
 // (degrees; the 1-degree path exists but is unused: it made very cold ice
 // thicker and was 4-5x slower). At a fixed temperature the ice reaches
@@ -151,8 +153,7 @@ function windToward(latRad, spin) {
 // ================================================================== coastline
 // Inputs: bed (Float32Array/Int16Array W x H, metres), sea level (m), radius (m),
 // seaIce (Float32Array 720x360 share of the year, or null), temp/precip
-// (180x90, C and mm/yr), level 1..5, complexity / bridge factors (0.5..1.5),
-// seed (body id), spin (+1/-1).
+// (180x90, C and mm/yr), level 1..5, seed (body id), spin (+1/-1).
 //
 // Per iteration (EVOLVE.md has the derivations):
 //   exposure   fetch along 16 directions from each near-shore water cell,
@@ -171,10 +172,14 @@ function windToward(latRad, spin) {
 //   rivers     (every 10th iteration) flow routing over the land with
 //              depressions filled, stream-power incision E ~ Q^0.5 S near the
 //              coast only, the load delivered to the river mouth
+//   smoothing  (spread over the iterations) weathering, frost and wind creep
+//              as slope-dependent hillslope diffusion over the land and the
+//              shallows: crater rims and scarps go first, crater floors and
+//              lowlands fill; volume-exact exchange between neighbours
 // Mass: every metre removed is put back somewhere; stats.balance reports it.
 export function evolveCoast(opts) {
   const { bed: bed0, W, H, sea, radius, seaIce = null, temp = null, precip = null, level,
-    complexity = 1, bridge = 1, seed = 1, spin = 1, onProgress = null, shouldStop = null } = opts;
+    seed = 1, spin = 1, onProgress = null, shouldStop = null } = opts;
   const plan = COAST_LEVELS[level] || null;
   const N = W * H;
   if (!plan) return { bed: Float32Array.from(bed0), stats: { iterations: 0 } };
@@ -190,7 +195,7 @@ export function evolveCoast(opts) {
   // ---- fixed fields: rock resistance and liquid-water share --------------
   const resist = new Float32Array(N);
   const lamb = [8, 16, 32].map((c) => c * dy);          // lithology wavelengths, in cells of this grid
-  const amp = 0.9 * complexity;
+  const amp = 0.9;
   for (let j = 0; j < H; j++) {
     const lat = rowLat(j, H), cl = Math.cos(lat), sl = Math.sin(lat);
     for (let i = 0; i < W; i++) {
@@ -230,11 +235,11 @@ export function evolveCoast(opts) {
   }
 
   const WAVE_BASE = 15, BERM = 2, CLIFF_REF = 200;
-  const closure = 40 * bridge;            // depth (m) below which near-shore sediment is kept
+  const closure = 40;                    // depth (m) below which near-shore sediment is kept
   // `rate` is how much happens per iteration (EVOLVE.md "Strength"): wave
   // attack and river incision scale with it; transport and deposition are
   // fractions of what is in transit and need no scaling.
-  const kE = 0.02 * rate, kQ = 0.6, kD = 0.12 * bridge;
+  const kE = 0.02 * rate, kQ = 0.6, kD = 0.12;
   const sed = new Float64Array(N);        // sediment in transit, metres over the cell
   const moved = new Float64Array(N);
   const E = new Float32Array(N);          // wave exposure of near-shore water cells
@@ -401,8 +406,8 @@ export function evolveCoast(opts) {
   // Rivers gain only with the square root of `rate`: incision is limited by
   // carrying the load away and by the outlet's base level, and a linear gain
   // cut kilometre-deep gorges into steep coastal relief at the top levels.
-  const riverRate = Math.sqrt(rate);
-  const RIVER_BAND = 14, kR = 8e-4 * riverRate, QMIN = 5e8, CUT_MAX = 10 * riverRate;    // m3/yr: only large rivers cut valleys
+  const riverRate = plan.river ?? Math.sqrt(rate);
+  const RIVER_BAND = plan.riverBand || 14, kR = 8e-4 * riverRate, QMIN = 5e8, CUT_MAX = 10 * riverRate;    // m3/yr: only large rivers cut valleys
   function incise() {
     if (!order) return;
     for (let o = 0; o < order.length; o++) {
@@ -421,8 +426,64 @@ export function evolveCoast(opts) {
     }
   }
 
+  // ---- land smoothing: weathering, frost and wind creep (hillslope diffusion)
+  // A pair of neighbours exchanges q = kappa * dz of height, volume-exact
+  // (what one cell loses the other gains, scaled by cell area), so this
+  // moves material and never makes or destroys any. kappa grows with the
+  // slope (nonlinear creep: rims and scarps go first) and with wetness and
+  // freeze-thaw (precipitation; the share of the year near freezing), and is
+  // set in grid cells, so a level smooths the same number of cells on every
+  // body. Only ground above the wave base takes part: the deep sea floor is
+  // left as it is, and what creeps off a shore settles in the shallows.
+  const sweeps = plan.diffuse || 0, kap0 = plan.kappa || 0, SLOPE_C = 0.05, KMAX = 0.2;
+  let crept = 0;
+  const climF = new Float32Array(N).fill(1);
+  if (sweeps && precip && temp) for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const P = coarseAt(precip, 180, 90, i, j, W, H), T = coarseAt(temp, 180, 90, i, j, W, H);
+    const frost = coldShare(T, 12, 0) * (1 - coldShare(T, 12, -15));     // share of the year freezing but not deep-frozen
+    climF[j * W + i] = 0.45 + 0.4 * Math.min(1, Math.max(0, P) / 800) + 0.6 * frost;
+  }
+  const ewK = new Float64Array(H);
+  for (let j = 0; j < H; j++) ewK[j] = (dy / dxj[j]) ** 2;
+  const dzs = sweeps ? new Float64Array(N) : null;
+  const floorZ = sea - WAVE_BASE;
+  function diffuse(n) {
+    for (let s = 0; s < n; s++) {
+      dzs.fill(0);
+      for (let j = 0; j < H; j++) {
+        const o = j * W, aj = area[j], kew = kap0 * ewK[j], dx = dxj[j];
+        const hasN = j + 1 < H, an = hasN ? area[j + 1] : 0, amin = Math.min(aj, an);
+        for (let i = 0; i < W; i++) {
+          const k = o + i, zk = z[k];
+          // east neighbour (same row, same area)
+          const e = o + (i + 1 === W ? 0 : i + 1), ze = z[e];
+          if (zk >= floorZ || ze >= floorZ) {
+            const d = zk - ze, sl = Math.abs(d) / dx;
+            const kk = Math.min(KMAX, kew * (1 + (sl / SLOPE_C) ** 2) * 0.5 * (climF[k] + climF[e]));
+            const q = kk * d; dzs[k] -= q; dzs[e] += q; crept += Math.abs(q) * aj;
+          }
+          if (hasN) {
+            const nI = k + W, zn = z[nI];
+            if (zk >= floorZ || zn >= floorZ) {
+              const d = zk - zn, sl = Math.abs(d) / dy;
+              const kk = Math.min(KMAX, kap0 * (1 + (sl / SLOPE_C) ** 2) * 0.5 * (climF[k] + climF[nI]));
+              const v = kk * d * amin; dzs[k] -= v / aj; dzs[nI] += v / an; crept += Math.abs(v);
+            }
+          }
+        }
+      }
+      for (let k = 0; k < N; k++) z[k] += dzs[k];
+    }
+  }
+  let sweepDebt = 0;
+
   classify(); exposure(false);
   for (let it = 0; it < iters; it++) {
+    if (sweeps) {
+      sweepDebt += sweeps / iters;
+      const nd = Math.floor(sweepDebt);
+      if (nd > 0) { diffuse(nd); sweepDebt -= nd; }
+    }
     if (shouldStop && shouldStop()) return null;
     if (it > 0 && it % every === 0) { classify(); exposure(it % refresh !== 0); }
     if (it % refresh === 0 && anyRunoff) route();
@@ -537,7 +598,7 @@ export function evolveCoast(opts) {
     bed: Float32Array.from(z),
     stats: {
       iterations: iters,
-      erodedM3: totalOut, coastErodedM3: eroded, riverErodedM3: riverEroded,
+      erodedM3: totalOut, coastErodedM3: eroded, riverErodedM3: riverEroded, creptM3: crept,
       depositedShoreM3: depositedShore, depositedOffshoreM3: depositedDeep, settledInTransitM3: rest,
       balanceErrorM3: dv, balanceRelative: totalOut > 0 ? Math.abs(dv) / totalOut : 0,
       landGainedKm2: landGained / 1e6, landLostKm2: landLost / 1e6,
@@ -1032,7 +1093,7 @@ export function seaIceShareFrom(temp, bed, W, cryo, obliquity, sea) {
 //     baseTemp, basePrecip (180x90 at the base conditions), baseIce (720x360),
 //     dT (mean-temperature offset, K), sea (manual sea level, m),
 //     radius, gravity, obliquity, spin, cryo, precipPerK, polarAmplification,
-//     coast: { level, complexity, bridge }, ice: { level }, seed }
+//     coast: { level }, ice: { level }, seed }
 export function runEnvironment(input, onProgress = null, shouldStop = null) {
   const W = 1440, H = 720, t0 = Date.now();
   const amp = (j) => 1 + (input.polarAmplification ?? 0.8) * (Math.sin(rowLat(j, 90)) ** 2 - 1 / 3);
@@ -1046,7 +1107,7 @@ export function runEnvironment(input, onProgress = null, shouldStop = null) {
   if (cL) {
     const seaIce = seaIceShareFrom(temp, input.bed, W, input.cryo, input.obliquity, input.sea);
     const r = evolveCoast({ bed: input.bed, W, H, sea: input.sea, radius: input.radius, seaIce, temp, precip,
-      level: cL, complexity: input.coast.complexity ?? 1, bridge: input.coast.bridge ?? 1,
+      level: cL,
       seed: input.seed ?? 1, spin: input.spin ?? 1, onProgress: prog, shouldStop });
     if (!r) return null;
     bed = r.bed; coastStats = r.stats; done++;
