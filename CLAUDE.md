@@ -360,6 +360,16 @@ earth-eras preview (`tools/unified/share_era_data.py` verifies it is identical) 
 under the 1 GB Pages limit. Tests: `tools/unified/test_evolve.mjs` (node),
 `tools/unified/smoke_unified.mjs`, `tools/smoke_expanded.mjs`, `tools/smoke_earth_eras.mjs`.
 
+**Strength retune (branch `claude/anti-kytera-unified-strength`, own Draft PR on top of #35).**
+Read `anti-kytera/viewer/EVOLVE.md` section 5. Levels are `COAST_LEVELS` / `ICE_LEVELS` in
+`js/evolve-core.js`: new 中 = old 極 (coast within 0.5 %, ice identical), 強 / 極 change 1.6x /
+2.5-5x the coast area by stronger waves and rivers (sediment budget kept). Ice is in equilibrium
+by 中, so 強 / 極 add basal sliding on land-based grounded ice only, excluded from the bias
+measurement (including it made era ice 13 km thick). Preview is a code-only overlay
+(`tools/unified/overlay_preview.py`, workflow `publish-anti-kytera-unified-strength.yml`, writes only
+`previews/anti-kyterra-unified-strength/`) that reads data from the unified preview, because a second
+full copy would exceed Pages' 1 GB; the script refuses if any data file differs.
+
 ## Architecture (Three.js for 3D, OpenLayers for 2D, one page, toggle button)
 
 **Three.js** for the 3D globe, **OpenLayers** for the 2D map, both mounted

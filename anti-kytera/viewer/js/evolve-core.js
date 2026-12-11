@@ -17,10 +17,31 @@
 // Nothing here knows any body, place, longitude or era name.
 
 export const LEVEL_NAMES = ["OFF", "微", "弱", "中", "強", "極"];
-// coastline: iterations of erode -> transport -> deposit (rivers every 10th)
-export const COAST_ITERATIONS = [0, 8, 20, 45, 90, 160];
-// ice: model years of growth / melt / flow (50-year steps)
-export const ICE_YEARS = [0, 2000, 5000, 12000, 30000, 80000];
+// coastline: iterations of erode -> transport -> deposit, how much wave attack
+// and river incision each iteration carries (rate), and how often the shore is
+// re-found (every; refresh = full wave-exposure and river pass). 中 reproduces
+// the previous 極 (within 0.5 %); 強 / 極 change about 1.6x / 2.5-5x the area
+// 中 changes, by stronger wave attack and river cutting, never by smoothing or
+// noise (measured in EVOLVE.md "Strength").
+export const COAST_LEVELS = [null,
+  { iterations: 20, rate: 1, every: 10 },
+  { iterations: 90, rate: 1, every: 10 },
+  { iterations: 160, rate: 1, every: 10 },
+  { iterations: 240, rate: 4, every: 4, refresh: 20 },
+  { iterations: 320, rate: 30, every: 3, refresh: 20 }];
+// ice: model years of growth / melt / flow (50-year steps) and the ice grid
+// (degrees; the 1-degree path exists but is unused: it made very cold ice
+// thicker and was 4-5x slower). At a fixed temperature the ice reaches
+// equilibrium by 中 (= the previous 極), so more years change nothing; 強 / 極
+// add basal sliding (ice streams, `slide` = sliding factor) on grounded ice
+// resting on land, which speeds flow and thins over-thick domes without
+// growing ice in a warm climate (EVOLVE.md "Strength").
+export const ICE_LEVELS = [null,
+  { years: 5000, grid: 2 },
+  { years: 30000, grid: 2 },
+  { years: 80000, grid: 2 },
+  { years: 80000, grid: 2, slide: 30 },
+  { years: 80000, grid: 2, slide: 100 }];
 
 const DEG = Math.PI / 180;
 const RHO_I = 917, RHO_W = 1028, RHO_M = 3300;      // ice, sea water, mantle (kg/m3)
@@ -154,10 +175,11 @@ function windToward(latRad, spin) {
 export function evolveCoast(opts) {
   const { bed: bed0, W, H, sea, radius, seaIce = null, temp = null, precip = null, level,
     complexity = 1, bridge = 1, seed = 1, spin = 1, onProgress = null, shouldStop = null } = opts;
-  const iters = COAST_ITERATIONS[level] || 0;
+  const plan = COAST_LEVELS[level] || null;
   const N = W * H;
+  if (!plan) return { bed: Float32Array.from(bed0), stats: { iterations: 0 } };
+  const iters = plan.iterations, rate = plan.rate, every = plan.every, refresh = plan.refresh || 10;
   const z = Float64Array.from(bed0);   // double precision so thin layers are not rounded away
-  if (!iters) return { bed: Float32Array.from(bed0), stats: { iterations: 0 } };
   const dy = (Math.PI * radius) / H;
   const cosj = new Float64Array(H), dxj = new Float64Array(H), area = new Float64Array(H);
   for (let j = 0; j < H; j++) {
@@ -193,104 +215,172 @@ export function evolveCoast(opts) {
     }
   }
   const W2 = 720, H2 = 360;
-  const liquid = (j, i) => {
-    if (!seaIce) return 1;
-    const v = seaIce[Math.min(H2 - 1, Math.floor(((j + 0.5) / H) * H2)) * W2 + Math.floor(((i + 0.5) / W) * W2)];
-    return Math.max(0, 1 - v);
-  };
-  const liq = new Float32Array(N);
-  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) liq[j * W + i] = liquid(j, i);
+  const liq = new Float32Array(N).fill(1);
+  if (seaIce) for (let j = 0; j < H; j++) {
+    const row = Math.min(H2 - 1, Math.floor(((j + 0.5) / H) * H2)) * W2;
+    for (let i = 0; i < W; i++) liq[j * W + i] = Math.max(0, 1 - seaIce[row + Math.floor(((i + 0.5) / W) * W2)]);
+  }
   // runoff (m/yr of water) for the rivers: precipitation in the months above freezing
   const runoff = new Float32Array(N);
+  let anyRunoff = false;
   if (precip && temp) for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
     const P = coarseAt(precip, 180, 90, i, j, W, H), T = coarseAt(temp, 180, 90, i, j, W, H);
-    runoff[j * W + i] = Math.max(0, P) / 1000 * (1 - coldShare(T, 12, 0)) * 0.5;
+    const r = Math.max(0, P) / 1000 * (1 - coldShare(T, 12, 0)) * 0.5;
+    runoff[j * W + i] = r; if (r > 0) anyRunoff = true;
   }
 
   const WAVE_BASE = 15, BERM = 2, CLIFF_REF = 200;
   const closure = 40 * bridge;            // depth (m) below which near-shore sediment is kept
-  const kE = 0.02, kQ = 0.6, kD = 0.12 * bridge;
+  // `rate` is how much happens per iteration (EVOLVE.md "Strength"): wave
+  // attack and river incision scale with it; transport and deposition are
+  // fractions of what is in transit and need no scaling.
+  const kE = 0.02 * rate, kQ = 0.6, kD = 0.12 * bridge;
   const sed = new Float64Array(N);        // sediment in transit, metres over the cell
+  const moved = new Float64Array(N);
   const E = new Float32Array(N);          // wave exposure of near-shore water cells
-  const wet = new Uint8Array(N), near = new Uint8Array(N);
+  const wet = new Uint8Array(N), near = new Uint8Array(N), mark = new Uint8Array(N), tmp = new Uint8Array(N);
+  const landNear = new Uint8Array(N), wetNear = new Uint8Array(N);
+  let band = new Int32Array(0);           // cells within 3 of the shore, raster order: the only place anything happens
+  const frontTmp = new Int32Array(N); let front = frontTmp.subarray(0, 0);   // land cells with a water side
+  const done = new Uint8Array(N);         // exposure computed since the last full pass
   const NB8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
   const nbIndex = (j, i, a, b) => { const jj = j + b; if (jj < 0 || jj >= H) return -1; return jj * W + ((i + a + W) % W); };
   // physical unit vector (east, north) of neighbour offset (a, b) at row j
   const nbDir = (j, a, b) => { const e = a * dxj[j], n = b * dy, l = Math.hypot(e, n); return [e / l, n / l, l]; };
+  const DIRS = [];
+  for (let j = 0; j < H; j++) DIRS.push(NB8.map(([a, b]) => nbDir(j, a, b)));
+  const WIND = []; for (let j = 0; j < H; j++) WIND.push(windToward(rowLat(j, H), spin));
 
   let eroded = 0, depositedShore = 0, depositedDeep = 0, riverEroded = 0;
   const RAYS = 16, STEPS = 24;
   const fetchMax = Math.min(600e3, 0.25 * Math.PI * radius);
   const stepLen = fetchMax / STEPS;
 
-  function classify() {
-    for (let k = 0; k < N; k++) wet[k] = z[k] < sea ? 1 : 0;
-    near.fill(0);
-    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
-      const k = j * W + i;
-      if (!wet[k]) continue;
-      for (let b = -2; b <= 2; b++) {
-        const jj = j + b; if (jj < 0 || jj >= H) continue;
-        for (let a = -2; a <= 2; a++) if (!wet[jj * W + ((i + a + W) % W)]) { near[k] = 1; b = 3; break; }
+  // Chebyshev dilation of `src` (0/1) by r cells (longitude wraps) into
+  // `dst`, as two sliding-window counts
+  function dilate(src, dst, r) {
+    for (let j = 0; j < H; j++) {
+      const o = j * W;
+      let c = 0;
+      for (let a = -r; a <= r; a++) c += src[o + ((a + W) % W)];
+      for (let i = 0; i < W; i++) {
+        tmp[o + i] = c > 0 ? 1 : 0;
+        c += src[o + ((i + r + 1) % W)] - src[o + ((i - r + W) % W)];
+      }
+    }
+    for (let i = 0; i < W; i++) {
+      let c = 0;
+      for (let b = 0; b <= r && b < H; b++) c += tmp[b * W + i];
+      for (let j = 0; j < H; j++) {
+        dst[j * W + i] = c > 0 ? 1 : 0;
+        if (j + r + 1 < H) c += tmp[(j + r + 1) * W + i];
+        if (j - r >= 0) c -= tmp[(j - r) * W + i];
       }
     }
   }
-  function exposure() {
-    E.fill(0);
-    for (let j = 0; j < H; j++) {
-      const lat = rowLat(j, H), wnd = windToward(lat, spin);
-      for (let i = 0; i < W; i++) {
-        const k = j * W + i;
-        if (!near[k]) continue;
-        let e = 0, wsum = 0;
-        for (let r = 0; r < RAYS; r++) {
-          const th = (2 * Math.PI * r) / RAYS, ce = Math.cos(th), cn = Math.sin(th);
-          // waves reaching this cell travel opposite to the ray: they come from
-          // the ray's far end; weight rays that look upwind
-          const up = -(ce * wnd[0] + cn * wnd[1]);
-          const wgt = 0.35 + 0.65 * Math.max(0, up);
-          let fi = i + 0.5, fj = j + 0.5, dist = 0;
-          for (let s = 0; s < STEPS; s++) {
-            const jr = Math.floor(fj);
-            if (jr < 0 || jr >= H) { dist = fetchMax; break; }
-            fi += (ce * stepLen) / dxj[jr]; fj += (cn * stepLen) / dy;
-            const jn = Math.floor(fj);
-            if (jn < 0 || jn >= H) { dist = fetchMax; break; }
-            const kn = jn * W + ((((Math.floor(fi)) % W) + W) % W);
-            if (!wet[kn]) break;
-            dist += stepLen;
-          }
-          e += wgt * Math.sqrt(dist / fetchMax);
-          wsum += wgt;
-        }
-        E[k] = (e / wsum) * liq[k];
+  function classify() {
+    for (let k = 0; k < N; k++) { wet[k] = z[k] < sea ? 1 : 0; mark[k] = wet[k] ^ 1; }
+    // near: water within 2 cells of land
+    dilate(mark, near, 2);
+    for (let k = 0; k < N; k++) near[k] &= wet[k];
+    // band: within 3 cells of land and within 3 of water, plus anything carrying sediment
+    dilate(mark, landNear, 3);
+    dilate(wet, wetNear, 3);
+    let n = 0;
+    for (let k = 0; k < N; k++) if ((landNear[k] && wetNear[k]) || sed[k] > 0) n++;
+    band = new Int32Array(n); n = 0;
+    let nf = 0;
+    for (let k = 0; k < N; k++) if ((landNear[k] && wetNear[k]) || sed[k] > 0) {
+      band[n++] = k;
+      if (!wet[k]) {
+        const j = (k / W) | 0, i = k - j * W;
+        if (wet[j * W + ((i + 1) % W)] || wet[j * W + ((i - 1 + W) % W)] || (j + 1 < H && wet[k + W]) || (j > 0 && wet[k - W])) frontTmp[nf++] = k;
       }
+    }
+    front = frontTmp.subarray(0, nf);
+  }
+  // per-ray constants (the same arithmetic as stepping with cos/sin each time)
+  const RAY_E = new Float64Array(RAYS), RAY_N = new Float64Array(RAYS), RAY_UP = [];
+  for (let r = 0; r < RAYS; r++) {
+    const th = (2 * Math.PI * r) / RAYS;
+    RAY_E[r] = Math.cos(th) * stepLen; RAY_N[r] = (Math.sin(th) * stepLen) / dy;
+  }
+  for (let j = 0; j < H; j++) {
+    const wnd = WIND[j], wts = new Float64Array(RAYS);
+    for (let r = 0; r < RAYS; r++) {
+      const th = (2 * Math.PI * r) / RAYS;
+      // waves reaching this cell travel opposite to the ray: they come from
+      // the ray's far end; weight rays that look upwind
+      const up = -(Math.cos(th) * wnd[0] + Math.sin(th) * wnd[1]);
+      wts[r] = 0.35 + 0.65 * Math.max(0, up);
+    }
+    RAY_UP.push(wts);
+  }
+  function exposure(onlyMissing) {
+    if (!onlyMissing) { E.fill(0); done.fill(0); }
+    for (let q = 0; q < band.length; q++) {
+      const k = band[q];
+      if (!near[k] || done[k]) continue;
+      done[k] = 1;
+      const j = (k / W) | 0, i = k - j * W, wts = RAY_UP[j];
+      let e = 0, wsum = 0;
+      for (let r = 0; r < RAYS; r++) {
+        const ceS = RAY_E[r], cnS = RAY_N[r], wgt = wts[r];
+        let fi = i + 0.5, fj = j + 0.5, dist = 0;
+        for (let s = 0; s < STEPS; s++) {
+          const jr = Math.floor(fj);
+          if (jr < 0 || jr >= H) { dist = fetchMax; break; }
+          fi += ceS / dxj[jr]; fj += cnS;
+          const jn = Math.floor(fj);
+          if (jn < 0 || jn >= H) { dist = fetchMax; break; }
+          let ii = Math.floor(fi) % W; if (ii < 0) ii += W;
+          if (!wet[jn * W + ii]) break;
+          dist += stepLen;
+        }
+        e += wgt * Math.sqrt(dist / fetchMax);
+        wsum += wgt;
+      }
+      E[k] = (e / wsum) * liq[k];
     }
   }
 
-  // ---- rivers: routing cache, refreshed every 10th iteration --------------
-  let recv = null, order = null, qflow = null, mouth = null, coastDist = null;
+  // ---- rivers: routing cache, refreshed with every reclassification -------
+  const recv = new Int32Array(N), mouth = new Int32Array(N), qflow = new Float32Array(N), coastDist = new Uint16Array(N);
+  const filled = new Float32Array(N), seen = new Uint8Array(N), heap = new Int32Array(N), orderAll = new Int32Array(N);
+  let order = null;
   function route() {
-    recv = new Int32Array(N).fill(-1); mouth = new Int32Array(N).fill(-1);
-    qflow = new Float32Array(N); coastDist = new Uint16Array(N).fill(65535);
-    const filled = new Float32Array(N), seen = new Uint8Array(N);
-    order = new Int32Array(N); let nOrder = 0;
+    recv.fill(-1); mouth.fill(-1); qflow.fill(0); coastDist.fill(65535); seen.fill(0);
+    let nOrder = 0, hn = 0;
     // binary heap keyed on filled height
-    const heap = new Int32Array(N); let hn = 0;
-    const key = (k) => filled[k];
-    const push = (k) => { let c = hn++; heap[c] = k; while (c > 0) { const p = (c - 1) >> 1; if (key(heap[p]) <= key(heap[c])) break; [heap[p], heap[c]] = [heap[c], heap[p]]; c = p; } };
-    const pop = () => { const top = heap[0]; heap[0] = heap[--hn]; let c = 0; for (;;) { const l = 2 * c + 1, r = l + 1; let m = c; if (l < hn && key(heap[l]) < key(heap[m])) m = l; if (r < hn && key(heap[r]) < key(heap[m])) m = r; if (m === c) break; [heap[m], heap[c]] = [heap[c], heap[m]]; c = m; } return top; };
-    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
-      const k = j * W + i;
+    const push = (k) => {
+      let c = hn++; const fk = filled[k];
+      while (c > 0) { const p = (c - 1) >> 1, hp = heap[p]; if (filled[hp] <= fk) break; heap[c] = hp; c = p; }
+      heap[c] = k;
+    };
+    const pop = () => {
+      const top = heap[0], last = heap[--hn], fl = filled[last];
+      let c = 0;
+      for (;;) {
+        const l = 2 * c + 1; if (l >= hn) break;
+        const r = l + 1; const m = r < hn && filled[heap[r]] < filled[heap[l]] ? r : l;
+        if (filled[heap[m]] >= fl) break;
+        heap[c] = heap[m]; c = m;
+      }
+      if (hn > 0) heap[c] = last;
+      return top;
+    };
+    for (let q = 0; q < band.length; q++) {
+      const k = band[q];
       if (!wet[k]) continue;
+      const j = (k / W) | 0, i = k - j * W;
       seen[k] = 1;
-      for (const [a, b] of NB8) { const n = nbIndex(j, i, a, b); if (n >= 0 && !wet[n]) { filled[k] = sea; push(k); mouth[k] = k; coastDist[k] = 0; break; } }
+      for (let d = 0; d < 8; d++) { const n = nbIndex(j, i, NB8[d][0], NB8[d][1]); if (n >= 0 && !wet[n]) { filled[k] = sea; push(k); mouth[k] = k; coastDist[k] = 0; break; } }
     }
     while (hn) {
-      const c = pop(), j = Math.floor(c / W), i = c - j * W;
-      if (!wet[c]) order[nOrder++] = c;
-      for (const [a, b] of NB8) {
-        const n = nbIndex(j, i, a, b);
+      const c = pop(), j = (c / W) | 0, i = c - j * W;
+      if (!wet[c]) orderAll[nOrder++] = c;
+      for (let d = 0; d < 8; d++) {
+        const n = nbIndex(j, i, NB8[d][0], NB8[d][1]);
         if (n < 0 || seen[n] || wet[n]) continue;
         seen[n] = 1;
         filled[n] = Math.max(z[n], filled[c] + 1e-3);
@@ -299,44 +389,50 @@ export function evolveCoast(opts) {
       }
     }
     for (let o = nOrder - 1; o >= 0; o--) {
-      const c = order[o], j = Math.floor(c / W);
+      const c = orderAll[o], j = (c / W) | 0;
       qflow[c] += runoff[c] * area[j];
       if (recv[c] >= 0 && !wet[recv[c]]) qflow[recv[c]] += qflow[c];
     }
-    order = order.subarray(0, nOrder);
+    // only cells near the coast with a real river are ever cut
+    let n = 0;
+    for (let o = 0; o < nOrder; o++) { const c = orderAll[o]; if (recv[c] >= 0 && coastDist[c] <= RIVER_BAND && qflow[c] >= QMIN) orderAll[n++] = c; }
+    order = orderAll.subarray(0, n);
   }
-  const RIVER_BAND = 14, kR = 8e-4, QMIN = 5e8;    // m3/yr: only large rivers cut valleys
+  // Rivers gain only with the square root of `rate`: incision is limited by
+  // carrying the load away and by the outlet's base level, and a linear gain
+  // cut kilometre-deep gorges into steep coastal relief at the top levels.
+  const riverRate = Math.sqrt(rate);
+  const RIVER_BAND = 14, kR = 8e-4 * riverRate, QMIN = 5e8, CUT_MAX = 10 * riverRate;    // m3/yr: only large rivers cut valleys
   function incise() {
     if (!order) return;
     for (let o = 0; o < order.length; o++) {
       const c = order[o], r = recv[c];
-      if (r < 0 || coastDist[c] > RIVER_BAND || qflow[c] < QMIN) continue;
-      const j = Math.floor(c / W), i = c - j * W, jr = Math.floor(r / W), ir = r - jr * W;
+      const j = (c / W) | 0, i = c - j * W, jr = (r / W) | 0, ir = r - jr * W;
       const dist = Math.hypot((((ir - i + W + W / 2) % W) - W / 2) * dxj[j], (jr - j) * dy);
       const slope = Math.max(0, z[c] - Math.max(z[r], sea)) / dist;
       let cut = kR * Math.sqrt(qflow[c]) * slope * (coastDist[c] < 3 ? 1 : 0.7);
-      cut = Math.min(cut, 10, Math.max(0, z[c] - Math.max(z[r], sea) - 0.5));
+      cut = Math.min(cut, CUT_MAX, Math.max(0, z[c] - Math.max(z[r], sea) - 0.5));
       if (cut <= 0) continue;
       z[c] -= cut;
       const v = cut * area[j], m = mouth[c];
       riverEroded += v;
-      if (m >= 0) sed[m] += v / area[Math.floor(m / W)];
+      if (m >= 0) sed[m] += v / area[(m / W) | 0];
       else z[c] += cut;   // no outlet: nothing moves
     }
   }
 
-  classify(); exposure();
+  classify(); exposure(false);
   for (let it = 0; it < iters; it++) {
     if (shouldStop && shouldStop()) return null;
-    if (it > 0 && it % 10 === 0) { classify(); exposure(); }
-    if (it % 10 === 0 && runoff.some((x) => x > 0)) { classify(); route(); }
+    if (it > 0 && it % every === 0) { classify(); exposure(it % refresh !== 0); }
+    if (it % refresh === 0 && anyRunoff) route();
     // ---- erosion of land touching water
-    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
-      const k = j * W + i;
-      if (wet[k]) continue;
+    for (let q = 0; q < front.length; q++) {
+      const k = front[q];
+      const j = (k / W) | 0, i = k - j * W;
       let eMax = 0, wetSides = 0, best = -1;
       for (let n4 = 0; n4 < 4; n4++) {
-        const [a, b] = NB8[n4]; const n = nbIndex(j, i, a, b);
+        const n = nbIndex(j, i, NB8[n4][0], NB8[n4][1]);
         if (n < 0 || !wet[n]) continue;
         wetSides++;
         if (E[n] >= eMax) { eMax = E[n]; best = n; }
@@ -349,50 +445,57 @@ export function evolveCoast(opts) {
       z[k] -= drop;
       const v = drop * area[j];
       eroded += v;
-      sed[best] += v / area[Math.floor(best / W)];
+      sed[best] += v / area[(best / W) | 0];
     }
     incise();
-    // ---- alongshore transport, then deposition
-    const moved = new Float64Array(N);
-    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
-      const k = j * W + i;
+    // ---- alongshore transport, then deposition (sediment never leaves the band)
+    for (let q = 0; q < band.length; q++) moved[band[q]] = 0;
+    for (let q = 0; q < band.length; q++) {
+      const k = band[q];
       if (sed[k] <= 0) continue;
       if (!wet[k]) { moved[k] += sed[k]; continue; }
+      const j = (k / W) | 0, i = k - j * W, dirs = DIRS[j];
       // shore normal (toward land) from the land around the cell
       let ne = 0, nn = 0;
-      for (const [a, b] of NB8) { const n = nbIndex(j, i, a, b); if (n >= 0 && !wet[n]) { const d = nbDir(j, a, b); ne += d[0]; nn += d[1]; } }
+      for (let d = 0; d < 8; d++) { const n = nbIndex(j, i, NB8[d][0], NB8[d][1]); if (n >= 0 && !wet[n]) { ne += dirs[d][0]; nn += dirs[d][1]; } }
       const nl = Math.hypot(ne, nn);
       if (nl < 1e-6 || E[k] <= 0) { moved[k] += sed[k]; continue; }
       ne /= nl; nn /= nl;
-      const wnd = windToward(rowLat(j, H), spin);
+      const wnd = WIND[j];
       const cosT = wnd[0] * ne + wnd[1] * nn;          // waves heading onto the shore
       const sinT = wnd[0] * -nn + wnd[1] * ne;          // along the tangent (-nn, ne)
       const frac = cosT > 0 ? Math.min(0.85, kQ * E[k] * 2 * Math.abs(sinT) * cosT) : 0;
       if (frac <= 0.01) { moved[k] += sed[k]; continue; }
       const te = Math.sign(sinT) * -nn, tn = Math.sign(sinT) * ne;
       let target = -1, bestDot = 0.3;
-      for (const [a, b] of NB8) {
-        const n = nbIndex(j, i, a, b);
+      for (let d = 0; d < 8; d++) {
+        const n = nbIndex(j, i, NB8[d][0], NB8[d][1]);
         if (n < 0 || !wet[n]) continue;
-        const d = nbDir(j, a, b), dot = d[0] * te + d[1] * tn;
+        const dot = dirs[d][0] * te + dirs[d][1] * tn;
         if (dot > bestDot) { bestDot = dot; target = n; }
       }
       if (target < 0) { moved[k] += sed[k]; continue; }
       const go = sed[k] * frac;
-      moved[target] += go * (area[j] / area[Math.floor(target / W)]);
+      moved[target] += go * (area[j] / area[(target / W) | 0]);
       moved[k] += sed[k] - go;
     }
-    sed.set(moved);
-    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
-      const k = j * W + i;
+    for (let q = 0; q < band.length; q++) {
+      const k = band[q]; sed[k] = moved[k];
       if (sed[k] <= 0) continue;
+      const j = (k / W) | 0;
       const depth = sea - z[k];
       if (depth > closure) {
         // beyond the closure depth: a share settles as a thin offshore layer
         const d = sed[k] * 0.3; z[k] += d; sed[k] -= d; depositedDeep += d * area[j];
         continue;
       }
-      const room = Math.max(0, sea + BERM - z[k]);
+      // sediment builds above the sea only where it rests against land
+      // (beaches, spits, tombolos grow out from the shore); a detached shoal
+      // stays at least 1 m under water instead of popping up as an islet
+      let top = sea - 1;
+      { const j2 = j, i2 = k - j * W;
+        for (let d = 0; d < 8; d++) { const n = nbIndex(j2, i2, NB8[d][0], NB8[d][1]); if (n >= 0 && z[n] >= sea) { top = sea + BERM; break; } } }
+      const room = Math.max(0, top - z[k]);
       if (room <= 0) continue;
       const shelter = 1 - 0.75 * Math.min(1, E[k] * 1.5);
       const d = Math.min(room, sed[k] * Math.min(1, kD * (0.4 + shelter) * (1 + Math.max(0, closure - depth) / closure)));
@@ -479,9 +582,10 @@ export function evolveCoast(opts) {
 export function evolveIce(opts) {
   const { bed, W, H, sea, temp, precip, iceStart, seaIceShare = null, radius, gravity = 9.80665, obliquity = 23.44, cryo,
     level, onProgress = null, shouldStop = null } = opts;
-  const years = opts.years ?? (ICE_YEARS[level] || 0);
-  const GW = 180, GH = 90, G = GW * GH, f8 = W / GW;
-  const dt = 50, steps = Math.round(years / dt);
+  const plan = opts.plan ?? ICE_LEVELS[level] ?? { years: 0, grid: 2 };
+  const years = opts.years ?? plan.years;
+  const GW = Math.round(360 / plan.grid), GH = GW / 2, G = GW * GH, f8 = W / GW, fI = 720 / GW;
+  const dt = plan.dt || 50, steps = Math.round(years / dt);
   const dy = (Math.PI * radius) / GH;
   const dx = new Float64Array(GH), area = new Float64Array(GH), amp = new Float64Array(GH), qw = new Float64Array(GH);
   const obl = Math.min(obliquity, 180 - obliquity) * DEG;
@@ -503,9 +607,36 @@ export function evolveIce(opts) {
     for (let b = 0; b < f8; b++) for (let a = 0; a < f8; a++) s += bed[(j * f8 + b) * W + i * f8 + a];
     b0[j * GW + i] = s / (f8 * f8);
     let h = 0;
-    for (let b = 0; b < 4; b++) for (let a = 0; a < 4; a++) h += iceStart[(j * 4 + b) * 720 + i * 4 + a];
-    Hs[j * GW + i] = h / 16;
+    for (let b = 0; b < fI; b++) for (let a = 0; a < fI; a++) h += iceStart[(j * fI + b) * 720 + i * fI + a];
+    Hs[j * GW + i] = h / (fI * fI);
   }
+  // Climate on the ice grid. The stage fields are 2-degree; on the 2-degree
+  // grid they are used as they are. On a finer grid they are interpolated and
+  // the temperature is moved to each cell's own surface height with the
+  // lapse rate (6.5 K/km), so a range the 2-degree mean flattened is as cold
+  // on its crests as its height says. Precipitation is only interpolated.
+  const onGrid = (src, base) => {
+    if (GW === 180) return src;
+    const out = new Float64Array(G);
+    for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+      const k = j * GW + i;
+      out[k] = coarseAt(src, 180, 90, i, j, GW, GH) + (base ? -0.0065 * (surfFine[k] - coarseAt(surfCoarse, 180, 90, i, j, GW, GH)) : 0);
+    }
+    return out;
+  };
+  let surfFine = null, surfCoarse = null;
+  if (GW !== 180) {
+    surfFine = new Float64Array(G); surfCoarse = new Float32Array(180 * 90);
+    for (let k = 0; k < G; k++) surfFine[k] = Math.max(b0[k], sea) + Hs[k];
+    const g2 = W / 180, f2 = 720 / 180;
+    for (let j = 0; j < 90; j++) for (let i = 0; i < 180; i++) {
+      let sb = 0, sh = 0;
+      for (let b = 0; b < g2; b++) for (let a = 0; a < g2; a++) sb += Math.max(bed[(j * g2 + b) * W + i * g2 + a], sea);
+      for (let b = 0; b < f2; b++) for (let a = 0; a < f2; a++) sh += iceStart[(j * f2 + b) * 720 + i * f2 + a];
+      surfCoarse[j * 180 + i] = sb / (g2 * g2) + sh / (f2 * f2);
+    }
+  }
+  const Tg = onGrid(temp, true), Pg = onGrid(precip, false);
   // seasonal half-range from the cryosphere rules (insolation contrast and distance to sea)
   const land0 = new Uint8Array(G); for (let k = 0; k < G; k++) land0[k] = b0[k] >= sea ? 1 : 0;
   const dSeaDist = distanceTo(land0.map((v) => 1 - v), GW, GH, radius);
@@ -566,6 +697,17 @@ export function evolveIce(opts) {
   const PACK_RESIDENCE_YR = 6, SHELF_MAX_DEPTH_M = 1000, NB4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
   const LAMBDA = 1.9, DALPHA_LAND = 0.30, DALPHA_SEA = 0.35, ATMOS_PASS = globalThis.__AK_PASS ?? 0.5;
   const A_GLEN = 1e-16, rhoG = RHO_I * gravity, C_D = (2 * A_GLEN * rhoG ** 3) / 5;
+  // basal sliding (Weertman, m = 3): u_b = C_S tau_b^3 where the bed is at the
+  // melting point, taken as thick ice (insulated base) ramping in over
+  // 1000-2000 m; flux u_b H gives a diffusivity C_S (rho g)^3 H^4 |grad s|^2.
+  // Only between cells whose bed is above the sea (marine margins would
+  // otherwise advance and ground), and never in the base-climate bias
+  // measurement below (slideOn), so sliding is a real change of the ice,
+  // not something the anomaly correction pays back as extra snow.
+  const SLIDE = plan.slide || 0, C_S = SLIDE * (2 * A_GLEN * 2000) / 5;
+  const C_SR = C_S * rhoG ** 3;
+  let slideOn = true;
+  const slideD = (h) => { if (!SLIDE || !slideOn || h <= 1000) return 0; const h2 = h * h; return C_SR * h2 * h2 * Math.min(1, (h - 1000) / 1000); };
   const K_ICE = 2.2, L_F = 3.34e5, TF = -1.8, F_GEO = 0.087, F_OCEAN = 8, LAPSE = 0.0065, DDF = 0.006;
   let dTfb = 0, oceanArea = 0, seaIceFrac = 0, openOcean = 1, openOcean0 = -1;
   const fluxE = new Float64Array(G), fluxN = new Float64Array(G), outSum = new Float64Array(G);
@@ -638,7 +780,8 @@ export function evolveIce(opts) {
   };
   const isFloating = (k, b) => b < s && (s - b) * RHO_W >= Hc[k] * RHO_I;
   // ---- the shallow-ice flow: net volume change per cell (m3/yr) into `net`
-  const net = new Float64Array(G);
+  const net = new Float64Array(G), speed = new Float64Array(G);
+  let wantSpeed = false;
   function flow(limitDt) {
     for (let k = 0; k < G; k++) sv[k] = surface(k);
     fluxE.fill(0); fluxN.fill(0);
@@ -651,7 +794,7 @@ export function evolveIce(opts) {
         const He = 0.5 * (Hc[k] + Hc[e]);
         if (He > 1) {
           const g = (sv[e] - sv[k]) / dxe;
-          const D = Math.min(dmaxE, C_D * He ** 5 * g * g);
+          const D = Math.min(dmaxE, (C_D * He ** 5 + (bk(k) >= s && bk(e) >= s ? slideD(He) : 0)) * g * g);
           fluxE[k] = -D * g * dy;                           // m3/yr through the east face
         }
         if (j + 1 < GH) {
@@ -660,7 +803,7 @@ export function evolveIce(opts) {
             const g = (sv[n] - sv[k]) / dy;
             const face = 0.5 * (dx[j] + dx[j + 1]);
             const dmaxN = (0.2 * dy * Math.min(area[j], area[j + 1])) / face / dt;
-            const D = Math.min(dmaxN, C_D * Hn ** 5 * g * g);
+            const D = Math.min(dmaxN, (C_D * Hn ** 5 + (bk(k) >= s && bk(n) >= s ? slideD(Hn) : 0)) * g * g);
             fluxN[k] = -D * g * face;
           }
         }
@@ -687,6 +830,18 @@ export function evolveIce(opts) {
       if (j > 0) v += fluxN[(j - 1) * GW + i];
       net[k] = v;
     }
+    if (wantSpeed) {
+      // depth-mean ice speed (m/yr) of each cell from its four face fluxes
+      for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+        const k = j * GW + i;
+        if (Hc[k] <= 1) { speed[k] = 0; continue; }
+        const wI = j * GW + ((i - 1 + GW) % GW);
+        const ue = 0.5 * (fluxE[k] + fluxE[wI]) / (Hc[k] * dy);
+        const fN = j + 1 < GH ? fluxN[k] : 0, fS = j > 0 ? fluxN[(j - 1) * GW + i] : 0;
+        const un = 0.5 * (fN + fS) / (Hc[k] * dx[j]);
+        speed[k] = Math.hypot(ue, un);
+      }
+    }
   }
   // ---- calving: floating ice next to open water breaks off (e-folding 500 yr)
   const CALVE_YR = 500;
@@ -708,16 +863,16 @@ export function evolveIce(opts) {
   // Computed from this body's own fields; no place or body is named.
   const corr = new Float64Array(G), corrIceFree = new Uint8Array(G);
   {
-    const Tb = opts.baseTemp || temp, Pb = opts.basePrecip || precip, Ib = opts.baseIce || iceStart;
+    const Tb = onGrid(opts.baseTemp || temp, true), Pb = onGrid(opts.basePrecip || precip, false), Ib = opts.baseIce || iceStart;
     const keep = Float64Array.from(Hc);
     for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
       let h = 0;
-      for (let b = 0; b < 4; b++) for (let a = 0; a < 4; a++) h += Ib[(j * 4 + b) * 720 + i * 4 + a];
-      Hc[j * GW + i] = h / 16;
+      for (let b = 0; b < fI; b++) for (let a = 0; a < fI; a++) h += Ib[(j * fI + b) * 720 + i * fI + a];
+      Hc[j * GW + i] = h / (fI * fI);
     }
     for (let k = 0; k < G; k++) sv[k] = surface(k);
     const s0 = s; s = 0;
-    flow(0);
+    slideOn = false; flow(0); slideOn = true;
     for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
       const k = j * GW + i, b = b0[k];
       // (open sea is included: sea ice that grounds on a shallow shelf and is
@@ -762,7 +917,7 @@ export function evolveIce(opts) {
     for (let k = 0; k < G; k++) sv[k] = surface(k);
     for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
       const k = j * GW + i, b = bk(k), fl = isFloating(k, b);
-      let dh = balance(k, j, temp[k], precip[k], dTfb, b, fl);
+      let dh = balance(k, j, Tg[k], Pg[k], dTfb, b, fl);
       if ((Hc[k] > 1 || corrIceFree[k]) && !fl) dh -= corr[k];
       if (fl && Hc[k] > 1) dh -= calving(k, j, i);
       Hc[k] = fl ? growImplicit(Hc[k], dh, condC, dt) : Math.max(0, Hc[k] + dh * dt);
@@ -799,6 +954,15 @@ export function evolveIce(opts) {
     if (onProgress && step % 20 === 0) onProgress((step + 1) / steps);
   }
   feedbackAndSea();
+  // ice speed at the end state (one flow evaluation, no time step)
+  wantSpeed = true; flow(0); wantSpeed = false;
+  let vMax = 0, vSum = 0, vArea = 0, fastArea = 0;
+  for (let k = 0; k < G; k++) {
+    if (Hc[k] <= 100 || isFloating(k, bk(k))) continue;
+    const a = area[Math.floor(k / GW)];
+    vMax = Math.max(vMax, speed[k]); vSum += speed[k] * a; vArea += a;
+    if (speed[k] > 100) fastArea += a;
+  }
 
   // ---- back to the display grids
   const iceH = new Float32Array(720 * 360), iceKind = new Uint8Array(720 * 360);
@@ -831,6 +995,9 @@ export function evolveIce(opts) {
     iceH, iceKind, depression, seaLevel: s, dSea: s - sea, dTfb,
     stats: {
       years, dTfb, dSea: s - sea, iceVolumeKm3: vol / 1e9, maxThicknessM: maxH,
+      // grounded ice thicker than 100 m: mean and fastest depth-mean speed, and
+      // the area flowing faster than 100 m/yr (ice streams)
+      meanSpeedMYr: vArea > 0 ? vSum / vArea : 0, maxSpeedMYr: vMax, fastFlowKm2: fastArea / 1e6,
       landIceKm2: landIceArea / 1e6, groundedMarineKm2: marineArea / 1e6, floatingKm2: floatArea / 1e6,
       oceanKm2: oceanA / 1e6, oceanIceShare: oceanA > 0 ? (floatArea + marineArea) / oceanA : 0,
       // ice resting on the sea floor where the sea was shallow; the rest of the ocean is liquid beneath its ice

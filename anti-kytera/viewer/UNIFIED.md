@@ -108,3 +108,11 @@
 - `js/stage-respond.js`：`update(..., force)`、`bedChanged()`。
 - `js/globe3d.js`：長期変動で地形・氷面が変わったら段階メッシュを作り直す。
 - `js/map2d.js`：上記の 2D 変更。
+
+## 強さの調整（2026-12-11、別ブランチ `claude/anti-kytera-unified-strength`）
+
+長期変動の強さを作り直した（新 中＝旧 極、強・極はさらに大きく）。詳細・比較表・
+画像は `EVOLVE.md` 第5節と `docs/strength/`。試遊版は
+`previews/anti-kyterra-unified-strength/`（コードだけを載せ、データはこの統合版の
+公開物を読む。`tools/unified/overlay_preview.py` がデータの同一性を確かめる）。
+この統合版の公開物と PR #35 は変更しない。

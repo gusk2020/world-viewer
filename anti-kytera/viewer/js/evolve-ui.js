@@ -83,6 +83,9 @@ export function createEvolveUI({ context, onResult }) {
       status += `\n計算 ${(st.ms / 1000).toFixed(1)} 秒${applied.cached ? "（同じ条件の結果を再利用）" : ""}`;
       if (comparing) status = "比較中：元の地形（処理前）を表示しています。\n" + status;
     } else status = "OFF：元の地形・気候のまま。強さを選んで「適用」で計算します（強さは実際の年数ではありません）。";
+    // 強・極 are heavier: say so before the press, not after
+    if ((settings.coast >= 4 || settings.ice >= 4) && !running && (!applied || !c || applied.key !== c.key))
+      status += "\n強・極は変化を大きくした分、計算に時間がかかります（目安 数十秒・途中で中止できます）。";
     $("evolve-status").textContent = status;
     $("evolve-open").classList.toggle("active", Boolean(applied));
     $("evolve-open").textContent = applied ? "変動●" : "変動";
