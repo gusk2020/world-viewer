@@ -13,13 +13,19 @@ Refuses (exit 1) unless every data file is unchanged: `git diff` between the
 commit the unified preview was published from and HEAD may touch only code,
 documentation, tests and workflows.
 
-usage: overlay_preview.py <unified-source-sha> <dest-viewer-dir> <site-prefix>
+usage: overlay_preview.py <unified-source-sha> <dest-viewer-dir> <site-prefix> [preview-folder]
+
+preview-folder is this preview's own folder under previews/ (where its js/ and
+css/ are served). It defaults to anti-kyterra-unified-strength, the preview
+this script was first written for; every other preview must pass its own,
+or its page loads that preview's code instead of its own.
 """
 import fnmatch, re, subprocess, sys, shutil, pathlib
 
 src_sha, dest, site = sys.argv[1], pathlib.Path(sys.argv[2]), sys.argv[3].rstrip("/")
+folder = sys.argv[4] if len(sys.argv) > 4 else "anti-kyterra-unified-strength"
 ALLOWED = ["anti-kytera/viewer/js/*", "anti-kytera/viewer/css/*", "anti-kytera/viewer/index.html",
-           "anti-kytera/viewer/docs/*", "*.md", "*.txt", "tools/*", ".github/*"]
+           "anti-kytera/viewer/docs/*", "anti-kytera/viewer/gallery/*", "*.md", "*.txt", "tools/*", ".github/*"]
 changed = subprocess.run(["git", "diff", "--name-only", src_sha, "HEAD"], check=True, capture_output=True, text=True).stdout.split()
 bad = [p for p in changed if not any(fnmatch.fnmatch(p, a) for a in ALLOWED)]
 if bad:
@@ -31,8 +37,9 @@ if dest.exists(): shutil.rmtree(dest)
 dest.mkdir(parents=True)
 shutil.copytree(v / "js", dest / "js")
 shutil.copytree(v / "css", dest / "css")
+if (v / "gallery").exists(): shutil.copytree(v / "gallery", dest / "gallery")
 html = (v / "index.html").read_text(encoding="utf-8")
-own = f"{site}/previews/anti-kyterra-unified-strength/anti-kytera/viewer"
+own = f"{site}/previews/{folder}/anti-kytera/viewer"
 data = f"{site}/previews/anti-kyterra-unified/anti-kytera/viewer/"
 html, n1 = re.subn(r'href="\./css/style\.css"', f'href="{own}/css/style.css"', html)
 html, n2 = re.subn(r'src="\./js/main\.js"', f'src="{own}/js/main.js"', html)

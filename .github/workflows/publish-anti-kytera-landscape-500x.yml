@@ -1,0 +1,105 @@
+name: Publish and verify the landscape-500x Anti-KyTerra preview
+
+# Isolated preview of claude/anti-kytera-landscape-500x (terrain change raised
+# to 20/50/100/200/500x the PR #36 極, with the comparison gallery). Writes
+# only previews/anti-kyterra-landscape-500x/ on the Pages source branch
+# (refuses any other path) and never touches any existing preview.
+# A code overlay (tools/unified/overlay_preview.py, given this preview's own
+# folder so the page loads THIS branch's main.js): index.html, js/, css/ and
+# gallery/; every data file is read from the published unified preview, and
+# the script refuses unless this branch's data files are identical to the
+# commit that preview was built from. Then waits for Pages, runs the
+# phone-width tests against the live URL and records the result in
+# anti-kytera/viewer/LANDSCAPE-live-check.txt.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/anti-kytera-landscape-500x]
+    paths:
+      - '.github/workflows/publish-anti-kytera-coast-smoothing.yml'
+      - 'tools/unified/publish_trigger_landscape.txt'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: anti-kyterra-landscape-500x-pages
+  cancel-in-progress: false
+
+env:
+  LIVE: https://gusk2020.github.io/world-viewer/previews/anti-kyterra-landscape-500x
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Node tests (no browser)
+        run: |
+          node tools/unified/test_evolve.mjs > /tmp/node-tests.txt 2>&1; echo "N=$?" >> "$GITHUB_ENV"
+          tail -3 /tmp/node-tests.txt
+      - name: Publish the code overlay under an isolated Pages preview folder
+        run: |
+          set -euo pipefail
+          git fetch origin climate-v1-stable-ui
+          git worktree add -b preview-publish ../pages origin/climate-v1-stable-ui
+          src=$(git -C ../pages show HEAD:previews/anti-kyterra-unified/PREVIEW_SOURCE.txt | awk '{print $3}')
+          echo "unified preview built from $src"
+          dest='../pages/previews/anti-kyterra-landscape-500x'
+          rm -rf "$dest"
+          python3 tools/unified/overlay_preview.py "$src" "$dest/anti-kytera/viewer" /world-viewer anti-kyterra-landscape-500x
+          printf 'Preview source: %s\nData: previews/anti-kyterra-unified (source %s)\n' "$GITHUB_SHA" "$src" > "$dest/PREVIEW_SOURCE.txt"
+          cd ../pages
+          git add -A previews/anti-kyterra-landscape-500x
+          changed=$(git diff --cached --name-only | grep -v '^previews/anti-kyterra-landscape-500x/' || true)
+          if [ -n "$changed" ]; then echo "Unexpected paths: $changed" >&2; exit 1; fi
+          if git diff --cached --quiet; then echo 'Preview already current'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m 'Publish isolated landscape-500x Anti-KyTerra preview (code overlay)'
+          for i in 1 2 3 4; do git push origin HEAD:climate-v1-stable-ui && break; git pull --rebase origin climate-v1-stable-ui; sleep $((i * 10)); done
+          du -sh previews/anti-kyterra-landscape-500x
+          git ls-tree -r -l HEAD | awk '{s+=$4} END {printf "Pages branch total %.0f MB\n", s/1e6}'
+      - name: Wait for Pages to serve this commit
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS "$LIVE/PREVIEW_SOURCE.txt?n=$i" | grep -q "$GITHUB_SHA"; then echo "live after $i checks"; exit 0; fi
+            sleep 20
+          done
+          echo "Pages did not serve $GITHUB_SHA in 20 minutes" >&2; exit 1
+      - name: Install phone-width browser
+        run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Phone-width tests against the live preview
+        run: |
+          set +e
+          U="$LIVE/anti-kytera/viewer/index.html"
+          curl -fsS "$U" | grep -q '地形大変化' && curl -fsS "$U" | grep -q 'previews/anti-kyterra-landscape-500x/anti-kytera/viewer/js/main.js' && curl -fsS "$LIVE/anti-kytera/viewer/gallery/index.html" | grep -q '地形大変化'; t=$?
+          PREVIEW_URL="$U" OUT=/tmp/unified.json node tools/unified/smoke_unified.mjs > /tmp/unified.txt 2>&1; a=$?
+          PREVIEW_URL="$U" RESULT_FILE=/tmp/eras.txt node tools/smoke_earth_eras.mjs > /dev/null 2>&1; b=$?
+          PREVIEW_URL="$U" node tools/smoke_expanded.mjs > /tmp/bodies.txt 2>&1; c=$?
+          PREVIEW_URL="$U" OUT=/tmp/times.txt node tools/unified/time_strength.mjs > /tmp/times-log.txt 2>&1; d=$?
+          { echo "live check $(date -u +%FT%TZ) source $GITHUB_SHA"; echo "url $U";
+            echo "page is the landscape build (own code, gallery) exit $t";
+            echo "node tests exit $N"; tail -2 /tmp/node-tests.txt;
+            echo "unified smoke exit $a"; tail -12 /tmp/unified.txt;
+            echo "earth eras smoke exit $b"; tail -6 /tmp/eras.txt;
+            echo "16 bodies smoke exit $c"; tail -2 /tmp/bodies.txt;
+            echo "strength timing (runner browser) exit $d"; cat /tmp/times-log.txt; } > /tmp/live-check.txt
+          cat /tmp/live-check.txt
+          echo "T=$t" >> "$GITHUB_ENV"; echo "A=$a" >> "$GITHUB_ENV"; echo "B=$b" >> "$GITHUB_ENV"; echo "C=$c" >> "$GITHUB_ENV"; echo "D=$d" >> "$GITHUB_ENV"
+      - name: Record the live check on the development branch
+        if: always()
+        run: |
+          [ -f /tmp/live-check.txt ] || exit 0
+          git checkout -q "${{ github.ref_name }}" && git pull -q --rebase origin "${{ github.ref_name }}"
+          cp /tmp/live-check.txt anti-kytera/viewer/LANDSCAPE-live-check.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add anti-kytera/viewer/LANDSCAPE-live-check.txt
+          git commit -q -m "Landscape preview: live check [skip ci]" || exit 0
+          for i in 1 2 3; do git push origin HEAD:"${{ github.ref_name }}" && break; git pull -q --rebase origin "${{ github.ref_name }}"; done
+          [ "$N" = 0 ] && [ "$T" = 0 ] && [ "$A" = 0 ] && [ "$B" = 0 ] && [ "$C" = 0 ] && [ "$D" = 0 ]

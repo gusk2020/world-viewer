@@ -10,7 +10,7 @@
 //  - a result belongs to one body/era: switching world clears it and the cache;
 //  - a run happens in a Web Worker; 中止 terminates it and leaves the screen
 //    as it was.
-import { LEVEL_NAMES, seedOf } from "./evolve-core.js";
+import { LEVEL_NAMES, STRENGTH_TARGETS, seedOf } from "./evolve-core.js";
 import { BASE_MEAN_C } from "./stage-respond.js";
 
 const $ = (id) => document.getElementById(id);
@@ -28,7 +28,7 @@ export function createEvolveUI({ context, onResult }) {
   function chips(containerId, name) {
     const box = $(containerId);
     box.replaceChildren(...LEVEL_NAMES.map((label, i) => Object.assign(document.createElement("button"), {
-      type: "button", textContent: label, onclick: () => { settings[name] = i; render(); },
+      type: "button", textContent: label, title: name === "coast" && i ? `旧「極」の${STRENGTH_TARGETS[i]}倍` : "", onclick: () => { settings[name] = i; render(); },
       className: settings[name] === i ? "selected" : "", ariaLabel: `${name === "coast" ? "海岸" : "氷床"} ${label}`,
     })));
     [...box.children].forEach((b, i) => (b.dataset.level = String(i)));
@@ -68,13 +68,15 @@ export function createEvolveUI({ context, onResult }) {
       }
       if (st.coast) {
         const k = st.coast;
-        status += `\nならし：斜面・クレーターの縁から低地へ 延べ ${((k.creptM3 || 0) / 1e12).toFixed(0)} 千km³ 移動` +
+        status += `\nならし：陸の高さが平均 ${Math.round(k.meanAbsDzLand ?? k.meanAbsDzLandM ?? 0)} m 変化・陸から海へ運ばれた土砂 ${((k.drainedToSeaM3 || 0) / 1e12).toFixed(0)} 千km³（海や湖を岸から一様に埋め、残りは深海底へ）` +
           `\n海岸：侵食 ${(k.erodedM3 / 1e12).toFixed(1)} 千km³（うち川 ${(k.riverErodedM3 / 1e12).toFixed(1)}）＝ 沿岸に堆積 ${(k.depositedShoreM3 / 1e12).toFixed(1)}＋沖へ ${((k.depositedOffshoreM3 + k.settledInTransitM3) / 1e12).toFixed(1)}（収支の誤差 ${(100 * k.balanceRelative).toExponential(0)}%）` +
           `\n陸地 +${(k.landGainedKm2 / 1e3).toFixed(0)}千 / −${(k.landLostKm2 / 1e3).toFixed(0)}千 km²・海岸線 ${Math.round(k.coastLengthBeforeKm / 1e3)}→${Math.round(k.coastLengthAfterKm / 1e3)} 千km`;
       }
       status += `\n計算 ${(st.ms / 1000).toFixed(1)} 秒${applied.cached ? "（同じ条件の結果を再利用）" : ""}`;
       if (comparing) status = "比較中：元の地形（処理前）を表示しています。\n" + status;
     } else status = "OFF：元の地形・気候のまま。強さを選んで「適用」で計算します（強さは実際の年数ではありません）。";
+    // the strength ladder of the terrain smoothing, always one line
+    if (settings.coast) status += `\n地形の強さ：${LEVEL_NAMES[settings.coast]}＝旧「極」の${STRENGTH_TARGETS[settings.coast]}倍を目標（水星の陸の平均高さ変化で比較。水星は全面が平らになる約170倍が上限で、強・極はそこに近づく）`;
     // 強・極 are heavier: say so before the press, not after
     if ((settings.coast >= 4 || settings.ice >= 4) && !running && (!applied || !c || applied.key !== c.key))
       status += "\n強・極は変化を大きくした分、計算に時間がかかります（目安 数十秒・途中で中止できます）。";

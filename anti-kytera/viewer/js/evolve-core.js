@@ -20,17 +20,22 @@ export const LEVEL_NAMES = ["OFF", "微", "弱", "中", "強", "極"];
 // coastline and land smoothing ("ならし"): iterations of erode -> transport ->
 // deposit, how much wave attack and river incision each iteration carries
 // (rate), how often the shore is re-found (every; refresh = full wave-exposure
-// and river pass), how far from the shore rivers cut (riverBand, cells) and
-// how many land-smoothing sweeps (diffuse, at kappa) run spread over the
-// iterations. Strength is measured on Mercury as the mean height change over
-// the land against the previous engine's 極 (EVOLVE.md section 6): about
-// 3x / 5x / 10x / 16x / 20x. Material is only moved, never made.
+// and river pass), how strongly rivers cut (river), and the land-smoothing
+// amount (smooth: kappa x time in grid cells^2, spent in `steps` implicit
+// steps that grow geometrically). Strength is the mean height change over the
+// land against the 極 of the engine before the smoothing redesign (PR #36),
+// on Mercury (EVOLVE.md section 7): targets 20x / 50x / 100x / 200x / 500x.
+// Mercury reaches 20x / 50x / 100x. It cannot reach 200x or 500x: planing all
+// of its land flat at sea level (and filling its shallow seas with the
+// debris) is ~169x, so 強 (~136x) approaches and 極 reaches that ceiling.
+// Bodies with more relief go further (Mars 極 ~790x). Nothing is made or lost.
+export const STRENGTH_TARGETS = [0, 20, 50, 100, 200, 500];
 export const COAST_LEVELS = [null,
-  { iterations: 40, rate: 1, every: 10, diffuse: 1, kappa: 0.02 },
-  { iterations: 90, rate: 1, every: 10, diffuse: 3, kappa: 0.02 },
-  { iterations: 160, rate: 1, every: 10, diffuse: 7, kappa: 0.02 },
-  { iterations: 240, rate: 4, every: 4, refresh: 20, diffuse: 13, kappa: 0.02 },
-  { iterations: 320, rate: 30, every: 3, refresh: 20, river: 2, diffuse: 20, kappa: 0.02 }];
+  { iterations: 100, rate: 4, every: 4, refresh: 20, river: 2, smooth: 0.6, steps: 12 },
+  { iterations: 110, rate: 6, every: 4, refresh: 20, river: 2, smooth: 9, steps: 16 },
+  { iterations: 120, rate: 8, every: 4, refresh: 20, river: 2, smooth: 1e3, steps: 14 },
+  { iterations: 120, rate: 10, every: 4, refresh: 20, river: 2, smooth: 1e4, steps: 16 },
+  { iterations: 120, rate: 10, every: 4, refresh: 20, river: 2, smooth: 1e7, steps: 18 }];
 // ice: model years of growth / melt / flow (50-year steps) and the ice grid
 // (degrees; the 1-degree path exists but is unused: it made very cold ice
 // thicker and was 4-5x slower). At a fixed temperature the ice reaches
@@ -257,7 +262,7 @@ export function evolveCoast(opts) {
   const WIND = []; for (let j = 0; j < H; j++) WIND.push(windToward(rowLat(j, H), spin));
 
   let eroded = 0, depositedShore = 0, depositedDeep = 0, riverEroded = 0;
-  const RAYS = 16, STEPS = 24;
+  const RAYS = 16, STEPS = 24, SHOAL = 30, SHOAL_LOSS = 0.8;
   const fetchMax = Math.min(600e3, 0.25 * Math.PI * radius);
   const stepLen = fetchMax / STEPS;
 
@@ -331,7 +336,7 @@ export function evolveCoast(opts) {
       let e = 0, wsum = 0;
       for (let r = 0; r < RAYS; r++) {
         const ceS = RAY_E[r], cnS = RAY_N[r], wgt = wts[r];
-        let fi = i + 0.5, fj = j + 0.5, dist = 0;
+        let fi = i + 0.5, fj = j + 0.5, dist = 0, att = 1;
         for (let s = 0; s < STEPS; s++) {
           const jr = Math.floor(fj);
           if (jr < 0 || jr >= H) { dist = fetchMax; break; }
@@ -339,10 +344,14 @@ export function evolveCoast(opts) {
           const jn = Math.floor(fj);
           if (jn < 0 || jn >= H) { dist = fetchMax; break; }
           let ii = Math.floor(fi) % W; if (ii < 0) ii += W;
-          if (!wet[jn * W + ii]) break;
+          const wk = jn * W + ii;
+          if (!wet[wk]) break;
+          // waves crossing water shallower than SHOAL lose energy to the bed:
+          // a wide platform or shelf in front of a coast shields it
+          if (z[wk] > sea - SHOAL) att *= SHOAL_LOSS;
           dist += stepLen;
         }
-        e += wgt * Math.sqrt(dist / fetchMax);
+        e += wgt * Math.sqrt(dist / fetchMax) * att;
         wsum += wgt;
       }
       E[k] = (e / wsum) * liq[k];
@@ -426,64 +435,515 @@ export function evolveCoast(opts) {
     }
   }
 
-  // ---- land smoothing: weathering, frost and wind creep (hillslope diffusion)
-  // A pair of neighbours exchanges q = kappa * dz of height, volume-exact
-  // (what one cell loses the other gains, scaled by cell area), so this
-  // moves material and never makes or destroys any. kappa grows with the
-  // slope (nonlinear creep: rims and scarps go first) and with wetness and
-  // freeze-thaw (precipitation; the share of the year near freezing), and is
-  // set in grid cells, so a level smooths the same number of cells on every
-  // body. Only ground above the wave base takes part: the deep sea floor is
-  // left as it is, and what creeps off a shore settles in the shallows.
-  const sweeps = plan.diffuse || 0, kap0 = plan.kappa || 0, SLOPE_C = 0.05, KMAX = 0.2;
+  // ---- land smoothing: weathering, frost and wind creep, rain wash and
+  // slope transport (hillslope diffusion, the Culling / transport-limited
+  // denudation law). Height moves between neighbours as a flux
+  // q = kappa * dz, volume-exact (what one cell loses the other gains,
+  // scaled by cell area), so material is only moved, never made or lost.
+  // kappa grows with the slope (nonlinear creep: rims and scarps go first)
+  // and with wetness and freeze-thaw (precipitation; the share of the year
+  // near freezing), and is set in grid cells, so a level smooths the same
+  // number of cells on every body. Only ground above the wave base takes
+  // part: the deep sea floor is left as it is, and what creeps off a shore
+  // builds out from it (a prograding fill), so the sea fills from its edges.
+  //
+  // The step is IMPLICIT (backward Euler, split into an east-west and a
+  // north-south pass, each a tridiagonal solve; east-west is cyclic): it is
+  // stable for any step, makes no new highs or lows (each solve is an
+  // M-matrix), and so a level can carry thousands of times the smoothing of
+  // an explicit sweep in a few dozen steps. Steps grow geometrically
+  // (adaptive): small first while the steep rims are still there and the
+  // slope factor matters, large once the ground is gentle. kappa is taken
+  // from the slope at the start of each step.
+  const smoothTotal = plan.smooth || 0, smoothSteps = smoothTotal > 0 ? Math.max(1, plan.steps || 20) : 0;
+  const SLOPE_C = 0.05, SLOPE_MAX = 50, FC_MAX = 1e6;   // beyond FC_MAX a face is fully mixed anyway; the cap keeps the solves well conditioned
   let crept = 0;
   const climF = new Float32Array(N).fill(1);
-  if (sweeps && precip && temp) for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+  if (smoothSteps && precip && temp) for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
     const P = coarseAt(precip, 180, 90, i, j, W, H), T = coarseAt(temp, 180, 90, i, j, W, H);
     const frost = coldShare(T, 12, 0) * (1 - coldShare(T, 12, -15));     // share of the year freezing but not deep-frozen
     climF[j * W + i] = 0.45 + 0.4 * Math.min(1, Math.max(0, P) / 800) + 0.6 * frost;
   }
   const ewK = new Float64Array(H);
   for (let j = 0; j < H; j++) ewK[j] = (dy / dxj[j]) ** 2;
-  const dzs = sweeps ? new Float64Array(N) : null;
-  const floorZ = sea - WAVE_BASE;
-  function diffuse(n) {
-    for (let s = 0; s < n; s++) {
-      dzs.fill(0);
-      for (let j = 0; j < H; j++) {
-        const o = j * W, aj = area[j], kew = kap0 * ewK[j], dx = dxj[j];
-        const hasN = j + 1 < H, an = hasN ? area[j + 1] : 0, amin = Math.min(aj, an);
-        for (let i = 0; i < W; i++) {
-          const k = o + i, zk = z[k];
-          // east neighbour (same row, same area)
-          const e = o + (i + 1 === W ? 0 : i + 1), ze = z[e];
-          if (zk >= floorZ || ze >= floorZ) {
-            const d = zk - ze, sl = Math.abs(d) / dx;
-            const kk = Math.min(KMAX, kew * (1 + (sl / SLOPE_C) ** 2) * 0.5 * (climF[k] + climF[e]));
-            const q = kk * d; dzs[k] -= q; dzs[e] += q; crept += Math.abs(q) * aj;
-          }
-          if (hasN) {
-            const nI = k + W, zn = z[nI];
-            if (zk >= floorZ || zn >= floorZ) {
-              const d = zk - zn, sl = Math.abs(d) / dy;
-              const kk = Math.min(KMAX, kap0 * (1 + (sl / SLOPE_C) ** 2) * 0.5 * (climF[k] + climF[nI]));
-              const v = kk * d * amin; dzs[k] -= v / aj; dzs[nI] += v / an; crept += Math.abs(v);
-            }
-          }
+  // step amounts: geometric, ratio GROW, summing to smoothTotal
+  // step amounts: the first is FIRST (or an equal share if that is larger),
+  // then each grows by the ratio that makes them sum to smoothTotal
+  const FIRST = 0.05, stepAmt = new Float64Array(smoothSteps);
+  if (smoothSteps) {
+    const sumOf = (r) => { let a = FIRST, t = 0; for (let k = 0; k < smoothSteps; k++) { t += a; a *= r; } return t; };
+    let grow = 1;
+    if (smoothTotal > FIRST * smoothSteps) { let lo = 1, hi = 4; for (let it = 0; it < 60; it++) { const m = (lo + hi) / 2; if (sumOf(m) < smoothTotal) lo = m; else hi = m; } grow = (lo + hi) / 2; }
+    let a = grow === 1 ? smoothTotal / smoothSteps : FIRST, t = 0;
+    for (let k = 0; k < smoothSteps; k++) { stepAmt[k] = a; t += a; a *= grow; }
+    for (let k = 0; k < smoothSteps; k++) stepAmt[k] *= smoothTotal / t;
+  }
+  const L = Math.max(W, H);
+  const ta = new Float64Array(L), tb = new Float64Array(L), tc = new Float64Array(L), tr = new Float64Array(L),
+    tx = new Float64Array(L), tz = new Float64Array(L), tu = new Float64Array(L), tg = new Float64Array(L), fc = new Float64Array(L);
+  // Thomas algorithm: a sub, b diag, c super (a[0], c[n-1] unused); writes x
+  function tridag(a, b, c, r, x, n) {
+    let bet = b[0]; x[0] = r[0] / bet;
+    for (let i = 1; i < n; i++) { tg[i] = c[i - 1] / bet; bet = b[i] - a[i] * tg[i]; x[i] = (r[i] - a[i] * x[i - 1]) / bet; }
+    for (let i = n - 2; i >= 0; i--) x[i] -= tg[i + 1] * x[i + 1];
+  }
+  const slopeF = (d, len) => Math.min(SLOPE_MAX, 1 + (Math.abs(d) / len / SLOPE_C) ** 2);
+  // One face of a 1-D implicit solve, between cells p and q (indices in the
+  // line) at grid cells kp, kq, with conductance c (1-D cell units, or
+  // area-weighted for north-south). Land-land faces are ordinary symmetric
+  // exchange. A land-sea face drains what the land holds above sea level,
+  // q = c (z_land - sea), out of the land: sea level is the base level of
+  // the rain, frost and creep that move it, so land is planed down TO the
+  // sea and never pulled under it. What drains is collected for the water
+  // cell (inflow) and settled after the step by fillSea(): it fills the
+  // water nearest the outlet up to sea level, so the shore builds out as a
+  // delta / coastal plain and depressions fill. Volume is only moved.
+  let alphaC = 0, betaC = 0, nOut = 0;   // cyclic corners: A[n-1][0] and A[0][n-1]
+  const outP = new Int32Array(2 * L), outK = new Int32Array(2 * L), outC = new Float64Array(2 * L), outB = new Float64Array(2 * L);
+  // The drainage base is BASE above the sea (a coastal plain or delta top
+  // stands a little above the water), or the cell's own height if it is
+  // lower; deposits fill the water up to the same level, so planed and filled
+  // ground is land without doubt. A land-sea face only ever drains: if a
+  // solve would make one run backwards (the sea feeding the land), that face
+  // is switched off and the line solved again.
+  const BASE = 1, fillTop = sea + BASE;
+  const baseOf = (k) => sea + Math.min(BASE, Math.max(0, z[k] - sea));
+  const faceOff = new Uint8Array(L), outF = new Int32Array(2 * L);
+  function face(p, q, kp, kq, c, n, f) {
+    const lp = z[kp] >= sea, lq = z[kq] >= sea;
+    if (lp === lq) {
+      tb[p] += c; tb[q] += c;
+      if (q === 0 && p === n - 1) { betaC -= c; alphaC -= c; } else { tc[p] -= c; ta[q] -= c; }
+      return;
+    }
+    if (faceOff[f]) return;
+    const [l, kl, kw] = lp ? [p, kp, kq] : [q, kq, kp];
+    const b = baseOf(kl);
+    tb[l] += c; tr[l] += c * b;
+    outP[nOut] = l; outK[nOut] = kw; outB[nOut] = b; outC[nOut] = c; outF[nOut++] = f;
+  }
+  // after a solve: switch off draining faces that ran backwards; true if any
+  function reversed() {
+    let any = false;
+    for (let f = 0; f < nOut; f++) if (tx[outP[f]] < outB[f] - 1e-9) { faceOff[outF[f]] = 1; any = true; }
+    return any;
+  }
+  // conductance of a pair (0: no exchange): land with land, or land with
+  // water (draining); the sea floor itself is moved only by fillSea()
+  function pairC(k, e, len) {
+    const zk = z[k], ze = z[e];
+    if (zk < sea && ze < sea) return 0;
+    return slopeF(Math.max(zk, sea) - Math.max(ze, sea), len) * 0.5 * (climF[k] + climF[e]);
+  }
+  // Settle the drained volume. Each connected body of water pools what its
+  // shores drained and fills itself from the shore outward, one ring of
+  // cells at a time (ring = steps from the nearest shore), every cell of a
+  // ring by the same share of what it needs to reach BASE above the sea; the
+  // last ring reached is filled part-way, evenly. So the shore builds out as
+  // an even fringe all round the basin -- an outlet does not claim a strip of
+  // sea of its own, which drew comb-like teeth along the coast. What is left
+  // (the water within FILL_R rings is all filled) stays in suspension and
+  // goes out as an even layer over the deep floor at the end. Never above
+  // sea level, so nothing piles up.
+  const inflow = new Float64Array(N), owner = new Int32Array(N), bfs = new Int32Array(N), FILL_R = 80;
+  const srcV = new Float64Array(N), fdist = new Uint16Array(N);
+  // per water body: volume, ring being summed, need of the closed rings, need
+  // of the open ring, and the ring where the volume runs out (with the need
+  // before it and in it)
+  const bV = new Float64Array(N), bRing = new Int32Array(N), bCum = new Float64Array(N), bNeed = new Float64Array(N),
+    bCut = new Int32Array(N), bCutCum = new Float64Array(N), bCutNeed = new Float64Array(N),
+    bLo = new Float64Array(N), bHi = new Float64Array(N), bSum = new Float64Array(N), ringQ = new Int32Array(N);
+  let settled = 0, pending = 0;
+  function fillSea() {
+    let any = false;
+    for (let k = 0; k < N; k++) {
+      const v = inflow[k];
+      if (v > 0) { srcV[k] = v; any = true; }
+      else { srcV[k] = 0; if (v < 0) z[k] += v / area[(k / W) | 0]; }   // the rare reverse case
+      inflow[k] = 0;
+    }
+    if (!any) return;
+    owner.fill(-1);
+    // 1. the water bodies that received anything (a source standing at or
+    //    just above the base joins the water it drained into)
+    let nb = 0, ns = 0;
+    for (let k = 0; k < N; k++) {
+      if (!(srcV[k] > 0) || owner[k] >= 0) continue;
+      const c = nb++; let q = ns; owner[k] = c; bfs[ns++] = k; bV[c] = 0;
+      while (q < ns) {
+        const cc = bfs[q++], j = (cc / W) | 0, i = cc - j * W;
+        bV[c] += srcV[cc];
+        for (let d = 0; d < 4; d++) {
+          const n = nbIndex(j, i, NB8[d][0], NB8[d][1]);
+          if (n < 0 || owner[n] >= 0 || (z[n] >= fillTop && !(srcV[n] > 0))) continue;
+          owner[n] = c; bfs[ns++] = n;
         }
       }
-      for (let k = 0; k < N; k++) z[k] += dzs[k];
+    }
+    // 2. rings from the shore: cells of a body with a neighbour at or above the base
+    let nq = 0;
+    for (let h = 0; h < ns; h++) {
+      const c = bfs[h], j = (c / W) | 0, i = c - j * W;
+      let shore = z[c] >= fillTop;
+      for (let d = 0; d < 4 && !shore; d++) { const n = nbIndex(j, i, NB8[d][0], NB8[d][1]); if (n >= 0 && owner[n] < 0) shore = true; }
+      fdist[c] = shore ? 0 : 65535;
+    }
+    for (let h = 0; h < ns; h++) { const c = bfs[h]; if (fdist[c] === 0) srcV[nq++] = c; }   // srcV reused as the ring queue
+    for (let h = 0; h < nq; h++) {
+      const c = srcV[h]; if (fdist[c] >= FILL_R) continue;
+      const j = (c / W) | 0, i = c - j * W;
+      for (let d = 0; d < 4; d++) {
+        const n = nbIndex(j, i, NB8[d][0], NB8[d][1]);
+        if (n < 0 || owner[n] !== owner[c] || fdist[n] !== 65535) continue;
+        fdist[n] = fdist[c] + 1; srcV[nq++] = n;
+      }
+    }
+    // 3. where each body's volume runs out (the queue is in ring order)
+    for (let c = 0; c < nb; c++) { bRing[c] = 0; bCum[c] = 0; bNeed[c] = 0; bCut[c] = -1; }
+    for (let h = 0; h < nq; h++) {
+      const k = srcV[h], c = owner[k];
+      if (bCut[c] >= 0) continue;
+      const d = fdist[k];
+      if (d > bRing[c]) {
+        if (bCum[c] + bNeed[c] >= bV[c]) { bCut[c] = bRing[c]; bCutCum[c] = bCum[c]; bCutNeed[c] = bNeed[c]; continue; }
+        bCum[c] += bNeed[c]; bNeed[c] = 0; bRing[c] = d;
+      }
+      bNeed[c] += Math.max(0, fillTop - z[k]) * area[(k / W) | 0];
+    }
+    for (let c = 0; c < nb; c++) if (bCut[c] < 0 && bCum[c] + bNeed[c] >= bV[c]) { bCut[c] = bRing[c]; bCutCum[c] = bCum[c]; bCutNeed[c] = bNeed[c]; }
+    // 4. fill: rings before the cut to the base; the cut ring to one common
+    //    level (deeper cells take more), so it is either all under water or
+    //    all dry -- an even share of each cell's need left a dashed rim
+    let nr = 0;
+    for (let c = 0; c < nb; c++) { bLo[c] = fillTop; bHi[c] = fillTop; }
+    for (let h = 0; h < nq; h++) {
+      const k = srcV[h], c = owner[k], d = fdist[k], need = fillTop - z[k];
+      const cut = bCut[c];
+      if (cut >= 0 && d > cut) continue;
+      if (cut >= 0 && d === cut) { ringQ[nr++] = k; if (z[k] < bLo[c]) bLo[c] = z[k]; continue; }
+      if (need <= 0) continue;
+      z[k] = fillTop; settled += need * area[(k / W) | 0];
+    }
+    if (nr) {
+      for (let it = 0; it < 40; it++) {
+        for (let c = 0; c < nb; c++) bSum[c] = 0;
+        for (let r = 0; r < nr; r++) { const k = ringQ[r], c = owner[k], lv = 0.5 * (bLo[c] + bHi[c]); if (lv > z[k]) bSum[c] += (lv - z[k]) * area[(k / W) | 0]; }
+        for (let c = 0; c < nb; c++) if (bCut[c] >= 0) { if (bSum[c] > bV[c] - bCutCum[c]) bHi[c] = 0.5 * (bLo[c] + bHi[c]); else bLo[c] = 0.5 * (bLo[c] + bHi[c]); }
+      }
+      for (let c = 0; c < nb; c++) bSum[c] = 0;
+      for (let r = 0; r < nr; r++) { const k = ringQ[r], c = owner[k], lv = 0.5 * (bLo[c] + bHi[c]); if (lv > z[k]) bSum[c] += (lv - z[k]) * area[(k / W) | 0]; }
+      for (let r = 0; r < nr; r++) {
+        const k = ringQ[r], c = owner[k], lv = 0.5 * (bLo[c] + bHi[c]);
+        if (!(lv > z[k]) || !(bSum[c] > 0)) continue;
+        const add = (lv - z[k]) * Math.min(1, (bV[c] - bCutCum[c]) / bSum[c]);
+        z[k] += add; settled += add * area[(k / W) | 0];
+      }
+    }
+    // 5. a body whose water within FILL_R rings is all filled keeps the rest in suspension
+    for (let c = 0; c < nb; c++) if (bCut[c] < 0) { const left = bV[c] - bCum[c] - bNeed[c]; if (left > 0) pending += left; }
+  }
+  let record = true;   // false: a predictor pass, whose drainage is recomputed by refineFinish()
+  function smoothEW(amt) {
+    const n = W;
+    for (let j = 0; j < H; j++) {
+      const o = j * W, kew = amt * ewK[j], dx = dxj[j];
+      let any = false;
+      for (let i = 0; i < n; i++) {        // fc[i]: face between i and i+1 (wrapping)
+        const e = o + (i + 1 === n ? 0 : i + 1);
+        fc[i] = Math.min(FC_MAX, kew * pairC(o + i, e, dx));
+        if (fc[i] > 0) any = true;
+      }
+      if (!any) continue;
+      faceOff.fill(0, 0, n);
+      for (let attempt = 0; attempt < 4; attempt++) {
+        for (let i = 0; i < n; i++) { ta[i] = 0; tc[i] = 0; tb[i] = 1; tr[i] = z[o + i]; }
+        alphaC = 0; betaC = 0; nOut = 0;
+        for (let i = 0; i < n; i++) if (fc[i] > 0) { const q = i + 1 === n ? 0 : i + 1; face(i, q, o + i, o + q, fc[i], n, i); }
+        // cyclic system (Sherman-Morrison) with corners alphaC (lower left), betaC (upper right)
+        if (alphaC === 0 && betaC === 0) tridag(ta, tb, tc, tr, tx, n);
+        else {
+          const gamma = -tb[0], alpha = alphaC, beta = betaC;
+          tb[0] -= gamma; tb[n - 1] -= (alpha * beta) / gamma;
+          tridag(ta, tb, tc, tr, tx, n);
+          tu.fill(0, 0, n); tu[0] = gamma; tu[n - 1] = alpha;
+          tridag(ta, tb, tc, tu, tz, n);
+          const fact = (tx[0] + (beta * tx[n - 1]) / gamma) / (1 + tz[0] + (beta * tz[n - 1]) / gamma);
+          for (let i = 0; i < n; i++) tx[i] -= fact * tz[i];
+        }
+        if (!reversed()) break;
+      }
+      // round-off guard: the row keeps exactly the volume it had
+      // (what drained to the sea has left it)
+      let s0 = 0, s1 = 0, out = 0;
+      for (let f = 0; f < nOut; f++) { const v = outC[f] * Math.max(0, tx[outP[f]] - outB[f]); out += v; if (record) inflow[outK[f]] += v * area[j]; }
+      for (let i = 0; i < n; i++) { s0 += z[o + i]; s1 += tx[i]; }
+      const fix = (s0 - out - s1) / n;
+      for (let i = 0; i < n; i++) { const v = tx[i] + fix; crept += Math.abs(v - z[o + i]) * area[j]; z[o + i] = v; }
     }
   }
-  let sweepDebt = 0;
+  function smoothNS(amt) {
+    const n = H;
+    for (let i = 0; i < W; i++) {
+      let any = false;
+      for (let j = 0; j + 1 < n; j++) {    // fc[j]: face between j and j+1, in area units
+        const k = j * W + i, amin = Math.min(area[j], area[j + 1]);
+        fc[j] = Math.min(FC_MAX, amt * pairC(k, k + W, dy)) * amin;
+        if (fc[j] > 0) any = true;
+      }
+      if (!any) continue;
+      faceOff.fill(0, 0, n);
+      for (let attempt = 0; attempt < 4; attempt++) {
+        for (let j = 0; j < n; j++) { ta[j] = 0; tc[j] = 0; tb[j] = area[j]; tr[j] = area[j] * z[j * W + i]; }
+        nOut = 0;
+        for (let j = 0; j + 1 < n; j++) if (fc[j] > 0) face(j, j + 1, j * W + i, (j + 1) * W + i, fc[j], n, j);
+        tridag(ta, tb, tc, tr, tx, n);
+        if (!reversed()) break;
+      }
+      let s0 = 0, s1 = 0, at = 0, out = 0;
+      for (let f = 0; f < nOut; f++) { const v = outC[f] * Math.max(0, tx[outP[f]] - outB[f]); out += v; if (record) inflow[outK[f]] += v; }
+      for (let j = 0; j < n; j++) { s0 += area[j] * z[j * W + i]; s1 += area[j] * tx[j]; at += area[j]; }
+      const fix = (s0 - out - s1) / at;
+      for (let j = 0; j < n; j++) { const k = j * W + i, v = tx[j] + fix; crept += Math.abs(v - z[k]) * area[j]; z[k] = v; }
+    }
+  }
+  // ---- the 2-D correction. The east-west / north-south split above is a
+  // good predictor of the large-scale draining but, with steps far longer
+  // than a cell, it leaves row and column stripes (each 1-D solve levels its
+  // own line). solvePCG() takes that result as the starting guess and solves
+  // the full 2-D implicit system of the step (classification and
+  // conductances fixed at the start of the step), which removes the stripes;
+  // then the drainage to the sea is taken from the corrected heights and the
+  // volume balance is made exact.
+  const zOld = smoothSteps ? new Float64Array(N) : null, CE = smoothSteps ? new Float64Array(N) : null,
+    CN = smoothSteps ? new Float64Array(N) : null, land0 = smoothSteps ? new Uint8Array(N) : null, drainB = smoothSteps ? new Uint8Array(N) : null;
+  function refineSetup(amt) {
+    zOld.set(z);
+    for (let k = 0; k < N; k++) { land0[k] = z[k] >= sea ? 1 : 0; drainB[k] = z[k] >= fillTop ? 1 : 0; }
+    for (let j = 0; j < H; j++) {
+      const o = j * W, kew = amt * ewK[j], amin = j + 1 < H ? Math.min(area[j], area[j + 1]) : 0;
+      for (let i = 0; i < W; i++) {
+        const k = o + i, e = o + (i + 1 === W ? 0 : i + 1);
+        CE[k] = Math.min(FC_MAX, kew * pairC(k, e, dxj[j])) * area[j];
+        CN[k] = j + 1 < H ? Math.min(FC_MAX, amt * pairC(k, k + W, dy)) * amin : 0;
+      }
+    }
+  }
+  function refineFinish() {
+    // drainage from the corrected heights, scaled so the land's loss is
+    // exactly what reaches the water
+    let lost = 0, flux = 0;
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const k = j * W + i; if (land0[k]) lost += (zOld[k] - z[k]) * area[j]; else z[k] = zOld[k]; }
+    const drainOf = (k, m, c) => (land0[k] && !land0[m] && drainB[k] && c ? c * Math.max(0, z[k] - fillTop) : 0);
+    for (let pass = 0; pass < 2; pass++) {
+      const sc = pass && flux > 0 ? lost / flux : 0;
+      for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+        const k = j * W + i, e = j * W + (i + 1 === W ? 0 : i + 1);
+        const f1 = drainOf(k, e, CE[k]), f2 = drainOf(e, k, CE[k]);
+        let f3 = 0, f4 = 0;
+        if (j + 1 < H) { f3 = drainOf(k, k + W, CN[k]); f4 = drainOf(k + W, k, CN[k]); }
+        if (!pass) { flux += f1 + f2 + f3 + f4; continue; }
+        if (f1) inflow[e] += f1 * sc; if (f2) inflow[k] += f2 * sc;
+        if (f3) inflow[k + W] += f3 * sc; if (f4) inflow[k] += f4 * sc;
+      }
+      if (!pass && flux <= 0) {
+        // nothing drains: whatever the land lost or gained is a round-off; put it back evenly
+        let la = 0; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (land0[j * W + i]) la += area[j];
+        if (la > 0) for (let k = 0; k < N; k++) if (land0[k]) z[k] += lost / la;
+        break;
+      }
+    }
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const k = j * W + i; crept += Math.abs(z[k] - zOld[k]) * area[j]; }
+  }
 
+  // ---- multigrid-preconditioned conjugate gradients for the 2-D step.
+  // Line Gauss-Seidel alone converges slowly once a step spreads material
+  // over many cells, and what it leaves are row/column tails. The system
+  // (mass + land-land exchange + drain to a fixed base) is symmetric and
+  // positive definite, so CG converges quickly when preconditioned by a
+  // V-cycle: piecewise-constant 4x4 aggregation (Galerkin coarse operators,
+  // exact sums of the fine faces), symmetric line Gauss-Seidel smoothing.
+  function mkLevel(w, h) {
+    const n = w * h;
+    return { W: w, H: h, N: n, act: new Uint8Array(n), M: new Float64Array(n), LE: new Float64Array(n), LN: new Float64Array(n),
+      Dg: new Float64Array(n), x: new Float64Array(n), b: new Float64Array(n), r: new Float64Array(n), child: null, map: null,
+      // east-west line factorisation, fixed for the step: sub-diagonal, 1/pivot,
+      // forward factor, and the Sherman-Morrison vector of the wrap-around
+      fa: new Float64Array(n), fi: new Float64Array(n), fg: new Float64Array(n), fz: new Float64Array(n),
+      rowKind: new Uint8Array(h), rowBeta: new Float64Array(h), rowGam: new Float64Array(h), rowDen: new Float64Array(h) };
+  }
+  let levels = null;
+  function buildLevels() {
+    levels = [mkLevel(W, H)];
+    let lv = levels[0];
+    while (lv.W > 24 && lv.H > 12 && levels.length < 4) {
+      const cw = Math.ceil(lv.W / 4), ch = Math.ceil(lv.H / 4), c = mkLevel(cw, ch), map = new Int32Array(lv.N);
+      for (let j = 0; j < lv.H; j++) for (let i = 0; i < lv.W; i++) map[j * lv.W + i] = (j >> 2) * cw + (i >> 2);
+      lv.child = c; lv.map = map; levels.push(c); lv = c;
+    }
+  }
+  function assemble() {
+    const f = levels[0];
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+      const k = j * W + i, e = j * W + (i + 1 === W ? 0 : i + 1), nn = k + W;
+      f.act[k] = land0[k]; f.M[k] = land0[k] ? area[j] : 0;
+      f.LE[k] = land0[k] && land0[e] ? CE[k] : 0;
+      f.LN[k] = j + 1 < H && land0[k] && land0[nn] ? CN[k] : 0;
+    }
+    f.Dg.fill(0);
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+      const k = j * W + i, e = j * W + (i + 1 === W ? 0 : i + 1);
+      if (land0[k] !== land0[e]) { const L = land0[k] ? k : e; if (drainB[L]) f.Dg[L] += CE[k]; }
+      if (j + 1 < H && land0[k] !== land0[k + W]) { const L = land0[k] ? k : k + W; if (drainB[L]) f.Dg[L] += CN[k]; }
+    }
+    for (let l = 0; l + 1 < levels.length; l++) {
+      const a = levels[l], c = a.child, map = a.map;
+      c.M.fill(0); c.LE.fill(0); c.LN.fill(0); c.Dg.fill(0);
+      for (let j = 0; j < a.H; j++) for (let i = 0; i < a.W; i++) {
+        const k = j * a.W + i; if (!a.act[k]) continue;
+        const K = map[k]; c.M[K] += a.M[k]; c.Dg[K] += a.Dg[k];
+        if (a.LE[k]) { const Ke = map[j * a.W + (i + 1 === a.W ? 0 : i + 1)]; if (Ke !== K) c.LE[K] += a.LE[k]; }
+        if (a.LN[k]) { const Kn = map[k + a.W]; if (Kn !== K) c.LN[K] += a.LN[k]; }
+      }
+      for (let K = 0; K < c.N; K++) c.act[K] = c.M[K] > 0 ? 1 : 0;
+    }
+    for (const v of levels) factorRows(v);
+  }
+  function factorRows(v) {
+    const n = v.W;
+    for (let j = 0; j < v.H; j++) {
+      const o = j * n; let anyAct = false;
+      alphaC = 0; betaC = 0;
+      for (let i = 0; i < n; i++) {
+        const k = o + i; ta[i] = 0; tc[i] = 0;
+        if (!v.act[k]) { tb[i] = 1; continue; }
+        anyAct = true;
+        const w = o + (i === 0 ? n - 1 : i - 1);
+        let d = v.M[k] + v.Dg[k] + v.LE[k] + v.LE[w];
+        if (j > 0) d += v.LN[k - n];
+        if (j + 1 < v.H) d += v.LN[k];
+        tb[i] = d;
+        if (v.LE[w]) { if (i === 0) betaC = -v.LE[w]; else ta[i] = -v.LE[w]; }
+        if (v.LE[k]) { if (i + 1 === n) alphaC = -v.LE[k]; else tc[i] = -v.LE[k]; }
+      }
+      if (!anyAct) { v.rowKind[j] = 0; continue; }
+      const cyc = alphaC !== 0 || betaC !== 0;
+      let gamma = 0;
+      if (cyc) { gamma = -tb[0]; tb[0] -= gamma; tb[n - 1] -= (alphaC * betaC) / gamma; }
+      let bet = tb[0]; v.fi[o] = 1 / bet; v.fa[o] = 0; v.fg[o] = 0;
+      for (let i = 1; i < n; i++) { const g = tc[i - 1] / bet; v.fg[o + i] = g; bet = tb[i] - ta[i] * g; v.fa[o + i] = ta[i]; v.fi[o + i] = 1 / bet; }
+      v.rowKind[j] = cyc ? 2 : 1;
+      if (cyc) {
+        tu.fill(0, 0, n); tu[0] = gamma; tu[n - 1] = alphaC;
+        subst(v, o, n, tu, tz);
+        for (let i = 0; i < n; i++) v.fz[o + i] = tz[i];
+        v.rowBeta[j] = betaC; v.rowGam[j] = gamma; v.rowDen[j] = 1 + tz[0] + (betaC * tz[n - 1]) / gamma;
+      }
+    }
+  }
+  function subst(v, o, n, r, x) {
+    const fa = v.fa, fi = v.fi, fg = v.fg;
+    x[0] = r[0] * fi[o];
+    for (let i = 1; i < n; i++) x[i] = (r[i] - fa[o + i] * x[i - 1]) * fi[o + i];
+    for (let i = n - 2; i >= 0; i--) x[i] -= fg[o + i + 1] * x[i + 1];
+  }
+  function lineEW(v, j) {
+    const kind = v.rowKind[j]; if (!kind) return;
+    const n = v.W, o = j * n, x = v.x, act = v.act, LN = v.LN, bb = v.b, hasS = j > 0, hasN = j + 1 < v.H;
+    for (let i = 0; i < n; i++) {
+      const k = o + i;
+      if (!act[k]) { tr[i] = x[k]; continue; }
+      let rhs = bb[k];
+      if (hasS) rhs += LN[k - n] * x[k - n];
+      if (hasN) rhs += LN[k] * x[k + n];
+      tr[i] = rhs;
+    }
+    subst(v, o, n, tr, tx);
+    if (kind === 2) {
+      const fact = (tx[0] + (v.rowBeta[j] * tx[n - 1]) / v.rowGam[j]) / v.rowDen[j], fz = v.fz;
+      for (let i = 0; i < n; i++) tx[i] -= fact * fz[o + i];
+    }
+    for (let i = 0; i < n; i++) if (act[o + i]) x[o + i] = tx[i];
+  }
+  // symmetric smoothing: east-west lines forward, then backward (the
+  // north-south coupling is carried by the coarse levels and by CG)
+  function smoothLv(v, fwd) {
+    if (fwd) for (let j = 0; j < v.H; j++) lineEW(v, j); else for (let j = v.H - 1; j >= 0; j--) lineEW(v, j);
+  }
+  function applyA(v, x, y) {
+    const w0 = v.W;
+    for (let k = 0; k < v.N; k++) y[k] = v.act[k] ? (v.M[k] + v.Dg[k]) * x[k] : 0;
+    for (let j = 0; j < v.H; j++) for (let i = 0; i < w0; i++) {
+      const k = j * w0 + i;
+      const c = v.LE[k]; if (c) { const e = j * w0 + (i + 1 === w0 ? 0 : i + 1), d = c * (x[k] - x[e]); y[k] += d; y[e] -= d; }
+      const cn = v.LN[k]; if (cn) { const d = cn * (x[k] - x[k + w0]); y[k] += d; y[k + w0] -= d; }
+    }
+  }
+  function vcycle(l) {
+    const v = levels[l];
+    v.x.fill(0);
+    if (!v.child) { for (let s = 0; s < 6; s++) { smoothLv(v, true); smoothLv(v, false); } return; }
+    smoothLv(v, true);
+    applyA(v, v.x, v.r);
+    for (let k = 0; k < v.N; k++) v.r[k] = v.act[k] ? v.b[k] - v.r[k] : 0;
+    const c = v.child; c.b.fill(0);
+    for (let k = 0; k < v.N; k++) if (v.act[k]) c.b[v.map[k]] += v.r[k];
+    vcycle(l + 1);
+    for (let k = 0; k < v.N; k++) if (v.act[k]) v.x[k] += c.x[v.map[k]];
+    smoothLv(v, false);
+  }
+  const pcR = smoothSteps ? new Float64Array(N) : null, pcP = smoothSteps ? new Float64Array(N) : null,
+    pcQ = smoothSteps ? new Float64Array(N) : null, pcZ = smoothSteps ? new Float64Array(N) : null;
+  const PCG_MAX = 40, PCG_TOL = 1e-3;
+  let pcgIters = 0;
+  function solvePCG() {
+    if (!levels) buildLevels();
+    assemble();
+    const f = levels[0];
+    // right-hand side: mass x old height + drain toward the fixed base
+    let bn = 0;
+    for (let k = 0; k < N; k++) {
+      if (!land0[k]) { pcR[k] = 0; continue; }
+      const bk = f.M[k] * zOld[k] + f.Dg[k] * fillTop;
+      pcZ[k] = bk; bn += bk * bk;
+    }
+    applyA(f, z, pcQ);
+    for (let k = 0; k < N; k++) pcR[k] = land0[k] ? pcZ[k] - pcQ[k] : 0;
+    const prec = () => { f.b.set(pcR); vcycle(0); };
+    prec();
+    let rz = 0; for (let k = 0; k < N; k++) { pcP[k] = f.x[k]; rz += pcR[k] * f.x[k]; }
+    const stop = PCG_TOL * PCG_TOL * bn;
+    for (let it = 0; it < PCG_MAX; it++) {
+      let rr = 0; for (let k = 0; k < N; k++) rr += pcR[k] * pcR[k];
+      if (rr <= stop) break;
+      pcgIters++;
+      applyA(f, pcP, pcQ);
+      let pq = 0; for (let k = 0; k < N; k++) pq += pcP[k] * pcQ[k];
+      if (!(pq > 0)) break;
+      const a = rz / pq;
+      for (let k = 0; k < N; k++) if (land0[k]) { z[k] += a * pcP[k]; pcR[k] -= a * pcQ[k]; }
+      prec();
+      let rz2 = 0; for (let k = 0; k < N; k++) rz2 += pcR[k] * f.x[k];
+      const bta = rz2 / rz; rz = rz2;
+      for (let k = 0; k < N; k++) pcP[k] = f.x[k] + bta * pcP[k];
+    }
+  }
+  let smoothDone = 0;
+  function smoothTo(target) {
+    while (smoothDone < target) {
+      const amt = stepAmt[smoothDone];
+      refineSetup(amt);
+      record = false;
+      if (smoothDone & 1) { smoothNS(amt); smoothEW(amt); } else { smoothEW(amt); smoothNS(amt); }
+      record = true;
+      solvePCG();
+      refineFinish();
+      fillSea();
+      smoothDone++;
+    }
+  }
   classify(); exposure(false);
   for (let it = 0; it < iters; it++) {
-    if (sweeps) {
-      sweepDebt += sweeps / iters;
-      const nd = Math.floor(sweepDebt);
-      if (nd > 0) { diffuse(nd); sweepDebt -= nd; }
-    }
+    if (smoothSteps) smoothTo(Math.floor(((it + 1) * smoothSteps) / iters));
     if (shouldStop && shouldStop()) return null;
     if (it > 0 && it % every === 0) { classify(); exposure(it % refresh !== 0); }
     if (it % refresh === 0 && anyRunoff) route();
@@ -499,6 +959,10 @@ export function evolveCoast(opts) {
         if (E[n] >= eMax) { eMax = E[n]; best = n; }
       }
       if (!wetSides || eMax <= 0) continue;
+      // the fringe the drained sediment built (up to BASE above the sea) is a
+      // beach, not a cliff: cutting it back under water cell by cell drew a
+      // dashed rim of pits around every filled basin
+      if (smoothSteps && z[k] - sea <= BASE + 1e-3) continue;
       const h = Math.max(0, z[k] - sea);
       const f = Math.min(0.5, (kE * eMax * (1 + 0.5 * (wetSides - 1))) / (resist[k] * (1 + h / CLIFF_REF)));
       const drop = f * (z[k] - (sea - WAVE_BASE));
@@ -544,6 +1008,10 @@ export function evolveCoast(opts) {
       const k = band[q]; sed[k] = moved[k];
       if (sed[k] <= 0) continue;
       const j = (k / W) | 0;
+      if (z[k] >= sea) {
+        // the shore has built (or been smoothed) out over this cell: its load settles here
+        z[k] += sed[k]; depositedShore += sed[k] * area[j]; sed[k] = 0; continue;
+      }
       const depth = sea - z[k];
       if (depth > closure) {
         // beyond the closure depth: a share settles as a thin offshore layer
@@ -568,26 +1036,54 @@ export function evolveCoast(opts) {
   // enough to stay water (down to 5 m below sea level), and the remainder as
   // an even layer over the sea floor beyond the closure depth -- the
   // suspended load carried offshore. Mass is kept either way.
-  let rest = 0, carry = 0, deepArea = 0;
+  let rest = 0, carry = pending, deepArea = 0;
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const k = j * W + i; if (z[k] < sea - closure) deepArea += area[j]; }
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
     const k = j * W + i;
     if (sed[k] <= 0) continue;
-    const d = Math.min(sed[k], Math.max(0, sea - 5 - z[k]));
+    // with no deep sea left (it has all been filled) everything settles where it is
+    const d = deepArea > 0 ? Math.min(sed[k], Math.max(0, sea - 5 - z[k])) : sed[k];
     z[k] += d; rest += d * area[j];
     carry += (sed[k] - d) * area[j];
   }
-  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const k = j * W + i; if (bed0[k] < sea - closure && z[k] < sea - closure) deepArea += area[j]; }
-  if (carry > 0 && deepArea > 0) {
-    const layer = carry / deepArea;
-    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const k = j * W + i; if (bed0[k] < sea - closure && z[k] < sea - closure) z[k] += layer; }
+  // the suspended load settles as an even layer, deepest water first in the
+  // sense that no cell is raised above `top`: the layer t solves
+  // sum(area * min(t, top - z)) = volume (bisection). Deep floor first
+  // (top = closure depth), then any water (top = BASE above the sea), then
+  // whatever is left lies evenly over everything.
+  const spread = (vol, top) => {
+    let room = 0;
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const r = top - z[j * W + i]; if (r > 0) room += r * area[j]; }
+    if (room <= 0) return vol;
+    let t;
+    if (vol >= room) t = Infinity;
+    else {
+      let lo = 0, hi = 1;
+      const put = (x) => { let v = 0; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const r = top - z[j * W + i]; if (r > 0) v += Math.min(x, r) * area[j]; } return v; };
+      while (put(hi) < vol) hi *= 2;
+      for (let it = 0; it < 40; it++) { const m = (lo + hi) / 2; if (put(m) < vol) lo = m; else hi = m; }
+      t = hi;
+    }
+    let used = 0;
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const k = j * W + i, r = top - z[k]; if (r > 0) { const d = Math.min(t, r); z[k] += d; used += d * area[j]; } }
+    return Math.max(0, vol - used);
+  };
+  if (carry > 0) {
     depositedDeep += carry;
+    let left = spread(carry, sea - closure);
+    if (left > 0) left = spread(left, fillTop);
+    if (left > 0) {
+      let at = 0; for (let j = 0; j < H; j++) at += area[j] * W;
+      for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) z[j * W + i] += left / at;
+    }
   }
   // volume balance and how the coast changed
-  let dv = 0, landGained = 0, landLost = 0, coast0 = 0, coast1 = 0;
+  let dv = 0, landGained = 0, landLost = 0, coast0 = 0, coast1 = 0, landA = 0, landDz = 0;
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
     const k = j * W + i, a = area[j];
     dv += (z[k] - bed0[k]) * a;
     const l0 = bed0[k] >= sea, l1 = z[k] >= sea;
+    if (l0) { landA += a; landDz += Math.abs(z[k] - bed0[k]) * a; }
     if (l1 && !l0) landGained += a; if (l0 && !l1) landLost += a;
     const e = (j * W + ((i + 1) % W));
     if (l0 !== (bed0[e] >= sea)) coast0 += dy; if (l1 !== (z[e] >= sea)) coast1 += dy;
@@ -599,8 +1095,9 @@ export function evolveCoast(opts) {
     stats: {
       iterations: iters,
       erodedM3: totalOut, coastErodedM3: eroded, riverErodedM3: riverEroded, creptM3: crept,
+      pcgIterations: pcgIters, drainedToSeaM3: settled + pending, suspendedM3: pending, meanAbsDzLandM: landA > 0 ? landDz / landA : 0,
       depositedShoreM3: depositedShore, depositedOffshoreM3: depositedDeep, settledInTransitM3: rest,
-      balanceErrorM3: dv, balanceRelative: totalOut > 0 ? Math.abs(dv) / totalOut : 0,
+      balanceErrorM3: dv, balanceRelative: totalOut + crept > 0 ? Math.abs(dv) / (totalOut + crept) : 0,
       landGainedKm2: landGained / 1e6, landLostKm2: landLost / 1e6,
       coastLengthBeforeKm: coast0 / 1e3, coastLengthAfterKm: coast1 / 1e3,
     },
