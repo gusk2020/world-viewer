@@ -1,0 +1,100 @@
+{
+ "earth coast 1": {
+  "ms": 1561,
+  "gainedKm2": 349258,
+  "lostKm2": 336613,
+  "coastKm": [
+   592396,
+   590547
+  ],
+  "balance": 1.3579433855515974e-12
+ },
+ "earth coast 3": {
+  "ms": 6020,
+  "gainedKm2": 1810702,
+  "lostKm2": 421440,
+  "coastKm": [
+   592396,
+   586249
+  ],
+  "balance": 2.8900336689584664e-13
+ },
+ "earth coast 5": {
+  "ms": 19964,
+  "gainedKm2": 3978142,
+  "lostKm2": 775255,
+  "coastKm": [
+   592396,
+   604071
+  ],
+  "balance": 1.1401425915979122e-13
+ },
+ "bridge/complexity": {
+  "gainedLow": 1685074.4590436642,
+  "gainedHigh": 1876643.7666591795,
+  "coastLow": 587044.9286067033,
+  "coastHigh": 587351.7382127395
+ },
+ "earth ice warm +4": {
+  "ms": 745,
+  "dSea": -0.1,
+  "dTfb": 0.5,
+  "oceanIce": 0.041,
+  "snowball": false,
+  "maxH": 3921
+ },
+ "earth ice present": {
+  "ms": 1044,
+  "dSea": -6.4,
+  "dTfb": -0.04,
+  "oceanIce": 0.08,
+  "snowball": false,
+  "maxH": 3897
+ },
+ "earth ice cold -8": {
+  "ms": 7057,
+  "dSea": -342.5,
+  "dTfb": -5.11,
+  "oceanIce": 0.321,
+  "snowball": false,
+  "maxH": 5747
+ },
+ "earth ice very cold -16": {
+  "ms": 8252,
+  "dSea": -683.6,
+  "dTfb": -11.06,
+  "oceanIce": 0.49,
+  "snowball": false,
+  "maxH": 5491
+ },
+ "earth ice extreme -24": {
+  "ms": 9944,
+  "dSea": -540.9,
+  "dTfb": -28.52,
+  "oceanIce": 1,
+  "snowball": true,
+  "maxH": 4027
+ },
+ "rewarm": {
+  "fromKm3": 243464798.89372036,
+  "toKm3": 95151716.78182253,
+  "oceanIce": 0.2435980025885339
+ },
+ "both": {
+  "ms": 3781,
+  "dSea": -179.3743405995441
+ },
+ "body mars": {
+  "ms": 1623,
+  "dSea": -9.61758541082014
+ },
+ "body moon": {
+  "ms": 1937,
+  "dSea": -12.29936340224475
+ },
+ "eras": {
+  "ran": 146,
+  "total": 146,
+  "slowestMs": 2087
+ }
+}

@@ -440,7 +440,8 @@ async function main() {
       // keep two large renderers alive throughout the data preparation.
       nextStages = config.globeTexture || config.antiKyTerraStages
         ? entry.id === "kasoku-sekai" ? await earthStages() :
-          await loadStages(`./worlds/${entry.id}/`, true, {
+          // stagesBase: a preview may read an era's data from another preview folder
+          await loadStages(config.stagesBase || `./worlds/${entry.id}/`, true, {
             bedRange: config.display.reliefColourRangeMetres, processing: config.terrain.processing,
             obliquity: config.body.axialTiltDegrees })
         : null;
