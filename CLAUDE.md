@@ -370,6 +370,15 @@ measurement (including it made era ice 13 km thick). Preview is a code-only over
 `previews/anti-kyterra-unified-strength/`) that reads data from the unified preview, because a second
 full copy would exceed Pages' 1 GB; the script refuses if any data file differs.
 
+**Coast smoothing (branch `claude/anti-kytera-coast-smoothing`, own Draft PR on top of #36).**
+Read `anti-kytera/viewer/EVOLVE.md` section 6. The coast model now also smooths the land: volume-exact,
+slope-dependent hillslope diffusion (`diffuse`/`kappa` in `COAST_LEVELS`, cell units, climate factor from
+precipitation and freeze-thaw) interleaved with waves/rivers; 極 rivers capped at 2 (5.5 drew parallel
+gullies). 入り組み / 陸橋傾向 are gone from the UI, cache key and core. Strength yardstick: mean |dz| over
+land vs the previous engine's 極 -- Mercury 3/5/10/16/22x; 35x and 50x were measured (images in
+`docs/smoothing/`) and rejected as losing the original shape. Preview: overlay workflow
+`publish-anti-kytera-coast-smoothing.yml` writes only `previews/anti-kyterra-coast-smoothing/`.
+
 ## Architecture (Three.js for 3D, OpenLayers for 2D, one page, toggle button)
 
 **Three.js** for the 3D globe, **OpenLayers** for the 2D map, both mounted

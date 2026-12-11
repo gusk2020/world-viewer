@@ -1,0 +1,48 @@
+live check 2026-12-11T11:23:08Z source 5b4c72842b4482115ad4c925f295a519ad2b3010
+url https://gusk2020.github.io/world-viewer/previews/anti-kyterra-coast-smoothing/anti-kytera/viewer/index.html
+page is the smoothing build exit 0
+node tests exit 0
+
+all passed
+unified smoke exit 0
+readout -60 -3 中央 3.0°S 60.0°Wモデル値 気温 28.1℃・降水 2638 mm/年 → 20℃以上×1000mm以上岩盤 53 m・陸
+cancel: OFF：元の地形・気候のまま。強さを選んで「適用」で計算します（強さは実際の年数ではありません）。
+強・極は変化を大きくした分、計算に時間がかかります（目安 数十秒・途中で中止できます）。
+run 19965 ms (worker 16587 ms): dSea -342.9 dTfb -5.11
+status: 表示中：海岸 弱・氷床 中（海面 ±0 m・平均気温 6℃ で計算） | 氷床：海面 −342.9 m（氷にたまった水の分、手動の海面とは別）・氷の反射で気温 −5.1℃ → 実効 0.9℃（設定 6℃） | 陸氷 35.1・海底接地 34.8・浮氷 82.7 百万km²・最大厚 5750 m | 海の 32% が氷に覆われ、底まで凍った（浅い海で接地）のは 10%。 | 海岸：侵食 302.4 千km³（うち川 125.1）＝ 沿岸に堆積 108.3＋沖へ 194.1（収支の誤差 9e-12%） | 陸地 +2453千 / −586千 km²・海岸線 592→600 千km | 計算 16.6 秒
+cached re-apply 1364 ms
+restored bed equals original: true
+2D view {"lng":170,"lat":60.00000000000003,"zoom":2.000000000000001}
+2D pixel near top [ 0, 0, 0, 255 ] middle [ 105, 94, 77, 255 ]
+after dragging east {"lng":38.13981043295496,"lat":80.00000000000003,"zoom":1} [ 148, 134, 107, 255 ]
+2D m/px zoom3 19531 zoom5 4883 zoom5 at 60N 2443
+unified smoke passed
+earth eras smoke exit 0
+sea -120 m: 陸の面積 24.2%（海面 -120 m）・教師なし | base: 地球で学習した規則による試験的な塗り分け・教師なし
+6 C ice: 条件変更後の推定（海面 -120 m・平均気温 6℃）・教師なし
+2D kept across era switch, sea level kept
+after 8 switches: canvases 1 heap MB 223
+Mars hides the era step; Earth shows it again
+PASS
+16 bodies smoke exit 0
+Ready kasoku-sekai
+Phone-width preview passed: 16 bodies, image/elevation, seven stages, simple vegetation, 2D/3D, sliders.
+strength timing (runner browser) exit 0
+kasoku-sekai coast L3: total 10756 ms, worker 8997 ms, dSea 0.0
+kasoku-sekai coast L4: total 16414 ms, worker 13565 ms, dSea 0.0
+kasoku-sekai coast L5: total 23135 ms, worker 19278 ms, dSea 0.0
+kasoku-sekai ice L3: total 12987 ms, worker 10865 ms, dSea -342.5
+kasoku-sekai ice L4: total 19863 ms, worker 16806 ms, dSea -334.2
+kasoku-sekai ice L5: total 17233 ms, worker 13775 ms, dSea -341.6
+moon coast L3: total 18304 ms, worker 15203 ms, dSea 0.0
+moon coast L4: total 21297 ms, worker 18392 ms, dSea 0.0
+moon coast L5: total 26587 ms, worker 23492 ms, dSea 0.0
+moon ice L3: total 15207 ms, worker 13097 ms, dSea -738.9
+moon ice L4: total 16211 ms, worker 13067 ms, dSea -727.7
+moon ice L5: total 18228 ms, worker 14423 ms, dSea -722.1
+mercury coast L3: total 18083 ms, worker 15452 ms, dSea 0.0
+mercury coast L4: total 24881 ms, worker 21141 ms, dSea 0.0
+mercury coast L5: total 29437 ms, worker 25684 ms, dSea 0.0
+mercury ice L3: total 17893 ms, worker 15150 ms, dSea -945.9
+mercury ice L4: total 15948 ms, worker 12699 ms, dSea -902.6
+mercury ice L5: total 16861 ms, worker 13755 ms, dSea -897.2

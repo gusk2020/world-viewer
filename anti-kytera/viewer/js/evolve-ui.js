@@ -14,12 +14,11 @@ import { LEVEL_NAMES, seedOf } from "./evolve-core.js";
 import { BASE_MEAN_C } from "./stage-respond.js";
 
 const $ = (id) => document.getElementById(id);
-const FACTORS = { low: 0.6, mid: 1, high: 1.4 };
 const CACHE_MAX = 4;
 
 export function createEvolveUI({ context, onResult }) {
   const panel = $("evolve-panel"), backdrop = $("sheet-backdrop");
-  const settings = { coast: 0, ice: 0, complexity: "mid", bridge: "mid" };
+  const settings = { coast: 0, ice: 0 };
   let applied = null;           // { key, settings, sea, temp, result } on screen
   let comparing = false;        // showing the original while a result exists
   let worker = null, runId = 0, running = null;
@@ -34,26 +33,18 @@ export function createEvolveUI({ context, onResult }) {
     })));
     [...box.children].forEach((b, i) => (b.dataset.level = String(i)));
   }
-  function threeWay(containerId, name) {
-    document.querySelectorAll(`#${containerId} button`).forEach((b) => {
-      b.classList.toggle("selected", b.dataset.v === settings[name]);
-      b.onclick = () => { settings[name] = b.dataset.v; render(); };
-    });
-  }
-  const keyOf = (s, sea, temp, id) => JSON.stringify([id, s.coast, s.ice, s.coast ? s.complexity : 0, s.coast ? s.bridge : 0, sea, temp]);
+  const keyOf = (s, sea, temp, id) => JSON.stringify([id, s.coast, s.ice, sea, temp]);
 
   function conditions() {
     const c = context();
     return c ? { ...c, key: keyOf(settings, c.sea, c.temp, c.worldId) } : null;
   }
-  const levelText = (s) => [s.coast ? `海岸 ${LEVEL_NAMES[s.coast]}` : "", s.ice ? `氷床 ${LEVEL_NAMES[s.ice]}` : ""].filter(Boolean).join("・") || "OFF";
+  const levelText = (s) => [s.coast ? `ならし ${LEVEL_NAMES[s.coast]}` : "", s.ice ? `氷床 ${LEVEL_NAMES[s.ice]}` : ""].filter(Boolean).join("・") || "OFF";
   const signed = (x, d = 0) => `${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(d)}`;
 
   function render() {
     chips("evolve-coast", "coast");
     chips("evolve-ice", "ice");
-    threeWay("evolve-complexity", "complexity");
-    threeWay("evolve-bridge", "bridge");
     const c = conditions();
     const off = !settings.coast && !settings.ice;
     $("evolve-apply").textContent = off ? (applied ? "OFFを適用（元に戻す）" : "OFF（変化なし）") : "適用";
@@ -77,7 +68,8 @@ export function createEvolveUI({ context, onResult }) {
       }
       if (st.coast) {
         const k = st.coast;
-        status += `\n海岸：侵食 ${(k.erodedM3 / 1e12).toFixed(1)} 千km³（うち川 ${(k.riverErodedM3 / 1e12).toFixed(1)}）＝ 沿岸に堆積 ${(k.depositedShoreM3 / 1e12).toFixed(1)}＋沖へ ${((k.depositedOffshoreM3 + k.settledInTransitM3) / 1e12).toFixed(1)}（収支の誤差 ${(100 * k.balanceRelative).toExponential(0)}%）` +
+        status += `\nならし：斜面・クレーターの縁から低地へ 延べ ${((k.creptM3 || 0) / 1e12).toFixed(0)} 千km³ 移動` +
+          `\n海岸：侵食 ${(k.erodedM3 / 1e12).toFixed(1)} 千km³（うち川 ${(k.riverErodedM3 / 1e12).toFixed(1)}）＝ 沿岸に堆積 ${(k.depositedShoreM3 / 1e12).toFixed(1)}＋沖へ ${((k.depositedOffshoreM3 + k.settledInTransitM3) / 1e12).toFixed(1)}（収支の誤差 ${(100 * k.balanceRelative).toExponential(0)}%）` +
           `\n陸地 +${(k.landGainedKm2 / 1e3).toFixed(0)}千 / −${(k.landLostKm2 / 1e3).toFixed(0)}千 km²・海岸線 ${Math.round(k.coastLengthBeforeKm / 1e3)}→${Math.round(k.coastLengthAfterKm / 1e3)} 千km`;
       }
       status += `\n計算 ${(st.ms / 1000).toFixed(1)} 秒${applied.cached ? "（同じ条件の結果を再利用）" : ""}`;
@@ -143,7 +135,7 @@ export function createEvolveUI({ context, onResult }) {
       radius: cfg.radiusMetres, gravity: cfg.assumedGravityMps2 || 9.80665,
       obliquity: cfg.axialTiltDegrees ?? 0, spin: cfg.rotationDirection ?? 1,
       cryo: c.stages.rules.cryo, precipPerK: c.stages.rules.physics.precipPerK, polarAmplification: c.stages.rules.cryo.polarAmplification,
-      coast: { level: settings.coast, complexity: FACTORS[settings.complexity], bridge: FACTORS[settings.bridge] },
+      coast: { level: settings.coast },
       ice: { level: settings.ice }, seed: seedOf(c.worldId),
     };
     running = job; setProgress(0); render();
@@ -175,7 +167,7 @@ export function createEvolveUI({ context, onResult }) {
     // a new world: nothing processed is ever carried to another body or era
     reset() {
       cancel(); cache.clear(); applied = null; comparing = false;
-      settings.coast = 0; settings.ice = 0; settings.complexity = "mid"; settings.bridge = "mid";
+      settings.coast = 0; settings.ice = 0;
       window.__akEvolve = null; render();
     },
     refresh: render,       // after the sliders move (stale warning)

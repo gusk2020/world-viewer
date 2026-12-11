@@ -116,3 +116,7 @@
 `previews/anti-kyterra-unified-strength/`（コードだけを載せ、データはこの統合版の
 公開物を読む。`tools/unified/overlay_preview.py` がデータの同一性を確かめる）。
 この統合版の公開物と PR #35 は変更しない。
+
+海岸モデルを「地形のならし」中心に作り直した（陸の斜面拡散を追加、入り組み・陸橋傾向は廃止、
+極は水星で旧 極の約20倍）。詳細は `EVOLVE.md` 第6節と `docs/smoothing/`。試遊版は
+`previews/anti-kyterra-coast-smoothing/`（コードだけのオーバーレイ）。既存の試遊版と PR #35 / #36 は変更しない。
