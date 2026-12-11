@@ -1,0 +1,122 @@
+{
+  "id": "ceres",
+  "name": "ケレス",
+  "antiKyTerraStages": true,
+  "body": {
+    "radiusMetres": 470000,
+    "axialTiltDegrees": 4.0,
+    "dayLengthHours": 9.07417,
+    "orbitPeriodDays": 1681.63,
+    "rotationDirection": 1,
+    "datum": "Dawn HAMO DTM stores radius (DN + 470000 m); converted to height above the 482 x 482 x 446 km reference ellipsoid so the flattened poles are not drowned by shape alone",
+    "assumedGravityMps2": 9.80665,
+    "assumedAtmosphere": "Earth composition",
+    "assumedSolarFlux": "Earth-equivalent at top of atmosphere",
+    "radiation": "ignored"
+  },
+  "display": {
+    "verticalExaggeration": 5,
+    "seaLevel": {
+      "label": "仮想海面",
+      "downToMetres": -8000,
+      "downStepMetres": 100,
+      "upToMetres": 10000,
+      "upStepMetres": 100
+    },
+    "surfaceGamma": 1.0,
+    "reliefColourRangeMetres": [
+      -8000,
+      10000
+    ],
+    "reliefColourRangeNote": "標高色と岩盤の色の両端（m）。この天体の地形の最低〜最高を1000 m単位で外側へ丸めた値（tools/prepare_outer_dem.pyが書く）。"
+  },
+  "terrain": {
+    "source": "https://planetarymaps.usgs.gov/mosaic/Ceres_Dawn_FC_HAMO_DTM_DLR_Global_60ppd_Oct2016.tif",
+    "sourceProduct": "Ceres Dawn FC HAMO DTM DLR Global 60ppd (Preusker et al. 2016), 21600x10800, 136.7 m/px, Int16, NoData -32768",
+    "sourceLicence": "USGS Astrogeology: public domain; cite the producers (DLR, Preusker et al. 2016)",
+    "sourceReferenceRadiusMetres": 470000,
+    "sourceValueMeaning": "radius",
+    "referenceEllipsoidMetres": [
+      482000,
+      446000
+    ],
+    "minimumObservedAreaShare": 0.3,
+    "encoding": {
+      "type": "rg16-metres",
+      "offsetMetres": 16000
+    },
+    "levels": [
+      {
+        "url": "./worlds/ceres/terrain/ceres_512x256.png",
+        "width": 512,
+        "height": 256
+      },
+      {
+        "url": "./worlds/ceres/terrain/ceres_1024x512.png",
+        "width": 1024,
+        "height": 512
+      },
+      {
+        "url": "./worlds/ceres/terrain/ceres_2048x1024.png",
+        "width": 2048,
+        "height": 1024
+      }
+    ],
+    "processing": {
+      "sourceDimensions": [
+        21600,
+        10800
+      ],
+      "sourceFirstColumnWestEdgeEastLongitude": -3.569371642697661e-08,
+      "sourceCentralMeridianDegrees": 180.0,
+      "sourcePixelDegrees": [
+        0.01666666666997164,
+        0.01666666666997164
+      ],
+      "sourceValueScale": 1.0,
+      "sourceValueOffsetMetres": 470000.0,
+      "sourceValueMeaning": "radius",
+      "sourceReferenceRadiusMetres": 470000,
+      "displayReferenceRadiusMetres": 470000,
+      "datumShiftMetres": null,
+      "referenceEllipsoidMetres": [
+        482000,
+        446000
+      ],
+      "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means",
+      "outputMinMaxMetres": [
+        -7240.799424335128,
+        9435.556595411093
+      ],
+      "observedMinMaxMetres": [
+        -7240.799424335128,
+        9435.556595411093
+      ],
+      "observedAreaShare": 0.9999997860822532,
+      "missingCellsAfterResampling": 0,
+      "missingFractionAfterResampling": 0.0,
+      "missingAreaShare": 2.139177468496456e-07,
+      "missingLatitudeBoundsDegrees": null,
+      "missingPolicy": "placeholder: harmonic (Laplace) surface continuing the observed edge heights; no invented craters, ridges or basins; hatched as 補完 in the viewer",
+      "resamplingEdgeCellsFilled": 0,
+      "observedField": "obs: share of valid source pixels per cell (0..1), shipped in stages/fields.bin"
+    }
+  },
+  "globeTexture": "./worlds/ceres/photo.jpg",
+  "image": {
+    "source": "https://planetarymaps.usgs.gov/mosaic/Ceres_Dawn_FC_DLR_global_20ppd_Oct2015.tif",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA（Dawn FC）、USGS Astrogeology、パブリックドメイン",
+    "kind": "Dawn Framing Camera clear-filter global mosaic (grayscale, 400 m/px)",
+    "referenceRadiusMetres": 470000,
+    "warning": "Grayscale mosaic; uncoloured. Black where the camera saw nothing.",
+    "processing": {
+      "firstColumnEastLongitude": -0.006272402164597679,
+      "longitudeRollColumns": 1024,
+      "stretch": "1-99.5 percentile of observed pixels to 25-250; unobserved pixels black",
+      "size": [
+        2048,
+        1024
+      ]
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "tethys",
+  "name": "テティス",
+  "antiKyTerraStages": true,
+  "body": {
+    "radiusMetres": 531000,
+    "axialTiltDegrees": 26.73,
+    "dayLengthHours": 45.3071,
+    "orbitPeriodDays": 10759.22,
+    "rotationDirection": 1,
+    "axialTiltNote": "Equatorial, synchronous moon of Saturn: Saturn's obliquity to its orbit (26.73 deg) is used, as for Titan",
+    "assumedGravityMps2": 9.80665,
+    "assumedAtmosphere": "Earth composition",
+    "assumedSolarFlux": "Earth-equivalent at top of atmosphere",
+    "radiation": "ignored"
+  },
+  "display": {
+    "autoScale": true,
+    "surfaceGamma": 1.0,
+    "reliefColourRangeMetres": [
+      -9000,
+      7000
+    ],
+    "verticalExaggeration": 3,
+    "seaLevel": {
+      "label": "仮想海面",
+      "downToMetres": -9000,
+      "downStepMetres": 100,
+      "upToMetres": 7000,
+      "upStepMetres": 100
+    }
+  },
+  "terrain": {
+    "source": [
+      "https://sbnarchive.psi.edu/pds4/cassini/satellite-tethys.cassini.shape-models-maps/data/global/tethys_eqradius_g.tif",
+      "https://sbnarchive.psi.edu/pds4/cassini/satellite-tethys.cassini.shape-models-maps/data/global/tethys_npradius_g.tif",
+      "https://sbnarchive.psi.edu/pds4/cassini/satellite-tethys.cassini.shape-models-maps/data/global/tethys_spradius_g.tif"
+    ],
+    "observedSource": "https://sbnarchive.psi.edu/pds4/cassini/satellite-tethys.cassini.shape-models-maps/data/global/tethys_numimg_c.cub",
+    "observedFromCount": true,
+    "sourceProduct": "Cassini ISS stereophotoclinometry (SPC) global shape model, PDS Small Bodies Node bundle 2025 (Gaskell-type SPC; radius map, GeoTIFF/ISIS). The whole globe is the authors' model; pixels never imaged (numimg = 0) are their estimate between maplets",
+    "sourceLicence": "NASA PDS (public). Cite the bundle (urn:nasa:pds:satellite-tethys.cassini.shape-models-maps) and its ref.txt",
+    "sourceReferenceRadiusMetres": "fromProduct",
+    "sourceValueMeaning": "auto",
+    "referenceEllipsoidMetres": "fit",
+    "publishedFillPolicy": "published: the SPC global shape model is continuous over the whole body; cells whose 1-degree bin has no image (numimg = 0) are the model's estimate, hatched as 推定",
+    "encoding": {
+      "type": "rg16-metres",
+      "offsetMetres": 32000
+    },
+    "sourceReferenceRadiusMetresFromProduct": 531000.0,
+    "sourceValueMeaningDetected": "radius (median value 528118 m against reference radius 531000.0 m)",
+    "levels": [
+      {
+        "url": "./worlds/tethys/terrain/tethys_512x256.png",
+        "width": 512,
+        "height": 256
+      },
+      {
+        "url": "./worlds/tethys/terrain/tethys_1024x512.png",
+        "width": 1024,
+        "height": 512
+      },
+      {
+        "url": "./worlds/tethys/terrain/tethys_2048x1024.png",
+        "width": 2048,
+        "height": 1024
+      }
+    ],
+    "processing": {
+      "sourceDimensions": [
+        2048,
+        1024
+      ],
+      "sourceFirstColumnWestEdgeEastLongitude": -180.0,
+      "sourceCentralMeridianDegrees": 0.0,
+      "sourcePixelDegrees": [
+        0.17578125,
+        0.17578125
+      ],
+      "sourceValueScale": 1.0,
+      "sourceValueOffsetMetres": 0.0,
+      "sourceValueMeaning": "radius",
+      "sourceReferenceRadiusMetres": 531000.0,
+      "displayReferenceRadiusMetres": 531000,
+      "datumShiftMetres": null,
+      "referenceEllipsoidMetres": "fit",
+      "fittedEllipsoidMetres": [
+        536934.1,
+        527769.0,
+        525198.1
+      ],
+      "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means",
+      "outputMinMaxMetres": [
+        -8839.12946023175,
+        6518.38259742409
+      ],
+      "observedMinMaxMetres": [
+        -8839.12946023175,
+        6518.38259742409
+      ],
+      "observedAreaShare": 0.9999999999999998,
+      "missingCellsAfterResampling": 0,
+      "missingFractionAfterResampling": 0.0,
+      "missingAreaShare": 2.220446049250313e-16,
+      "missingLatitudeBoundsDegrees": null,
+      "missingPolicy": "published: the SPC global shape model is continuous over the whole body; cells whose 1-degree bin has no image (numimg = 0) are the model's estimate, hatched as 推定",
+      "resamplingEdgeCellsFilled": 80,
+      "observedField": "obs: share of valid source pixels per cell (0..1), shipped in stages/fields.bin"
+    }
+  },
+  "globeTexture": "./worlds/tethys/photo.jpg",
+  "image": {
+    "source": "https://planetarymaps.usgs.gov/mosaic/Tethys_Cassini_mosaic_global_293m.tif",
+    "credit": "NASA/JPL/SSI（Cassini ISS）、USGS Astrogeology、パブリックドメイン",
+    "kind": "Cassini global mosaic 293 m",
+    "referenceRadiusMetres": "fromProduct",
+    "warning": "白黒の探査画像。明暗は地表の明るさで、高さではない。",
+    "processing": {
+      "firstColumnEastLongitude": -180.0,
+      "longitudeRollColumns": 0,
+      "stretch": "1-99.5 percentile of observed pixels to 25-250; unobserved pixels black",
+      "size": [
+        2048,
+        1024
+      ]
+    }
+  }
+}

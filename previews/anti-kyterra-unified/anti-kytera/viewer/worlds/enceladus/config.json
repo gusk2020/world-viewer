@@ -1,0 +1,123 @@
+{
+  "id": "enceladus",
+  "name": "エンケラドゥス",
+  "antiKyTerraStages": true,
+  "body": {
+    "radiusMetres": 252100,
+    "axialTiltDegrees": 26.73,
+    "dayLengthHours": 32.8853,
+    "orbitPeriodDays": 10759.22,
+    "rotationDirection": 1,
+    "axialTiltNote": "Equatorial, synchronous moon of Saturn: Saturn's obliquity to its orbit (26.73 deg) is used, as for Titan",
+    "assumedGravityMps2": 9.80665,
+    "assumedAtmosphere": "Earth composition",
+    "assumedSolarFlux": "Earth-equivalent at top of atmosphere",
+    "radiation": "ignored"
+  },
+  "display": {
+    "autoScale": true,
+    "surfaceGamma": 1.0,
+    "reliefColourRangeMetres": [
+      -3000,
+      3000
+    ],
+    "verticalExaggeration": 4,
+    "seaLevel": {
+      "label": "仮想海面",
+      "downToMetres": -3000,
+      "downStepMetres": 50,
+      "upToMetres": 3000,
+      "upStepMetres": 50
+    }
+  },
+  "terrain": {
+    "source": "https://asc-astropedia.s3.us-west-2.amazonaws.com/Enceladus/Cassini/Enceladus_Cassini_DEM_global_200m_schenk2024.tif",
+    "sourceProduct": "Enceladus Cassini Global DEM 200 m (Schenk & McKinnon 2024, Icarus 408; USGS Astrogeology / PDS, published 2024-08-12): image control network plus ~100 stereo DEMs, 8049x4025 Float32",
+    "sourceLicence": "USGS Astrogeology / PDS: public domain; cite Schenk & McKinnon (2024)",
+    "sourceReferenceRadiusMetres": "fromProduct",
+    "sourceValueMeaning": "auto",
+    "referenceEllipsoidMetres": "fit",
+    "encoding": {
+      "type": "rg16-metres",
+      "offsetMetres": 32000
+    },
+    "sourceReferenceRadiusMetresFromProduct": 256200.0,
+    "levels": [
+      {
+        "url": "./worlds/enceladus/terrain/enceladus_512x256.png",
+        "width": 512,
+        "height": 256
+      },
+      {
+        "url": "./worlds/enceladus/terrain/enceladus_1024x512.png",
+        "width": 1024,
+        "height": 512
+      },
+      {
+        "url": "./worlds/enceladus/terrain/enceladus_2048x1024.png",
+        "width": 2048,
+        "height": 1024
+      }
+    ],
+    "processing": {
+      "sourceDimensions": [
+        8049,
+        4025
+      ],
+      "sourceFirstColumnWestEdgeEastLongitude": -0.027722513783260183,
+      "sourceCentralMeridianDegrees": 180.0,
+      "sourcePixelDegrees": [
+        0.0447273844754741,
+        0.0447273844754741
+      ],
+      "sourceValueScale": 1.0,
+      "sourceValueOffsetMetres": 0.0,
+      "sourceValueMeaning": "height",
+      "sourceReferenceRadiusMetres": 256200.0,
+      "displayReferenceRadiusMetres": 252100,
+      "datumShiftMetres": null,
+      "referenceEllipsoidMetres": "fit",
+      "fittedEllipsoidMetres": [
+        256210.7,
+        256167.7,
+        256250.3
+      ],
+      "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means",
+      "outputMinMaxMetres": [
+        -2627.470165419887,
+        2230.557390094589
+      ],
+      "observedMinMaxMetres": [
+        -2627.470165419887,
+        2230.557390094589
+      ],
+      "observedAreaShare": 0.9999018731769164,
+      "missingCellsAfterResampling": 0,
+      "missingFractionAfterResampling": 0.0,
+      "missingAreaShare": 9.812682308363296e-05,
+      "missingLatitudeBoundsDegrees": null,
+      "missingPolicy": "placeholder: harmonic (Laplace) surface continuing the observed edge heights; no invented craters, ridges or basins; hatched as 補完 in the viewer",
+      "resamplingEdgeCellsFilled": 0,
+      "observedField": "obs: share of valid source pixels per cell (0..1), shipped in stages/fields.bin"
+    },
+    "sourceValueMeaningDetected": "height (median value 0 m against reference radius 256200.0 m)",
+    "sourceValueUnitDetected": "km (converted to m): 0.1-99.9 % spread 2.63 in file units"
+  },
+  "globeTexture": "./worlds/enceladus/photo.jpg",
+  "image": {
+    "source": "https://asc-astropedia.s3.us-west-2.amazonaws.com/Enceladus/Cassini/Enceladus_Cassini_mosaic_global_100m_schenk2024.tif",
+    "credit": "NASA/JPL/SSI（Cassini ISS）、USGS Astrogeology（Schenk & McKinnon 2024）、パブリックドメイン",
+    "kind": "Cassini ISS global mosaic 100 m",
+    "referenceRadiusMetres": "fromProduct",
+    "warning": "白黒の探査画像。明暗は地表の明るさで、高さではない。",
+    "processing": {
+      "firstColumnEastLongitude": -180.0,
+      "longitudeRollColumns": 0,
+      "stretch": "1-99.5 percentile of observed pixels to 25-250; unobserved pixels black",
+      "size": [
+        2048,
+        1024
+      ]
+    }
+  }
+}

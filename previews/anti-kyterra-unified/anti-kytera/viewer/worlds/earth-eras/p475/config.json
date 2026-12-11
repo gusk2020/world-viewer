@@ -1,0 +1,71 @@
+{
+ "id": "earth-eras/p475",
+ "name": "4億7500万年前（オルドビス紀前期）",
+ "antiKyTerraStages": true,
+ "globeTexture": "../../../anti-kyterra-earth-eras/anti-kytera/viewer/worlds/earth-eras/p475/relief.jpg",
+ "body": {
+  "radiusMetres": 6371000,
+  "axialTiltDegrees": 23.44,
+  "dayLengthHours": 23.9345,
+  "orbitPeriodDays": 365.256,
+  "rotationDirection": 1,
+  "assumption": "axial tilt, day length, solar brightness and atmosphere are present-day Earth values for every era (not reconstructed)"
+ },
+ "display": {
+  "verticalExaggeration": 30,
+  "seaLevel": {
+   "label": "海面",
+   "downToMetres": -6000,
+   "downStepMetres": 20,
+   "upToMetres": 200,
+   "upStepMetres": 2
+  },
+  "surfaceGamma": 1.0,
+  "reliefColourRangeMetres": [
+   -8000,
+   6000
+  ]
+ },
+ "terrain": {
+  "source": "https://zenodo.org/records/5460860",
+  "sourceProduct": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc (0.1 degree, 1801x3601 nodes, float32 metres, 0 m = sea level of that time)",
+  "sourceLicence": "CC BY 4.0",
+  "encoding": {
+   "type": "rg16-metres",
+   "offsetMetres": 12000
+  },
+  "levels": [
+   {
+    "url": "../../../anti-kyterra-earth-eras/anti-kytera/viewer/worlds/earth-eras/p475/terrain.png",
+    "width": 1024,
+    "height": 512
+   }
+  ],
+  "processing": {
+   "method": "PaleoDEM 0.1° node grid -> 0.1° cells (corner means) -> 2048x1024 conservative area means; no other change",
+   "minMaxMetres": [
+    -4000.0,
+    5000.283203125
+   ],
+   "landShareAt0m": 0.16327872841433913
+  }
+ },
+ "era": {
+  "kind": "past",
+  "myr": -475.0,
+  "label": "4億7500万年前（オルドビス紀前期）",
+  "short": "4億7500万年前",
+  "strat": "Early Ordovician, 475 Ma",
+  "method": "PaleoDEM 0.1° node grid -> 0.1° cells (corner means) -> 2048x1024 conservative area means; no other change",
+  "estimate": "地質学的な復元モデル（直接観測ではない）",
+  "source": {
+   "name": "PALEOMAP PaleoDEM (Scotese & Wright 2018)",
+   "citation": "Scotese, C.R. & Wright, N. (2018) PALEOMAP Paleodigital Elevation Models (PaleoDEMS) for the Phanerozoic. Zenodo, doi:10.5281/zenodo.5460860",
+   "url": "https://zenodo.org/records/5460860",
+   "licence": "CC BY 4.0",
+   "product": "Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc (0.1 degree, 1801x3601 nodes, float32 metres, 0 m = sea level of that time)"
+  },
+  "standardNote": "標準：PALEOMAP PaleoDEM の地形を高さで色分けし陰影を付けた図（写真ではない）。CC BY 4.0。"
+ },
+ "stagesBase": "../../../anti-kyterra-earth-eras/anti-kytera/viewer/worlds/earth-eras/p475/"
+}

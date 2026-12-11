@@ -1,0 +1,122 @@
+{
+  "id": "vesta",
+  "name": "ベスタ",
+  "antiKyTerraStages": true,
+  "body": {
+    "radiusMetres": 262700,
+    "axialTiltDegrees": 27.44,
+    "dayLengthHours": 5.342128,
+    "orbitPeriodDays": 1325.75,
+    "rotationDirection": 1,
+    "axialTiltNote": "Angle between the IAU/Dawn pole (RA 309.03, Dec 42.24) and Vesta's orbit normal (i 7.14, node 103.81)",
+    "assumedGravityMps2": 9.80665,
+    "assumedAtmosphere": "Earth composition",
+    "assumedSolarFlux": "Earth-equivalent at top of atmosphere",
+    "radiation": "ignored"
+  },
+  "display": {
+    "autoScale": true,
+    "surfaceGamma": 1.0,
+    "reliefColourRangeMetres": [
+      -20000,
+      22000
+    ],
+    "verticalExaggeration": 1,
+    "seaLevel": {
+      "label": "仮想海面",
+      "downToMetres": -20000,
+      "downStepMetres": 200,
+      "upToMetres": 22000,
+      "upStepMetres": 200
+    }
+  },
+  "terrain": {
+    "source": "https://planetarymaps.usgs.gov/mosaic/Vesta_Dawn_HAMO_DTM_DLR_Global_48ppd.tif",
+    "sourceProduct": "Vesta Dawn FC HAMO Global DTM 93 m (DLR, Preusker et al.), 17280x8640 Float32; the product has no gaps. How much is stereo and how much the producer filled was not confirmed from a source (an earlier note said ~95% stereo; no record of where that came from)",
+    "sourceLicence": "USGS Astrogeology: public domain (access constraints: none); cite DLR / Preusker et al.",
+    "sourceReferenceRadiusMetres": "fromProduct",
+    "sourceValueMeaning": "auto",
+    "referenceEllipsoidMetres": "fit",
+    "encoding": {
+      "type": "rg16-metres",
+      "offsetMetres": 32000
+    },
+    "sourceReferenceRadiusMetresFromProduct": 255000.0,
+    "sourceValueMeaningDetected": "radius (median value 250040 m against reference radius 255000.0 m)",
+    "levels": [
+      {
+        "url": "./worlds/vesta/terrain/vesta_512x256.png",
+        "width": 512,
+        "height": 256
+      },
+      {
+        "url": "./worlds/vesta/terrain/vesta_1024x512.png",
+        "width": 1024,
+        "height": 512
+      },
+      {
+        "url": "./worlds/vesta/terrain/vesta_2048x1024.png",
+        "width": 2048,
+        "height": 1024
+      }
+    ],
+    "processing": {
+      "sourceDimensions": [
+        17280,
+        8640
+      ],
+      "sourceFirstColumnWestEdgeEastLongitude": -179.99999999991073,
+      "sourceCentralMeridianDegrees": 0.0,
+      "sourcePixelDegrees": [
+        0.020833333332839293,
+        0.020833333332839293
+      ],
+      "sourceValueScale": 1.0,
+      "sourceValueOffsetMetres": 0.0,
+      "sourceValueMeaning": "radius",
+      "sourceReferenceRadiusMetres": 255000.0,
+      "displayReferenceRadiusMetres": 262700,
+      "datumShiftMetres": null,
+      "referenceEllipsoidMetres": "fit",
+      "fittedEllipsoidMetres": [
+        284507.0,
+        277559.8,
+        226004.0
+      ],
+      "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means",
+      "outputMinMaxMetres": [
+        -19542.36530380248,
+        21812.131870983285
+      ],
+      "observedMinMaxMetres": [
+        -19542.36530380248,
+        21812.131870983285
+      ],
+      "observedAreaShare": 0.9999999999999998,
+      "missingCellsAfterResampling": 0,
+      "missingFractionAfterResampling": 0.0,
+      "missingAreaShare": 2.220446049250313e-16,
+      "missingLatitudeBoundsDegrees": null,
+      "missingPolicy": "placeholder: harmonic (Laplace) surface continuing the observed edge heights; no invented craters, ridges or basins; hatched as 補完 in the viewer",
+      "resamplingEdgeCellsFilled": 0,
+      "observedField": "obs: share of valid source pixels per cell (0..1), shipped in stages/fields.bin"
+    }
+  },
+  "globeTexture": "./worlds/vesta/photo.jpg",
+  "image": {
+    "source": "https://planetarymaps.usgs.gov/mosaic/Vesta_Dawn_FC_HAMO_Mosaic_Global_74ppd.tif",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA（Dawn FC）、USGS Astrogeology、パブリックドメイン",
+    "kind": "Dawn FC HAMO global mosaic 60 m",
+    "referenceRadiusMetres": "fromProduct",
+    "warning": "白黒の探査画像。明暗は地表の明るさで、高さではない。",
+    "processing": {
+      "firstColumnEastLongitude": -180.0,
+      "longitudeRollColumns": 0,
+      "stretch": "1-99.5 percentile of observed pixels to 25-250; unobserved pixels black",
+      "size": [
+        2048,
+        1024
+      ]
+    }
+  }
+}

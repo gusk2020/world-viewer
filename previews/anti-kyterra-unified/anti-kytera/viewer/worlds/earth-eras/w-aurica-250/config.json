@@ -1,0 +1,70 @@
+{
+ "id": "earth-eras/w-aurica-250",
+ "name": "2億5000万年後（オーリカ・公表地形）",
+ "antiKyTerraStages": true,
+ "globeTexture": "../../../anti-kyterra-earth-eras/anti-kytera/viewer/worlds/earth-eras/w-aurica-250/relief.jpg",
+ "body": {
+  "radiusMetres": 6371000,
+  "axialTiltDegrees": 23.44,
+  "dayLengthHours": 23.9345,
+  "orbitPeriodDays": 365.256,
+  "rotationDirection": 1,
+  "assumption": "axial tilt, day length, solar brightness and atmosphere are present-day Earth values for every era (not reconstructed)"
+ },
+ "display": {
+  "verticalExaggeration": 30,
+  "seaLevel": {
+   "label": "海面",
+   "downToMetres": -6000,
+   "downStepMetres": 20,
+   "upToMetres": 200,
+   "upStepMetres": 2
+  },
+  "surfaceGamma": 1.0,
+  "reliefColourRangeMetres": [
+   -8000,
+   6000
+  ]
+ },
+ "terrain": {
+  "source": "https://osf.io/4yxnk",
+  "sourceProduct": "Way et al. (2021) Deep Future Climate on Earth, ROCKE-3D inputs",
+  "sourceLicence": "CC BY 4.0",
+  "encoding": {
+   "type": "rg16-metres",
+   "offsetMetres": 12000
+  },
+  "levels": [
+   {
+    "url": "../../../anti-kyterra-earth-eras/anti-kytera/viewer/worlds/earth-eras/w-aurica-250/terrain.png",
+    "width": 1024,
+    "height": 512
+   }
+  ],
+  "processing": {
+   "method": "Way et al. (2021) zatmocean 4x5 degree grid, bilinear to 2048x1024, longitude shifted 180 degrees into the Davies frame (by land/sea agreement)",
+   "minMaxMetres": [
+    -4166.6015625,
+    6941.423828125
+   ],
+   "landShareAt0m": 0.23209065603369552
+  }
+ },
+ "era": {
+  "kind": "way",
+  "myr": 250,
+  "label": "2億5000万年後（オーリカ・公表地形）",
+  "short": "2億5000万年後・公表地形",
+  "scenario": "aurica",
+  "method": "Way et al. (2021) zatmocean 4x5 degree grid, bilinear to 2048x1024, longitude shifted 180 degrees into the Davies frame (by land/sea agreement)",
+  "estimate": "研究者が公表した粗い地形（4°×5°）。予測の選択肢の一つ",
+  "source": {
+   "name": "Way et al. (2021) Deep Future Climate on Earth, ROCKE-3D inputs",
+   "citation": "Way, M.J., Davies, H.S., Duarte, J.C. & Green, J.A.M. (2021) The climates of Earth's next supercontinent: effects of tectonics, rotation rate, and insolation. Geochemistry, Geophysics, Geosystems 22, e2021GC009983; data OSF doi:10.17605/OSF.IO/4YXNK",
+   "url": "https://osf.io/4yxnk",
+   "licence": "CC BY 4.0"
+  },
+  "standardNote": "標準：Way et al. (2021) の公表地形（4°×5°）を高さで色分けし陰影を付けた図（写真ではない）。CC BY 4.0。"
+ },
+ "stagesBase": "../../../anti-kyterra-earth-eras/anti-kytera/viewer/worlds/earth-eras/w-aurica-250/"
+}

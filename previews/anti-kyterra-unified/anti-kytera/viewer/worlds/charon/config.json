@@ -1,0 +1,214 @@
+{
+  "id": "charon",
+  "name": "カロン",
+  "globeTexture": "./worlds/charon/photo.jpg",
+  "antiKyTerraStages": true,
+  "body": {
+    "radiusMetres": 606000,
+    "axialTiltDegrees": 122.53,
+    "dayLengthHours": 153.2935,
+    "orbitPeriodDays": 90560,
+    "rotationDirection": -1,
+    "axialTiltNote": "Charon's equator and spin are locked to Pluto's (mutually synchronous pair), so Pluto's 122.53 deg and retrograde sense are used",
+    "assumedGravityMps2": 9.80665,
+    "assumedAtmosphere": "Earth composition",
+    "assumedSolarFlux": "Earth-equivalent at top of atmosphere",
+    "radiation": "ignored"
+  },
+  "display": {
+    "autoScale": true,
+    "surfaceGamma": 1.0,
+    "reliefColourRangeMetres": [
+      -15000,
+      7000
+    ],
+    "verticalExaggeration": 2,
+    "seaLevel": {
+      "label": "仮想海面",
+      "downToMetres": -15000,
+      "downStepMetres": 200,
+      "upToMetres": 7000,
+      "upStepMetres": 100
+    },
+    "hypsometric": {
+      "stops": [
+        [
+          -15000,
+          [
+            10,
+            26,
+            66
+          ]
+        ],
+        [
+          -5625,
+          [
+            26,
+            74,
+            140
+          ]
+        ],
+        [
+          -1500,
+          [
+            72,
+            140,
+            200
+          ]
+        ],
+        [
+          -94,
+          [
+            140,
+            195,
+            225
+          ]
+        ],
+        [
+          0,
+          [
+            206,
+            214,
+            160
+          ]
+        ],
+        [
+          98,
+          [
+            150,
+            178,
+            96
+          ]
+        ],
+        [
+          651,
+          [
+            120,
+            152,
+            78
+          ]
+        ],
+        [
+          1628,
+          [
+            178,
+            152,
+            84
+          ]
+        ],
+        [
+          2930,
+          [
+            140,
+            104,
+            66
+          ]
+        ],
+        [
+          4558,
+          [
+            160,
+            158,
+            152
+          ]
+        ],
+        [
+          7000,
+          [
+            248,
+            248,
+            248
+          ]
+        ]
+      ],
+      "_note": "Height ramp used because the photo is withheld (image.withheld): Mars's ramp rescaled to Charon's relief (negative stops x 1.875, positive x 0.326)."
+    }
+  },
+  "terrain": {
+    "source": "https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_DEM_300m_Jul2017_16bit.tif",
+    "sourceProduct": "Charon New Horizons LORRI/MVIC Global DEM 300 m (Schenk et al. 2018), 12693x6347 Int16; encounter hemisphere only",
+    "sourceLicence": "USGS Astrogeology: public domain; cite Schenk et al. (2018) Icarus 315",
+    "sourceReferenceRadiusMetres": "fromProduct",
+    "sourceValueMeaning": "auto",
+    "encoding": {
+      "type": "rg16-metres",
+      "offsetMetres": 32000
+    },
+    "sourceReferenceRadiusMetresFromProduct": 606000.0,
+    "sourceValueMeaningDetected": "height (median value -116 m against reference radius 606000.0 m)",
+    "levels": [
+      {
+        "url": "./worlds/charon/terrain/charon_512x256.png",
+        "width": 512,
+        "height": 256
+      },
+      {
+        "url": "./worlds/charon/terrain/charon_1024x512.png",
+        "width": 1024,
+        "height": 512
+      },
+      {
+        "url": "./worlds/charon/terrain/charon_2048x1024.png",
+        "width": 2048,
+        "height": 1024
+      }
+    ],
+    "processing": {
+      "sourceDimensions": [
+        12693,
+        6347
+      ],
+      "sourceFirstColumnWestEdgeEastLongitude": -180.01369538602822,
+      "sourceCentralMeridianDegrees": 0.0,
+      "sourcePixelDegrees": [
+        0.02836424728370412,
+        0.02836424728370412
+      ],
+      "sourceValueScale": 1.0,
+      "sourceValueOffsetMetres": 0.0,
+      "sourceValueMeaning": "height",
+      "sourceReferenceRadiusMetres": 606000.0,
+      "displayReferenceRadiusMetres": 606000,
+      "datumShiftMetres": 0.0,
+      "referenceEllipsoidMetres": null,
+      "fittedEllipsoidMetres": null,
+      "resampling": "mean of valid source pixels per 2048x1024 cell (binned by each pixel's own longitude/latitude), then 2x2 area means",
+      "outputMinMaxMetres": [
+        -14023.027777777752,
+        6867.5
+      ],
+      "observedMinMaxMetres": [
+        -14023.027777777752,
+        6867.5
+      ],
+      "observedAreaShare": 0.4431293148425004,
+      "missingCellsAfterResampling": 1139765,
+      "missingFractionAfterResampling": 0.5434823036193848,
+      "missingAreaShare": 0.5568706851574996,
+      "missingLatitudeBoundsDegrees": [
+        -89.91,
+        53.7
+      ],
+      "missingPolicy": "placeholder: harmonic (Laplace) surface continuing the observed edge heights; no invented craters, ridges or basins; hatched as 補完 in the viewer",
+      "resamplingEdgeCellsFilled": 0,
+      "observedField": "obs: share of valid source pixels per cell (0..1), shipped in stages/fields.bin"
+    }
+  },
+  "image": {
+    "source": "https://planetarymaps.usgs.gov/mosaic/Charon_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif",
+    "credit": "NASA/JHUAPL/SwRI（New Horizons LORRI/MVIC）、USGS Astrogeology（Schenk et al. 2018）、パブリックドメイン",
+    "kind": "New Horizons global mosaic 300 m",
+    "referenceRadiusMetres": "fromProduct",
+    "warning": "白黒の探査画像。遠い側は低解像度、写っていない所は黒。明暗は地表の明るさで、高さではない。",
+    "processing": {
+      "firstColumnEastLongitude": -180.0,
+      "longitudeRollColumns": 0,
+      "stretch": "1-99.5 percentile of observed pixels to 25-250; unobserved pixels black",
+      "size": [
+        2048,
+        1024
+      ]
+    },
+    "alignmentChecked": "2026-12-10: the mosaic and the DEM of the same USGS release (identical grid, 12693x6347, origin -180) line up. Band-passed mosaic brightness against the DEM's slopes peaks sharply at no shift (full resolution on the runner: r 0.24 at 0.06 deg, 16-17x the background, nothing for mirrored or 180-deg-rolled images; _research/probe9-charon.txt; committed 2048 assets: |r| 0.345 at 0 deg against 0.02 mirrored, tools/verify_planet_alignment.py). An earlier visual impression of a 20-60 deg offset, which had the photo withheld, compared albedo markings with relief and was wrong."
+  }
+}
