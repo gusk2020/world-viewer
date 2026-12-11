@@ -1,0 +1,237 @@
+{
+ "note": "coast: changed share of land (gained+lost), sea 0 m, 14 C; ice: Earth test_evolve.mjs final run; times: node single thread in this sandbox and browser Web Worker (swiftshader, not a Pixel 7a)",
+ "coast": {
+  "kasoku-sekai": {
+   "old 5": {
+    "changedPct": 3.36,
+    "gainedKkm2": 3977,
+    "lostKkm2": 773,
+    "erodedKkm3": 579.3,
+    "balance": 1.1401425915979122e-13,
+    "ms": 18822
+   },
+   "new 3": {
+    "changedPct": 3.37,
+    "gainedKkm2": 3995,
+    "lostKkm2": 772,
+    "erodedKkm3": 579,
+    "balance": 3.309527159154125e-14,
+    "ms": 7273
+   },
+   "new 4": {
+    "changedPct": 5.3,
+    "gainedKkm2": 5564,
+    "lostKkm2": 1929,
+    "erodedKkm3": 2021.4,
+    "balance": 1.2047668875192109e-14,
+    "ms": 9720
+   },
+   "new 5": {
+    "changedPct": 8.35,
+    "gainedKkm2": 7089,
+    "lostKkm2": 4717,
+    "erodedKkm3": 11386.9,
+    "balance": 2.645374596154963e-14,
+    "ms": 13901
+   }
+  },
+  "moon": {
+   "old 5": {
+    "changedPct": 1.79,
+    "gainedKkm2": 221,
+    "lostKkm2": 41,
+    "erodedKkm3": 94.9,
+    "balance": 4.4149634273859636e-14,
+    "ms": 28993
+   },
+   "new 3": {
+    "changedPct": 1.79,
+    "gainedKkm2": 221,
+    "lostKkm2": 42,
+    "erodedKkm3": 94.9,
+    "balance": 5.677959331430394e-14,
+    "ms": 13716
+   },
+   "new 4": {
+    "changedPct": 4.95,
+    "gainedKkm2": 524,
+    "lostKkm2": 203,
+    "erodedKkm3": 316.8,
+    "balance": 7.244840529192602e-14,
+    "ms": 14839
+   },
+   "new 5": {
+    "changedPct": 9.69,
+    "gainedKkm2": 789,
+    "lostKkm2": 633,
+    "erodedKkm3": 1255.5,
+    "balance": 5.816863867750507e-14,
+    "ms": 19163
+   }
+  },
+  "mercury": {
+   "old 5": {
+    "changedPct": 2.81,
+    "gainedKkm2": 908,
+    "lostKkm2": 185,
+    "erodedKkm3": 200.1,
+    "balance": 1.719023008112693e-15,
+    "ms": 28837
+   },
+   "new 3": {
+    "changedPct": 2.81,
+    "gainedKkm2": 907,
+    "lostKkm2": 186,
+    "erodedKkm3": 200,
+    "balance": 7.592911764210757e-16,
+    "ms": 12623
+   },
+   "new 4": {
+    "changedPct": 6.22,
+    "gainedKkm2": 1750,
+    "lostKkm2": 667,
+    "erodedKkm3": 678.3,
+    "balance": 2.4018957503241783e-14,
+    "ms": 15570
+   },
+   "new 5": {
+    "changedPct": 11.59,
+    "gainedKkm2": 2412,
+    "lostKkm2": 2097,
+    "erodedKkm3": 3604.6,
+    "balance": 1.0985873489937818e-14,
+    "ms": 21426
+   }
+  },
+  "mars": {
+   "old 5": {
+    "changedPct": 0.98,
+    "gainedKkm2": 609,
+    "lostKkm2": 80,
+    "erodedKkm3": 180.1,
+    "balance": 2.960096497013133e-14,
+    "ms": 19367
+   },
+   "new 3": {
+    "changedPct": 0.98,
+    "gainedKkm2": 613,
+    "lostKkm2": 80,
+    "erodedKkm3": 180.1,
+    "balance": 3.2603517409769947e-14,
+    "ms": 5920
+   },
+   "new 4": {
+    "changedPct": 1.9,
+    "gainedKkm2": 1070,
+    "lostKkm2": 271,
+    "erodedKkm3": 580.8,
+    "balance": 8.436140509601775e-14,
+    "ms": 7829
+   },
+   "new 5": {
+    "changedPct": 3.35,
+    "gainedKkm2": 1477,
+    "lostKkm2": 884,
+    "erodedKkm3": 2585.4,
+    "balance": 8.530021408557976e-14,
+    "ms": 11381
+   }
+  },
+  "earth-eras/p250": [
+   "earth-eras/p250 old5 {\"gainedKm2\":2082949.5545967405,\"lostKm2\":648501.1097523539,\"changedShare\":0.01826740353400078}",
+   "earth-eras/p250 new3 3.9s {\"gainedKm2\":2068839.0251970917,\"lostKm2\":641913.6978154391,\"changedShare\":0.018128979782968766} x0.99 bal 2.4e-13",
+   "earth-eras/p250 new4 6.7s {\"gainedKm2\":2795301.4186210977,\"lostKm2\":1448050.2204679805,\"changedShare\":0.028378699179754607} x1.55 bal 9.0e-14",
+   "earth-eras/p250 new5 10.3s {\"gainedKm2\":4726656.34006996,\"lostKm2\":3296790.065805712,\"changedShare\":0.05365922772926458} x2.94 bal 1.1e-14"
+  ],
+  "earth-eras/w-amasia-200": [
+   "earth-eras/w-amasia-200 old5 {\"gainedKm2\":1071674.0957618705,\"lostKm2\":488160.3603447006,\"changedShare\":0.013351396120604698}",
+   "earth-eras/w-amasia-200 new3 3.7s {\"gainedKm2\":1081161.846198546,\"lostKm2\":484769.5865164094,\"changedShare\":0.013403583164888735} x1.00 bal 1.8e-13",
+   "earth-eras/w-amasia-200 new4 6.5s {\"gainedKm2\":1583548.0800551046,\"lostKm2\":1403756.6820483813,\"changedShare\":0.025569821884411183} x1.92 bal 1.1e-13",
+   "earth-eras/w-amasia-200 new5 9.4s {\"gainedKm2\":2080604.6142705209,\"lostKm2\":4190873.313938577,\"changedShare\":0.05368068755844185} x4.02 bal 8.3e-15"
+  ]
+ },
+ "ice_earth_test": [
+  "   warm +4           L5 4.2 s  dSea 4.2 m  dTfb 0.50  vol 26.8 M km3  land 7.9 marine 6.0 M km2  ocean ice 4.1%  snowball false  max 3822 m  speed 11.9 m/yr",
+  "   present           L5 5.9 s  dSea -1.1 m  dTfb -0.07  vol 29.1 M km3  land 10.1 marine 7.0 M km2  ocean ice 8.0%  snowball false  max 3760 m  speed 16.8 m/yr",
+  "   cold -6 中         L3 6.5 s  dSea -216.7 m  dTfb -3.72  vol 114.2 M km3  land 27.2 marine 28.6 M km2  ocean ice 26.9%  snowball false  max 5004 m  speed 20.1 m/yr",
+  "   cold -6 強         L4 7.0 s  dSea -211.4 m  dTfb -3.77  vol 112.1 M km3  land 27.4 marine 29.0 M km2  ocean ice 27.0%  snowball false  max 4821 m  speed 25.0 m/yr",
+  "   cold -6 極         L5 7.1 s  dSea -221.8 m  dTfb -3.81  vol 116.1 M km3  land 28.0 marine 29.5 M km2  ocean ice 27.1%  snowball false  max 4897 m  speed 25.4 m/yr",
+  "   cold -8           L5 7.3 s  dSea -341.6 m  dTfb -5.27  vol 162.0 M km3  land 36.3 marine 35.7 M km2  ocean ice 32.4%  snowball false  max 5407 m  speed 34.9 m/yr",
+  "   very cold -16 中   L3 8.3 s  dSea -683.6 m  dTfb -11.06  vol 289.9 M km3  land 80.1 marine 37.9 M km2  ocean ice 49.0%  snowball false  max 5491 m  speed 13.4 m/yr",
+  "   very cold -16 極   L5 8.4 s  dSea -623.2 m  dTfb -11.51  vol 267.4 M km3  land 81.1 marine 38.0 M km2  ocean ice 50.6%  snowball false  max 5381 m  speed 24.0 m/yr",
+  "   extreme -24       L5 10.3 s  dSea -524.1 m  dTfb -28.54  vol 237.1 M km3  land 158.9 marine 23.1 M km2  ocean ice 100.0%  snowball true  max 3944 m  speed 3.3 m/yr",
+  "   rewarm from snowball: volume 237.1 -> 94.7 M km3, ocean ice 24.2%"
+ ],
+ "ice_sliding_runs_all_bodies": [
+  "s10 kasoku-sekai yr 80000 dT 4 5.6s dSea -0 dTfb 0.50 vol 28.5 land 7.8 marine 6.2 float 9.1 maxH 3933 oceanIce 4 snow false",
+  "s10 kasoku-sekai yr 80000 dT 0 11.2s dSea -4 dTfb -0.05 vol 30.2 land 9.8 marine 7.0 float 22.3 maxH 3902 oceanIce 8 snow false",
+  "s10 kasoku-sekai yr 80000 dT -6 9.7s dSea -214 dTfb -3.75 vol 113.0 land 27.4 marine 28.8 float 69.7 maxH 4925 oceanIce 27 snow false",
+  "s10 kasoku-sekai yr 80000 dT -16 12.6s dSea -649 dTfb -11.36 vol 276.9 land 80.6 marine 37.8 float 142.6 maxH 5439 oceanIce 50 snow false",
+  "s30 kasoku-sekai yr 80000 dT 4 5.7s dSea 3 dTfb 0.50 vol 27.4 land 7.8 marine 6.1 float 9.2 maxH 3878 oceanIce 4 snow false",
+  "s30 kasoku-sekai yr 80000 dT 0 10.3s dSea -2 dTfb -0.05 vol 29.6 land 9.9 marine 7.0 float 22.2 maxH 3848 oceanIce 8 snow false",
+  "s30 kasoku-sekai yr 80000 dT -6 9.0s dSea -211 dTfb -3.77 vol 112.1 land 27.4 marine 29.0 float 69.7 maxH 4821 oceanIce 27 snow false",
+  "s30 kasoku-sekai yr 80000 dT -16 11.1s dSea -632 dTfb -11.45 vol 270.6 land 80.9 marine 37.6 float 144.0 maxH 5399 oceanIce 50 snow false",
+  "s10 moon yr 80000 dT 4 7.5s dSea -38 dTfb 0.35 vol 3.8 land 1.5 marine 1.0 float 2.7 maxH 5369 oceanIce 16 snow false",
+  "s10 moon yr 80000 dT 0 14.2s dSea -43 dTfb -0.55 vol 3.9 land 2.1 marine 1.1 float 3.9 maxH 5274 oceanIce 21 snow false",
+  "s10 moon yr 80000 dT -6 13.9s dSea -476 dTfb -10.24 vol 14.6 land 11.2 marine 2.2 float 7.2 maxH 5854 oceanIce 46 snow false",
+  "s10 moon yr 80000 dT -16 16.2s dSea -3064 dTfb -16.94 vol 41.7 land 27.0 marine 1.2 float 1.5 maxH 16217 oceanIce 79 snow false",
+  "s30 moon yr 80000 dT 4 6.3s dSea -38 dTfb 0.34 vol 3.8 land 1.5 marine 1.0 float 2.7 maxH 5366 oceanIce 16 snow false",
+  "s30 moon yr 80000 dT 0 9.6s dSea -44 dTfb -0.56 vol 3.9 land 2.1 marine 1.1 float 3.9 maxH 5269 oceanIce 21 snow false",
+  "s30 moon yr 80000 dT -6 9.6s dSea -471 dTfb -10.25 vol 14.4 land 11.1 marine 2.2 float 7.3 maxH 5836 oceanIce 46 snow false",
+  "s30 moon yr 80000 dT -16 8.4s dSea -2836 dTfb -17.22 vol 41.1 land 26.2 marine 1.8 float 1.7 maxH 15699 oceanIce 83 snow false",
+  "s10 mercury yr 80000 dT 4 7.9s dSea -40 dTfb 0.14 vol 2.8 land 1.9 marine 1.0 float 6.5 maxH 3127 oceanIce 21 snow false",
+  "s10 mercury yr 80000 dT 0 8.9s dSea -29 dTfb -0.54 vol 2.4 land 1.6 marine 0.9 float 9.2 maxH 3056 oceanIce 29 snow false",
+  "s10 mercury yr 80000 dT -6 9.8s dSea -626 dTfb -4.30 vol 20.8 land 9.8 marine 6.3 float 7.9 maxH 3559 oceanIce 64 snow false",
+  "s10 mercury yr 80000 dT -16 8.9s dSea -2385 dTfb -16.33 vol 31.1 land 53.1 marine 0.4 float 0.3 maxH 4156 oceanIce 76 snow false",
+  "s30 mercury yr 80000 dT 4 6.4s dSea -40 dTfb 0.14 vol 2.8 land 1.9 marine 1.0 float 6.5 maxH 3129 oceanIce 21 snow false",
+  "s30 mercury yr 80000 dT 0 9.1s dSea -29 dTfb -0.55 vol 2.4 land 1.6 marine 0.9 float 9.2 maxH 3033 oceanIce 29 snow false",
+  "s30 mercury yr 80000 dT -6 11.5s dSea -619 dTfb -4.31 vol 20.7 land 9.8 marine 6.3 float 7.9 maxH 3536 oceanIce 64 snow false",
+  "s30 mercury yr 80000 dT -16 10.4s dSea -2355 dTfb -16.46 vol 31.1 land 53.4 marine 0.4 float 0.3 maxH 4131 oceanIce 78 snow false",
+  "s10 mars yr 80000 dT 4 5.9s dSea -23 dTfb 0.32 vol 6.4 land 4.8 marine 0.0 float 0.0 maxH 3409 oceanIce 0 snow false",
+  "s10 mars yr 80000 dT 0 8.9s dSea -54 dTfb -0.29 vol 8.9 land 5.8 marine 0.1 float 4.1 maxH 4423 oceanIce 6 snow false",
+  "s10 mars yr 80000 dT -6 12.3s dSea -577 dTfb -5.92 vol 50.2 land 25.2 marine 1.4 float 20.0 maxH 6533 oceanIce 31 snow false",
+  "s10 mars yr 80000 dT -16 13.9s dSea -1983 dTfb -21.46 vol 145.0 land 84.1 marine 5.0 float 32.2 maxH 5012 oceanIce 69 snow false",
+  "s30 mars yr 80000 dT 4 5.4s dSea -19 dTfb 0.32 vol 6.1 land 4.8 marine 0.0 float 0.0 maxH 3339 oceanIce 0 snow false",
+  "s30 mars yr 80000 dT 0 9.9s dSea -50 dTfb -0.30 vol 8.6 land 5.9 marine 0.1 float 4.1 maxH 4357 oceanIce 6 snow false",
+  "s30 mars yr 80000 dT -6 12.7s dSea -559 dTfb -5.99 vol 48.8 land 25.5 marine 1.3 float 20.2 maxH 6472 oceanIce 32 snow false",
+  "s30 mars yr 80000 dT -16 10.0s dSea -1872 dTfb -21.58 vol 138.6 land 83.7 marine 5.1 float 33.0 maxH 4876 oceanIce 69 snow false",
+  "s10 earth-eras/p250 yr 80000 dT 4 6.7s dSea -3 dTfb 0.68 vol 22.7 land 10.8 marine 1.7 float 3.2 maxH 3701 oceanIce 1 snow false",
+  "s10 earth-eras/p250 yr 80000 dT 0 9.1s dSea -29 dTfb -0.20 vol 33.2 land 12.8 marine 3.9 float 24.7 maxH 4049 oceanIce 8 snow false",
+  "s10 earth-eras/p250 yr 80000 dT -6 10.3s dSea -151 dTfb -3.08 vol 79.0 land 25.4 marine 12.4 float 71.4 maxH 5268 oceanIce 25 snow false",
+  "s10 earth-eras/p250 yr 80000 dT -16 11.1s dSea -617 dTfb -9.43 vol 248.6 land 65.3 marine 27.7 float 135.2 maxH 5577 oceanIce 47 snow false",
+  "s30 earth-eras/p250 yr 80000 dT 4 7.3s dSea -5 dTfb 0.66 vol 23.4 land 10.6 marine 2.2 float 3.3 maxH 3662 oceanIce 2 snow false",
+  "s30 earth-eras/p250 yr 80000 dT 0 8.1s dSea -26 dTfb -0.20 vol 32.0 land 13.0 marine 3.6 float 24.8 maxH 4020 oceanIce 8 snow false",
+  "s30 earth-eras/p250 yr 80000 dT -6 9.7s dSea -155 dTfb -3.12 vol 80.3 land 25.9 marine 12.7 float 71.6 maxH 5197 oceanIce 25 snow false",
+  "s30 earth-eras/p250 yr 80000 dT -16 12.3s dSea -609 dTfb -9.48 vol 245.5 land 66.5 marine 27.4 float 135.4 maxH 5443 oceanIce 47 snow false",
+  "s10 earth-eras/w-amasia-200 yr 80000 dT 4 6.6s dSea -14 dTfb 0.12 vol 37.8 land 12.4 marine 5.8 float 5.7 maxH 4730 oceanIce 3 snow false",
+  "s10 earth-eras/w-amasia-200 yr 80000 dT 0 8.1s dSea -47 dTfb -0.19 vol 52.5 land 11.1 marine 10.3 float 11.2 maxH 6050 oceanIce 5 snow false",
+  "s10 earth-eras/w-amasia-200 yr 80000 dT -6 10.4s dSea -198 dTfb -3.06 vol 117.5 land 23.8 marine 22.5 float 54.6 maxH 8925 oceanIce 19 snow false",
+  "s10 earth-eras/w-amasia-200 yr 80000 dT -16 13.2s dSea -795 dTfb -10.91 vol 367.2 land 62.9 marine 63.0 float 120.5 maxH 9357 oceanIce 43 snow false",
+  "s30 earth-eras/w-amasia-200 yr 80000 dT 4 5.5s dSea -11 dTfb 0.12 vol 36.7 land 12.7 marine 5.5 float 5.8 maxH 4552 oceanIce 3 snow false",
+  "s30 earth-eras/w-amasia-200 yr 80000 dT 0 7.0s dSea -47 dTfb -0.20 vol 52.5 land 11.3 marine 10.2 float 11.4 maxH 5973 oceanIce 5 snow false",
+  "s30 earth-eras/w-amasia-200 yr 80000 dT -6 10.2s dSea -192 dTfb -3.05 vol 115.2 land 24.0 marine 22.2 float 54.7 maxH 8829 oceanIce 19 snow false",
+  "s30 earth-eras/w-amasia-200 yr 80000 dT -16 12.2s dSea -781 dTfb -10.94 vol 361.2 land 63.0 marine 63.1 float 121.1 maxH 9273 oceanIce 43 snow false"
+ ],
+ "all_bodies_level5_minus6K": [
+  "kasoku-sekai 16.7s finite true bal 2.8e-14 dSea -213 maxH 4760",
+  "moon 25.6s finite true bal 3.9e-14 dSea -510 maxH 5824",
+  "mars 18.6s finite true bal 6.1e-14 dSea -545 maxH 6436",
+  "mercury 28.2s finite true bal 2.2e-14 dSea -625 maxH 3466",
+  "venus 26.1s finite true bal 8.5e-14 dSea -650 maxH 4087",
+  "titan 18.5s finite true bal 4.3e-14 dSea -922 maxH 3132",
+  "ceres 24.0s finite true bal 8.7e-15 dSea -146 maxH 10321",
+  "pluto 20.4s finite true bal 1.4e-14 dSea -0 maxH 0",
+  "enceladus 23.5s finite true bal 1.1e-14 dSea -760 maxH 5959",
+  "mimas 24.8s finite true bal 3.4e-15 dSea -340 maxH 4841",
+  "tethys 27.7s finite true bal 6.7e-15 dSea -338 maxH 10128",
+  "dione 32.0s finite true bal 8.2e-15 dSea -427 maxH 3899",
+  "rhea 32.1s finite true bal 4.2e-15 dSea -271 maxH 5052",
+  "phoebe 20.2s finite true bal 1.5e-15 dSea -1180 maxH 20088",
+  "charon 15.2s finite true bal 3.4e-14 dSea -0 maxH 323",
+  "vesta 19.6s finite true bal 1.8e-15 dSea -238 maxH 9144"
+ ],
+ "node_solo_seconds": {
+  "kasoku-sekai": "coast L1-5 1.5/4.4/7.2/9.9/14.2, ice(-6K) 0.5/2.4/6.2/6.4/6.2; old 極 coast 22.3",
+  "moon": "coast L1-5 2.0/7.5/12.8/14.8/19.1, ice 0.6/2.9/6.9/7.4/7.4; old 極 coast 29.4"
+ }
+}
