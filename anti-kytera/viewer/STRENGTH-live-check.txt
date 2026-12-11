@@ -1,0 +1,42 @@
+live check 2026-12-11T06:55:48Z source 83a18e50782b289c10b6ff59d2af109f784dcc7a
+url https://gusk2020.github.io/world-viewer/previews/anti-kyterra-unified-strength/anti-kytera/viewer/index.html
+page is the strength build exit 0
+node tests exit 0
+
+all passed
+unified smoke exit 0
+readout -60 -3 中央 3.0°S 60.0°Wモデル値 気温 28.1℃・降水 2638 mm/年 → 20℃以上×1000mm以上岩盤 53 m・陸
+cancel: OFF：元の地形・気候のまま。強さを選んで「適用」で計算します（強さは実際の年数ではありません）。
+強・極は変化を大きくした分、計算に時間がかかります（目安 数十秒・途中で中止できます）。
+run 24968 ms (worker 19811 ms): dSea -342.9 dTfb -5.11
+status: 表示中：海岸 弱・氷床 中（海面 ±0 m・平均気温 6℃ で計算） | 氷床：海面 −342.9 m（氷にたまった水の分、手動の海面とは別）・氷の反射で気温 −5.1℃ → 実効 0.9℃（設定 6℃） | 陸氷 35.1・海底接地 34.8・浮氷 82.7 百万km²・最大厚 5750 m | 海の 32% が氷に覆われ、底まで凍った（浅い海で接地）のは 10%。 | 海岸：侵食 302.4 千km³（うち川 125.1）＝ 沿岸に堆積 108.3＋沖へ 194.1（収支の誤差 9e-12%） | 陸地 +2453千 / −586千 km²・海岸線 592→600 千km | 計算 19.8 秒
+cached re-apply 2441 ms
+restored bed equals original: true
+2D view {"lng":170,"lat":60.00000000000003,"zoom":2.000000000000001}
+2D pixel near top [ 0, 0, 0, 255 ] middle [ 105, 94, 77, 255 ]
+after dragging east {"lng":34.17494415835108,"lat":80.00000000000003,"zoom":1} [ 148, 135, 108, 255 ]
+2D m/px zoom3 19531 zoom5 4883 zoom5 at 60N 2443
+unified smoke passed
+earth eras smoke exit 0
+sea -120 m: 陸の面積 24.2%（海面 -120 m）・教師なし | base: 地球で学習した規則による試験的な塗り分け・教師なし
+6 C ice: 条件変更後の推定（海面 -120 m・平均気温 6℃）・教師なし
+2D kept across era switch, sea level kept
+after 8 switches: canvases 1 heap MB 226
+Mars hides the era step; Earth shows it again
+PASS
+16 bodies smoke exit 1
+
+Node.js v24.22.3
+strength timing (runner browser) exit 0
+kasoku-sekai coast L3: total 11741 ms, worker 9559 ms, dSea 0.0
+kasoku-sekai coast L4: total 21365 ms, worker 15424 ms, dSea 0.0
+kasoku-sekai coast L5: total 27789 ms, worker 22396 ms, dSea 0.0
+kasoku-sekai ice L3: total 17514 ms, worker 14174 ms, dSea -342.5
+kasoku-sekai ice L4: total 20911 ms, worker 18008 ms, dSea -334.2
+kasoku-sekai ice L5: total 21707 ms, worker 17815 ms, dSea -341.6
+moon coast L3: total 20871 ms, worker 17336 ms, dSea 0.0
+moon coast L4: total 26021 ms, worker 21388 ms, dSea 0.0
+moon coast L5: total 35137 ms, worker 28547 ms, dSea 0.0
+moon ice L3: total 20516 ms, worker 17234 ms, dSea -738.9
+moon ice L4: total 22416 ms, worker 17538 ms, dSea -727.7
+moon ice L5: total 24408 ms, worker 19285 ms, dSea -722.1
