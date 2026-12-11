@@ -8,12 +8,14 @@ import { initGlobe3D } from "./globe3d.js";
 import { initMap2D } from "./map2d.js";
 import { bodyShape, metresPerPixel2D, niceScale } from "./scale.js";
 import { loadStages } from "./stages.js";
-import { ramp } from "./stage-draw.js";
+import { ramp, CLIMATE16, climate16Bin } from "./stage-draw.js";
 import { gapShort, gapNote, centreText, obsText } from "./stage-panel.js";
 import { BASE_MEAN_C } from "./stage-respond.js";
-import { createEraControl } from "./earth-eras.js";
+import { createFiler } from "./filer.js";
+import { createEvolveUI } from "./evolve-ui.js";
 
 const WORLD_INDEX_URL = "./worlds/index.json";
+const FACTS_URL = "./worlds/body-facts.json";
 const AK_BASE = "../";                 // anti-kytera/, where results/ and veg/results/ live
 const GRATICULE_STATES = [
   { mode: "off", label: "なし" },
@@ -24,7 +26,7 @@ const GRATICULE_STATES = [
 const $ = (id) => document.getElementById(id);
 
 async function main() {
-  const index = await (await fetch(WORLD_INDEX_URL)).json();
+  const [index, facts] = await Promise.all([fetch(WORLD_INDEX_URL).then((r) => r.json()), fetch(FACTS_URL).then((r) => r.json())]);
   // Earth's stages load once and are shared by every visit to Earth. A failed
   // download is forgotten, so the next visit tries again instead of failing
   // for the rest of the session.
@@ -56,20 +58,39 @@ async function main() {
   const isEarth = () => world?.entry.id === "kasoku-sekai";
   const hasStages = () => Boolean(world && globe3d && globe3d.supportsStages && stages);
   const inStage = () => surface !== "standard" && surface !== "elevation";
-  // Grouped by each entry's "group" (惑星 / 衛星 / 準惑星), in index.json order.
-  const groupOf = (e) => e.group || (e.id === "moon" ? "衛星" : "惑星");
-  const groupNames = [...new Set(index.worlds.map(groupOf))];
-  for (const [name, entries] of groupNames.map((g) => [g, index.worlds.filter((e) => groupOf(e) === g)])) {
-    const group = document.createElement("optgroup"); group.label = name;
-    for (const entry of entries) { const option = document.createElement("option"); option.value = entry.id; option.textContent = entry.label; group.appendChild(option); }
-    worldSelect.appendChild(group);
+  // The hidden <select> stays for scripts; people use the filer sheet.
+  for (const entry of index.worlds) worldSelect.add(new Option(entry.label, entry.id));
+  const EARTH = "kasoku-sekai";
+  const isEarthFamily = (w) => w?.entry.id === EARTH || Boolean(w?.config.era);
+  const filer = createFiler({ worlds: index.worlds, facts, onSelect: (entry) => requestAnimationFrame(() => loadWorld(entry)) });
+  const sheets = ["filer", "evolve-panel", "settings"];
+  const closeSheets = () => { sheets.forEach((id) => ($(id).hidden = true)); $("sheet-backdrop").hidden = true; };
+  $("filer-open").addEventListener("click", () => { const was = !$("filer").hidden; closeSheets(); if (!was) filer.open(); });
+  $("settings-open").addEventListener("click", () => { const was = !$("settings").hidden; closeSheets(); $("settings").hidden = was; $("sheet-backdrop").hidden = was; });
+  $("settings-close").addEventListener("click", closeSheets);
+  $("minimize").addEventListener("click", () => { closeSheets(); document.body.classList.add("minimised"); $("mini-open").hidden = false; });
+  $("mini-open").addEventListener("click", () => { document.body.classList.remove("minimised"); $("mini-open").hidden = true; });
+  // ◀ ▶ step through Earth's eras in time order (present between past and future)
+  async function eraStep(d) {
+    if (!isEarthFamily(world)) return;
+    let next;
+    try {
+      if (world.entry.id === EARTH) {
+        const idx = await filer.loadEras();
+        const e = d < 0 ? [...idx.past].sort((a, b) => b.myr - a.myr)[0] : idx.future.find((f) => f.eras.length)?.eras[0];
+        next = e && { id: e.id, label: `地球 ${e.label}`, config: e.config, selectId: EARTH, era: true };
+      } else next = await filer.neighbour(world.entry.id, d);
+    } catch { return; }
+    if (next) loadWorld(next);
   }
-  // Earth eras (earth-eras.js): a chosen era is loaded like any other body.
-  // Its entry carries selectId so the 天体 list keeps reading 地球.
-  const eras = createEraControl({
-    presentEntry: index.worlds.find((e) => e.id === "kasoku-sekai"),
-    onSelect: (entry) => requestAnimationFrame(() => loadWorld(entry)),
-  });
+  $("era-prev").addEventListener("click", () => eraStep(-1));
+  $("era-next").addEventListener("click", () => eraStep(1));
+  function syncNav() {
+    const era = world?.config.era;
+    $("filer-open").textContent = `${era ? `地球 ${era.short || era.label}` : world?.entry.label || "天体"} ▾`;
+    $("era-prev").hidden = $("era-next").hidden = !isEarthFamily(world);
+    filer.setCurrent(world?.entry.id);
+  }
 
   // ------------------------------------------------ 3D / 2D
   function applyMode() {
@@ -79,7 +100,8 @@ async function main() {
     axisReadout.hidden = mode !== "3d";
     shownScale = null;
     updateScaleBar();
-    toggleButton.textContent = mode === "3d" ? "2Dに切替" : "3Dに切替";
+    toggleButton.textContent = mode === "3d" ? "2D" : "3D";
+    toggleButton.setAttribute("aria-label", mode === "3d" ? "2Dに切替" : "3Dに切替");
   }
   function draw2d(extent, w, h) {
     return stages.renderMercator(globe3d.renderer, extent, w, h, {
@@ -99,11 +121,15 @@ async function main() {
     const steps = Number(seaLevelSlider.value), sea = world.config.display.seaLevel;
     return steps * (steps >= 0 ? sea.upStepMetres : sea.downStepMetres);
   }
+  // The sea drawn is the slider's (manual) level plus, while a long-term ice
+  // result is applied, the ice's own change (water held in the ice); the two
+  // are reported separately.
+  const iceSea = () => stages?.seaOffset() || 0;
   function applySeaLevel() {
     const metres = seaLevelMetres();
-    globe3d.setSeaLevel(metres);
+    globe3d.setSeaLevel(metres + iceSea());
     seaLevelReadout.textContent = metres === 0 ? "±0m" : `${metres > 0 ? "+" : ""}${metres}m`;
-    if (stages) { stages.state.seaLevel = metres; stages.apply(); }
+    if (stages) { stages.state.seaLevel = metres + iceSea(); stages.apply(); }
     updateCondition(); refresh2d(); lastReadout = "";
     scheduleConditions();
   }
@@ -122,6 +148,7 @@ async function main() {
     if (!r) return;
     window.__akConditionMs = r.ms;
     applySurface();
+    evolve.refresh();
   }
   function applyWaterOpacity() {
     const percent = Number(waterOpacitySlider.value);
@@ -133,14 +160,21 @@ async function main() {
   function applyTemp() {
     tempReadout.textContent = `${tempSlider.value}℃`;
     updateCondition();
+    evolve.refresh();
     scheduleConditions();
   }
   // Say what follows the sliders the moment they leave the base conditions.
   function updateCondition() {
     if (!hasStages()) { condition.hidden = true; return; }
     const sea = seaLevelMetres(), temp = Number(tempSlider.value);
+    const env = stages?.environment();
     const moved = sea !== 0 || temp !== BASE_MEAN_C;
-    condition.hidden = !moved;
+    condition.hidden = !moved && !env;
+    if (env) {
+      condition.textContent = `長期変動を表示中：海面は手動 ${sea >= 0 ? "+" : ""}${sea} m ＋ 氷床分 ${env.dSea >= 0 ? "+" : ""}${(env.dSea || 0).toFixed(1)} m、気温は設定 ${temp}℃ ＋ 氷の反射 ${(env.dTfb || 0) >= 0 ? "+" : ""}${(env.dTfb || 0).toFixed(1)}℃。` +
+        (inStage() ? "" : "標準・標高色は元の地形のまま。");
+      return;
+    }
     if (!moved) return;
     condition.textContent = inStage()
       ? `7段階は海面・平均気温に追従（海陸→気温→湿度→降水→陸氷→植生を共通の簡易規則で更新、教師なし）。${isEarth() ? `教師・差と一致率は海面0 m・${BASE_MEAN_C}℃のときだけ。` : ""}`
@@ -157,9 +191,11 @@ async function main() {
     selectButtons("#veg-style button", "vegStyle", vegStyle);
     $("veg-style-row").hidden = surface !== "veg";
     const teacherHere = isEarth() && stages?.atBase();
-    srcRow.hidden = !teacherHere || !inStage() || surface === "bed" || surface === "sea";
+    srcRow.hidden = !teacherHere || !inStage() || surface === "bed" || surface === "sea" || surface === "climate16";
+    if (surface === "climate16") src = "model";
     if (!teacherHere) src = "model";   // no teacher here or under changed conditions; never draw an empty one
     document.getElementById("cross").hidden = !hasStages();
+    $("evolve-open").hidden = !hasStages();
     if (!hasStages()) { globe3d.setStage(null); info.hidden = true; return; }
     info.hidden = false;
     if (stages) {
@@ -180,8 +216,33 @@ async function main() {
     colours.forEach((c, i) => { bc.fillStyle = `rgb(${c.map(Math.round).join(",")})`; bc.fillRect(i, 0, 1, 1); });
     $("ak-lo").textContent = lo; $("ak-hi").textContent = hi; $("ak-unit").textContent = unit;
   }
+  // 気温×降水量 16色: a 4x4 grid, temperature to the right, precipitation up,
+  // with the real bin edges. Small; a tap enlarges it.
+  function renderLegend16() {
+    const g = $("legend16"), C = CLIMATE16;
+    g.replaceChildren();
+    const cell = (html, cls) => { const d = document.createElement("div"); if (cls) d.className = cls; d.innerHTML = html; g.appendChild(d); };
+    for (let p = 3; p >= 0; p--) {
+      cell(C.pLabels[p], "ax");
+      for (let t = 0; t < 4; t++) cell(`<i style="background:rgb(${C.colours[p][t].join(",")})" title="${C.tLabels[t]}・${C.pLabels[p]}"></i>`);
+    }
+    cell("降水/年 ↑ 気温 →", "ax");
+    for (let t = 0; t < 4; t++) cell(C.tLabels[t], "ax");
+    cell(`<span><i style="background:rgb(${C.landIce.join(",")})"></i>陸の氷</span><span><i style="background:rgb(${C.floatingIce.join(",")})"></i>浮いた氷</span><span><i style="background:rgb(${C.seaIce.join(",")})"></i>海氷</span>`, "ice");
+  }
   function renderLegend() {
     const bar = $("ak-bar-wrap"), cls = $("ak-classes");
+    $("legend16").hidden = true;
+    if (surface === "climate16" && stages) {
+      bar.hidden = true; cls.hidden = true;
+      $("legend16").hidden = !legendOpen;
+      renderLegend16();
+      $("ak-score").textContent = "気温×降水量 16色（年平均・全天体共通の区切り）・モデル値";
+      $("ak-note").textContent = "年平均気温（℃）と年降水量（mm/年）をそれぞれ4段に分けた16色（区切りは全天体共通：0/10/20℃、250/500/1000 mm）。" +
+        "白っぽい色は「寒くて乾燥」で、氷ではない。陸の氷・浮いた氷・海氷は紫系の別の色。陰影は地形。値は7段階の気温・降水モデル（地球で学習した規則、地球以外は推定）。" +
+        "配色の考え方は2変量の気候図に倣い、色・区切りはこのアプリで定めた。";
+      return;
+    }
     if (!inStage() || !stages) {
       bar.hidden = surface !== "elevation"; cls.hidden = true;
       if (surface === "elevation")
@@ -224,6 +285,7 @@ async function main() {
   }));
   document.querySelectorAll("#stage-src button").forEach((b) => b.addEventListener("click", () => { src = b.dataset.src; applySurface(); }));
   document.querySelectorAll("#veg-style button").forEach((b) => b.addEventListener("click", () => { vegStyle = b.dataset.vegStyle; applySurface(); }));
+  $("legend16").addEventListener("click", () => $("legend16").classList.toggle("big"));
   $("legend-toggle").addEventListener("click", (e) => { legendOpen = !legendOpen; e.target.classList.toggle("active", legendOpen); renderLegend(); });
   $("note-toggle").addEventListener("click", (e) => { const n = $("ak-note"); n.hidden = !n.hidden; e.target.classList.toggle("active", !n.hidden); });
 
@@ -238,9 +300,16 @@ async function main() {
     const c = centre();
     let html;
     if (!c) html = "中央: 地球の外";
-    else if (!inStage()) {
+    else if (!inStage() || !stages.state.v) {
       html = `${centreText(c.lng, c.lat)}　<span class="k">${surface === "elevation" ? "標高色" : "標準画像"}</span><br><b class="m">地表</b> 標高 ${globe3d.sampleElevation(c.lng, c.lat).toFixed(0)} m　<b class="t">教師</b> なし` +
         (stages?.observedAt ? obsText(stages.observedAt(c.lng, c.lat), world?.config.terrain.processing) : "");
+    } else if (stages.state.v === "climate16") {   // what is drawn, not the button just pressed (applied a frame later)
+      const { t, p } = stages.climateAt(c.lng, c.lat), ice = stages.iceAt(c.lng, c.lat);
+      const z = stages.bedMetresAt(c.lng, c.lat), sl = stages.state.seaLevel;
+      const [ti, pi] = climate16Bin(t, p);
+      const iceTxt = ice.h > 1 ? `・氷 ${ice.h.toFixed(0)} m（${ice.kind === 3 ? "浮いている" : ice.kind === 2 ? "海底に接地" : "陸の上"}）` : "";
+      html = `${centreText(c.lng, c.lat)}<br><b class="m">モデル値</b> 気温 ${t.toFixed(1)}℃・降水 ${p.toFixed(0)} mm/年 → ${CLIMATE16.tLabels[ti]}×${CLIMATE16.pLabels[pi]}` +
+        `<br><span class="k">岩盤 ${z.toFixed(0)} m・${z < sl ? "海" : "陸"}${iceTxt}${stages.environment()?.bed ? `（元の岩盤 ${stages.bedOrigAt(c.lng, c.lat)} m）` : ""}</span>`;
     } else html = stages.readout(c.lng, c.lat);
     if (html !== lastReadout) { $("ak-readout").innerHTML = html; lastReadout = html; }
   }
@@ -305,6 +374,25 @@ async function main() {
     if (mode === "3d" && frame++ % 6 === 0) updateReadout();
   }
 
+  // ↺: back to this body's (or era's) own starting values
+  $("sea-reset").addEventListener("click", () => { seaLevelSlider.value = "0"; applySeaLevel(); applyConditions(); });
+  $("temp-reset").addEventListener("click", () => { tempSlider.value = String(world?.config.display.meanTemperatureC ?? BASE_MEAN_C); applyTemp(); applyConditions(); });
+
+  // ------------------------------------------------ long-term change (evolve-ui.js)
+  const evolve = createEvolveUI({
+    context: () => (hasStages() ? { worldId: world.entry.id, sea: seaLevelMetres(), temp: Number(tempSlider.value), stages, config: world.config } : null),
+    onResult: (result) => {
+      if (!stages) return;
+      stages.setEnvironment(result);
+      // the processed terrain lives in the stage views; 標準/標高色 keep the original
+      if (result && !inStage()) surface = "climate16";
+      applySeaLevel();
+      applySurface();
+      if (mode === "2d") refresh2d();
+    },
+  });
+  $("evolve-open").addEventListener("click", () => { sheets.filter((id) => id !== "evolve-panel").forEach((id) => ($(id).hidden = true)); });
+
   seaLevelSlider.addEventListener("input", applySeaLevel);
   waterOpacitySlider.addEventListener("input", applyWaterOpacity);
   tempSlider.addEventListener("input", applyTemp);
@@ -320,7 +408,7 @@ async function main() {
     const back = Boolean(world);
     window.__akWorldId = world?.entry.id ?? null;
     worldSelect.value = world?.entry.selectId || world?.entry.id || entry.selectId || entry.id;
-    eras.sync(world);
+    syncNav();
     loading.replaceChildren(
       Object.assign(document.createElement("div"), { textContent: `${entry.label}を読み込めませんでした。通信状況を確認してください。` }),
       Object.assign(document.createElement("button"), {
@@ -342,7 +430,7 @@ async function main() {
     // level and the chosen stage, so the same place can be compared across
     // time. Any other switch starts from the defaults, as before.
     const prevWorld = world, prevView = globe3d && mode === "3d" ? globe3d.getView() : map2d && mode === "2d" ? map2d.getView() : null;
-    const withinEarth = eras.isEarthFamily(prevWorld) && (entry.era || entry.id === "kasoku-sekai");
+    const withinEarth = isEarthFamily(prevWorld) && Boolean(entry.era || entry.id === EARTH);
     if (mode !== "3d" && !withinEarth) { mode = "3d"; applyMode(); }
     let config, next, nextStages;
     try {
@@ -367,6 +455,10 @@ async function main() {
     }
     if (token !== loadSequence) { next.dispose(); return; }
     if (globe3d) globe3d.dispose();
+    // a long-term result belongs to the body it was computed for: never carried over
+    evolve.reset();
+    if (stages?.environment()) stages.setEnvironment(null);
+    if (nextStages?.environment()) nextStages.setEnvironment(null);
     globe3d = next;
     stages = nextStages;
     shownAxis = null; shownScale = null;
@@ -395,7 +487,7 @@ async function main() {
     applySurface();
     applyMode();
     if (withinEarth && mode === "2d" && map2d) { if (prevView) map2d.setView(prevView); map2d.refresh(); }
-    eras.sync(world);
+    syncNav();
     loading.classList.add("hidden");
     window.__akReady = true;
     window.__akWorldId = entry.id;
@@ -441,6 +533,20 @@ async function main() {
     },
     height: (lng, lat) => globe3d.sampleElevation(lng, lat),
     config: () => world.config,
+    // long-term change test: is the stage bedrock exactly the committed one?
+    bedCheck: () => stages?.bedIsOriginal() ?? null,
+    // load a body or an Earth era by id, as the filer would
+    go: async (id) => {
+      let entry = index.worlds.find((e) => e.id === id);
+      if (!entry) {
+        const idx = await filer.loadEras();
+        const e = [...idx.past, ...idx.future.flatMap((f) => [...f.eras, ...f.published])].find((x) => x.id === id);
+        if (e) entry = { id: e.id, label: `地球 ${e.label}`, config: e.config, selectId: EARTH, era: true };
+      }
+      if (entry) loadWorld(entry);
+      return Boolean(entry);
+    },
+    evolve: () => evolve,
   };
 
   const first = index.worlds.find((e) => e.id === index.default) || index.worlds[0];

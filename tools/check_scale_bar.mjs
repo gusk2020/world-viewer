@@ -55,7 +55,7 @@ async function measure(id, cfg, mode, lng, lat, zoom) {
   rows.push([id, mode, v.lng.toFixed(1), v.lat.toFixed(1), v.zoom.toFixed(2), s.text, s.pixels, meas.toFixed(1), err.toFixed(2) + '%', shownErr.toFixed(2) + '%', hidden ? 'HIDDEN' : '']);
 }
 for (const id of ids) {
-  if (id !== await page.evaluate(() => window.__akWorldId)) { await page.selectOption('#world-select', id); await ready(id); }
+  if (id !== await page.evaluate(() => window.__akWorldId)) { await page.evaluate((x) => window.__ak.go(x), id); await ready(id); }
   const cfg = await page.evaluate(() => window.__ak.config());
   if (await page.evaluate(() => window.__ak.mode()) !== '3d') await page.click('#view-toggle');
   for (const [lng, lat, z] of [[0, 0, 2], [60, 45, 3], [-120, -70, 4], [150, 10, 5]]) await measure(id, cfg, '3d', lng, lat, z);

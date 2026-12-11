@@ -49,7 +49,7 @@ function gc(R, [, lo1, la1], [, lo2, la2]) {
 }
 await page.goto(URL); await ready('kasoku-sekai');
 for (const [body, A, B, km, src] of CASES.filter(c => c[4])) {
-  if (body !== await page.evaluate(() => window.__akWorldId)) { await page.selectOption('#world-select', body); await ready(body); }
+  if (body !== await page.evaluate(() => window.__akWorldId)) { await page.evaluate((x) => window.__ak.go(x), body); await ready(body); }
   const cfg = await page.evaluate(() => window.__ak.config());
   const lng = l => ((l + 540) % 360) - 180;
   const truth = km === 'wgs84' ? vincenty(A, B) : gc(cfg.body.radiusMetres, A, B);

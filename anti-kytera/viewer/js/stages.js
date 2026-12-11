@@ -85,6 +85,7 @@ export async function loadStages(base, planetary = false, { bedRange = [BED_LO, 
       recompute(true);
     },
     environment: () => env,
+    bedIsOriginal: () => { for (let k = 0; k < bedOrig.length; k++) if (data.F.bed[k] !== bedOrig[k]) return false; return true; },
     shapeVersion: () => shapeVersion,
     hasIceSurface: () => Boolean(env?.iceH),
     seaOffset: () => env?.dSea || 0,

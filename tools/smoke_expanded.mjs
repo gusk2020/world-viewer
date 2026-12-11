@@ -49,7 +49,7 @@ try {
   console.log('Bodies:', ids.join(' '), '| with observed field:', [...outer].join(' '));
   for (const id of [...ids.filter(x => x !== 'kasoku-sekai'), 'kasoku-sekai']) {
     console.log('Switching to', id);
-    await page.selectOption('#world-select', id);
+    await page.locator('#world-select').evaluate((el, v) => { el.value = v; el.dispatchEvent(new Event('change')); }, id);
     await ready(id);
     console.log('Ready', id);
     await page.locator('[data-surface="standard"]').click();
@@ -57,9 +57,9 @@ try {
       await page.locator('[data-surface="elevation"]').click();
       await page.waitForFunction(() => document.querySelector('#ak-score')?.textContent.includes('標高色'));
     }
-    for (const stage of ['bed', 'sea', 't2m', 'hum', 'precip', 'ice', 'veg']) {
+    for (const stage of ['bed', 'sea', 't2m', 'hum', 'precip', 'ice', 'climate16', 'veg']) {
       await page.locator(`[data-surface="${stage}"]`).click();
-      await page.waitForFunction(() => document.querySelector('#ak-readout')?.textContent.includes('教師'));
+      await page.waitForFunction((st) => document.querySelector('#ak-readout')?.textContent.includes(st === 'climate16' ? 'mm/年' : '教師'), stage);
     }
     // bodies with unobserved terrain say so in the readout and the score line
     if (outer.has(id)) {

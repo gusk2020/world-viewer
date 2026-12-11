@@ -381,6 +381,9 @@ void main() {
   float mx = mix(akExtent.x, akExtent.z, vUv.x), my = mix(akExtent.y, akExtent.w, vUv.y);
   float lng = mod(degrees(mx / ${MERC_R}.0) + 180.0, 360.0) - 180.0;
   float lat = degrees(atan(sinh(my / ${MERC_R}.0)));
+  // beyond the square Web Mercator world (|lat| > 85.05) there is nothing to
+  // show: black, never a stretched or repeated copy of the polar rows
+  if (abs(my) > 3.14159265358979 * ${MERC_R}.0) { gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0); return; }
   vec2 ll = vec2(lng, lat);
   vec3 c; float z;
   if (akMode == 0 || akMode == 2) { // photo or elevation-only, both on the input terrain

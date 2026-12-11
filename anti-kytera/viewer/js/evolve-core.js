@@ -1,7 +1,7 @@
 // 長期環境変動 (long-term environmental change): the coastline-evolution model
 // and the ice-sheet / sea-ice growth model. Pure functions -- no DOM, no
 // three.js -- run in a Web Worker (evolve-worker.js) and in node for the tests
-// (tools/unified/check_evolve.mjs). EVOLVE.md documents every formula, source,
+// (tools/unified/test_evolve.mjs). EVOLVE.md documents every formula, source,
 // approximation and limit; the short version is in the comments below.
 //
 // Both models start from the body's ORIGINAL terrain (the committed bedrock)
@@ -465,13 +465,17 @@ export function evolveCoast(opts) {
 //                        q = -D grad(s), D = 2A(rho g)^3 H^5 |grad s|^2 / 5
 //                        (diffusivity capped for stability on this grid)
 //   grounding            floating where (sea - bed) rho_w > H rho_i
-//   sea level            ice above flotation moved from the ocean: dSea =
-//                        -dV (rho_i / rho_w) / ocean area
+//   pack ice / shelves   pack ice drifts away within ~6 yr (longer as the
+//                        ocean closes); shelves only over water < 1000 m
+//   sea level            the liquid ocean holds the starting water less the
+//                        ice above flotation (x rho_i/rho_w), solved over the
+//                        real basin shape by bisection: water is conserved
 //   isostasy             bed sinks toward rho_i/rho_m x grounded thickness,
 //                        smoothed, e-folding 3000 yr; rises again as it melts
 //   albedo feedback      dT = -dF / lambda, dF from the change in ice-covered
-//                        area weighted by annual insolation (land ice +0.30,
-//                        sea ice +0.35 planetary albedo), lambda 1.9 W/m2/K
+//                        area weighted by annual insolation (surface contrast
+//                        land 0.30 / sea 0.35, half of it reaching the top of
+//                        the atmosphere), lambda 1.9 W/m2/K
 export function evolveIce(opts) {
   const { bed, W, H, sea, temp, precip, iceStart, seaIceShare = null, radius, gravity = 9.80665, obliquity = 23.44, cryo,
     level, onProgress = null, shouldStop = null } = opts;
@@ -552,7 +556,15 @@ export function evolveIce(opts) {
   // limit accumulation: snow can only come from water the ocean still has)
   let minBed = Infinity, water0 = 0, waterLeft = 1;
   for (let k = 0; k < G; k++) { minBed = Math.min(minBed, b0[k]); if (b0[k] < sea) water0 += (sea - b0[k]) * area[Math.floor(k / GW)]; }
-  const LAMBDA = 1.9, DALPHA_LAND = 0.30, DALPHA_SEA = 0.35;
+  // Ice-albedo feedback. DALPHA_* are surface albedo contrasts (ice/snow vs
+  // bare ground or open water); only part of a surface change reaches the top
+  // of the atmosphere because clouds and the air above already reflect much
+  // of the sunlight (surface albedo kernels give roughly 0.4-0.6 of the
+  // surface change; Donohoe & Battisti 2011, Soden et al. 2008), so
+  // ATMOS_PASS = 0.5. LAMBDA: the restoring feedback without the albedo term
+  // (Planck + water vapour + lapse rate, about 1.9 W/m2/K).
+  const PACK_RESIDENCE_YR = 6, SHELF_MAX_DEPTH_M = 1000, NB4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+  const LAMBDA = 1.9, DALPHA_LAND = 0.30, DALPHA_SEA = 0.35, ATMOS_PASS = globalThis.__AK_PASS ?? 0.5;
   const A_GLEN = 1e-16, rhoG = RHO_I * gravity, C_D = (2 * A_GLEN * rhoG ** 3) / 5;
   const K_ICE = 2.2, L_F = 3.34e5, TF = -1.8, F_GEO = 0.087, F_OCEAN = 8, LAPSE = 0.0065, DDF = 0.006;
   let dTfb = 0, oceanArea = 0, seaIceFrac = 0, openOcean = 1, openOcean0 = -1;
@@ -572,7 +584,7 @@ export function evolveIce(opts) {
     oceanArea = ocean; seaIceFrac = ocean > 0 ? oceanIce / ocean : 1;
     openOcean = Math.max(0, ocean - oceanIce);
     if (openOcean0 < 0) openOcean0 = Math.max(1, openOcean);
-    const dF = -((land - landIce0) * DALPHA_LAND + (seaI - seaIce0) * DALPHA_SEA) / aSum;   // W/m2 (qw already W/m2)
+    const dF = -ATMOS_PASS * ((land - landIce0) * DALPHA_LAND + (seaI - seaIce0) * DALPHA_SEA) / aSum;   // W/m2 (qw already W/m2)
     const target = dF / LAMBDA;
     dTfb += (target - dTfb) * 0.25;
     // Sea level: the liquid ocean must hold the starting water less what the
@@ -754,6 +766,32 @@ export function evolveIce(opts) {
       if ((Hc[k] > 1 || corrIceFree[k]) && !fl) dh -= corr[k];
       if (fl && Hc[k] > 1) dh -= calving(k, j, i);
       Hc[k] = fl ? growImplicit(Hc[k], dh, condC, dt) : Math.max(0, Hc[k] + dh * dt);
+      // Pack ice drifts: winds and currents carry it out of where it formed
+      // within a few years (Arctic residence ~3-7 yr; Rigor & Wallace 2004),
+      // so floating ice not held by grounded ice cannot thicken for
+      // millennia. It is held to what grows in one residence time. With the
+      // ocean closing over there is nowhere to drift to, and the residence
+      // time lengthens with the shrinking open share (a snowball's sea
+      // glaciers then thicken by snow and flow, as they should).
+      if (fl && Hc[k] > 0) {
+        let held = false;
+        for (const [di, dj] of NB4) {
+          const jj = j + dj; if (jj < 0 || jj >= GH) continue;
+          const kk = jj * GW + ((i + di + GW) % GW);
+          if (Hc[kk] > 1 && !isFloating(kk, bk(kk))) { held = true; break; }
+        }
+        // Ice shelves (floating ice fed by grounded ice) survive only over
+        // shallow water: over the deep ocean they thin by basal melt and break
+        // up at the front within one grid cell (real shelves rest over
+        // continental shelves, rarely deeper than ~1 km of water). Ice that
+        // flows past that edge calves away; it never grounds in the abyss.
+        if (held && s - b > SHELF_MAX_DEPTH_M) held = false;
+        if (!held) {
+          const open = openOcean0 > 0 ? Math.max(0.01, Math.min(1, openOcean / openOcean0)) : 1;
+          const cap = growImplicit(0, Math.max(0, dh), condC, PACK_RESIDENCE_YR / open);
+          if (Hc[k] > cap) Hc[k] = cap;
+        }
+      }
       if (opts.probe === k && step % 4 === 0) opts.debug?.({ step, H: Hc[k], dh, condC, fl, b, s, sv: sv[k], seaIceFrac, net: net[k] / area[j] });
     }
     flow(dt);

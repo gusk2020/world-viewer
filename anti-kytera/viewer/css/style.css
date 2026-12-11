@@ -50,7 +50,7 @@ html, body {
 #bottom-controls {
   position: fixed;
   left: 50%;
-  bottom: calc(env(safe-area-inset-bottom, 0) + 12px);
+  bottom: calc(env(safe-area-inset-bottom, 0) + 6px);
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
@@ -89,7 +89,7 @@ html, body {
 #sea-level-control {
   position: fixed;
   left: 50%;
-  top: calc(env(safe-area-inset-top, 0) + 16px);
+  top: calc(env(safe-area-inset-top, 0) + 6px);
   transform: translateX(-50%);
   z-index: 5;
   width: min(368px, 92vw);
@@ -229,12 +229,6 @@ html, body {
 
 /* ---- Anti-KyTerra v2 additions (everything above is v1s's css/style.css,
    with the rules for Climate v1 rows that v2 does not have removed) ---- */
-#surface-mode { gap: 2px; }
-/* Nine choices in two rows remain large enough to tap on a phone. */
-#surface-mode { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-#surface-mode button { white-space: nowrap; padding: 0 1px; font-size: 0.74rem; }
-#world-select { max-width: 142px; flex: 1 1 auto; color: #eaf2ff; background: #273c58; }
-#world-select option, #world-select optgroup { background: #273c58; color: #fff; }
 #veg-style-row { font-size: .76rem; }
 #stage-src-row .segmented button { font-size: 0.78rem; padding: 0 2px; }
 #stage-src { flex: 3; }
@@ -265,15 +259,101 @@ html, body {
 #cross:before { left: 7px; top: 0; width: 2px; height: 16px; }
 #cross:after { top: 7px; left: 0; height: 2px; width: 16px; }
 #cross[hidden] { display: none; }
-/* Hangs just under the top panel whatever its height, so it never covers a button. */
-#version-badge { position: absolute; right: 10px; top: 100%; margin-top: 3px; z-index: 4; padding: 2px 7px; border-radius: 9px;
-  background: rgba(15, 23, 35, 0.72); color: #cfe3ff; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.66rem; font-weight: 600; pointer-events: none; }
-/* Earth eras (js/earth-eras.js) */
-#era-row label { min-width: 2.6em; }
-#era-kind button { font-size: 0.8rem; padding: 0 2px; }
-#era-scenario { flex: 1 1 auto; min-width: 0; max-width: 150px; color: #eaf2ff; background: #273c58; font-size: 0.74rem; }
-#era-scenario option { background: #273c58; color: #fff; }
-#era-step-row .pill { flex: 0 0 44px; min-height: 32px; font-size: 0.9rem; }
-#era-step-row input[type="range"] { min-height: 32px; }
-#era-readout { white-space: pre-line; margin: 0 2px 2px; font-size: 0.7rem; font-weight: 500; line-height: 1.3; color: #ffd98a; }
-#era-readout[hidden] { display: none; }
+
+/* ---- Compact layout (claude/anti-kytera-unified). Heights measured with
+   tools/unified/measure_layout.mjs; see anti-kytera/viewer/UNIFIED.md. ---- */
+html, body { touch-action: none; -webkit-user-select: none; user-select: none; }
+.panel { padding: 3px 9px 4px; border-radius: 14px; }
+.panel .control-row { min-height: 26px; gap: 6px; }
+.panel label { min-width: 3.4em; }
+#sea-level-control { width: min(380px, calc(100vw - 12px)); }
+#bottom-controls { width: min(380px, calc(100vw - 12px)); gap: 4px; }
+#climate-temp-readout { min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
+#sea-level-readout { min-width: 4.2em; }
+.reset { flex: 0 0 30px; height: 26px; border: 0; border-radius: 13px; background: rgba(255,255,255,.14); color: #eaf2ff; font-size: 1rem; line-height: 1; padding: 0; cursor: pointer; }
+.reset:active { background: #2f7ee0; }
+/* the display choices: one row that scrolls sideways instead of two */
+.chips { display: flex; flex: 1; gap: 3px; overflow-x: auto; scrollbar-width: none; touch-action: pan-x; }
+.chips::-webkit-scrollbar { display: none; }
+.chips button { flex: 0 0 auto; min-height: 26px; padding: 0 9px; border: 0; border-radius: 13px; background: rgba(255,255,255,.14); color: #eaf2ff; font: inherit; font-size: .8rem; white-space: nowrap; cursor: pointer; }
+.chips button.selected { background: #2f7ee0; }
+.segmented button { min-height: 26px; font-size: .8rem; }
+.pill { min-height: 28px; font-size: .8rem; padding: 0 6px; white-space: nowrap; }
+.pill.mini { flex: 0 0 auto; min-height: 20px; padding: 0 7px; font-size: .68rem; }
+.pill.icon { flex: 0 0 32px; padding: 0; font-size: .95rem; }
+.pill.step { flex: 0 0 34px; padding: 0; }
+.pill.close { flex: 0 0 30px; padding: 0; }
+#nav-row #filer-open { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; background: #273c58; }
+#nav-row #view-toggle { flex: 0 0 44px; }
+#axis-row .pill { padding: 0 4px; font-size: .76rem; }
+#axis-row #evolve-open.active { background: #b5641e; }
+#axis-readout { min-width: 2.4em; font-size: .76rem; }
+#ak-condition, #virtual-sea-note { margin: 0 2px; font-size: .66rem; line-height: 1.25; }
+#ak-info { gap: 1px; max-height: 34vh; padding-top: 2px; }
+#ak-head { display: flex; align-items: center; gap: 4px; }
+#ak-head #ak-score { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ak-head.wrap #ak-score { white-space: normal; }
+#ak-readout { font-size: .74rem; line-height: 1.3; }
+/* the 4x4 temperature x precipitation legend: small, tap to enlarge */
+#legend16 { display: grid; grid-template-columns: auto repeat(4, 1fr); gap: 1px; font-size: .58rem; font-weight: 500; cursor: zoom-in; max-width: 230px; }
+#legend16[hidden] { display: none; }
+#legend16 i { display: block; height: 9px; border-radius: 2px; }
+#legend16 .ax { color: #9aa7b8; white-space: nowrap; text-align: center; overflow: hidden; }
+#legend16 .ice { grid-column: 1 / -1; display: flex; gap: 8px; color: #c8d6ea; }
+#legend16 .ice i { display: inline-block; width: 10px; height: 10px; vertical-align: -1px; margin-right: 3px; }
+#legend16.big { max-width: none; font-size: .7rem; cursor: zoom-out; }
+#legend16.big i { height: 20px; }
+/* sheets: open from the bottom bar, one at a time, above everything */
+#sheet-backdrop { position: fixed; inset: 0; z-index: 7; background: rgba(0,0,0,.25); }
+#sheet-backdrop[hidden] { display: none; }
+.sheet { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0) + 6px);
+  width: min(400px, calc(100vw - 12px)); max-height: min(72dvh, 560px); box-sizing: border-box; overflow-y: auto; z-index: 8; gap: 4px; padding: 6px 10px 8px; }
+.sheet.panel[hidden] { display: none; }
+.sheet-head { display: flex; align-items: center; gap: 6px; position: sticky; top: -6px; background: rgba(15,23,35,.97); padding: 4px 0; z-index: 1; }
+.sheet-head b { white-space: nowrap; font-size: .85rem; }
+.sheet-head .segmented { flex: 1; }
+#filer-dir { flex: 0 0 auto; }
+.sheet-note { margin: 2px 2px 0; font-size: .68rem; font-weight: 400; line-height: 1.35; color: #c8d6ea; white-space: pre-line; }
+.sheet-note.dim { color: #9aa7b8; }
+.lab { min-width: 6em; }
+/* filer rows */
+.filer-row { display: flex; align-items: stretch; gap: 2px; border-radius: 8px; }
+.filer-row.current { background: rgba(47,126,224,.32); }
+.filer-tog { flex: 0 0 30px; min-height: 34px; border: 0; background: none; color: #9fd0ff; font-size: .9rem; cursor: pointer; }
+.filer-tog:disabled { color: transparent; }
+.filer-name { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-height: 34px; padding: 4px 4px; border: 0; background: none; color: #eaf2ff; font: inherit; font-size: .86rem; text-align: left; cursor: pointer; }
+.filer-name small { font-size: .66rem; font-weight: 400; color: #9aa7b8; }
+.filer-name small.meta { margin-left: auto; color: #cfe3ff; font-variant-numeric: tabular-nums; }
+.filer-name em { font-style: normal; font-size: .62rem; padding: 0 5px; border-radius: 6px; }
+.filer-name em.b-pub { background: #2f7d4f; }
+.filer-name em.b-est { background: #6b5a2a; }
+.filer-wait { padding: 6px; font-size: .75rem; color: #9aa7b8; }
+/* evolve sheet */
+.evolve-row { display: flex; align-items: center; gap: 6px; min-height: 30px; font-size: .8rem; }
+.evolve-row > span { flex: 0 0 5.2em; }
+.evolve-row.buttons .pill { flex: 1; }
+.levels button { padding: 0 2px; }
+#evolve-panel details { font-size: .76rem; padding-left: 4px; }
+#evolve-panel summary { cursor: pointer; color: #9fd0ff; min-height: 24px; line-height: 24px; }
+#evolve-progress { display: flex; align-items: center; gap: 6px; }
+#evolve-progress[hidden] { display: none; }
+#evolve-track { flex: 1; height: 8px; border-radius: 4px; background: rgba(255,255,255,.15); overflow: hidden; }
+#evolve-bar { height: 100%; width: 0; background: #e0902f; }
+#evolve-pct { min-width: 3em; font-size: .75rem; font-variant-numeric: tabular-nums; }
+#evolve-cancel { flex: 0 0 auto; }
+#evolve-apply:disabled { opacity: .5; }
+#version-badge { color: #cfe3ff; }
+/* minimised: only the globe and one button */
+body.minimised #sea-level-control, body.minimised #bottom-controls { display: none; }
+#mini-open { position: fixed; right: 10px; bottom: calc(env(safe-area-inset-bottom, 0) + 8px); z-index: 6; flex: none; padding: 0 12px; background: rgba(15,23,35,.85); }
+#mini-open[hidden] { display: none; }
+/* landscape phones: the top panel moves to the left edge and the bottom group
+   to the right, so the middle of the screen stays free */
+@media (orientation: landscape) and (max-height: 520px) {
+  #sea-level-control { left: calc(env(safe-area-inset-left, 0) + 6px); transform: none; width: min(330px, 40vw); }
+  #bottom-controls { left: auto; right: calc(env(safe-area-inset-right, 0) + 6px); transform: none; width: min(330px, 40vw); }
+  #ak-info { max-height: 42vh; }
+  .sheet { left: auto; right: calc(env(safe-area-inset-right, 0) + 6px); transform: none; max-height: 92dvh; width: min(400px, 60vw); }
+}
+.sheet, #ak-info, #filer-list { touch-action: pan-y; }
+#sea-level-control input[type="range"], #settings input[type="range"] { touch-action: none; }

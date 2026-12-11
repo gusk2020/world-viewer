@@ -1,6 +1,8 @@
 // Phone-width smoke test for the Earth eras (anti-kytera/viewer, js/earth-eras.js).
 //   PREVIEW_URL=... node tools/smoke_earth_eras.mjs        (VENDOR_DIR for local runs, as smoke_expanded.mjs)
-// Checks: the 年代 rows appear only for Earth; past and every future scenario
+// (Unified build: eras are chosen in the filer and stepped with ◀ ▶; this test
+// drives them through window.__ak.go and the ◀ ▶ buttons.)
+// Checks: the ◀ ▶ era step appears only for Earth; past and every future scenario
 // load; all seven stages, 標準 and 標高色 draw with era notes; sea level and mean
 // temperature move the stages; 2D works and stays 2D across an era switch;
 // repeated switching leaves one canvas; other bodies hide the rows.
@@ -46,14 +48,14 @@ async function stagesAll(tag) {
 try {
   await page.goto(URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await ready('kasoku-sekai');
-  if (!(await visible('#era-row'))) throw Error('era row hidden on Earth');
-  if (await visible('#era-step-row')) throw Error('era slider shown for the present');
-  log('Earth: era row visible, present selected');
+  if (!(await visible('#era-prev'))) throw Error('era step hidden on Earth');
+  log('Earth: era step visible, present selected');
+  const go = (id) => page.evaluate((x) => window.__ak.go(x), id);
   const index = await page.evaluate(async () => (await fetch('./worlds/earth-eras/index.json')).json());
 
   // ---- past
   if (index.past.length) {
-    await timed('past first load', async () => { await page.locator('#era-kind [data-kind="past"]').click(); await ready(index.past.at(-1).id); });
+    await timed('past first load', async () => { await page.locator('#era-prev').click(); await ready([...index.past].sort((a, b) => b.myr - a.myr)[0].id); });
     if ((await page.locator('#world-select').inputValue()) !== 'kasoku-sekai') throw Error('天体 list does not read 地球 on an era');
     const n = await stagesAll('past');
     if (!/PaleoDEM|Scotese/.test(n)) throw Error('past note lacks its source');
@@ -63,7 +65,7 @@ try {
       const i = index.past.findIndex((e) => -e.myr === target);
       if (i < 0) continue;
       await timed(`past ${target} Ma`, async () => {
-        await page.locator('#era-slider').evaluate((el, v) => { el.value = String(v); el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); }, i);
+        await go(index.past[i].id);
         await ready(index.past[i].id);
       });
       await page.locator('[data-surface="veg"]').click();
@@ -73,24 +75,19 @@ try {
     const before = await page.evaluate(() => window.__akWorldId);
     await page.locator('#era-next').click(); await page.locator('#era-next').click(); await page.locator('#era-next').click();
     await page.waitForFunction((b) => window.__akWorldId && window.__akWorldId !== b && document.getElementById('loading').classList.contains('hidden'), before, { timeout: 120000 });
-    log('past ▶×3 ->', await page.evaluate(() => window.__akWorldId), '|', (await page.locator('#era-readout').textContent()).slice(0, 60));
+    log('past ▶×3 ->', await page.evaluate(() => window.__akWorldId), '|', await page.locator('#filer-open').textContent());
   } else log('past: none in index (skipped)');
 
   // ---- future: every scenario and every published grid
-  await page.locator('#era-kind [data-kind="future"]').click();
-  const options = await page.locator('#era-scenario option').evaluateAll((os) => os.map((o) => o.value));
+  const options = [...index.future.filter((f) => f.eras.length).map((f) => f.id), ...index.future.flatMap((f) => f.published.map((e) => e.id))];
+  const lastOf = (opt) => { const s = index.future.find((f) => f.id === opt); return s ? s.eras.at(-1) : index.future.flatMap((f) => f.published).find((e) => e.id === opt); };
   for (const opt of options) {
-    await page.locator('#era-scenario').selectOption(opt);
-    const s = index.future.find((f) => f.id === opt);
-    const list = s ? s.eras : index.future.flatMap((f) => f.published).filter((e) => e.id === opt);
-    const last = list.at(-1);
-    if (s && list.length > 1) {
-      await page.locator('#era-slider').evaluate((el, v) => { el.value = String(v); el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); }, list.length - 1);
-    }
+    const last = lastOf(opt);
+    await go(last.id);
     await timed(`future ${opt} -> ${last.id}`, () => ready(last.id));
     const n = await stagesAll(opt);
     if (!/Davies|Way/.test(n)) throw Error(`${opt} note lacks its source`);
-    if (!/確定/.test(await page.locator('#era-readout').textContent())) throw Error('future readout does not say it is a scenario');
+    if (!/確定|予測|推定/.test(JSON.stringify(await page.evaluate(() => window.__ak.config().era)))) throw Error('future era does not say it is a scenario');
     await shot(`future-${opt}-veg`);
   }
 
@@ -114,7 +111,7 @@ try {
   await shot('future-2d');
   const cur = await page.evaluate(() => window.__akWorldId);
   const other = options.find((o) => !cur.includes(o)) || options[0];
-  await page.locator('#era-scenario').selectOption(other);
+  await go(lastOf(other).id);
   await page.waitForFunction((c) => window.__akWorldId && window.__akWorldId !== c && document.getElementById('loading').classList.contains('hidden'), cur, { timeout: 120000 });
   if (await page.evaluate(() => window.__ak.mode()) !== '2d') throw Error('era switch left 2D');
   if ((await page.locator('#sea-level-slider').inputValue()) !== '-6') throw Error('era switch reset the sea level');
@@ -127,7 +124,7 @@ try {
   // ---- repeated switching: one canvas, heap
   const ids = [];
   for (let k = 0; k < 8; k++) {
-    await page.locator('#era-scenario').selectOption(options[k % options.length]);
+    await go(lastOf(options[k % options.length]).id);
     await page.waitForTimeout(400);
     await page.waitForFunction(() => document.getElementById('loading').classList.contains('hidden'), null, { timeout: 120000 });
     ids.push(await page.evaluate(() => window.__akWorldId));
@@ -138,15 +135,15 @@ try {
   if (canvases !== 1) throw Error(`canvases ${canvases}`);
 
   // ---- present again, then another body hides the rows
-  await page.locator('#era-kind [data-kind="present"]').click();
+  await go('kasoku-sekai');
   await ready('kasoku-sekai');
-  await page.selectOption('#world-select', 'mars');
+  await go('mars');
   await ready('mars');
-  if (await visible('#era-row')) throw Error('era row shown on Mars');
-  await page.selectOption('#world-select', 'kasoku-sekai');
+  if (await visible('#era-prev')) throw Error('era step shown on Mars');
+  await go('kasoku-sekai');
   await ready('kasoku-sekai');
-  if (!(await visible('#era-row'))) throw Error('era row hidden after returning to Earth');
-  log('Mars hides the era rows; Earth shows them again');
+  if (!(await visible('#era-prev'))) throw Error('era step hidden after returning to Earth');
+  log('Mars hides the era step; Earth shows it again');
   if (errors.length) throw Error(`page errors: ${errors.slice(0, 5).join(' | ')}`);
   log('PASS');
 } catch (e) {
