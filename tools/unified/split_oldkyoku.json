@@ -1,0 +1,27 @@
+{
+ "_note": "PR #35 極 (= PR #36 中, branch claude/anti-kytera-unified-strength level 3) at sea 0 m, base temperature, measured by split_metrics.mjs",
+ "mercury": {
+  "landMeanAbsDz": 4.9255,
+  "bandMeanAbsDz": 6.6904,
+  "shoreMovedKm2": 1093882,
+  "interiorMeanAbsDz": 0.2589
+ },
+ "moon": {
+  "landMeanAbsDz": 6.3566,
+  "bandMeanAbsDz": 7.5934,
+  "shoreMovedKm2": 262553,
+  "interiorMeanAbsDz": 0.1881
+ },
+ "mars": {
+  "landMeanAbsDz": 2.4649,
+  "bandMeanAbsDz": 8.5961,
+  "shoreMovedKm2": 692521,
+  "interiorMeanAbsDz": 0.1197
+ },
+ "kasoku-sekai": {
+  "landMeanAbsDz": 3.6192,
+  "bandMeanAbsDz": 7.138,
+  "shoreMovedKm2": 4766831,
+  "interiorMeanAbsDz": 0.1044
+ }
+}

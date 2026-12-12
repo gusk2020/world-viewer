@@ -36,6 +36,34 @@ export const COAST_LEVELS = [null,
   { iterations: 120, rate: 8, every: 4, refresh: 20, river: 2, smooth: 1e3, steps: 14 },
   { iterations: 120, rate: 10, every: 4, refresh: 20, river: 2, smooth: 1e4, steps: 16 },
   { iterations: 120, rate: 10, every: 4, refresh: 20, river: 2, smooth: 1e7, steps: 18 }];
+// ---- split comparison (EVOLVE.md section 8; images only, not yet in the UI).
+// Two independent models, each OFF + five levels, either or both applied:
+//   SHORE  waves (attack, longshore drift, deposition) + coastal-zone
+//          smoothing of the active shore profile; no hillslope smoothing, no
+//          rivers. Strength: mean |dz| over the coastal band (8 cells either
+//          side of the original shore) against the old 極's value there.
+//   LAND   hillslope smoothing (weathering, frost, wind and rain creep),
+//          rivers, sediment filling lowlands and river mouths; no waves and
+//          no coastal-zone smoothing. Strength: mean |dz| over the original
+//          land against the old 極 (the yardstick of PR #37 / #38).
+// "Old 極" is PR #35's 極 (= PR #36's 中) in both cases.
+export const SHORE_TARGETS = [0, 5, 10, 20, 50, 100];
+export const LAND_TARGETS = [0, 5, 10, 20, 35, 50];
+export const SHORE_LEVELS = [null,
+  { rate: 4, zone: { amount: 40, radius: 6, depth: 300, height: 300, steps: 8 } },
+  { rate: 6, zone: { amount: 150, radius: 8, depth: 450, height: 450, steps: 8 } },
+  { rate: 8, zone: { amount: 450, radius: 8, depth: 700, height: 700, steps: 10 } },
+  { rate: 10, zone: { amount: 1000, radius: 10, depth: 2000, height: 2000, steps: 10 } },
+  { rate: 10, zone: { amount: 1e5, radius: 12, depth: 5000, height: 5000, steps: 14 } }];
+export const LAND_LEVELS = [null,
+  { smooth: 0.06, steps: 12 }, { smooth: 0.16, steps: 12 }, { smooth: 0.55, steps: 12 },
+  { smooth: 2.3, steps: 12 }, { smooth: 10, steps: 12 }];
+export function splitPlan(shore, land) {
+  const s = SHORE_LEVELS[shore] || null, l = LAND_LEVELS[land] || null;
+  if (!s && !l) return null;
+  return { iterations: 120, every: 4, refresh: 20, rate: s ? s.rate : 0, waves: !!s, river: l ? 2 : 0,
+    smooth: l ? l.smooth : 0, steps: l ? l.steps : 0, zone: s ? s.zone : null };
+}
 // ice: model years of growth / melt / flow (50-year steps) and the ice grid
 // (degrees; the 1-degree path exists but is unused: it made very cold ice
 // thicker and was 4-5x slower). At a fixed temperature the ice reaches
@@ -185,7 +213,7 @@ function windToward(latRad, spin) {
 export function evolveCoast(opts) {
   const { bed: bed0, W, H, sea, radius, seaIce = null, temp = null, precip = null, level,
     seed = 1, spin = 1, onProgress = null, shouldStop = null } = opts;
-  const plan = COAST_LEVELS[level] || null;
+  const plan = opts.plan || COAST_LEVELS[level] || null;
   const N = W * H;
   if (!plan) return { bed: Float32Array.from(bed0), stats: { iterations: 0 } };
   const iters = plan.iterations, rate = plan.rate, every = plan.every, refresh = plan.refresh || 10;
@@ -244,7 +272,10 @@ export function evolveCoast(opts) {
   // `rate` is how much happens per iteration (EVOLVE.md "Strength"): wave
   // attack and river incision scale with it; transport and deposition are
   // fractions of what is in transit and need no scaling.
-  const kE = 0.02 * rate, kQ = 0.6, kD = 0.12;
+  // plan.waves === false (the land-only model of the split comparison,
+  // EVOLVE.md section 8): no wave attack and no wave-driven longshore drift
+  const waves = plan.waves !== false;
+  const kE = waves ? 0.02 * rate : 0, kQ = 0.6, kD = 0.12;
   const sed = new Float64Array(N);        // sediment in transit, metres over the cell
   const moved = new Float64Array(N);
   const E = new Float32Array(N);          // wave exposure of near-shore water cells
@@ -327,6 +358,7 @@ export function evolveCoast(opts) {
     RAY_UP.push(wts);
   }
   function exposure(onlyMissing) {
+    if (!waves) return;
     if (!onlyMissing) { E.fill(0); done.fill(0); }
     for (let q = 0; q < band.length; q++) {
       const k = band[q];
@@ -418,7 +450,7 @@ export function evolveCoast(opts) {
   const riverRate = plan.river ?? Math.sqrt(rate);
   const RIVER_BAND = plan.riverBand || 14, kR = 8e-4 * riverRate, QMIN = 5e8, CUT_MAX = 10 * riverRate;    // m3/yr: only large rivers cut valleys
   function incise() {
-    if (!order) return;
+    if (!order || !(kR > 0)) return;
     for (let o = 0; o < order.length; o++) {
       const c = order[o], r = recv[c];
       const j = (c / W) | 0, i = c - j * W, jr = (r / W) | 0, ir = r - jr * W;
@@ -773,13 +805,29 @@ export function evolveCoast(opts) {
   }
   let levels = null;
   function buildLevels() {
-    levels = [mkLevel(W, H)];
-    let lv = levels[0];
-    while (lv.W > 24 && lv.H > 12 && levels.length < 4) {
+    const out = [mkLevel(W, H)];
+    let lv = out[0];
+    while (lv.W > 24 && lv.H > 12 && out.length < 4) {
       const cw = Math.ceil(lv.W / 4), ch = Math.ceil(lv.H / 4), c = mkLevel(cw, ch), map = new Int32Array(lv.N);
       for (let j = 0; j < lv.H; j++) for (let i = 0; i < lv.W; i++) map[j * lv.W + i] = (j >> 2) * cw + (i >> 2);
-      lv.child = c; lv.map = map; levels.push(c); lv = c;
+      lv.child = c; lv.map = map; out.push(c); lv = c;
     }
+    return out;
+  }
+  // Galerkin coarse operators of a level stack whose finest level is filled
+  function coarsen(lvs) {
+    for (let l = 0; l + 1 < lvs.length; l++) {
+      const a = lvs[l], c = a.child, map = a.map;
+      c.M.fill(0); c.LE.fill(0); c.LN.fill(0); c.Dg.fill(0);
+      for (let j = 0; j < a.H; j++) for (let i = 0; i < a.W; i++) {
+        const k = j * a.W + i; if (!a.act[k]) continue;
+        const K = map[k]; c.M[K] += a.M[k]; c.Dg[K] += a.Dg[k];
+        if (a.LE[k]) { const Ke = map[j * a.W + (i + 1 === a.W ? 0 : i + 1)]; if (Ke !== K) c.LE[K] += a.LE[k]; }
+        if (a.LN[k]) { const Kn = map[k + a.W]; if (Kn !== K) c.LN[K] += a.LN[k]; }
+      }
+      for (let K = 0; K < c.N; K++) c.act[K] = c.M[K] > 0 ? 1 : 0;
+    }
+    for (const v of lvs) factorRows(v);
   }
   function assemble() {
     const f = levels[0];
@@ -795,18 +843,7 @@ export function evolveCoast(opts) {
       if (land0[k] !== land0[e]) { const L = land0[k] ? k : e; if (drainB[L]) f.Dg[L] += CE[k]; }
       if (j + 1 < H && land0[k] !== land0[k + W]) { const L = land0[k] ? k : k + W; if (drainB[L]) f.Dg[L] += CN[k]; }
     }
-    for (let l = 0; l + 1 < levels.length; l++) {
-      const a = levels[l], c = a.child, map = a.map;
-      c.M.fill(0); c.LE.fill(0); c.LN.fill(0); c.Dg.fill(0);
-      for (let j = 0; j < a.H; j++) for (let i = 0; i < a.W; i++) {
-        const k = j * a.W + i; if (!a.act[k]) continue;
-        const K = map[k]; c.M[K] += a.M[k]; c.Dg[K] += a.Dg[k];
-        if (a.LE[k]) { const Ke = map[j * a.W + (i + 1 === a.W ? 0 : i + 1)]; if (Ke !== K) c.LE[K] += a.LE[k]; }
-        if (a.LN[k]) { const Kn = map[k + a.W]; if (Kn !== K) c.LN[K] += a.LN[k]; }
-      }
-      for (let K = 0; K < c.N; K++) c.act[K] = c.M[K] > 0 ? 1 : 0;
-    }
-    for (const v of levels) factorRows(v);
+    coarsen(levels);
   }
   function factorRows(v) {
     const n = v.W;
@@ -878,8 +915,8 @@ export function evolveCoast(opts) {
       const cn = v.LN[k]; if (cn) { const d = cn * (x[k] - x[k + w0]); y[k] += d; y[k + w0] -= d; }
     }
   }
-  function vcycle(l) {
-    const v = levels[l];
+  function vcycle(l, lvs = levels) {
+    const v = lvs[l];
     v.x.fill(0);
     if (!v.child) { for (let s = 0; s < 6; s++) { smoothLv(v, true); smoothLv(v, false); } return; }
     smoothLv(v, true);
@@ -887,7 +924,7 @@ export function evolveCoast(opts) {
     for (let k = 0; k < v.N; k++) v.r[k] = v.act[k] ? v.b[k] - v.r[k] : 0;
     const c = v.child; c.b.fill(0);
     for (let k = 0; k < v.N; k++) if (v.act[k]) c.b[v.map[k]] += v.r[k];
-    vcycle(l + 1);
+    vcycle(l + 1, lvs);
     for (let k = 0; k < v.N; k++) if (v.act[k]) v.x[k] += c.x[v.map[k]];
     smoothLv(v, false);
   }
@@ -896,7 +933,7 @@ export function evolveCoast(opts) {
   const PCG_MAX = 40, PCG_TOL = 1e-3;
   let pcgIters = 0;
   function solvePCG() {
-    if (!levels) buildLevels();
+    if (!levels) levels = buildLevels();
     assemble();
     const f = levels[0];
     // right-hand side: mass x old height + drain toward the fixed base
@@ -927,6 +964,112 @@ export function evolveCoast(opts) {
       for (let k = 0; k < N; k++) pcP[k] = f.x[k] + bta * pcP[k];
     }
   }
+  // ---- coastal-zone smoothing (the shore-only model of the split
+  // comparison, EVOLVE.md section 8). The one-line shoreline model's
+  // longshore transport makes the shoreline position obey a diffusion
+  // equation (Pelnard-Considere): headlands are cut back, bays and crater
+  // lakes fill, the shore rounds out. Done in 2-D as an implicit diffusion
+  // of height confined to the active shore profile: cells within `radius`
+  // cells of the current shoreline AND between `depth` below and `height`
+  // above the sea, with weights that taper to zero at both limits (no step
+  // at the edge of the zone). Inland mountains and craters beyond the zone
+  // are not touched; perennial sea ice (no liquid share) stops it. Faces only
+  // exchange volume between two zone cells, so nothing is made or lost; the
+  // conjugate-gradient residual (<= 1e-6 relative) is put back evenly over
+  // the zone so the balance is exact to rounding.
+  const zone = plan.zone || null, zoneSteps = zone ? Math.max(1, zone.steps || 8) : 0;
+  const zAmt = new Float64Array(zoneSteps);
+  if (zoneSteps) {
+    // geometric: the first step FIRST, growing to sum to zone.amount
+    const sumOf = (r) => { let a = FIRST, t = 0; for (let k = 0; k < zoneSteps; k++) { t += a; a *= r; } return t; };
+    let grow = 1;
+    if (zone.amount > FIRST * zoneSteps) { let lo = 1, hi = 8; for (let it = 0; it < 60; it++) { const m = (lo + hi) / 2; if (sumOf(m) < zone.amount) lo = m; else hi = m; } grow = (lo + hi) / 2; }
+    let a = grow === 1 ? zone.amount / zoneSteps : FIRST, t = 0;
+    for (let k = 0; k < zoneSteps; k++) { zAmt[k] = a; t += a; a *= grow; }
+    for (let k = 0; k < zoneSteps; k++) zAmt[k] *= zone.amount / t;
+  }
+  const ZONE_TOL = 1e-6;
+  let zLv = null;
+  let zoneMoved = 0, zoneIters = 0, zoneDone = 0;
+  const zD = zoneSteps ? new Uint8Array(N) : null, zW = zoneSteps ? new Float64Array(N) : null,
+    zE = zoneSteps ? new Float64Array(N) : null, zN = zoneSteps ? new Float64Array(N) : null,
+    zQ = zoneSteps ? new Int32Array(N) : null, zU = zoneSteps ? new Int32Array(N) : null,
+    zX = zoneSteps ? new Float64Array(N) : null, zR = zoneSteps ? new Float64Array(N) : null,
+    zP = zoneSteps ? new Float64Array(N) : null, zA = zoneSteps ? new Float64Array(N) : null;
+  function zoneStep(amt) {
+    const R = zone.radius, depth = zone.depth, height = zone.height;
+    // distance (8-neighbour steps) from the shoreline, out to R
+    zD.fill(255); let nq = 0;
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+      const k = j * W + i, l = z[k] >= sea;
+      if ((z[j * W + ((i + 1) % W)] >= sea) !== l || (z[j * W + ((i - 1 + W) % W)] >= sea) !== l ||
+        (j + 1 < H && (z[k + W] >= sea) !== l) || (j > 0 && (z[k - W] >= sea) !== l)) { zD[k] = 0; zQ[nq++] = k; }
+    }
+    for (let h = 0; h < nq; h++) {
+      const c = zQ[h], d = zD[c]; if (d >= R) continue;
+      const j = (c / W) | 0, i = c - j * W;
+      for (let n8 = 0; n8 < 8; n8++) { const n = nbIndex(j, i, NB8[n8][0], NB8[n8][1]); if (n >= 0 && zD[n] === 255) { zD[n] = d + 1; zQ[nq++] = n; } }
+    }
+    // cell weights: distance taper x profile taper x liquid share
+    for (let h = 0; h < nq; h++) {
+      const k = zQ[h], s = z[k] >= sea ? (z[k] - sea) / height : (sea - z[k]) / depth, sd = zD[k] / (R + 1);
+      zW[k] = s < 1 ? (1 - s * s) ** 2 * (1 - sd * sd) ** 2 * liq[k] : 0;
+    }
+    // faces and the unknowns (cells with at least one live face)
+    let nu = 0;
+    for (let h = 0; h < nq; h++) {
+      const k = zQ[h], j = (k / W) | 0, i = k - j * W, wk = zW[k];
+      zE[k] = 0; zN[k] = 0;
+      if (!(wk > 0)) continue;
+      const e = j * W + ((i + 1) % W);
+      if (zD[e] !== 255 && zW[e] > 0) zE[k] = amt * Math.min(wk, zW[e]) * dy / dxj[j];
+      if (j + 1 < H && zD[k + W] !== 255 && zW[k + W] > 0) zN[k] = amt * Math.min(wk, zW[k + W]) * 0.5 * (dxj[j] + dxj[j + 1]) / dy;
+    }
+    for (let h = 0; h < nq; h++) {
+      const k = zQ[h], j = (k / W) | 0, i = k - j * W;
+      const w = j * W + ((i - 1 + W) % W);
+      const live = zE[k] > 0 || zN[k] > 0 || (zD[w] !== 255 && zE[w] > 0) || (j > 0 && zD[k - W] !== 255 && zN[k - W] > 0);
+      if (live) zU[nu++] = k;
+    }
+    if (!nu) return;
+    // conjugate gradients on (a + amt L) x = a z, warm-started at z and
+    // preconditioned by the same aggregation V-cycle the land solve uses
+    if (!zLv) zLv = buildLevels();
+    const f = zLv[0], d2 = dy * dy;
+    f.act.fill(0); f.M.fill(0); f.LE.fill(0); f.LN.fill(0); f.Dg.fill(0);
+    for (let u = 0; u < nu; u++) {
+      const k = zU[u], j = (k / W) | 0;
+      f.act[k] = 1; f.M[k] = area[j]; f.LE[k] = zE[k] * d2; f.LN[k] = zN[k] * d2;
+    }
+    coarsen(zLv);
+    let bn = 0;
+    for (let k = 0; k < N; k++) { zX[k] = f.act[k] ? z[k] : 0; if (f.act[k]) bn += (f.M[k] * z[k]) ** 2; }
+    applyA(f, zX, zA);
+    for (let k = 0; k < N; k++) zR[k] = f.act[k] ? f.M[k] * z[k] - zA[k] : 0;
+    const prec = () => { f.b.set(zR); vcycle(0, zLv); };
+    prec();
+    let rz = 0; for (let k = 0; k < N; k++) { zP[k] = f.x[k]; rz += zR[k] * f.x[k]; }
+    const stop = ZONE_TOL * ZONE_TOL * bn;
+    for (let it = 0; it < 80; it++) {
+      let rr = 0; for (let k = 0; k < N; k++) rr += zR[k] * zR[k];
+      if (rr <= stop) break;
+      zoneIters++;
+      applyA(f, zP, zA);
+      let pq = 0; for (let k = 0; k < N; k++) pq += zP[k] * zA[k];
+      if (!(pq > 0)) break;
+      const al = rz / pq;
+      for (let k = 0; k < N; k++) if (f.act[k]) { zX[k] += al * zP[k]; zR[k] -= al * zA[k]; }
+      prec();
+      let rz2 = 0; for (let k = 0; k < N; k++) rz2 += zR[k] * f.x[k];
+      const bt = rz2 / rz; rz = rz2;
+      for (let k = 0; k < N; k++) zP[k] = f.x[k] + bt * zP[k];
+    }
+    // exact volume: put the solver's residual back evenly over the zone
+    let dv = 0, am = 0;
+    for (let u = 0; u < nu; u++) { const k = zU[u], j = (k / W) | 0; dv += area[j] * (zX[k] - z[k]); am += area[j]; }
+    for (let u = 0; u < nu; u++) { const k = zU[u], j = (k / W) | 0, x = zX[k] - dv / am; zoneMoved += 0.5 * Math.abs(x - z[k]) * area[j]; z[k] = x; }
+  }
+  function zoneTo(target) { while (zoneDone < target) { zoneStep(zAmt[zoneDone]); zoneDone++; } }
   let smoothDone = 0;
   function smoothTo(target) {
     while (smoothDone < target) {
@@ -946,7 +1089,8 @@ export function evolveCoast(opts) {
     if (smoothSteps) smoothTo(Math.floor(((it + 1) * smoothSteps) / iters));
     if (shouldStop && shouldStop()) return null;
     if (it > 0 && it % every === 0) { classify(); exposure(it % refresh !== 0); }
-    if (it % refresh === 0 && anyRunoff) route();
+    if (it % refresh === 0 && anyRunoff && kR > 0) route();
+    if (zoneSteps) zoneTo(Math.floor(((it + 1) * zoneSteps) / iters));
     // ---- erosion of land touching water
     for (let q = 0; q < front.length; q++) {
       const k = front[q];
@@ -1097,7 +1241,8 @@ export function evolveCoast(opts) {
       erodedM3: totalOut, coastErodedM3: eroded, riverErodedM3: riverEroded, creptM3: crept,
       pcgIterations: pcgIters, drainedToSeaM3: settled + pending, suspendedM3: pending, meanAbsDzLandM: landA > 0 ? landDz / landA : 0,
       depositedShoreM3: depositedShore, depositedOffshoreM3: depositedDeep, settledInTransitM3: rest,
-      balanceErrorM3: dv, balanceRelative: totalOut + crept > 0 ? Math.abs(dv) / (totalOut + crept) : 0,
+      zoneMovedM3: zoneMoved, zoneCgIterations: zoneIters,
+      balanceErrorM3: dv, balanceRelative: totalOut + crept + zoneMoved > 0 ? Math.abs(dv) / (totalOut + crept + zoneMoved) : 0,
       landGainedKm2: landGained / 1e6, landLostKm2: landLost / 1e6,
       coastLengthBeforeKm: coast0 / 1e3, coastLengthAfterKm: coast1 / 1e3,
     },
@@ -1604,7 +1749,7 @@ export function runEnvironment(input, onProgress = null, shouldStop = null) {
   if (cL) {
     const seaIce = seaIceShareFrom(temp, input.bed, W, input.cryo, input.obliquity, input.sea);
     const r = evolveCoast({ bed: input.bed, W, H, sea: input.sea, radius: input.radius, seaIce, temp, precip,
-      level: cL,
+      level: cL, plan: input.coast?.plan || null,
       seed: input.seed ?? 1, spin: input.spin ?? 1, onProgress: prog, shouldStop });
     if (!r) return null;
     bed = r.bed; coastStats = r.stats; done++;

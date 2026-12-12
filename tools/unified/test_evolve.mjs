@@ -3,9 +3,11 @@
 //   node tools/unified/test_evolve.mjs            core checks (Earth + Mars + Moon)
 //   BODIES=all node ...                           + level 1 coast+ice on all 16 bodies
 //   ERAS=all node ...                             + level 1 coast+ice on all 147 Earth eras
+//   SPLIT=1 node ...                              + the coast / land split models (EVOLVE.md section 8)
 import fs from "node:fs";
 import { loadBody, VIEWER } from "./evolve_harness.mjs";
-import { runEnvironment, evolveIce, seedOf } from "../../anti-kytera/viewer/js/evolve-core.js";
+import { runEnvironment, evolveIce, seedOf, splitPlan } from "../../anti-kytera/viewer/js/evolve-core.js";
+import { measureSplit } from "./split_metrics.mjs";
 const rules = JSON.parse(fs.readFileSync(`${VIEWER}/rules/response_rules.json`, "utf8"));
 const fails = [], results = {};
 const check = (ok, msg) => { if (!ok) fails.push(msg); console.log(ok ? "  ok  " : "  FAIL", msg); };
@@ -146,6 +148,23 @@ if (process.env.ERAS === "all") {
   }
   check(n === eras.length, `${n}/${eras.length} eras ran (slowest ${f(worst / 1000)} s)`);
   results.eras = { ran: n, total: eras.length, slowestMs: Math.round(worst) };
+}
+if (process.env.SPLIT) {
+  console.log("7. coast / land split models (Mercury)");
+  const OLD = JSON.parse(fs.readFileSync(new URL("./split_oldkyoku.json", import.meta.url), "utf8")).mercury;
+  const sp = (s, l) => { const i = input("mercury", { coast: 1 }); i.coast.plan = splitPlan(s, l); return runEnvironment(i); };
+  const bed0 = loadBody("mercury").F.bed, R = 2439700;
+  check(splitPlan(0, 0) === null, "both OFF is no plan (the original terrain)");
+  { const r = sp(2, 0), m = measureSplit(bed0, r.bed, R), x = m.bandMeanAbsDz / OLD.bandMeanAbsDz;
+    check(Math.abs(r.stats.coast.balanceRelative) < 1e-9 && r.stats.coast.creptM3 === 0 && r.stats.coast.riverErodedM3 === 0,
+      `shore 10x only: balanced (${r.stats.coast.balanceRelative.toExponential(1)}), no hillslope smoothing, no rivers`);
+    check(x > 9 && x < 12 && m.interiorMeanAbsDz < 1, `shore 10x only: coastal band x${f(x)}, inland beyond the band ${f(m.interiorMeanAbsDz, 2)} m`); }
+  { const r = sp(0, 2), m = measureSplit(bed0, r.bed, R), x = m.landMeanAbsDz / OLD.landMeanAbsDz;
+    check(Math.abs(r.stats.coast.balanceRelative) < 1e-9 && r.stats.coast.coastErodedM3 === 0 && r.stats.coast.zoneMovedM3 === 0,
+      `land 10x only: balanced (${r.stats.coast.balanceRelative.toExponential(1)}), no wave erosion, no coastal-zone smoothing`);
+    check(x > 9 && x < 12, `land 10x only: land x${f(x)}`); }
+  { const a = sp(3, 3), b = sp(3, 3);
+    check(Math.abs(a.stats.coast.balanceRelative) < 1e-9 && hash(a.bed) === hash(b.bed), `shore 20x + land 20x: balanced, identical on a second run (${hash(a.bed)})`); }
 }
 if (process.env.OUT) fs.writeFileSync(process.env.OUT, JSON.stringify(results, null, 1));
 console.log(fails.length ? `\n${fails.length} FAILED` : "\nall passed");

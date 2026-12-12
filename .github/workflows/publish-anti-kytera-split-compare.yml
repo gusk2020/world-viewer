@@ -1,0 +1,106 @@
+name: Publish and verify the coast / land split comparison gallery
+
+# Static image gallery only (no playable preview): the coast-only and
+# land-only terrain models of claude/anti-kytera-coast-land-split, computed
+# by tools/unified/split_compare.mjs and drawn by tools/unified/split_gallery.py
+# into anti-kytera/viewer/compare-split/. Writes only
+# previews/anti-kyterra-coast-land-compare/ on the Pages source branch
+# (refuses any other path) and never touches an existing preview. Before
+# publishing it refuses unless the sha256 of evolve-core.js recorded with
+# every image's computation equals this commit's evolve-core.js; after
+# publishing it checks the live page, the live split.json and every image,
+# and records the result in anti-kytera/viewer/compare-split/LIVE-check.txt.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/anti-kytera-coast-land-split]
+    paths:
+      - '.github/workflows/publish-anti-kytera-split-compare.yml'
+      - 'tools/unified/publish_trigger_split.txt'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: anti-kyterra-coast-land-compare-pages
+  cancel-in-progress: false
+
+env:
+  LIVE: https://gusk2020.github.io/world-viewer/previews/anti-kyterra-coast-land-compare
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: The gallery was made by this commit's engine
+        run: |
+          set -euo pipefail
+          sha=$(sha256sum anti-kytera/viewer/js/evolve-core.js | awk '{print $1}')
+          rec=$(python3 -c "import json;print(json.load(open('anti-kytera/viewer/compare-split/split.json'))['engineSha256'])")
+          echo "engine $sha / gallery $rec"
+          [ "$sha" = "$rec" ]
+          echo "SHA=$sha" >> "$GITHUB_ENV"
+      - name: Node tests (no browser)
+        run: |
+          SPLIT=1 node tools/unified/test_evolve.mjs > /tmp/node-tests.txt 2>&1; echo "N=$?" >> "$GITHUB_ENV"
+          tail -3 /tmp/node-tests.txt
+      - name: Publish the gallery under an isolated Pages preview folder
+        run: |
+          set -euo pipefail
+          git fetch origin climate-v1-stable-ui
+          git worktree add -b preview-publish ../pages origin/climate-v1-stable-ui
+          dest='../pages/previews/anti-kyterra-coast-land-compare'
+          rm -rf "$dest"; mkdir -p "$dest"
+          cp anti-kytera/viewer/compare-split/index.html anti-kytera/viewer/compare-split/split.json anti-kytera/viewer/compare-split/*.jpg "$dest/"
+          printf 'Preview source: %s\nEngine sha256: %s\n' "$GITHUB_SHA" "$SHA" > "$dest/PREVIEW_SOURCE.txt"
+          cd ../pages
+          git add -A previews/anti-kyterra-coast-land-compare
+          changed=$(git diff --cached --name-only | grep -v '^previews/anti-kyterra-coast-land-compare/' || true)
+          if [ -n "$changed" ]; then echo "Unexpected paths: $changed" >&2; exit 1; fi
+          if git diff --cached --quiet; then echo 'Gallery already current'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m 'Publish isolated Anti-KyTerra coast/land split comparison gallery'
+          for i in 1 2 3 4; do git push origin HEAD:climate-v1-stable-ui && break; git pull --rebase origin climate-v1-stable-ui; sleep $((i * 10)); done
+          du -sh previews/anti-kyterra-coast-land-compare
+      - name: Wait for Pages to serve this commit
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS "$LIVE/PREVIEW_SOURCE.txt?n=$i" | grep -q "$GITHUB_SHA"; then echo "live after $i checks"; exit 0; fi
+            sleep 20
+          done
+          echo "Pages did not serve $GITHUB_SHA in 20 minutes" >&2; exit 1
+      - name: Check the live gallery
+        run: |
+          set +e
+          ok=0; bad=0
+          curl -fsS "$LIVE/index.html" -o /tmp/page.html && grep -q '海岸線と陸上地形の分離' /tmp/page.html && grep -q "$SHA" /tmp/page.html; t=$?
+          live=$(curl -fsS "$LIVE/split.json" | python3 -c "import json,sys;print(json.load(sys.stdin)['engineSha256'])"); [ "$live" = "$SHA" ]; s=$?
+          for f in $(grep -o "src='[^']*\.jpg'" /tmp/page.html | sed "s/src='//; s/'//" | sort -u); do
+            code=$(curl -s -o /tmp/img -w '%{http_code}' "$LIVE/$f"); cmp -s /tmp/img "anti-kytera/viewer/compare-split/$f"; same=$?
+            if [ "$code" = 200 ] && [ "$same" = 0 ]; then ok=$((ok+1)); else bad=$((bad+1)); echo "bad $f $code"; fi
+          done
+          { echo "live check $(date -u +%FT%TZ) source $GITHUB_SHA"; echo "url $LIVE/index.html";
+            echo "page title and engine sha on page exit $t";
+            echo "live split.json engine sha256 $live (this commit's evolve-core.js $SHA) exit $s";
+            echo "images identical to the committed ones: $ok ok, $bad bad";
+            echo "node tests exit $N"; tail -2 /tmp/node-tests.txt; } > /tmp/live-check.txt
+          cat /tmp/live-check.txt
+          echo "T=$t" >> "$GITHUB_ENV"; echo "S=$s" >> "$GITHUB_ENV"; echo "BAD=$bad" >> "$GITHUB_ENV"; echo "OK=$ok" >> "$GITHUB_ENV"
+      - name: Record the live check on the development branch
+        if: always()
+        run: |
+          [ -f /tmp/live-check.txt ] || exit 0
+          git checkout -q "${{ github.ref_name }}" && git pull -q --rebase origin "${{ github.ref_name }}"
+          cp /tmp/live-check.txt anti-kytera/viewer/compare-split/LIVE-check.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add anti-kytera/viewer/compare-split/LIVE-check.txt
+          git commit -q -m "Split comparison gallery: live check [skip ci]" || exit 0
+          for i in 1 2 3; do git push origin HEAD:"${{ github.ref_name }}" && break; git pull -q --rebase origin "${{ github.ref_name }}"; done
+          [ "$N" = 0 ] && [ "$T" = 0 ] && [ "$S" = 0 ] && [ "$BAD" = 0 ] && [ "$OK" -gt 0 ]
