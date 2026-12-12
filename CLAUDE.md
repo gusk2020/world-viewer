@@ -398,6 +398,16 @@ smoothing + rivers + fill, no waves. Yardsticks: coastal-band mean |dz| (8 cells
 records the engine sha256. NOT in the UI; the game's `COAST_LEVELS` are bit-identical to PR #38. Wait for the user's
 verdict before implementing.
 
+**Coastline / land smoothing in the game (branch `claude/anti-kytera-coast-land-game`, own Draft PR on top of #39).**
+Read `anti-kytera/viewer/EVOLVE.md` section 9. The 長期変動 panel has three independent rows 海岸線 / 地表ならし / 氷床・海氷;
+`runEnvironment` takes `coast: { shore, land }` -> `gamePlan()` (`GAME_SHORE_LEVELS`: targets 20/40/60/80/100x on the coastal-band
+yardstick, Mercury measures 19.9/40.6/60.0/79.5/87.3 -- 100x is unreachable with sediment kept; `GAME_LAND_LEVELS` = PR #39's
+`LAND_LEVELS`, bit-identical). 中..極 reach only 3000 m below sea (deeper sank Earth's continents); 強/極 use `exactDistance`
+(wide zones drew straight edges otherwise). Ice model unchanged. Gallery `anti-kytera/viewer/compare-game/` (`split_compare.mjs`
+g<n>l<m> runs -> `game_gallery.py`, checks the land levels against PR #39's beds); `tools/unified/game_reference.json` holds node
+bed hashes that the browser smoke (local and live) must reproduce through the real panel. Preview: overlay workflow
+`publish-anti-kytera-coast-land-game.yml` -> `previews/anti-kyterra-coast-land-game/`.
+
 ## Architecture (Three.js for 3D, OpenLayers for 2D, one page, toggle button)
 
 **Three.js** for the 3D globe, **OpenLayers** for the 2D map, both mounted

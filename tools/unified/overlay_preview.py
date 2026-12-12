@@ -25,7 +25,7 @@ import fnmatch, re, subprocess, sys, shutil, pathlib
 src_sha, dest, site = sys.argv[1], pathlib.Path(sys.argv[2]), sys.argv[3].rstrip("/")
 folder = sys.argv[4] if len(sys.argv) > 4 else "anti-kyterra-unified-strength"
 ALLOWED = ["anti-kytera/viewer/js/*", "anti-kytera/viewer/css/*", "anti-kytera/viewer/index.html",
-           "anti-kytera/viewer/docs/*", "anti-kytera/viewer/gallery/*", "*.md", "*.txt", "tools/*", ".github/*"]
+           "anti-kytera/viewer/docs/*", "anti-kytera/viewer/gallery/*", "anti-kytera/viewer/compare-*/*", "*.md", "*.txt", "tools/*", ".github/*"]
 changed = subprocess.run(["git", "diff", "--name-only", src_sha, "HEAD"], check=True, capture_output=True, text=True).stdout.split()
 bad = [p for p in changed if not any(fnmatch.fnmatch(p, a) for a in ALLOWED)]
 if bad:
@@ -38,6 +38,8 @@ dest.mkdir(parents=True)
 shutil.copytree(v / "js", dest / "js")
 shutil.copytree(v / "css", dest / "css")
 if (v / "gallery").exists(): shutil.copytree(v / "gallery", dest / "gallery")
+for extra in sorted(v.glob("compare-*")):   # comparison galleries (images only)
+    shutil.copytree(extra, dest / extra.name)
 html = (v / "index.html").read_text(encoding="utf-8")
 own = f"{site}/previews/{folder}/anti-kytera/viewer"
 data = f"{site}/previews/anti-kyterra-unified/anti-kytera/viewer/"

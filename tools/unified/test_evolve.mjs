@@ -4,20 +4,23 @@
 //   BODIES=all node ...                           + level 1 coast+ice on all 16 bodies
 //   ERAS=all node ...                             + level 1 coast+ice on all 147 Earth eras
 //   SPLIT=1 node ...                              + the coast / land split models (EVOLVE.md section 8)
+//   GAME=1 node ...                               + the game's coast / land ladders (EVOLVE.md section 9)
+//   SHARD=k/n                                     run every n-th body / era starting at k (parallel runs)
+// Sections 4-6 run the game's path: coast { shore, land } + ice.
 import fs from "node:fs";
 import { loadBody, VIEWER } from "./evolve_harness.mjs";
-import { runEnvironment, evolveIce, seedOf, splitPlan } from "../../anti-kytera/viewer/js/evolve-core.js";
+import { runEnvironment, evolveIce, seedOf, splitPlan, gamePlan, GAME_SHORE_LEVELS, LAND_LEVELS } from "../../anti-kytera/viewer/js/evolve-core.js";
 import { measureSplit } from "./split_metrics.mjs";
 const rules = JSON.parse(fs.readFileSync(`${VIEWER}/rules/response_rules.json`, "utf8"));
 const fails = [], results = {};
 const check = (ok, msg) => { if (!ok) fails.push(msg); console.log(ok ? "  ok  " : "  FAIL", msg); };
 const hash = (a) => { if (!a) return "null"; let h = 2166136261; const u = new Uint8Array(a.buffer, a.byteOffset, a.byteLength); for (let i = 0; i < u.length; i++) h = Math.imul(h ^ u[i], 16777619); return (h >>> 0).toString(16); };
-function input(id, { coast = 0, ice = 0, dT = 0, sea = 0 } = {}) {
+function input(id, { coast = 0, shore = 0, land = 0, ice = 0, dT = 0, sea = 0 } = {}) {
   const { cfg, F } = loadBody(id), b = cfg.body;
   return { bed: F.bed, baseTemp: F.T_fit, basePrecip: F.P_fit, baseIce: F.H_fit, dT, sea, radius: b.radiusMetres,
     gravity: b.assumedGravityMps2 || 9.80665, obliquity: b.axialTiltDegrees ?? 0, spin: b.rotationDirection ?? 1,
     cryo: rules.cryo, precipPerK: rules.physics.precipPerK, polarAmplification: rules.cryo.polarAmplification,
-    coast: { level: coast }, ice: { level: ice }, seed: seedOf(id) };
+    coast: shore || land ? { shore, land } : { level: coast }, ice: { level: ice }, seed: seedOf(id) };
 }
 const run = (id, o) => { const t = performance.now(); const r = runEnvironment(input(id, o)); r.wall = performance.now() - t; return r; };
 const f = (x, d = 1) => (+x).toFixed(d);
@@ -118,16 +121,17 @@ check(st("extreme -24").liquidUnderIceOrOpenShare > 0, "a snowball still keeps l
 { const r = run("kasoku-sekai", { ice: 5, dT: -6 }), a = run("kasoku-sekai", { ice: 5, dT: -6 });
   check(hash(r.iceH) === hash(a.iceH) && r.dSea === a.dSea && hash(r.bed) === hash(a.bed), "ice runs are reproducible (極)"); }
 
-console.log("4. coast + ice together");
-{ const r = run("kasoku-sekai", { coast: 2, ice: 3, dT: -8 });
-  check(r.bed && r.iceH && Math.abs(r.stats.coast.balanceRelative) < 1e-6 && r.dSea < 0, `both on: bed and ice returned, coast balanced, sea ${f(r.dSea)} m`);
+console.log("4. coastline + land smoothing + ice together (game path)");
+{ const r = run("kasoku-sekai", { shore: 2, land: 2, ice: 3, dT: -8 });
+  check(r.bed && r.iceH && Math.abs(r.stats.coast.balanceRelative) < 1e-9 && r.dSea < 0, `all three on: bed and ice returned, coast balanced, sea ${f(r.dSea)} m`);
   results["both"] = { ms: Math.round(r.wall), dSea: r.dSea }; }
 
 console.log("5. other bodies");
-const bodies = process.env.BODIES === "all" ? JSON.parse(fs.readFileSync(`${VIEWER}/worlds/index.json`)).worlds.map((w) => w.id).filter((x) => x !== "kasoku-sekai") : ["mars", "moon"];
+const [shK, shN] = (process.env.SHARD || "0/1").split("/").map(Number), mine = (_, i) => i % shN === shK;
+const bodies = (process.env.BODIES === "all" ? JSON.parse(fs.readFileSync(`${VIEWER}/worlds/index.json`)).worlds.map((w) => w.id).filter((x) => x !== "kasoku-sekai") : ["mars", "moon"]).filter(mine);
 for (const id of bodies) {
   try {
-    const r = run(id, { coast: 1, ice: 1, dT: 0 });
+    const r = run(id, { shore: 1, land: 1, ice: 1, dT: 0 });
     const ok = r.bed && r.bed.every(Number.isFinite) && r.iceH.every(Number.isFinite) && Math.abs(r.stats.coast.balanceRelative) < 1e-6;
     console.log(`   ${id.padEnd(10)} ${f(r.wall / 1000)} s  dSea ${f(r.dSea)}  balance ${r.stats.coast.balanceRelative.toExponential(1)}`);
     check(ok, `${id}: finite fields, balanced coast`);
@@ -135,13 +139,13 @@ for (const id of bodies) {
   } catch (e) { check(false, `${id}: ${e.message}`); }
 }
 if (process.env.ERAS === "all") {
-  console.log("6. all Earth eras (level 1 coast + ice)");
+  console.log("6. all Earth eras (coastline 微 + land 微 + ice 微)");
   const idx = JSON.parse(fs.readFileSync(`${VIEWER}/worlds/earth-eras/index.json`));
-  const eras = [...idx.past, ...idx.future.flatMap((s) => [...s.eras, ...s.published])];
+  const eras = [...idx.past, ...idx.future.flatMap((s) => [...s.eras, ...s.published])].filter(mine);
   let n = 0, worst = 0;
   for (const e of eras) {
     try {
-      const r = run(e.id, { coast: 1, ice: 1, dT: 0 });
+      const r = run(e.id, { shore: 1, land: 1, ice: 1, dT: 0 });
       const ok = r.bed.every(Number.isFinite) && Math.abs(r.stats.coast.balanceRelative) < 1e-6;
       worst = Math.max(worst, r.wall); if (ok) n++; else check(false, `${e.id}: not finite or unbalanced`);
     } catch (err) { check(false, `${e.id}: ${err.message}`); }
@@ -165,6 +169,20 @@ if (process.env.SPLIT) {
     check(x > 9 && x < 12, `land 10x only: land x${f(x)}`); }
   { const a = sp(3, 3), b = sp(3, 3);
     check(Math.abs(a.stats.coast.balanceRelative) < 1e-9 && hash(a.bed) === hash(b.bed), `shore 20x + land 20x: balanced, identical on a second run (${hash(a.bed)})`); }
+}
+if (process.env.GAME) {
+  console.log("8. the game's ladders (Mercury): coast 20/40/60/80/100x, land 5..50x");
+  const OLD = JSON.parse(fs.readFileSync(new URL("./split_oldkyoku.json", import.meta.url), "utf8")).mercury;
+  const bed0 = loadBody("mercury").F.bed, R = 2439700;
+  check(gamePlan(0, 0) === null, "all OFF is no plan (the original terrain)");
+  check(GAME_SHORE_LEVELS[1].zone === splitPlan(3, 0).zone && GAME_SHORE_LEVELS[1].rate === splitPlan(3, 0).rate, "coast 微 is the comparison gallery's shore 20x");
+  { const a = runEnvironment(input("mercury", { land: 2 })), i = input("mercury", { coast: 1 }); i.coast.plan = splitPlan(0, 2);
+    check(hash(a.bed) === hash(runEnvironment(i).bed), "land levels are the comparison gallery's, bit for bit"); }
+  { const r = run("mercury", { shore: 2 }), m = measureSplit(bed0, r.bed, R), x = m.bandMeanAbsDz / OLD.bandMeanAbsDz;
+    check(Math.abs(r.stats.coast.balanceRelative) < 1e-9 && r.stats.coast.creptM3 === 0, `coast 弱 only: balanced, no hillslope smoothing`);
+    check(x > 37 && x < 44, `coast 弱 (40x): coastal band x${f(x)}`); results.game = { shore2: x }; }
+  { const a = run("mercury", { shore: 1, land: 1 }), b = run("mercury", { shore: 1, land: 1 });
+    check(Math.abs(a.stats.coast.balanceRelative) < 1e-9 && hash(a.bed) === hash(b.bed), `coast 微 + land 微: balanced, identical on a second run (${hash(a.bed)})`); }
 }
 if (process.env.OUT) fs.writeFileSync(process.env.OUT, JSON.stringify(results, null, 1));
 console.log(fails.length ? `\n${fails.length} FAILED` : "\nall passed");

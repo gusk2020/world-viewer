@@ -1,0 +1,32 @@
+{
+ "body": "kasoku-sekai",
+ "sea": 0,
+ "temp": 14,
+ "engineSha256": "2d19ff5ef551bcdd9a4cab358d64f66d9f8003cd6dbef8394e7f5eba01a3bd8f",
+ "runs": {
+  "2,0": {
+   "bedHash": "4bc3b237",
+   "meanAbsDzLandM": 90.30062500905572,
+   "erodedM3": 1344196714885299.2,
+   "creptM3": 0,
+   "zoneMovedM3": 14331866166848564,
+   "seconds": 13.495
+  },
+  "2,2": {
+   "bedHash": "6ea92230",
+   "meanAbsDzLandM": 105.97486582422918,
+   "erodedM3": 1516350856184038.2,
+   "creptM3": 7473300006502142,
+   "zoneMovedM3": 14330464301973226,
+   "seconds": 21.842
+  },
+  "0,2": {
+   "bedHash": "b7551d21",
+   "meanAbsDzLandM": 25.589450644566288,
+   "erodedM3": 425128575438072.5,
+   "creptM3": 7817082449948307,
+   "zoneMovedM3": 0,
+   "seconds": 10.452
+  }
+ }
+}

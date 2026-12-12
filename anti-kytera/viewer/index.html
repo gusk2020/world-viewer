@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <title>Anti-KyTerra v2 統合版（地形大変化）</title>
+  <title>Anti-KyTerra v2 統合版（海岸線・地表ならし）</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <script type="importmap">
   {
@@ -83,7 +83,8 @@
   <!-- 長期変動 (js/evolve-ui.js) -->
   <div id="evolve-panel" class="sheet panel" hidden role="dialog" aria-label="長期変動">
     <div class="sheet-head"><b>長期変動（試験的な簡易モデル）</b><button type="button" id="evolve-close" class="pill close" aria-label="閉じる">✕</button></div>
-    <div class="evolve-row"><span>海岸・地形のならし</span><div id="evolve-coast" class="segmented levels"></div></div>
+    <div class="evolve-row"><span>海岸線</span><div id="evolve-shore" class="segmented levels"></div></div>
+    <div class="evolve-row"><span>地表ならし</span><div id="evolve-land" class="segmented levels"></div></div>
     <div class="evolve-row"><span>氷床・海氷</span><div id="evolve-ice" class="segmented levels"></div></div>
     <div class="evolve-row buttons">
       <button type="button" id="evolve-apply" class="pill active">適用</button>
@@ -103,7 +104,7 @@
       <span id="water-opacity-readout">40%</span>
     </div>
     <div class="control-row"><span class="lab">経緯線の色</span><button type="button" id="graticule-color" class="pill">線色 黒</button></div>
-    <p class="sheet-note dim"><span id="version-badge">Anti-KyTerra v2 統合版（地形大変化）</span>・天体と年代の出典は各表示の「説明」に。地質時代の区分：ICS 国際年代層序表 v2024/12。</p>
+    <p class="sheet-note dim"><span id="version-badge">Anti-KyTerra v2 統合版（海岸線・地表ならし）</span>・天体と年代の出典は各表示の「説明」に。地質時代の区分：ICS 国際年代層序表 v2024/12。</p>
   </div>
 
   <div id="bottom-controls">
