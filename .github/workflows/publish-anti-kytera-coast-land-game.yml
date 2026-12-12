@@ -100,7 +100,7 @@ jobs:
             echo "node tests exit $N"; tail -2 /tmp/node-tests.txt;
             echo "unified smoke exit $a"; grep -E 'shore|land|all three|partial|cancel:|FAIL|errors|cached' /tmp/unified.txt | head -20; tail -3 /tmp/unified.txt;
             echo "earth eras smoke exit $b"; tail -6 /tmp/eras.txt;
-            echo "16 bodies smoke exit $c"; tail -2 /tmp/bodies.txt;
+            echo "16 bodies smoke exit $c"; grep -iE "error|fail|timeout|passed" /tmp/bodies.txt | head -8; tail -4 /tmp/bodies.txt;
             echo "strength timing (runner browser) exit $d"; cat /tmp/times-log.txt; } > /tmp/live-check.txt
           cat /tmp/live-check.txt
           echo "T=$t" >> "$GITHUB_ENV"; echo "A=$a" >> "$GITHUB_ENV"; echo "B=$b" >> "$GITHUB_ENV"; echo "C=$c" >> "$GITHUB_ENV"; echo "D=$d" >> "$GITHUB_ENV"
