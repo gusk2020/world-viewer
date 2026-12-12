@@ -1,6 +1,7 @@
 // Browser (Web Worker) time of each long-term-change strength, phone-sized
 // page. PREVIEW_URL for the published preview, VENDOR_DIR for local runs.
-// Earth, the Moon and Mercury (BODIES); coast 中/強/極 alone, ice 中/強/極 alone at 6 C.
+// Earth, the Moon and Mercury (BODIES); coastline 微..極 alone, land smoothing
+// 微..極 alone, ice 中/強/極 alone at 6 C (EVOLVE.md section 9).
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 const URL = process.env.PREVIEW_URL || 'http://127.0.0.1:8765/anti-kytera/viewer/';
@@ -21,9 +22,9 @@ try {
   for (const id of (process.env.BODIES || 'kasoku-sekai,moon,mercury').split(',')) {
     if (id !== 'kasoku-sekai') { await page.evaluate((x) => window.__ak.go(x), id); await ready(id); }
     await page.locator('#evolve-open').click();
-    for (const [kind, temp] of [['coast', null], ['ice', '6']]) {
+    for (const [kind, temp, levels] of [['shore', null, [1, 2, 3, 4, 5]], ['land', null, [1, 2, 3, 4, 5]], ['ice', '6', [3, 4, 5]]]) {
       if (temp) await page.locator('#climate-temp-slider').evaluate((el, v) => { el.value = v; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); }, temp);
-      for (const L of [3, 4, 5]) {
+      for (const L of levels) {
         await page.locator('#evolve-alloff').click();
         await page.locator(`#evolve-${kind} [data-level="${L}"]`).click();
         const t0 = Date.now();

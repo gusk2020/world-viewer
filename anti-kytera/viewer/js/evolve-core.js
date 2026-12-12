@@ -58,8 +58,31 @@ export const SHORE_LEVELS = [null,
 export const LAND_LEVELS = [null,
   { smooth: 0.06, steps: 12 }, { smooth: 0.16, steps: 12 }, { smooth: 0.55, steps: 12 },
   { smooth: 2.3, steps: 12 }, { smooth: 10, steps: 12 }];
-export function splitPlan(shore, land) {
-  const s = SHORE_LEVELS[shore] || null, l = LAND_LEVELS[land] || null;
+// ---- the game's settings (EVOLVE.md section 9): the split models with the
+// coast ladder the user chose after the comparison images. Coast targets
+// 20/40/60/80/100x the old 極 on the coastal-band yardstick (Mercury); land
+// targets 5/10/20/35/50x on the land yardstick (= LAND_LEVELS above, the
+// levels in the comparison gallery, unchanged). Measured on Mercury: coast
+// 19.9 / 40.6 / 60.0 / 79.5 / 87.3x -- 100x cannot be reached with the
+// sediment kept (planing the whole band exactly to sea level is ~101x and
+// diffusion only levels it to the local mean), so 極 is the strongest
+// setting the model has (its zone reaching ~64 cells inland), not a lowered one.
+// 中..極 reach only 3000 m below sea level: with the abyss in the zone, Earth's
+// continents were mixed with the deep ocean and sank (tried and rejected);
+// 強 / 極 also correct the zone's distances (exactDistance), or the wide zones
+// drew straight edges again (the PR #39 octagon problem at 32-64 cells).
+export const GAME_SHORE_TARGETS = [0, 20, 40, 60, 80, 100];
+export const GAME_LAND_TARGETS = LAND_TARGETS;
+export const GAME_SHORE_LEVELS = [null,
+  SHORE_LEVELS[3],
+  { rate: 10, zone: { amount: 400, radius: 10, depth: 1500, height: 1500, steps: 10 } },
+  { rate: 10, zone: { amount: 1e4, radius: 12, depth: 3000, height: 4000, steps: 12 } },
+  { rate: 10, zone: { amount: 1e5, radius: 32, depth: 3000, height: 8000, steps: 14, distanceTaper: 4, exactDistance: true } },
+  { rate: 10, zone: { amount: 1e5, radius: 64, depth: 3000, height: 12000, steps: 14, distanceTaper: 8, profileTaper: 4, exactDistance: true } }];
+export const GAME_LAND_LEVELS = LAND_LEVELS;
+export function gamePlan(shore, land) { return splitPlan(shore, land, GAME_SHORE_LEVELS, GAME_LAND_LEVELS); }
+export function splitPlan(shore, land, shoreLevels = SHORE_LEVELS, landLevels = LAND_LEVELS) {
+  const s = shoreLevels[shore] || null, l = landLevels[land] || null;
   if (!s && !l) return null;
   return { iterations: 120, every: 4, refresh: 20, rate: s ? s.rate : 0, waves: !!s, river: l ? 2 : 0,
     smooth: l ? l.smooth : 0, steps: l ? l.steps : 0, zone: s ? s.zone : null };
@@ -102,6 +125,14 @@ function valueNoise(x, y, z, seed) {
     r += hash3(xi + dx, yi + dy, zi + dz, seed) * (dx ? u : 1 - u) * (dy ? v : 1 - v) * (dz ? w : 1 - w);
   }
   return r * 2 - 1;
+}
+// FNV-1a over the float bits of a result bed: lets a test compare the
+// browser's (or the live preview's) result with node's, cell for cell
+export function bedHash(bed) {
+  const u = new Uint32Array(bed.buffer, bed.byteOffset, bed.length);
+  let h = 0x811c9dc5;
+  for (let k = 0; k < u.length; k++) { h ^= u[k]; h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(16).padStart(8, "0");
 }
 export function seedOf(text) {
   let h = 2166136261;
@@ -999,6 +1030,9 @@ export function evolveCoast(opts) {
   const zDist = zoneSteps ? new Float32Array(N) : null, zSrc = zoneSteps ? new Int32Array(N) : null;
   function zoneStep(amt) {
     const R = zone.radius, depth = zone.depth, height = zone.height;
+    // taper exponents: 2 = the smooth (1 - x^2)^2 bell; larger keeps the
+    // weight near 1 further out, so the band is planed more evenly
+    const dp = zone.distanceTaper || 2, sp = zone.profileTaper || 2;
     // distance from the shoreline, out to R, in equator-sized cells
     // (east-west steps scaled by the row's cell width): each cell keeps the
     // shore cell it was reached from and takes the straight-line distance to
@@ -1025,10 +1059,27 @@ export function evolveCoast(opts) {
         else if (zD[n] === 1 && dn < zDist[n]) { zDist[n] = dn; zSrc[n] = src; }
       }
     }
+    // wide zones: a cell's nearest shore cell is not always the one the
+    // breadth-first front reached it from (the front advances in grid steps,
+    // so over tens of cells its errors draw straight edges and corners).
+    // Correct by passing neighbours' shore cells back and forth until no
+    // distance shrinks. Off for the narrow zones (unchanged from PR #39).
+    if (zone.exactDistance) for (let pass = 0; pass < 4; pass++) {
+      let changed = 0;
+      for (let hh = 0; hh < nq; hh++) {
+        const h = pass & 1 ? nq - 1 - hh : hh, c = zQ[h], j = (c / W) | 0, i = c - j * W;
+        for (let n8 = 0; n8 < 8; n8++) {
+          const n = nbIndex(j, i, NB8[n8][0], NB8[n8][1]); if (n < 0 || zD[n] === 255) continue;
+          const dn = dOf(c, zSrc[n]);
+          if (dn < zDist[c] - 1e-6) { zDist[c] = dn; zSrc[c] = zSrc[n]; changed++; }
+        }
+      }
+      if (!changed) break;
+    }
     // cell weights: distance taper x profile taper x liquid share
     for (let h = 0; h < nq; h++) {
       const k = zQ[h], s = z[k] >= sea ? (z[k] - sea) / height : (sea - z[k]) / depth, sd = Math.min(1, zDist[k] / (R + 1));
-      zW[k] = s < 1 ? (1 - s * s) ** 2 * (1 - sd * sd) ** 2 * liq[k] : 0;
+      zW[k] = s < 1 ? (1 - s ** sp) ** 2 * (1 - sd ** dp) ** 2 * liq[k] : 0;
     }
     // faces and the unknowns (cells with at least one live face)
     let nu = 0;
@@ -1756,7 +1807,10 @@ export function runEnvironment(input, onProgress = null, shouldStop = null) {
   const amp = (j) => 1 + (input.polarAmplification ?? 0.8) * (Math.sin(rowLat(j, 90)) ** 2 - 1 / 3);
   const temp = Float32Array.from(input.baseTemp, (v, k) => v + input.dT * amp(Math.floor(k / 180)));
   const precip = Float32Array.from(input.basePrecip, (v) => v * Math.exp((input.precipPerK ?? 0.02) * input.dT));
-  const cL = input.coast?.level || 0, iL = input.ice?.level || 0;
+  // coast: { shore, land } (the game: gamePlan), or { level, plan } (PR #38's
+  // single model / the comparison harness)
+  const gp = input.coast && (input.coast.shore || input.coast.land) ? gamePlan(input.coast.shore || 0, input.coast.land || 0) : null;
+  const cL = gp ? 1 : input.coast?.level || 0, iL = input.ice?.level || 0;
   const share = (cL ? 1 : 0) + (iL ? 1 : 0) || 1;
   let done = 0;
   const prog = (f) => onProgress && onProgress((done + f) / share);
@@ -1764,7 +1818,7 @@ export function runEnvironment(input, onProgress = null, shouldStop = null) {
   if (cL) {
     const seaIce = seaIceShareFrom(temp, input.bed, W, input.cryo, input.obliquity, input.sea);
     const r = evolveCoast({ bed: input.bed, W, H, sea: input.sea, radius: input.radius, seaIce, temp, precip,
-      level: cL, plan: input.coast?.plan || null,
+      level: cL, plan: gp || input.coast?.plan || null,
       seed: input.seed ?? 1, spin: input.spin ?? 1, onProgress: prog, shouldStop });
     if (!r) return null;
     bed = r.bed; coastStats = r.stats; done++;

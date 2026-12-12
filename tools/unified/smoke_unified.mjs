@@ -104,31 +104,79 @@ try {
 
   // ---------------- long-term change
   const hashBed = () => page.evaluate(() => { let h = 0; const s = window.__akStagesForTest?.(); return h; });
+  results.layout = await page.evaluate(() => { const h = innerHeight, r = (id) => document.getElementById(id)?.getBoundingClientRect();
+    const t = r('sea-level-control'), b = r('bottom-controls'); return { viewport: h, topBottom: Math.round(t.bottom), bottomTop: Math.round(b.top), mapShare: +((b.top - t.bottom) / h).toFixed(3) }; });
+  log('layout (panel closed):', JSON.stringify(results.layout));
   await page.locator('#evolve-open').click();
   if (!(await vis('#evolve-panel'))) fail('evolve panel did not open');
+  results.evolvePanel = await page.evaluate(() => { const r = document.getElementById('evolve-panel').getBoundingClientRect(); return { height: Math.round(r.height), share: +(r.height / innerHeight).toFixed(3) }; });
+  log('evolve panel:', JSON.stringify(results.evolvePanel));
+  await page.screenshot({ path: process.env.SHOT || '/tmp/evolve-panel.png' });
   if (await page.locator('#evolve-apply').isEnabled()) fail('apply enabled with everything OFF');
-  // cancel: start a strong run and stop it
-  await page.locator('#evolve-coast [data-level="5"]').click();
+  const REF = JSON.parse(fs.readFileSync(new globalThis.URL('./game_reference.json', import.meta.url)));
+  for (const row of ['shore', 'land', 'ice']) if ((await page.locator(`#evolve-${row} button`).count()) !== 6) fail(`row ${row} lacks 6 levels`);
+  if (!/目標/.test(await page.locator('#evolve-shore [data-level="5"]').getAttribute('title'))) fail('no target in the 極 detail');
+  const setLv = async (row, lv) => page.locator(`#evolve-${row} [data-level="${lv}"]`).click();
+  const applyWait = async (ms = 300000) => {
+    const t = Date.now();
+    await page.locator('#evolve-apply').click();
+    await page.waitForFunction(() => window.__akEvolve && !document.getElementById('evolve-progress').offsetParent, null, { timeout: ms });
+    return Date.now() - t;
+  };
+  // cancel: start the strongest coast run and stop it
+  await setLv('shore', 5);
   await page.locator('#evolve-apply').click();
   await page.waitForSelector('#evolve-progress:not([hidden])');
   await page.waitForTimeout(800);
   await page.locator('#evolve-cancel').click();
   if (await page.evaluate(() => window.__akEvolve)) fail('cancel left a result');
+  if (!(await page.evaluate(() => window.__ak.bedCheck()))) fail('cancel damaged the original bed');
   log('cancel:', await page.locator('#evolve-status').textContent());
-  // a real run: coast 弱 + ice 中 at -8 K
+  // individual and joint runs at 14 C / 0 m, checked against node's reference
+  // results. Coastline only: the same bed, cell for cell (hash). With land
+  // smoothing: Chromium's and node's V8 differ in the last bit of some powers
+  // (0.37 ** 0.25), so the bed hash cannot match; the totals must agree to
+  // 0.1% (another engine version differs by far more).
+  const runs = {};
+  const near = (ev, ref) => ['meanAbsDzLandM', 'erodedM3', 'creptM3', 'zoneMovedM3'].every((k) => Math.abs(ev.stats.coast[k] - ref[k]) <= 1e-3 * Math.max(1, Math.abs(ref[k])));
+  const rel = (ev, ref) => ['meanAbsDzLandM', 'creptM3'].map((k) => `${k} ${ev.stats.coast[k].toPrecision(8)} / node ${ref[k].toPrecision(8)}`).join(', ');
+  for (const [s, l] of [[2, 0], [2, 2]]) {
+    await setLv('shore', s); await setLv('land', l); await setLv('ice', 0);
+    const ms = await applyWait();
+    const ev = await page.evaluate(() => window.__akEvolve);
+    runs[`${s},${l}`] = { ms, workerMs: ev.stats.ms, bedHash: ev.bedHash, cached: ev.cached };
+    const ref = REF.runs[`${s},${l}`];
+    log(`shore ${s} land ${l}: ${ms} ms, hash ${ev.bedHash} (node ${ref.bedHash}); ${rel(ev, ref)}`);
+    if (l ? !near(ev, ref) : ev.bedHash !== ref.bedHash) fail(`shore ${s} land ${l} differs from node's result`);
+  }
+  // land OFF again: back to the shore-only result (from cache: same key)
+  await setLv('land', 0);
+  await applyWait();
+  if ((await page.evaluate(() => window.__akEvolve.bedHash)) !== REF.runs['2,0'].bedHash) fail('land OFF did not return to the shore-only result');
+  // shore OFF, land on: recomputed from the original, equals node's land-only
+  await setLv('shore', 0); await setLv('land', 2);
+  runs['0,2'] = { ms: await applyWait() };
+  { const ev = await page.evaluate(() => window.__akEvolve); runs['0,2'].bedHash = ev.bedHash;
+    log(`land only: ${rel(ev, REF.runs['0,2'])}`);
+    if (!near(ev, REF.runs['0,2']) || ev.stats.coast.zoneMovedM3 !== 0) fail('shore OFF (land only) differs from node'); }
+  // re-apply the joint setting: the cached result, not a second pass on top
+  await setLv('shore', 2);
+  await applyWait();
+  { const ev = await page.evaluate(() => window.__akEvolve);
+    if (!ev.cached || ev.bedHash !== runs['2,2'].bedHash) fail('re-applying shore+land did not give the same result'); }
+  results.gameRuns = runs; results.engineRef = REF.engineSha256;
+  log('partial OFF ok; status:', (await page.locator('#evolve-status').textContent()).replace(/\n/g, ' | '));
+  // all three together at -8 K: coast 弱 + land 弱 + ice 中
   await page.locator('#climate-temp-slider').evaluate((el) => { el.value = '6'; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); });
-  await page.locator('#evolve-coast [data-level="2"]').click();
-  await page.locator('#evolve-ice [data-level="3"]').click();
-  let t0 = Date.now();
-  await page.locator('#evolve-apply').click();
-  await page.waitForFunction(() => window.__akEvolve && !document.getElementById('evolve-progress').offsetParent, null, { timeout: 300000 });
-  results.browserRunMs = Date.now() - t0;
+  await setLv('shore', 2); await setLv('land', 2); await setLv('ice', 3);
+  results.browserRunMs = await applyWait();
   const ev = await page.evaluate(() => window.__akEvolve);
-  log(`run ${results.browserRunMs} ms (worker ${ev.stats.ms} ms): dSea ${ev.dSea.toFixed(1)} dTfb ${ev.dTfb.toFixed(2)}`);
+  log(`all three: ${results.browserRunMs} ms (worker ${ev.stats.ms} ms): dSea ${ev.dSea.toFixed(1)} dTfb ${ev.dTfb.toFixed(2)} balance ${ev.stats.coast.balanceRelative}`);
   log('status:', (await page.locator('#evolve-status').textContent()).replace(/\n/g, ' | '));
   if (!(ev.dSea < 0)) fail('cold run did not lower the sea');
+  if (!(ev.stats.coast.balanceRelative < 1e-9)) fail('sediment budget not closed');
   // same again: cached, identical
-  t0 = Date.now();
+  let t0 = Date.now();
   await page.locator('#evolve-apply').click();
   await page.waitForFunction(() => window.__akEvolve?.cached, null, { timeout: 10000 });
   results.cachedMs = Date.now() - t0;
@@ -147,7 +195,7 @@ try {
   log('restored bed equals original:', restored);
   if (!restored) fail('OFF did not restore the original bed exactly');
   // a result is cleared by a world switch
-  await page.locator('#evolve-ice [data-level="1"]').click();
+  await setLv('ice', 1);
   await page.locator('#evolve-apply').click();
   await page.waitForFunction(() => window.__akEvolve, null, { timeout: 120000 });
   await page.locator('#evolve-close').click();

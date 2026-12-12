@@ -5,6 +5,7 @@
 // sha256 of the evolve-core.js that ran).
 // Runs: s<n>l<m> = shore level n with land level m (0 = OFF) via splitPlan;
 //       p<n>     = PR #38's single model at level n (COAST_LEVELS, unchanged).
+//       g<n>l<m> = the game's coast level n with land level m (gamePlan, EVOLVE.md section 9).
 // usage: node tools/unified/split_compare.mjs <out-dir> <body> <run> [...]
 import fs from "node:fs";
 import crypto from "node:crypto";
@@ -20,9 +21,10 @@ const [out, id, ...runs] = process.argv.slice(2);
 fs.mkdirSync(out, { recursive: true });
 const { cfg, F } = loadBody(id), b = cfg.body, mask = bandMask(F.bed);
 for (const run of runs) {
-  let plan = null, level = 1, shore = 0, land = 0, pr38 = 0;
-  const ms = /^s(\d)l(\d)$/.exec(run), mp = /^p(\d)$/.exec(run);
+  let plan = null, level = 1, shore = 0, land = 0, pr38 = 0, game = false;
+  const ms = /^s(\d)l(\d)$/.exec(run), mp = /^p(\d)$/.exec(run), mg = /^g(\d)l(\d)$/.exec(run);
   if (ms) { shore = +ms[1]; land = +ms[2]; plan = core.splitPlan(shore, land); }
+  else if (mg) { shore = +mg[1]; land = +mg[2]; plan = core.gamePlan(shore, land); game = true; }
   else if (mp) { pr38 = +mp[1]; level = pr38; }
   else throw new Error(`bad run ${run}`);
   const input = { bed: F.bed, baseTemp: F.T_fit, basePrecip: F.P_fit, baseIce: F.H_fit, dT: 0, sea: 0, radius: b.radiusMetres,
@@ -34,8 +36,8 @@ for (const run of runs) {
   const sec = (Date.now() - t) / 1000;
   fs.writeFileSync(`${out}/${id}_${run}.f32`, Buffer.from(r.bed.buffer));
   const m = measureSplit(F.bed, r.bed, b.radiusMetres, mask), o = OLD[id], st = r.stats.coast || {};
-  const rec = { body: id, name: cfg.name || id, radiusMetres: b.radiusMetres, run, shore, land, pr38,
-    shoreTarget: core.SHORE_TARGETS[shore], landTarget: core.LAND_TARGETS[land], pr38Target: pr38 ? core.STRENGTH_TARGETS[pr38] : 0,
+  const rec = { body: id, name: cfg.name || id, radiusMetres: b.radiusMetres, run, shore, land, pr38, game,
+    shoreTarget: (game ? core.GAME_SHORE_TARGETS : core.SHORE_TARGETS)[shore], landTarget: core.LAND_TARGETS[land], bedHash: core.bedHash(r.bed), pr38Target: pr38 ? core.STRENGTH_TARGETS[pr38] : 0,
     plan, ...m,
     factorLand: m.landMeanAbsDz / o.landMeanAbsDz, factorBand: m.bandMeanAbsDz / o.bandMeanAbsDz, factorShoreArea: m.shoreMovedKm2 / o.shoreMovedKm2,
     balanceRelative: st.balanceRelative || 0, balanceErrorM3: st.balanceErrorM3 || 0,
