@@ -379,6 +379,16 @@ land vs the previous engine's 極 -- Mercury 3/5/10/16/22x; 35x and 50x were mea
 `docs/smoothing/`) and rejected as losing the original shape. Preview: overlay workflow
 `publish-anti-kytera-coast-smoothing.yml` writes only `previews/anti-kyterra-coast-smoothing/`.
 
+**Landscape 500x (branch `claude/anti-kytera-landscape-500x`, own Draft PR on top of #37).**
+Read `anti-kytera/viewer/EVOLVE.md` section 7. Targets 20/50/100/200/500x the same old 極 yardstick as #37
+(`STRENGTH_TARGETS`); Mercury reaches 21/51/103x and is physically capped near 169x (all land planed to sea
+level), so 強/極 give the largest change possible there (Mars reaches 786x). Hillslope smoothing is now implicit
+(geometric adaptive steps; LOD predictor + multigrid-preconditioned CG on the full 2-D step, which removed
+row/column stripes); drained sediment fills each water body ring by ring from its shores (per-outlet filling drew
+comb teeth); the fill-built fringe is not wave-cut. Gallery: `anti-kytera/viewer/gallery/index.html`.
+**PR #37's live preview loaded PR #36's main.js** (overlay_preview.py's default folder); left unchanged, and the
+script now takes the preview's own folder as a 4th argument. Preview: `previews/anti-kyterra-landscape-500x/`.
+
 ## Architecture (Three.js for 3D, OpenLayers for 2D, one page, toggle button)
 
 **Three.js** for the 3D globe, **OpenLayers** for the 2D map, both mounted
