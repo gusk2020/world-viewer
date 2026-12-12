@@ -1,0 +1,8 @@
+live check 2026-12-12T01:22:45Z source 341b5942ddcf8e300dd06debd9bf376df375becb
+url https://gusk2020.github.io/world-viewer/previews/anti-kyterra-coast-land-compare/index.html
+page title and engine sha on page exit 0
+live split.json engine sha256 c501aaf3e6434efe7151682bdb5cc9592ee80daee40e60088b7c7aeee47f9f08 (this commit's evolve-core.js c501aaf3e6434efe7151682bdb5cc9592ee80daee40e60088b7c7aeee47f9f08) exit 0
+images identical to the committed ones: 36 ok, 0 bad
+node tests exit 0
+
+all passed

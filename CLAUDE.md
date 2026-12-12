@@ -389,6 +389,15 @@ comb teeth); the fill-built fringe is not wave-cut. Gallery: `anti-kytera/viewer
 **PR #37's live preview loaded PR #36's main.js** (overlay_preview.py's default folder); left unchanged, and the
 script now takes the preview's own folder as a 4th argument. Preview: `previews/anti-kyterra-landscape-500x/`.
 
+**Coast / land split, images only (branch `claude/anti-kytera-coast-land-split`, own Draft PR on top of #38).**
+Read `anti-kytera/viewer/EVOLVE.md` section 8. Two independent models via `splitPlan(shore, land)`: SHORE = waves +
+implicit coastal-zone smoothing (round distance from the shore, tapered profile window); LAND = PR #38 hillslope
+smoothing + rivers + fill, no waves. Yardsticks: coastal-band mean |dz| (8 cells) and land mean |dz|, both vs old 極
+(`tools/unified/split_oldkyoku.json`). Shore 100x is capped near 64-80x (flattening the band exactly to 0 m would be
+~101x on Mercury). Gallery `anti-kytera/viewer/compare-split/` from `split_compare.mjs` -> `split_gallery.py`; `split.json`
+records the engine sha256. NOT in the UI; the game's `COAST_LEVELS` are bit-identical to PR #38. Wait for the user's
+verdict before implementing.
+
 ## Architecture (Three.js for 3D, OpenLayers for 2D, one page, toggle button)
 
 **Three.js** for the 3D globe, **OpenLayers** for the 2D map, both mounted
