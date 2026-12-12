@@ -105,7 +105,7 @@ def main():
     dst.mkdir(parents=True, exist_ok=True)
     allm, shas = {}, set()
     for b in bodies:
-        runs = sorted({*A_RUNS, *B_RUNS, *C_RUNS, *D_RUNS})
+        runs = sorted({*A_RUNS, *B_RUNS, *C_RUNS, *D_RUNS, "p2", "p4"})
         meta = {r: json.loads((src / f"{b}_{r}.json").read_text()) for r in runs}
         shas |= {m["engineSha256"] for m in meta.values()}
         allm[b] = meta
@@ -170,7 +170,7 @@ td,th{{border:1px solid #bbb;padding:2px;text-align:center}}small{{color:#555;fo
 海岸線は作用する範囲が海岸付近だけなので<b>海岸帯の平均の高さ変化</b>（元の海岸線から8セル以内、水星で約85 km、陸側と海側）で測ります。
 陸上地形は従来どおり<b>陸全体の平均の高さ変化</b>で測ります。表の小さな数字は、もう一方の物差しでの値・陸と海が入れ替わった面積の倍率・海岸帯の外の内陸の平均変化（m）です。
 段階の名前の倍率は目標で、表の数字が実測です。</p>
-<p class="n">海岸線の100倍：水星では海岸帯を完全に海面の高さまで平らにしても約101倍で、土砂は消せないため実際には届きません。いちばん強い設定でもおよそ6〜7割です（表の値）。</p>
+<p class="n">海岸線の100倍：水星では海岸帯を完全に海面の高さまで平らにしても約101倍で、土砂は消せないため実際には届きません。いちばん強い設定の実測は水星64倍・月80倍・火星71倍・地球79倍です。この設定では海岸の位置が大きく動くため、元の海岸帯の外側（内陸）も平均で数十〜三百m変わります（表の「内陸」）。</p>
 {''.join(parts)}
 <p class="n">計算エンジン evolve-core.js sha256: {sha}</p>
 </body></html>"""

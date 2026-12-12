@@ -996,23 +996,38 @@ export function evolveCoast(opts) {
     zQ = zoneSteps ? new Int32Array(N) : null, zU = zoneSteps ? new Int32Array(N) : null,
     zX = zoneSteps ? new Float64Array(N) : null, zR = zoneSteps ? new Float64Array(N) : null,
     zP = zoneSteps ? new Float64Array(N) : null, zA = zoneSteps ? new Float64Array(N) : null;
+  const zDist = zoneSteps ? new Float32Array(N) : null, zSrc = zoneSteps ? new Int32Array(N) : null;
   function zoneStep(amt) {
     const R = zone.radius, depth = zone.depth, height = zone.height;
-    // distance (8-neighbour steps) from the shoreline, out to R
+    // distance from the shoreline, out to R, in equator-sized cells
+    // (east-west steps scaled by the row's cell width): each cell keeps the
+    // shore cell it was reached from and takes the straight-line distance to
+    // it, so the zone's edge is round, not an octagon drawn by grid steps
     zD.fill(255); let nq = 0;
     for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
       const k = j * W + i, l = z[k] >= sea;
       if ((z[j * W + ((i + 1) % W)] >= sea) !== l || (z[j * W + ((i - 1 + W) % W)] >= sea) !== l ||
-        (j + 1 < H && (z[k + W] >= sea) !== l) || (j > 0 && (z[k - W] >= sea) !== l)) { zD[k] = 0; zQ[nq++] = k; }
+        (j + 1 < H && (z[k + W] >= sea) !== l) || (j > 0 && (z[k - W] >= sea) !== l)) { zD[k] = 0; zDist[k] = 0; zSrc[k] = k; zQ[nq++] = k; }
     }
+    const eqDx = dxj[H >> 1];
+    const dOf = (n, src) => {
+      const j = (n / W) | 0, i = n - j * W, sj = (src / W) | 0, si = src - sj * W;
+      let di = Math.abs(i - si); if (di > W / 2) di = W - di;
+      return Math.hypot(di * 0.5 * (dxj[j] + dxj[sj]) / eqDx, (j - sj) * dy / eqDx);
+    };
     for (let h = 0; h < nq; h++) {
-      const c = zQ[h], d = zD[c]; if (d >= R) continue;
-      const j = (c / W) | 0, i = c - j * W;
-      for (let n8 = 0; n8 < 8; n8++) { const n = nbIndex(j, i, NB8[n8][0], NB8[n8][1]); if (n >= 0 && zD[n] === 255) { zD[n] = d + 1; zQ[nq++] = n; } }
+      const c = zQ[h]; if (zDist[c] > R) continue;
+      const j = (c / W) | 0, i = c - j * W, src = zSrc[c];
+      for (let n8 = 0; n8 < 8; n8++) {
+        const n = nbIndex(j, i, NB8[n8][0], NB8[n8][1]); if (n < 0) continue;
+        const dn = dOf(n, src);
+        if (zD[n] === 255) { zD[n] = 1; zDist[n] = dn; zSrc[n] = src; zQ[nq++] = n; }
+        else if (zD[n] === 1 && dn < zDist[n]) { zDist[n] = dn; zSrc[n] = src; }
+      }
     }
     // cell weights: distance taper x profile taper x liquid share
     for (let h = 0; h < nq; h++) {
-      const k = zQ[h], s = z[k] >= sea ? (z[k] - sea) / height : (sea - z[k]) / depth, sd = zD[k] / (R + 1);
+      const k = zQ[h], s = z[k] >= sea ? (z[k] - sea) / height : (sea - z[k]) / depth, sd = Math.min(1, zDist[k] / (R + 1));
       zW[k] = s < 1 ? (1 - s * s) ** 2 * (1 - sd * sd) ** 2 * liq[k] : 0;
     }
     // faces and the unknowns (cells with at least one live face)
