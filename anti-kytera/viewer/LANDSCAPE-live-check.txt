@@ -1,0 +1,48 @@
+live check 2026-12-12T00:04:15Z source 38f481e83940014242d2db99cd8f8e66abe3d689
+url https://gusk2020.github.io/world-viewer/previews/anti-kyterra-landscape-500x/anti-kytera/viewer/index.html
+page is the landscape build (own code, gallery) exit 0
+node tests exit 0
+
+all passed
+unified smoke exit 0
+cancel: OFF：元の地形・気候のまま。強さを選んで「適用」で計算します（強さは実際の年数ではありません）。
+地形の強さ：極＝旧「極」の500倍を目標（水星の陸の平均高さ変化で比較。水星は全面が平らになる約170倍が上限で、強・極はそこに近づく）
+強・極は変化を大きくした分、計算に時間がかかります（目安 数十秒・途中で中止できます）。
+run 36441 ms (worker 31885 ms): dSea -339.3 dTfb -5.07
+status: 表示中：ならし 弱・氷床 中（海面 ±0 m・平均気温 6℃ で計算） | 氷床：海面 −339.3 m（氷にたまった水の分、手動の海面とは別）・氷の反射で気温 −5.1℃ → 実効 0.9℃（設定 6℃） | 陸氷 34.3・海底接地 35.0・浮氷 82.4 百万km²・最大厚 5691 m | 海の 32% が氷に覆われ、底まで凍った（浅い海で接地）のは 10%。 | ならし：陸の高さが平均 148 m 変化・陸から海へ運ばれた土砂 4339 千km³（海や湖を岸から一様に埋め、残りは深海底へ） | 海岸：侵食 1070.4 千km³（うち川 285.6）＝ 沿岸に堆積 511.6＋沖へ 580.8（収支の誤差 1e-11%） | 陸地 +11801千 / −63千 km²・海岸線 592→503 千km | 計算 31.9 秒 | 地形の強さ：弱＝旧「極」の50倍を目標（水星の陸の平均高さ変化で比較。水星は全面が平らになる約170倍が上限で、強・極はそこに近づく）
+cached re-apply 1660 ms
+restored bed equals original: true
+2D view {"lng":170,"lat":60.00000000000003,"zoom":2.000000000000001}
+2D pixel near top [ 0, 0, 0, 255 ] middle [ 105, 94, 77, 255 ]
+after dragging east {"lng":48.745465951704546,"lat":80.00000000000003,"zoom":1} [ 159, 145, 115, 255 ]
+2D m/px zoom3 19531 zoom5 4883 zoom5 at 60N 2443
+unified smoke passed
+earth eras smoke exit 0
+sea -120 m: 陸の面積 24.2%（海面 -120 m）・教師なし | base: 地球で学習した規則による試験的な塗り分け・教師なし
+6 C ice: 条件変更後の推定（海面 -120 m・平均気温 6℃）・教師なし
+2D kept across era switch, sea level kept
+after 8 switches: canvases 1 heap MB 216
+Mars hides the era step; Earth shows it again
+PASS
+16 bodies smoke exit 0
+Ready kasoku-sekai
+Phone-width preview passed: 16 bodies, image/elevation, seven stages, simple vegetation, 2D/3D, sliders.
+strength timing (runner browser) exit 0
+kasoku-sekai coast L3: total 23600 ms, worker 20590 ms, dSea 0.0
+kasoku-sekai coast L4: total 35143 ms, worker 31293 ms, dSea 0.0
+kasoku-sekai coast L5: total 44992 ms, worker 39937 ms, dSea 0.0
+kasoku-sekai ice L3: total 16491 ms, worker 13681 ms, dSea -342.5
+kasoku-sekai ice L4: total 25880 ms, worker 22179 ms, dSea -334.2
+kasoku-sekai ice L5: total 22980 ms, worker 17346 ms, dSea -341.6
+moon coast L3: total 35430 ms, worker 29711 ms, dSea 0.0
+moon coast L4: total 41144 ms, worker 36386 ms, dSea 0.0
+moon coast L5: total 57991 ms, worker 52399 ms, dSea 0.0
+moon ice L3: total 20720 ms, worker 17336 ms, dSea -738.9
+moon ice L4: total 27242 ms, worker 21933 ms, dSea -727.7
+moon ice L5: total 22961 ms, worker 17647 ms, dSea -722.1
+mercury coast L3: total 33478 ms, worker 31123 ms, dSea 0.0
+mercury coast L4: total 52172 ms, worker 47992 ms, dSea 0.0
+mercury coast L5: total 56770 ms, worker 51882 ms, dSea 0.0
+mercury ice L3: total 23033 ms, worker 20994 ms, dSea -945.9
+mercury ice L4: total 23082 ms, worker 16972 ms, dSea -902.6
+mercury ice L5: total 24155 ms, worker 18763 ms, dSea -897.2
